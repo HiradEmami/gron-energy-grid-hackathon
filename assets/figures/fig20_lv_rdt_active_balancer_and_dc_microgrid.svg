@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 604" width="1160" height="604" role="img" aria-label="Drop-In RDT + 4-Leg Active Phase Balancers &amp; NPR 9090 ±350/700 V DC Microgrids">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .t-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+      .t-kicker:not([fill]) { fill: #1d4ed8; }
+      .t-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+      .t-title:not([fill]) { fill: #0f172a; }
+      .t-sub { font-size: 12px; font-weight: 500; }
+      .t-sub:not([fill]) { fill: #475569; }
+      .t-foot { font-size: 10px; font-weight: 500; }
+      .t-foot:not([fill]) { fill: #64748b; }
+      .t-h2 { font-size: 13px; font-weight: 700; }
+      .t-h2:not([fill]) { fill: #0f172a; }
+      .t-lbl { font-size: 11px; font-weight: 600; }
+      .t-lbl:not([fill]) { fill: #1e293b; }
+      .t-sm { font-size: 10px; font-weight: 500; }
+      .t-sm:not([fill]) { fill: #475569; }
+      .t-xs { font-size: 9px; font-weight: 600; }
+      .t-xs:not([fill]) { fill: #64748b; }
+      .halo { paint-order: stroke fill; stroke: rgba(255,255,255,0.92); stroke-width: 3.2px; stroke-linejoin: round; }
+      .halo-dark { paint-order: stroke fill; stroke: rgba(15,23,42,0.88); stroke-width: 3px; stroke-linejoin: round; }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="hdr-band" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="45%" stop-color="#0f766e"/>
+      <stop offset="78%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="sea-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0edf7"/>
+      <stop offset="100%" stop-color="#eef4f9"/>
+    </linearGradient>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    
+  </defs>
+  <rect x="0.5" y="0.5" width="1159" height="603" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="1" y="1" width="1158" height="5" rx="3" fill="url(#hdr-band)"/>
+  <g class="f-sans">
+    <text x="24" y="27" class="t-kicker">Figure 20 • Low-Voltage &amp; DC Microgrid Hardware</text>
+    <text x="24" y="49" class="t-title">Drop-In RDT + 4-Leg Active Phase Balancers &amp; NPR 9090 ±350/700 V DC Microgrids</text>
+    <text x="24" y="68" class="t-sub">Non-excavation hardware remedies multiplying 400 V street capacity and decoupling e-logistics hubs from MS fault limits</text>
+    <line x1="24" y1="80" x2="1136" y2="80" stroke="#e2e8f0" stroke-width="1"/>
+    <rect x="28" y="96" width="542" height="448" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="46" y="119" class="t-kicker">RND-03 • RESCUING 430 DEFERRED BUURTAANPAK NEIGHBORHOODS</text>
+    <text x="46" y="139" class="t-h2">On-Load RDT (±10%) + 4-Leg SiC Active Phase Balancer</text>
+    <text x="46" y="157" class="t-sm">Unlocks +75% to +120% 400 V hosting capacity in 1 day without digging up streets</text>
+    <rect x="46" y="176" width="506" height="184" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="64" y="212" width="136" height="110" rx="7" fill="#1d4ed8"/><text x="132" y="252" text-anchor="middle" class="t-xs f-mono" fill="#fff">Drop-In On-Load</text><text x="132" y="270" text-anchor="middle" class="t-lbl" fill="#fff">RDT Trafo</text><text x="132" y="290" text-anchor="middle" class="t-xs f-mono" fill="#bfdbfe">±8–10% Vacuum Tap</text>
+    <line x1="200" y1="242" x2="360" y2="242" stroke="#dc2626" stroke-width="2.2"/><text x="275" y="236" class="t-xs f-mono" fill="#dc2626">L1</text>
+    <line x1="200" y1="262" x2="360" y2="262" stroke="#d97706" stroke-width="2.2"/><text x="275" y="257" class="t-xs f-mono" fill="#b45309">L2</text>
+    <line x1="200" y1="282" x2="360" y2="282" stroke="#2563eb" stroke-width="2.2"/><text x="275" y="277" class="t-xs f-mono" fill="#1d4ed8">L3</text>
+    <line x1="200" y1="302" x2="360" y2="302" stroke="#475569" stroke-width="2.2" stroke-dasharray="4,2"/><text x="275" y="315" class="t-xs f-mono" fill="#334155">N (I_N → ~0 A!)</text>
+    <rect x="360" y="208" width="174" height="118" rx="7" fill="#059669"/><text x="447" y="246" text-anchor="middle" class="t-xs f-mono" fill="#d1fae5">Shunt 4-Leg SiC</text><text x="447" y="266" text-anchor="middle" class="t-lbl" fill="#fff">Phase Balancer</text><text x="447" y="286" text-anchor="middle" class="t-xs f-mono" fill="#fff">30–50 kVA Pole/Cabinet</text><text x="447" y="304" text-anchor="middle" class="t-xs f-mono" fill="#d1fae5">Zero-Seq Cancellation</text>
+    <text x="46" y="388" class="t-xs" fill="#1e293b">• Problem: Enexis deferred ~430 LV neighborhood reinforcements in 2025 due to technician shortages.</text>
+    <text x="46" y="410" class="t-xs" fill="#1e293b">• RDT decouples LV busbar voltage from MV drop, eliminating both &gt;253 V PV trips &amp; &lt;207 V winter sags.</text>
+    <text x="46" y="432" class="t-xs" fill="#1e293b">• 4-leg inverter shifts single-phase heat-pump/PV asymmetry across L1/L2/L3 and zeroes neutral I_N²R_N.</text>
+    <rect x="590" y="96" width="542" height="448" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="608" y="119" class="t-kicker">RND-07 • DUTCH NPR 9090 BIPOLAR DC MICROGRID ARCHITECTURE</text>
+    <text x="608" y="139" class="t-h2">±350 V / 700 V DC Bus Behind a Single Active Front-End (AFE)</text>
+    <text x="608" y="157" class="t-sm">Eliminates 3–4 redundant AC/DC stages across rooftop PV, BESS &amp; MCS e-truck chargers</text>
+    <rect x="608" y="176" width="506" height="184" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="624" y="220" width="118" height="92" rx="6" fill="#0f172a"/><text x="683" y="256" text-anchor="middle" class="t-xs f-mono" fill="#60a5fa">Enexis 10/20 kV</text><text x="683" y="274" text-anchor="middle" class="t-xs f-mono" fill="#fff">Grid-Forming</text><text x="683" y="292" text-anchor="middle" class="t-xs f-mono" fill="#34d399">AFE (I_k&apos;&apos; ≤ 1.2 pu)</text>
+    <line x1="742" y1="266" x2="1096" y2="266" stroke="#7c3aed" stroke-width="5"/>
+    <text x="918" y="255" text-anchor="middle" class="t-xs f-mono" fill="#6d28d9" font-weight="800">COMMON ±350 V / 700 V DC BUSBAR (NPR 9090)</text>
+    <line x1="817" y1="266" x2="817" y2="288" stroke="#7c3aed" stroke-width="2.2"/>
+    <rect x="772" y="288" width="90" height="56" rx="6" fill="#f5f3ff" stroke="#7c3aed"/><text x="817" y="312" text-anchor="middle" class="t-xs" fill="#4c1d95" font-weight="700">Rooftop PV</text><text x="817" y="328" text-anchor="middle" class="t-xs f-mono" fill="#6d28d9">DC/DC MPPT</text>
+    <line x1="929" y1="266" x2="929" y2="288" stroke="#7c3aed" stroke-width="2.2"/>
+    <rect x="884" y="288" width="90" height="56" rx="6" fill="#f5f3ff" stroke="#7c3aed"/><text x="929" y="312" text-anchor="middle" class="t-xs" fill="#4c1d95" font-weight="700">Local BESS</text><text x="929" y="328" text-anchor="middle" class="t-xs f-mono" fill="#6d28d9">DC/DC Bi-Dir</text>
+    <line x1="1041" y1="266" x2="1041" y2="288" stroke="#7c3aed" stroke-width="2.2"/>
+    <rect x="996" y="288" width="90" height="56" rx="6" fill="#f5f3ff" stroke="#7c3aed"/><text x="1041" y="312" text-anchor="middle" class="t-xs" fill="#4c1d95" font-weight="700">350–1000 kW</text><text x="1041" y="328" text-anchor="middle" class="t-xs f-mono" fill="#6d28d9">DC e-Trucks</text>
+    <text x="608" y="388" class="t-xs" fill="#1e293b">• Saves 6–10% round-trip AC→DC→AC→DC conversion losses on logistics &amp; greenhouse estates.</text>
+    <text x="608" y="410" class="t-xs" fill="#1e293b">• Caps fault-current contribution to ≤1.2 p.u. on Enexis MS switchgear (solves I_k&apos;&apos; bay limits!).</text>
+    <text x="608" y="432" class="t-xs" fill="#1e293b">• Proven in Dutch DC trials (N470, Lelystad Airport, Greenport Venlo &amp; Brainport logistics hubs).</text>
+    <line x1="24" y1="562" x2="1136" y2="562" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="24" y="582" class="t-foot">Sources: Enexis Jaarverslag 2025 (Buurtaanpak), NEN NPR 9090 DC Installations Guideline &amp; CIRED LV Power-Electronics Trials.</text>
+    <text x="1136" y="582" text-anchor="end" class="t-foot f-mono">Enexis Grid Congestion Research • v2.2</text>
+  </g>
+</svg>

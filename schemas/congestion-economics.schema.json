@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://enexis-research.local/schemas/congestion-economics.schema.json",
+  "title": "Dutch Network Congestion Economics, International Benchmarks & Top-5 Solutions Dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset_id",
+    "version",
+    "reference_date",
+    "national_kpis",
+    "economic_damage_channels",
+    "affected_sectors",
+    "regional_damage_profiles",
+    "actor_levers",
+    "international_benchmarks",
+    "nl_tried_scorecard",
+    "innovative_solutions",
+    "top_5_ranked_solutions",
+    "evidence_ledger"
+  ],
+  "properties": {
+    "dataset_id": { "type": "string", "const": "nl_grid_congestion_economics_and_solutions" },
+    "version": { "type": "string", "minLength": 3 },
+    "reference_date": { "type": "string", "pattern": "^202[5-9]-[0-1][0-9]-[0-3][0-9]$" },
+    "national_kpis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "annual_macro_damage_eur_bn_min",
+        "annual_macro_damage_eur_bn_max",
+        "gross_unserved_cost_eur_per_mwh",
+        "net_mitigated_cost_eur_per_mwh",
+        "accelerated_build_benefit_eur_bn_min",
+        "accelerated_build_benefit_eur_bn_max",
+        "ibo_2040_cumulative_grid_cost_eur_bn",
+        "pc6_afname_locked_pct",
+        "pc6_opwek_locked_pct",
+        "dso_afname_queue_requests_h1_2026",
+        "dso_afname_queue_gw_h1_2026",
+        "tennet_hv_afname_queue_gw_h1_2026",
+        "tennet_hv_opwek_queue_gw_h1_2026",
+        "enexis_2026_afname_deficit_mw",
+        "enexis_2026_flex_need_mwh"
+      ],
+      "properties": {
+        "annual_macro_damage_eur_bn_min": { "type": "number", "minimum": 5, "maximum": 50 },
+        "annual_macro_damage_eur_bn_max": { "type": "number", "minimum": 10, "maximum": 100 },
+        "gross_unserved_cost_eur_per_mwh": { "type": "number", "minimum": 500, "maximum": 10000 },
+        "net_mitigated_cost_eur_per_mwh": { "type": "number", "minimum": 500, "maximum": 10000 },
+        "accelerated_build_benefit_eur_bn_min": { "type": "number", "minimum": 1, "maximum": 50 },
+        "accelerated_build_benefit_eur_bn_max": { "type": "number", "minimum": 5, "maximum": 80 },
+        "ibo_2040_cumulative_grid_cost_eur_bn": { "type": "number", "minimum": 100, "maximum": 300 },
+        "pc6_afname_locked_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "pc6_opwek_locked_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "dso_afname_queue_requests_h1_2026": { "type": "integer", "minimum": 1000 },
+        "dso_afname_queue_gw_h1_2026": { "type": "number", "minimum": 1 },
+        "tennet_hv_afname_queue_gw_h1_2026": { "type": "number", "minimum": 1 },
+        "tennet_hv_opwek_queue_gw_h1_2026": { "type": "number", "minimum": 1 },
+        "enexis_2026_afname_deficit_mw": { "type": "number", "minimum": 1000 },
+        "enexis_2026_flex_need_mwh": { "type": "integer", "minimum": 100000 }
+      }
+    },
+    "economic_damage_channels": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "share_pct", "eur_bn_range", "label_ennl", "label_nl", "label_en", "detail_ennl", "detail_nl", "detail_en", "color"],
+        "properties": {
+          "id": { "type": "string", "minLength": 2 },
+          "share_pct": { "type": "number", "minimum": 1, "maximum": 100 },
+          "eur_bn_range": { "type": "string", "minLength": 3 },
+          "label_ennl": { "type": "string", "minLength": 5 },
+          "label_nl": { "type": "string", "minLength": 5 },
+          "label_en": { "type": "string", "minLength": 5 },
+          "detail_ennl": { "type": "string", "minLength": 15 },
+          "detail_nl": { "type": "string", "minLength": 15 },
+          "detail_en": { "type": "string", "minLength": 15 },
+          "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+        }
+      }
+    },
+    "affected_sectors": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "kpi", "title_ennl", "title_nl", "title_en", "body_ennl", "body_nl", "body_en"]
+      }
+    },
+    "regional_damage_profiles": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "region", "operators", "pc6_lock_summary", "headline_metric", "damage_drivers_ennl", "damage_drivers_nl", "damage_drivers_en"]
+      }
+    },
+    "actor_levers": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "actor_ennl", "actor_nl", "actor_en", "horizon", "primary_levers_ennl", "primary_levers_nl", "primary_levers_en", "structural_limit_ennl", "structural_limit_nl", "structural_limit_en"]
+      }
+    },
+    "international_benchmarks": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "country", "fit_tier", "model_ennl", "model_nl", "model_en", "pro_nl_ennl", "pro_nl_nl", "pro_nl_en", "con_nl_ennl", "con_nl_nl", "con_nl_en", "verdict_ennl", "verdict_nl", "verdict_en", "url"]
+      }
+    },
+    "nl_tried_scorecard": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["id", "verdict", "scale_kpi", "title_ennl", "title_nl", "title_en", "what_happened_ennl", "what_happened_nl", "what_happened_en", "lesson_ennl", "lesson_nl", "lesson_en", "url"]
+      }
+    },
+    "innovative_solutions": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["id", "badge", "impact_kpi", "title_ennl", "title_nl", "title_en", "mechanism_ennl", "mechanism_nl", "mechanism_en", "risk_mitigation_ennl", "risk_mitigation_nl", "risk_mitigation_en"]
+      }
+    },
+    "top_5_ranked_solutions": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["rank", "id", "origin_pool", "total_score", "scores", "title_ennl", "title_nl", "title_en", "why_ranked_ennl", "why_ranked_nl", "why_ranked_en", "nl_rollout_path_ennl", "nl_rollout_path_nl", "nl_rollout_path_en"],
+        "properties": {
+          "rank": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "id": { "type": "string", "minLength": 3 },
+          "origin_pool": { "type": "string", "minLength": 5 },
+          "total_score": { "type": "number", "minimum": 60, "maximum": 100 },
+          "scores": {
+            "type": "object",
+            "required": ["capacity_30", "speed_25", "cost_20", "nl_fit_15", "equity_10"],
+            "properties": {
+              "capacity_30": { "type": "number", "minimum": 0, "maximum": 30 },
+              "speed_25": { "type": "number", "minimum": 0, "maximum": 25 },
+              "cost_20": { "type": "number", "minimum": 0, "maximum": 20 },
+              "nl_fit_15": { "type": "number", "minimum": 0, "maximum": 15 },
+              "equity_10": { "type": "number", "minimum": 0, "maximum": 10 }
+            }
+          }
+        }
+      }
+    },
+    "evidence_ledger": {
+      "type": "array",
+      "minItems": 28,
+      "maxItems": 28,
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "date", "metric", "claim", "claim_nl", "source_title", "url"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^CNG-[0-9]{2}$" },
+          "category": { "enum": ["Physics & Queues", "Economic Damage", "Dutch Policy & Pilots", "International Benchmarks", "Frontier Innovation"] },
+          "date": { "type": "string", "minLength": 4 },
+          "metric": { "type": "string", "minLength": 3 },
+          "claim": { "type": "string", "minLength": 20 },
+          "claim_nl": { "type": "string", "minLength": 20 },
+          "source_title": { "type": "string", "minLength": 5 },
+          "url": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    }
+  }
+}

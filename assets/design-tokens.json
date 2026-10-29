@@ -1,0 +1,162 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "name": "NL & Enexis Grid Congestion Research Design System",
+    "version": "2.3.0",
+    "architecture": "three-layer-w3c-dtcg",
+    "motionEngine": "framer-motion@14.6.0 (framer-motion/dom)"
+  },
+  "primitive": {
+    "color": {
+      "slate": {
+        "50": { "$value": "#f8fafc", "$type": "color" },
+        "100": { "$value": "#f1f5f9", "$type": "color" },
+        "200": { "$value": "#e2e8f0", "$type": "color" },
+        "300": { "$value": "#cbd5e1", "$type": "color" },
+        "400": { "$value": "#94a3b8", "$type": "color" },
+        "500": { "$value": "#64748b", "$type": "color" },
+        "600": { "$value": "#475569", "$type": "color" },
+        "700": { "$value": "#334155", "$type": "color" },
+        "800": { "$value": "#1e293b", "$type": "color" },
+        "900": { "$value": "#0f172a", "$type": "color" },
+        "950": { "$value": "#0a0b0e", "$type": "color" }
+      },
+      "blue": {
+        "400": { "$value": "#60a5fa", "$type": "color" },
+        "500": { "$value": "#3b82f6", "$type": "color" },
+        "600": { "$value": "#2563eb", "$type": "color" },
+        "700": { "$value": "#1d4ed8", "$type": "color" }
+      },
+      "emerald": {
+        "400": { "$value": "#34d399", "$type": "color" },
+        "600": { "$value": "#059669", "$type": "color" },
+        "700": { "$value": "#047857", "$type": "color" }
+      },
+      "amber": {
+        "400": { "$value": "#fbbf24", "$type": "color" },
+        "600": { "$value": "#d97706", "$type": "color" },
+        "700": { "$value": "#b45309", "$type": "color" }
+      },
+      "red": {
+        "400": { "$value": "#f87171", "$type": "color" },
+        "600": { "$value": "#dc2626", "$type": "color" },
+        "700": { "$value": "#b91c1c", "$type": "color" }
+      }
+    },
+    "space": {
+      "1": { "$value": "0.25rem", "$type": "dimension" },
+      "2": { "$value": "0.5rem", "$type": "dimension" },
+      "3": { "$value": "0.75rem", "$type": "dimension" },
+      "4": { "$value": "1rem", "$type": "dimension" },
+      "5": { "$value": "1.25rem", "$type": "dimension" },
+      "6": { "$value": "1.5rem", "$type": "dimension" },
+      "8": { "$value": "2rem", "$type": "dimension" },
+      "10": { "$value": "2.5rem", "$type": "dimension" }
+    },
+    "radius": {
+      "xs": { "$value": "6px", "$type": "dimension" },
+      "sm": { "$value": "8px", "$type": "dimension" },
+      "md": { "$value": "11px", "$type": "dimension" },
+      "lg": { "$value": "14px", "$type": "dimension" },
+      "pill": { "$value": "999px", "$type": "dimension" }
+    },
+    "typography": {
+      "xs": { "$value": "0.75rem", "$type": "dimension" },
+      "sm": { "$value": "0.84375rem", "$type": "dimension" },
+      "base": { "$value": "0.9375rem", "$type": "dimension" },
+      "lg": { "$value": "1.125rem", "$type": "dimension" },
+      "xl": { "$value": "1.375rem", "$type": "dimension" },
+      "2xl": { "$value": "1.75rem", "$type": "dimension" }
+    }
+  },
+  "semantic": {
+    "light": {
+      "surface": {
+        "canvas": { "$value": "{primitive.color.slate.50}", "$type": "color" },
+        "card": { "$value": "#ffffff", "$type": "color" },
+        "subtle": { "$value": "{primitive.color.slate.100}", "$type": "color" },
+        "elevated": { "$value": "#ffffff", "$type": "color" }
+      },
+      "text": {
+        "primary": { "$value": "{primitive.color.slate.900}", "$type": "color" },
+        "secondary": { "$value": "{primitive.color.slate.700}", "$type": "color" },
+        "muted": { "$value": "{primitive.color.slate.600}", "$type": "color" }
+      },
+      "border": {
+        "subtle": { "$value": "{primitive.color.slate.200}", "$type": "color" },
+        "strong": { "$value": "{primitive.color.slate.300}", "$type": "color" }
+      },
+      "action": {
+        "primary": { "$value": "{primitive.color.blue.700}", "$type": "color" },
+        "ring": { "$value": "{primitive.color.blue.600}", "$type": "color" }
+      }
+    },
+    "dark": {
+      "surface": {
+        "canvas": { "$value": "#111317", "$type": "color" },
+        "card": { "$value": "#181b21", "$type": "color" },
+        "subtle": { "$value": "#14171c", "$type": "color" },
+        "elevated": { "$value": "#1e222a", "$type": "color" }
+      },
+      "text": {
+        "primary": { "$value": "{primitive.color.slate.100}", "$type": "color" },
+        "secondary": { "$value": "{primitive.color.slate.300}", "$type": "color" },
+        "muted": { "$value": "{primitive.color.slate.400}", "$type": "color" }
+      },
+      "border": {
+        "subtle": { "$value": "rgba(255, 255, 255, 0.09)", "$type": "color" },
+        "strong": { "$value": "rgba(255, 255, 255, 0.17)", "$type": "color" }
+      },
+      "action": {
+        "primary": { "$value": "{primitive.color.blue.500}", "$type": "color" },
+        "ring": { "$value": "{primitive.color.blue.400}", "$type": "color" }
+      }
+    }
+  },
+  "component": {
+    "card": {
+      "padding": { "$value": "{primitive.space.4}", "$type": "dimension" },
+      "radius": { "$value": "{primitive.radius.lg}", "$type": "dimension" }
+    },
+    "chip": {
+      "radius": { "$value": "{primitive.radius.sm}", "$type": "dimension" },
+      "minTouchTargetMobile": { "$value": "44px", "$type": "dimension" }
+    },
+    "modal": {
+      "radius": { "$value": "{primitive.radius.lg}", "$type": "dimension" },
+      "scrimBlur": { "$value": "8px", "$type": "dimension" }
+    }
+  },
+  "motion": {
+    "springDefault": {
+      "type": "spring",
+      "stiffness": 290,
+      "damping": 24,
+      "mass": 1.0
+    },
+    "springSnappy": {
+      "type": "spring",
+      "stiffness": 390,
+      "damping": 28,
+      "mass": 0.9
+    },
+    "springGlider": {
+      "type": "spring",
+      "stiffness": 420,
+      "damping": 32,
+      "mass": 0.85
+    },
+    "springPop": {
+      "type": "spring",
+      "stiffness": 420,
+      "damping": 18,
+      "mass": 0.85
+    },
+    "exitFast": {
+      "type": "tween",
+      "duration": 0.15,
+      "ease": "easeIn"
+    },
+    "staggerCascadeSec": 0.032
+  }
+}

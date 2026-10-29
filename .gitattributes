@@ -1,0 +1,24 @@
+# Enforce consistent UTF-8 LF line endings across Windows, macOS, and Linux
+# (Required by QG-04 & QG-05 SHA-256 provenance verification)
+* text=auto eol=lf
+
+*.py text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.svg text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+
+# Explicitly protect binary deliverables from line-ending conversion
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.woff2 binary

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 624" width="1160" height="624" role="img" aria-label="Statutory Ownership Unbundling: Physical 50 Hz Grid vs. Commercial Wholesale &amp; Retail">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .t-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+      .t-kicker:not([fill]) { fill: #1d4ed8; }
+      .t-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+      .t-title:not([fill]) { fill: #0f172a; }
+      .t-sub { font-size: 12px; font-weight: 500; }
+      .t-sub:not([fill]) { fill: #475569; }
+      .t-foot { font-size: 10px; font-weight: 500; }
+      .t-foot:not([fill]) { fill: #64748b; }
+      .t-h2 { font-size: 13px; font-weight: 700; }
+      .t-h2:not([fill]) { fill: #0f172a; }
+      .t-lbl { font-size: 11px; font-weight: 600; }
+      .t-lbl:not([fill]) { fill: #1e293b; }
+      .t-sm { font-size: 10px; font-weight: 500; }
+      .t-sm:not([fill]) { fill: #475569; }
+      .t-xs { font-size: 9px; font-weight: 600; }
+      .t-xs:not([fill]) { fill: #64748b; }
+      .halo { paint-order: stroke fill; stroke: rgba(255,255,255,0.92); stroke-width: 3.2px; stroke-linejoin: round; }
+      .halo-dark { paint-order: stroke fill; stroke: rgba(15,23,42,0.88); stroke-width: 3px; stroke-linejoin: round; }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="hdr-band" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="45%" stop-color="#0f766e"/>
+      <stop offset="78%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="sea-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0edf7"/>
+      <stop offset="100%" stop-color="#eef4f9"/>
+    </linearGradient>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    
+  </defs>
+  <rect x="0.5" y="0.5" width="1159" height="623" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="1" y="1" width="1158" height="5" rx="3" fill="url(#hdr-band)"/>
+  <g class="f-sans">
+    <text x="24" y="27" class="t-kicker">Figure 06 • Dutch Electricity Market Architecture</text>
+    <text x="24" y="49" class="t-title">Statutory Ownership Unbundling: Physical 50 Hz Grid vs. Commercial Wholesale &amp; Retail</text>
+    <text x="24" y="68" class="t-sub">Visual companion to energy_market_nl.html: separating public TSO/DSO infrastructure from EPEX SPOT, BRPs, suppliers &amp; CSPs</text>
+    <line x1="24" y1="80" x2="1136" y2="80" stroke="#e2e8f0" stroke-width="1"/>
+    <rect x="28" y="96" width="1104" height="176" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="46" y="119" class="t-kicker" fill="#1d4ed8">LAYER A — PHYSICAL 50.00 Hz ELECTRON INFRASTRUCTURE (100% PUBLIC REGULATED MONOPOLIES • WET VET)</text>
+    <rect x="46" y="132" width="250" height="124" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="58" y="154" class="t-lbl" fill="#0f766e">1. Generation Fleet</text>
+    <text x="58" y="171" class="t-xs f-mono" fill="#334155">132.0 TWh (CBS 2025)</text>
+    <text x="58" y="196" class="t-xs" fill="#475569">Wind + Solar 45.0% (59.4 TWh), Gas/WKK</text>
+    <text x="58" y="212" class="t-xs" fill="#475569">, Borssele Nuclear &amp; Ties</text>
+    <rect x="316" y="132" width="250" height="124" rx="8" fill="#ffffff" stroke="#991b1b" stroke-width="1.6"/>
+    <text x="328" y="154" class="t-lbl" fill="#991b1b">2. National TSO (TenneT)</text>
+    <text x="328" y="171" class="t-xs f-mono" fill="#334155">100% Dutch State</text>
+    <text x="328" y="196" class="t-xs" fill="#475569">380/220/150/110 kV Backbone + 2 GW Off</text>
+    <text x="328" y="212" class="t-xs" fill="#475569">shore HVDC (Net op Zee)</text>
+    <rect x="586" y="132" width="250" height="124" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+    <text x="598" y="154" class="t-lbl" fill="#1d4ed8">3. Six Regional DSOs</text>
+    <text x="598" y="171" class="t-xs f-mono" fill="#334155">100% Prov. / Municipal</text>
+    <text x="598" y="196" class="t-xs" fill="#475569">Liander, Enexis, Stedin, Westland, Cot</text>
+    <text x="598" y="212" class="t-xs" fill="#475569">eq, RENDO (50/20/10/0.4 kV)</text>
+    <rect x="856" y="132" width="250" height="124" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+    <text x="868" y="154" class="t-lbl" fill="#0f172a">4. Physical EAN Points</text>
+    <text x="868" y="171" class="t-xs f-mono" fill="#334155">~8.93M Electricity EANs</text>
+    <text x="868" y="196" class="t-xs" fill="#475569">KV &lt;=3x80 A (~8.75M homes/SMEs) &amp; GV &gt;</text>
+    <text x="868" y="212" class="t-xs" fill="#475569">3x80 A (~180k sites)</text>
+    <line x1="296" y1="194" x2="314" y2="194" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+    <line x1="566" y1="194" x2="584" y2="194" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+    <line x1="836" y1="194" x2="854" y2="194" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+    <rect x="28" y="286" width="1104" height="68" rx="8" fill="#0f172a"/>
+    <text x="580" y="313" text-anchor="middle" class="t-lbl" fill="#ffffff">STATUTORY OWNERSHIP UNBUNDLING FIREWALL (SPLITSINGSWET 2006 &amp; 1 JAN 2026 ENERGIEWET) + EDSN / MFFBAS DATA SPINE</text>
+    <text x="580" y="335" text-anchor="middle" class="t-xs f-mono" fill="#93c5fd">Grid operators may NEVER generate, trade, or supply energy • ACM regulates x-factor WACC tariffs • EDSN routes EAN-18 telemetry &amp; Allocatie 2.0</text>
+    <rect x="28" y="368" width="1104" height="196" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+    <text x="46" y="391" class="t-kicker" fill="#b45309">LAYER B — LIBERALIZED COMMERCIAL TRADING, BALANCING &amp; RETAIL SETTLEMENT LAYER</text>
+    <rect x="46" y="406" width="250" height="140" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+    <text x="58" y="428" class="t-lbl" fill="#d97706">Wholesale &amp; Derivatives</text>
+    <text x="58" y="445" class="t-xs f-mono" fill="#334155">ICE Endex + EPEX SPOT + ETPA</text>
+    <text x="58" y="470" class="t-xs" fill="#475569">Forward curves, 15-min Day-Ahead &amp; Int</text>
+    <text x="58" y="486" class="t-xs" fill="#475569">raday continuous orderbooks</text>
+    <rect x="316" y="406" width="250" height="140" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="328" y="428" class="t-lbl" fill="#7c3aed">BRPs (PVs) &amp; Imbalance</text>
+    <text x="328" y="445" class="t-xs f-mono" fill="#334155">Programmaverantwoordelijken</text>
+    <text x="328" y="470" class="t-xs" fill="#475569">Submit daily E-programma&#x27;s to TenneT; </text>
+    <text x="328" y="486" class="t-xs" fill="#475569">settle 15-min PTU imbalance</text>
+    <rect x="586" y="406" width="250" height="140" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="598" y="428" class="t-lbl" fill="#dc2626">~58 Retail Suppliers &amp; CSPs</text>
+    <text x="598" y="445" class="t-xs f-mono" fill="#334155">ACM-Licensed Leveranciers</text>
+    <text x="598" y="470" class="t-xs" fill="#475569">Essent (29%), Eneco (22%), Vattenfall </text>
+    <text x="598" y="486" class="t-xs" fill="#475569">(21%), Budget, Dynamic &amp; CSPs</text>
+    <rect x="856" y="406" width="250" height="140" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+    <text x="868" y="428" class="t-lbl" fill="#059669">KV vs. GV Billing Split</text>
+    <text x="868" y="445" class="t-xs f-mono" fill="#334155">Leveranciersmodel vs. Split</text>
+    <text x="868" y="470" class="t-xs" fill="#475569">KV: single supplier bill • GV: separat</text>
+    <text x="868" y="486" class="t-xs" fill="#475569">e DSO GTV + B2B energy + MV</text>
+    <line x1="296" y1="476" x2="314" y2="476" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+    <line x1="566" y1="476" x2="584" y2="476" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+    <line x1="836" y1="476" x2="854" y2="476" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+    <line x1="24" y1="582" x2="1136" y2="582" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="24" y="602" class="t-foot">Sources: Energiewet (1 Jan 2026), Wet onafhankelijk netbeheer (Splitsingswet), ACM Energiemonitor, EDSN &amp; CBS StatLine (2025).</text>
+    <text x="1136" y="602" text-anchor="end" class="t-foot f-mono">Enexis Grid Congestion Research • v2.2</text>
+  </g>
+</svg>

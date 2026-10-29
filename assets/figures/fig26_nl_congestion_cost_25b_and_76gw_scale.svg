@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 616" width="1160" height="616" role="img" aria-label="€10B–€40B/yr Welfare Damage Channels &amp; 75.98 GW Gross vs. 12–16 GW Net Queue">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .t-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+      .t-kicker:not([fill]) { fill: #1d4ed8; }
+      .t-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+      .t-title:not([fill]) { fill: #0f172a; }
+      .t-sub { font-size: 12px; font-weight: 500; }
+      .t-sub:not([fill]) { fill: #475569; }
+      .t-foot { font-size: 10px; font-weight: 500; }
+      .t-foot:not([fill]) { fill: #64748b; }
+      .t-h2 { font-size: 13px; font-weight: 700; }
+      .t-h2:not([fill]) { fill: #0f172a; }
+      .t-lbl { font-size: 11px; font-weight: 600; }
+      .t-lbl:not([fill]) { fill: #1e293b; }
+      .t-sm { font-size: 10px; font-weight: 500; }
+      .t-sm:not([fill]) { fill: #475569; }
+      .t-xs { font-size: 9px; font-weight: 600; }
+      .t-xs:not([fill]) { fill: #64748b; }
+      .halo { paint-order: stroke fill; stroke: rgba(255,255,255,0.92); stroke-width: 3.2px; stroke-linejoin: round; }
+      .halo-dark { paint-order: stroke fill; stroke: rgba(15,23,42,0.88); stroke-width: 3px; stroke-linejoin: round; }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="hdr-band" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="45%" stop-color="#0f766e"/>
+      <stop offset="78%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="sea-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0edf7"/>
+      <stop offset="100%" stop-color="#eef4f9"/>
+    </linearGradient>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    
+  </defs>
+  <rect x="0.5" y="0.5" width="1159" height="615" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="1" y="1" width="1158" height="5" rx="3" fill="url(#hdr-band)"/>
+  <g class="f-sans">
+    <text x="24" y="27" class="t-kicker">Figure 26 • National Congestion Economics &amp; Queue Scale</text>
+    <text x="24" y="49" class="t-title">€10B–€40B/yr Welfare Damage Channels &amp; 75.98 GW Gross vs. 12–16 GW Net Queue</text>
+    <text x="24" y="68" class="t-sub">Synthesizing Ecorys, TNO, CE Delft, CPB &amp; IBO Netcongestie macro-estimates with H1-2026 LAN/NBNL/TenneT queue telemetry</text>
+    <line x1="24" y1="80" x2="1136" y2="80" stroke="#e2e8f0" stroke-width="1"/>
+    <rect x="28" y="96" width="540" height="464" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="46" y="119" class="t-kicker">ANNUAL DUTCH WELFARE DAMAGE • €10B–€40B / YR (ECORYS / TNO / IBO)</text>
+    <text x="46" y="139" class="t-h2">€25.0B Central Midpoint = 2.2% of GDP (€2,976 / Household / yr)</text>
+    <rect x="46.0" y="154" width="219.8" height="24" rx="4" fill="#dc2626"/>
+    <text x="156.9" y="170" text-anchor="middle" class="t-xs f-mono" font-weight="800" fill="#ffffff">44%</text>
+    <rect x="267.8" y="154" width="119.0" height="24" rx="4" fill="#d97706"/>
+    <text x="328.3" y="170" text-anchor="middle" class="t-xs f-mono" font-weight="800" fill="#ffffff">24%</text>
+    <rect x="388.8" y="154" width="93.8" height="24" rx="4" fill="#2563eb"/>
+    <text x="436.7" y="170" text-anchor="middle" class="t-xs f-mono" font-weight="800" fill="#ffffff">19%</text>
+    <rect x="484.6" y="154" width="63.5" height="24" rx="4" fill="#7c3aed"/>
+    <text x="517.4" y="170" text-anchor="middle" class="t-xs f-mono" font-weight="800" fill="#ffffff">13%</text>
+    <rect x="46" y="192" width="504" height="62" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="46" y="192" width="6" height="62" rx="3" fill="#dc2626"/>
+    <text x="62" y="212" class="t-lbl" fill="#0f172a">Deferred Industrial &amp; Commercial Expansion (Foregone</text>
+    <text x="538" y="212" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#dc2626">€4.4B – €17.6B / yr (44%)</text>
+    <text x="62" y="231" class="t-xs" fill="#334155">15,106 regional DSO large-user requests (9.99 GW) plus 34.2 GW on TenneT HV sit in</text>
+    <text x="62" y="245" class="t-xs" fill="#64748b"> queues; even after full-employment labor reallocation adjustments, high-productiv</text>
+    <rect x="46" y="264" width="504" height="62" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="46" y="264" width="6" height="62" rx="3" fill="#d97706"/>
+    <text x="62" y="284" class="t-lbl" fill="#0f172a">Stalled Residential Housing &amp; Neighborhood Grid Dela</text>
+    <text x="538" y="284" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#d97706">€2.4B – €9.6B / yr (24%)</text>
+    <text x="62" y="303" class="t-xs" fill="#334155">Over 85,000 new-build homes in Enexis (&gt;180,000 nationally) face grid connection d</text>
+    <text x="62" y="317" class="t-xs" fill="#64748b">elays, compounded by the July 2026 Greater Utrecht small-connection pause and 48.4</text>
+    <rect x="46" y="336" width="504" height="62" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="46" y="336" width="6" height="62" rx="3" fill="#2563eb"/>
+    <text x="62" y="356" class="t-lbl" fill="#0f172a">Renewable Curtailment, Redispatch &amp; Negative Wholesa</text>
+    <text x="538" y="356" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#2563eb">€1.9B – €7.6B / yr (19%)</text>
+    <text x="62" y="375" class="t-xs" fill="#334155">72.14% postcode feed-in lock (333,960 postcodes), 31.79 GW gross generation queues</text>
+    <text x="62" y="389" class="t-xs" fill="#64748b">, 584 negative spot hours, rural &gt;253 V inverter trips, and delayed offshore-wind-</text>
+    <rect x="46" y="408" width="504" height="62" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="46" y="408" width="6" height="62" rx="3" fill="#7c3aed"/>
+    <text x="62" y="428" class="t-lbl" fill="#0f172a">Diesel Workarounds, Fossil Lock-In &amp; Emission Penalt</text>
+    <text x="538" y="428" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#7c3aed">€1.3B – €5.2B / yr (13%)</text>
+    <text x="62" y="447" class="t-xs" fill="#334155">Blocked factories, depots, and construction sites rely on diesel generators or gas</text>
+    <text x="62" y="461" class="t-xs" fill="#64748b"> boilers, incurring €2,500–€3,500/MWh mitigated welfare loss (Ecorys), carbon cost</text>
+    <rect x="46" y="484" width="504" height="60" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+    <text x="60" y="505" class="t-lbl" fill="#065f46">IBO Fast-Build Dividend: €8B–€30B / yr Avoided Societal Loss</text>
+    <text x="60" y="523" class="t-xs" fill="#064e3b">Unserved load value: €2,500–€3,500/MWh • Cumulative 2040 system grid CapEx: ~€195B–€206B</text>
+    <text x="60" y="537" class="t-xs" fill="#047857">Cutting 5–7 yr permitting delays by 2–3 years pays back grid reinforcement CAPEX multiple times over.</text>
+    <rect x="586" y="96" width="546" height="464" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="604" y="119" class="t-kicker">H1-2026 NATIONAL QUEUE DE-DUPLICATION &amp; SYSTEM SCALE</text>
+    <text x="604" y="139" class="t-h2">75.98 GW Gross Queue vs. ~12–16 GW Net Physical Demand</text>
+    <text x="604" y="170" class="t-xs" font-weight="700" fill="#0f172a">Gross National Queue (Afname + Invoeding)</text>
+    <text x="1114" y="170" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#dc2626">75.98 GW</text>
+    <rect x="604" y="176" width="510" height="15" rx="4" fill="#f1f5f9"/>
+    <rect x="604" y="176" width="500" height="15" rx="4" fill="#dc2626"/>
+    <text x="604" y="204" class="t-xs" fill="#475569">44.19 GW demand + 31.79 GW feed-in (3.86× current 19.7 GW NL peak!)</text>
+    <text x="604" y="232" class="t-xs" font-weight="700" fill="#0f172a">Gross Demand Queue (TenneT HV + 6 RNBs)</text>
+    <text x="1114" y="232" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#ea580c">44.19 GW</text>
+    <rect x="604" y="238" width="510" height="15" rx="4" fill="#f1f5f9"/>
+    <rect x="604" y="238" width="291" height="15" rx="4" fill="#ea580c"/>
+    <text x="604" y="266" class="t-xs" fill="#475569">34.20 GW TenneT EHV/HV (incl. speculative BESS) + 9.99 GW across 15,106 RNB requests</text>
+    <text x="604" y="294" class="t-xs" font-weight="700" fill="#0f172a">Gross Feed-In Queue (PV, Wind &amp; BESS Export)</text>
+    <text x="1114" y="294" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#d97706">31.79 GW</text>
+    <rect x="604" y="300" width="510" height="15" rx="4" fill="#f1f5f9"/>
+    <rect x="604" y="300" width="209" height="15" rx="4" fill="#d97706"/>
+    <text x="604" y="328" class="t-xs" fill="#475569">26.10 GW TenneT HV + 5.69 GW regional RNB feed-in applications</text>
+    <text x="604" y="356" class="t-xs" font-weight="700" fill="#0f172a">Current Dutch National Simultaneous Peak Load</text>
+    <text x="1114" y="356" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">19.70 GW</text>
+    <rect x="604" y="362" width="510" height="15" rx="4" fill="#f1f5f9"/>
+    <rect x="604" y="362" width="130" height="15" rx="4" fill="#1d4ed8"/>
+    <text x="604" y="390" class="t-xs" fill="#475569">Physical 50 Hz peak reference benchmark across ~9M connections</text>
+    <text x="604" y="418" class="t-xs" font-weight="700" fill="#0f172a">De-Duplicated Net Physical Demand Backlog</text>
+    <text x="1114" y="418" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#059669">12–16 GW</text>
+    <rect x="604" y="424" width="510" height="15" rx="4" fill="#f1f5f9"/>
+    <rect x="604" y="424" width="105" height="15" rx="4" fill="#059669"/>
+    <text x="604" y="452" class="t-xs" fill="#475569">True incremental industrial/housing/EV demand after purging &gt;87% duplicate BESS claims</text>
+    <rect x="604" y="476" width="164" height="68" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+    <text x="616" y="501" class="t-lbl f-mono" fill="#b91c1c">&gt;180k Homes</text>
+    <text x="616" y="520" class="t-xs" fill="#334155">NL Housing Delayed (&gt;85k Ene</text>
+    <text x="616" y="534" class="t-xs" fill="#64748b">xis)</text>
+    <rect x="776" y="476" width="164" height="68" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.2"/>
+    <text x="788" y="501" class="t-lbl f-mono" fill="#b45309">15,106 GV</text>
+    <text x="788" y="520" class="t-xs" fill="#334155">Regional RNB Demand Queue</text>
+    <text x="788" y="534" class="t-xs" fill="#64748b"></text>
+    <rect x="948" y="476" width="164" height="68" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="960" y="501" class="t-lbl f-mono" fill="#1d4ed8">584 Hours</text>
+    <text x="960" y="520" class="t-xs" fill="#334155">Negative EPEX Spot Hours (&#x27;2</text>
+    <text x="960" y="534" class="t-xs" fill="#64748b">5)</text>
+    <line x1="24" y1="574" x2="1136" y2="574" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="24" y="594" class="t-foot">Sources: data/nl_grid_congestion_economics_and_solutions.json (CNG-01..CNG-28), pages/congestion_scale_dashboard.html.</text>
+    <text x="1136" y="594" text-anchor="end" class="t-foot f-mono">Enexis Grid Congestion Research • v2.2</text>
+  </g>
+</svg>

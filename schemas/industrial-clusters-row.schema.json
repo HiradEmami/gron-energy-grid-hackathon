@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://enexis-grid-congestion.local/schemas/industrial-clusters-row.schema.json",
+  "title": "Enexis Regional Industrial Cluster & Grootverbruiker Record",
+  "description": "Validates a typed row of data/enexis_grootverbruikers_industrial_clusters.csv (22 columns across 20 industrial clusters).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "province",
+    "cluster_or_park_name",
+    "municipality",
+    "key_industrial_facilities",
+    "sector_sbi",
+    "connection_tier",
+    "existing_load_mw_est",
+    "electrification_add_mw_2030_2035",
+    "process_co2_fraction_psi",
+    "fuel_ef_kg_per_gj",
+    "primary_decarbonization_tech",
+    "coupled_enexis_tennet_stations",
+    "status_2024_2026_notes",
+    "data_sources",
+    "grid_operator_domain",
+    "est_existing_load_mw_range",
+    "estimation_methodology_note",
+    "lat_wgs84",
+    "lon_wgs84",
+    "rd_x_m",
+    "rd_y_m",
+    "coord_provenance"
+  ],
+  "properties": {
+    "province": {
+      "type": "string",
+      "enum": ["Groningen", "Drenthe", "Overijssel", "Noord-Brabant", "Limburg"]
+    },
+    "cluster_or_park_name": { "type": "string", "minLength": 2 },
+    "municipality": { "type": "string", "minLength": 2 },
+    "key_industrial_facilities": { "type": "string", "minLength": 2 },
+    "sector_sbi": { "type": "string", "minLength": 2 },
+    "connection_tier": { "type": "string", "minLength": 2 },
+    "existing_load_mw_est": { "type": "number", "minimum": 0 },
+    "electrification_add_mw_2030_2035": { "type": "number", "minimum": 0 },
+    "process_co2_fraction_psi": { "type": "number", "minimum": 0, "maximum": 0.95 },
+    "fuel_ef_kg_per_gj": { "type": "number", "minimum": 1, "maximum": 200 },
+    "primary_decarbonization_tech": { "type": "string", "minLength": 2 },
+    "coupled_enexis_tennet_stations": { "type": "string", "minLength": 2 },
+    "status_2024_2026_notes": { "type": "string", "minLength": 2 },
+    "data_sources": { "type": "string", "minLength": 2 },
+    "grid_operator_domain": {
+      "type": "string",
+      "enum": [
+        "TenneT_EHV_HS_Direct",
+        "Private_GDS_TenneT_Coupled",
+        "Mixed_TenneT_HS_and_Enexis_MS",
+        "Enexis_MS_Primary"
+      ]
+    },
+    "est_existing_load_mw_range": { "type": "string", "pattern": "MW$" },
+    "estimation_methodology_note": { "type": "string", "pattern": "10/20-regel" },
+    "lat_wgs84": { "type": "number", "minimum": 50.7, "maximum": 53.6 },
+    "lon_wgs84": { "type": "number", "minimum": 3.3, "maximum": 7.3 },
+    "rd_x_m": { "type": "number", "minimum": 40000, "maximum": 280000 },
+    "rd_y_m": { "type": "number", "minimum": 300000, "maximum": 620000 },
+    "coord_provenance": { "type": "string", "pattern": "PDOK" }
+  }
+}

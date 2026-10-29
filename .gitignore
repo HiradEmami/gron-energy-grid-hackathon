@@ -1,0 +1,57 @@
+# Python bytecode, build artifacts & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+
+# Test, lint & typecheck caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+
+# Node.js dependencies & logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.eslintcache
+
+# Local environment secrets & overrides (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDE, editor & local agent scratch directories
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.gemini/
+.claude/
+.agents/
+nl_congestion_evidence_audit_w02/
+
+# Temporary files & OS metadata
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini

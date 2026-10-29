@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 628" width="1160" height="628" role="img" aria-label="6-Jurisdiction Transferability Audit &amp; 5-Criteria Ranked Dutch Action Plan">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .t-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+      .t-kicker:not([fill]) { fill: #1d4ed8; }
+      .t-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+      .t-title:not([fill]) { fill: #0f172a; }
+      .t-sub { font-size: 12px; font-weight: 500; }
+      .t-sub:not([fill]) { fill: #475569; }
+      .t-foot { font-size: 10px; font-weight: 500; }
+      .t-foot:not([fill]) { fill: #64748b; }
+      .t-h2 { font-size: 13px; font-weight: 700; }
+      .t-h2:not([fill]) { fill: #0f172a; }
+      .t-lbl { font-size: 11px; font-weight: 600; }
+      .t-lbl:not([fill]) { fill: #1e293b; }
+      .t-sm { font-size: 10px; font-weight: 500; }
+      .t-sm:not([fill]) { fill: #475569; }
+      .t-xs { font-size: 9px; font-weight: 600; }
+      .t-xs:not([fill]) { fill: #64748b; }
+      .halo { paint-order: stroke fill; stroke: rgba(255,255,255,0.92); stroke-width: 3.2px; stroke-linejoin: round; }
+      .halo-dark { paint-order: stroke fill; stroke: rgba(15,23,42,0.88); stroke-width: 3px; stroke-linejoin: round; }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="hdr-band" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="45%" stop-color="#0f766e"/>
+      <stop offset="78%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="sea-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0edf7"/>
+      <stop offset="100%" stop-color="#eef4f9"/>
+    </linearGradient>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    
+  </defs>
+  <rect x="0.5" y="0.5" width="1159" height="627" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="1" y="1" width="1158" height="5" rx="3" fill="url(#hdr-band)"/>
+  <g class="f-sans">
+    <text x="24" y="27" class="t-kicker">Figure 28 • International Benchmarks &amp; MCDA Top-5 Portfolio</text>
+    <text x="24" y="49" class="t-title">6-Jurisdiction Transferability Audit &amp; 5-Criteria Ranked Dutch Action Plan</text>
+    <text x="24" y="68" class="t-sub">Combining DE §14a LV floors, AU dynamic envelopes, UK Gate-2 queue purge &amp; NL GTO/DistFlow physics</text>
+    <line x1="24" y1="80" x2="1136" y2="80" stroke="#e2e8f0" stroke-width="1"/>
+    <rect x="28" y="96" width="530" height="476" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="46" y="119" class="t-kicker">INTERNATIONAL REGULATORY &amp; TECHNICAL BENCHMARKS (6 JURISDICTIONS)</text>
+    <text x="46" y="139" class="t-h2">What Transfers Directly to the Dutch 2026 Energiewet?</text>
+    <rect x="46" y="154" width="494" height="59" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="58" y="172" class="t-lbl" fill="#0f172a">Germany (DE)</text>
+    <rect x="404" y="160" width="126" height="17" rx="4" fill="#ecfdf5" stroke="#059669"/>
+    <text x="467" y="172" text-anchor="middle" font-size="8.2" font-weight="800" fill="#059669">HIGH FIT</text>
+    <text x="58" y="189" class="t-xs" font-weight="700" fill="#1e293b">§14a EnWG &#x27;Steer Instead of Block&#x27; (4.2 kW LV Floor) + Redispatch 2.0</text>
+    <text x="58" y="204" class="t-xs" fill="#475569">Adopt the §14a 4.2 kW &#x27;Connect &amp; Dim&#x27; guarantee under the 2026 Energy Act wh</text>
+    <rect x="46" y="221" width="494" height="59" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="58" y="239" class="t-lbl" fill="#0f172a">Australia (SA / ARENA)</text>
+    <rect x="404" y="227" width="126" height="17" rx="4" fill="#ecfdf5" stroke="#059669"/>
+    <text x="467" y="239" text-anchor="middle" font-size="8.2" font-weight="800" fill="#059669">HIGH FIT</text>
+    <text x="58" y="256" class="t-xs" font-weight="700" fill="#1e293b">South Australia &#x27;Flexible Exports&#x27; — IEEE 2030.5 Dynamic Operating Envel</text>
+    <text x="58" y="271" class="t-xs" fill="#475569">Highly transferable for NL&#x27;s 29.4 GWp solar fleet and post-2027 home batteri</text>
+    <rect x="46" y="288" width="494" height="59" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="58" y="306" class="t-lbl" fill="#0f172a">United Kingdom (NESO / Ofgem)</text>
+    <rect x="404" y="294" width="126" height="17" rx="4" fill="#ecfdf5" stroke="#059669"/>
+    <text x="467" y="306" text-anchor="middle" font-size="8.2" font-weight="800" fill="#059669">HIGH FIT</text>
+    <text x="58" y="323" class="t-xs" font-weight="700" fill="#1e293b">UK TMO4+ &#x27;First-Ready, First-Connected&#x27; Gate 2 Connections Reform</text>
+    <text x="58" y="338" class="t-xs" fill="#475569">Essential to clear speculative HV/MV queues once readiness milestones are an</text>
+    <rect x="46" y="355" width="494" height="59" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="58" y="373" class="t-lbl" fill="#0f172a">Belgium — Flanders (Fluvius)</text>
+    <rect x="404" y="361" width="126" height="17" rx="4" fill="#eff6ff" stroke="#1d4ed8"/>
+    <text x="467" y="373" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">MODERATE-HIGH FIT</text>
+    <text x="58" y="390" class="t-xs" font-weight="700" fill="#1e293b">Flemish Measured 15-Minute Monthly Peak Network Tariff</text>
+    <text x="58" y="405" class="t-xs" fill="#475569">Adopt as a time-differentiated peak tariff (ACM 2028 reform) rather than a t</text>
+    <rect x="46" y="422" width="494" height="59" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="58" y="440" class="t-lbl" fill="#0f172a">Sweden &amp; Norway (Svenska kraftnät)</text>
+    <rect x="404" y="428" width="126" height="17" rx="4" fill="#fffbeb" stroke="#d97706"/>
+    <text x="467" y="440" text-anchor="middle" font-size="8.2" font-weight="800" fill="#d97706">SELECTIVE FIT</text>
+    <text x="58" y="457" class="t-xs" font-weight="700" fill="#1e293b">Nordic Multi-Zone Wholesale Pricing + Local DSO Capacity Markets</text>
+    <text x="58" y="472" class="t-xs" fill="#475569">Bidding-zone split is too slow for 2026–2030 relief; deploy GOPACS and locat</text>
+    <rect x="46" y="489" width="494" height="59" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="58" y="507" class="t-lbl" fill="#0f172a">United States (PJM / ERCOT / FERC)</text>
+    <rect x="404" y="495" width="126" height="17" rx="4" fill="#f5f3ff" stroke="#7c3aed"/>
+    <text x="467" y="507" text-anchor="middle" font-size="8.2" font-weight="800" fill="#7c3aed">PARTIAL FIT</text>
+    <text x="58" y="524" class="t-xs" font-weight="700" fill="#1e293b">US Nodal Locational Marginal Pricing + FERC Order 2023 Cluster Readiness</text>
+    <text x="58" y="539" class="t-xs" fill="#475569">Adopt FERC-style queue readiness deposits, cluster studies, and PTDF-signed </text>
+    <rect x="576" y="96" width="556" height="476" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="594" y="119" class="t-kicker">5-CRITERIA MCDA RANKING (CAPACITY 30 • SPEED 25 • COST 20 • FIT 15 • EQUITY 10)</text>
+    <text x="594" y="139" class="t-h2">Top-5 Ranked Dutch Portfolio &amp; ≤52% Non-Copper Ceiling</text>
+    <rect x="594" y="156" width="520" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="606" y="174" class="t-lbl" fill="#0f172a">#1 TOP-01 • Mandatory Gate-2 Queue Purge + Default Off-Peak Cont</text>
+    <text x="1102" y="174" text-anchor="end" class="t-lbl f-mono" fill="#1d4ed8">92/100</text>
+    <rect x="606" y="181" width="400" height="12" rx="3" fill="#e2e8f0"/>
+    <rect x="606.0" y="181" width="111.0" height="12" rx="2" fill="#1d4ed8"/>
+    <rect x="718.0" y="181" width="91.0" height="12" rx="2" fill="#059669"/>
+    <rect x="810.0" y="181" width="75.0" height="12" rx="2" fill="#d97706"/>
+    <rect x="886.0" y="181" width="55.0" height="12" rx="2" fill="#7c3aed"/>
+    <rect x="942.0" y="181" width="31.0" height="12" rx="2" fill="#dc2626"/>
+    <text x="606" y="206" class="t-xs" fill="#475569">Highest immediate GW-per-euro lever: purges &gt;50% speculative queue bloat, unlock</text>
+    <rect x="594" y="222" width="520" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="606" y="240" class="t-lbl" fill="#0f172a">#2 TOP-02 • Statutory &#x27;Connect &amp; Steer&#x27; LV Guarantee (4.2 kW Flo</text>
+    <text x="1102" y="240" text-anchor="end" class="t-lbl f-mono" fill="#1d4ed8">89/100</text>
+    <rect x="606" y="247" width="400" height="12" rx="3" fill="#e2e8f0"/>
+    <rect x="606.0" y="247" width="99.0" height="12" rx="2" fill="#1d4ed8"/>
+    <rect x="706.0" y="247" width="91.0" height="12" rx="2" fill="#059669"/>
+    <rect x="798.0" y="247" width="67.0" height="12" rx="2" fill="#d97706"/>
+    <rect x="866.0" y="247" width="55.0" height="12" rx="2" fill="#7c3aed"/>
+    <rect x="922.0" y="247" width="39.0" height="12" rx="2" fill="#dc2626"/>
+    <text x="606" y="272" class="t-xs" fill="#475569">Highest social and housing impact: ends residential connection freezes (&gt;180k NL</text>
+    <rect x="594" y="288" width="520" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="606" y="306" class="t-lbl" fill="#0f172a">#3 TOP-03 • Standardized &lt;1 s Interlocked GTO 2.0 Energy Hubs &amp; </text>
+    <text x="1102" y="306" text-anchor="end" class="t-lbl f-mono" fill="#1d4ed8">86/100</text>
+    <rect x="606" y="313" width="400" height="12" rx="3" fill="#e2e8f0"/>
+    <rect x="606.0" y="313" width="103.0" height="12" rx="2" fill="#1d4ed8"/>
+    <rect x="710.0" y="313" width="79.0" height="12" rx="2" fill="#059669"/>
+    <rect x="790.0" y="313" width="63.0" height="12" rx="2" fill="#d97706"/>
+    <rect x="854.0" y="313" width="59.0" height="12" rx="2" fill="#7c3aed"/>
+    <rect x="914.0" y="313" width="35.0" height="12" rx="2" fill="#dc2626"/>
+    <text x="606" y="338" class="t-xs" fill="#475569">Proven Dutch industrial model (53.9% GTV reduction) scaled via national legal te</text>
+    <rect x="594" y="354" width="520" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="606" y="372" class="t-lbl" fill="#0f172a">#4 TOP-04 • Closed-Loop AC DistFlow Ring Automation (SOPs) + Dyn</text>
+    <text x="1102" y="372" text-anchor="end" class="t-lbl f-mono" fill="#1d4ed8">83/100</text>
+    <rect x="606" y="379" width="400" height="12" rx="3" fill="#e2e8f0"/>
+    <rect x="606.0" y="379" width="87.0" height="12" rx="2" fill="#1d4ed8"/>
+    <rect x="694.0" y="379" width="87.0" height="12" rx="2" fill="#059669"/>
+    <rect x="782.0" y="379" width="75.0" height="12" rx="2" fill="#d97706"/>
+    <rect x="858.0" y="379" width="51.0" height="12" rx="2" fill="#7c3aed"/>
+    <rect x="910.0" y="379" width="27.0" height="12" rx="2" fill="#dc2626"/>
+    <text x="606" y="404" class="t-xs" fill="#475569">Extracts maximum physical headroom from existing cables in 6–24 months: cuts MV </text>
+    <rect x="594" y="420" width="520" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="606" y="438" class="t-lbl" fill="#0f172a">#5 TOP-05 • Time-of-Use Peak Tariffs + Prefab 10-&gt;20 kV Buildout</text>
+    <text x="1102" y="438" text-anchor="end" class="t-lbl f-mono" fill="#1d4ed8">80/100</text>
+    <rect x="606" y="445" width="400" height="12" rx="3" fill="#e2e8f0"/>
+    <rect x="606.0" y="445" width="115.0" height="12" rx="2" fill="#1d4ed8"/>
+    <rect x="722.0" y="445" width="47.0" height="12" rx="2" fill="#059669"/>
+    <rect x="770.0" y="445" width="55.0" height="12" rx="2" fill="#d97706"/>
+    <rect x="826.0" y="445" width="59.0" height="12" rx="2" fill="#7c3aed"/>
+    <rect x="886.0" y="445" width="39.0" height="12" rx="2" fill="#dc2626"/>
+    <text x="606" y="470" class="t-xs" fill="#475569">Only structural cure for the irreducible 60%–75% physical deficit (12 chronic &gt;4</text>
+    <rect x="594" y="492" width="520" height="66" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    <text x="608" y="512" class="t-lbl" fill="#92400e">Hard Physics Guardrail: Non-Copper Flexibility Caps at ≤52% Peak Relief</text>
+    <text x="608" y="529" class="t-xs" fill="#78350f">12 chronic Enexis stations (&gt;400 h/yr, up to 1,884 h at Moerdijk) hold 78.79% of all MWh deficit.</text>
+    <text x="608" y="545" class="t-xs" fill="#78350f">TOP-01..04 buy critical 2026–2031 bridge time; TOP-05 (10→20 kV + prefab HV/MV + T&lt;-2°C hybrid) cures baseload.</text>
+    <line x1="24" y1="586" x2="1136" y2="586" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="24" y="606" class="t-foot">Sources: src/congestion_benchmarks_and_top5.py, pages/grid_congestion_nl.html &amp; docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md.</text>
+    <text x="1136" y="606" text-anchor="end" class="t-foot f-mono">Enexis Grid Congestion Research • v2.2</text>
+  </g>
+</svg>

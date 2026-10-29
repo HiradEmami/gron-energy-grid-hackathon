@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://enexis-grid-congestion.local/schemas/asset-provenance.schema.json",
+  "title": "Cryptographic Asset & Dataset Provenance Manifest",
+  "description": "Validates ASSET_PROVENANCE.json SHA-256 checksums, byte lengths, and primary-source licensing metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project", "version", "generated_by", "artifacts"],
+  "properties": {
+    "project": { "type": "string", "const": "enexis-grid-congestion-research" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "generated_by": { "type": "string", "const": "scripts/build.py" },
+    "artifacts": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "category", "license", "source", "sha256", "bytes"],
+        "properties": {
+          "path": { "type": "string", "minLength": 3 },
+          "category": {
+            "type": "string",
+            "enum": ["dataset", "compiled-ui", "documentation", "source-code"]
+          },
+          "license": { "type": "string", "minLength": 3 },
+          "source": { "type": "string", "minLength": 5 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "bytes": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+Contact: https://github.com/HiradEmami/gron-energy-grid-hackathon/security/advisories
+Expires: 2027-10-25T00:00:00.000Z
+Preferred-Languages: en, nl
+Canonical: /.well-known/security.txt
+Policy: /SECURITY.md

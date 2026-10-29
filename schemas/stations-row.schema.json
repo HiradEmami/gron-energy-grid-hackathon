@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://enexis-grid-congestion.local/schemas/stations-row.schema.json",
+  "title": "Enexis HS/MS Primary Station Bottleneck Record (IP 2026-2035)",
+  "description": "Validates a typed row of data/enexis_hs_ms_stations_ip2026_matrix.csv (30 columns across 119 HS/MS primary substation assessment records).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "province",
+    "station_name",
+    "voltage_kv",
+    "bottleneck_id_afname",
+    "bottleneck_id_opwek",
+    "first_year_km_afname",
+    "first_year_km_opwek",
+    "deficit_1st_yr_km_afname_mw",
+    "deficit_1st_yr_km_opwek_mw",
+    "deficit_2035_km_afname_mw",
+    "deficit_2035_km_opwek_mw",
+    "enexis_scarcity_afname",
+    "enexis_scarcity_opwek",
+    "tennet_scarcity_afname",
+    "tennet_scarcity_opwek",
+    "flex_need_2026_afname_mwh",
+    "flex_need_2026_opwek_mwh",
+    "flex_need_2030_afname_mwh",
+    "flex_need_2030_opwek_mwh",
+    "flex_need_2035_afname_mwh",
+    "flex_need_2035_opwek_mwh",
+    "investment_ids",
+    "investment_status",
+    "joint_ibn_year",
+    "planned_measure",
+    "lat_wgs84",
+    "lon_wgs84",
+    "rd_x_m",
+    "rd_y_m",
+    "coord_provenance"
+  ],
+  "properties": {
+    "province": {
+      "type": "string",
+      "enum": ["Groningen", "Drenthe", "Overijssel", "Noord-Brabant", "Limburg"]
+    },
+    "station_name": { "type": "string", "minLength": 1 },
+    "voltage_kv": { "type": "string", "pattern": "^(10|20|30|33|50|[0-9/]+)kV$" },
+    "bottleneck_id_afname": { "type": "string", "pattern": "^[A-Z0-9]+-a$" },
+    "bottleneck_id_opwek": { "type": "string", "pattern": "^[A-Z0-9]+-o$" },
+    "first_year_km_afname": { "type": "string", "pattern": "^(n\\.v\\.t\\.|20[2-4][0-9])$" },
+    "first_year_km_opwek": { "type": "string", "pattern": "^(n\\.v\\.t\\.|20[2-4][0-9])$" },
+    "deficit_1st_yr_km_afname_mw": { "type": "number", "minimum": 0 },
+    "deficit_1st_yr_km_opwek_mw": { "type": "number", "minimum": 0 },
+    "deficit_2035_km_afname_mw": { "type": "number", "minimum": 0 },
+    "deficit_2035_km_opwek_mw": { "type": "number", "minimum": 0 },
+    "enexis_scarcity_afname": {
+      "type": "string",
+      "enum": ["Fase 0", "Fase 1a", "Fase 1", "Fase 2 zonder CM", "Fase 2 met CM", "Fase 3"]
+    },
+    "enexis_scarcity_opwek": {
+      "type": "string",
+      "enum": ["Fase 0", "Fase 1a", "Fase 1", "Fase 2 zonder CM", "Fase 2 met CM", "Fase 3"]
+    },
+    "tennet_scarcity_afname": {
+      "type": "string",
+      "enum": ["Fase 0", "Fase 1a", "Fase 1", "Fase 2 zonder CM", "Fase 2 met CM", "Fase 3", "n.v.t."]
+    },
+    "tennet_scarcity_opwek": {
+      "type": "string",
+      "enum": ["Fase 0", "Fase 1a", "Fase 1", "Fase 2 zonder CM", "Fase 2 met CM", "Fase 3", "n.v.t."]
+    },
+    "flex_need_2026_afname_mwh": { "type": "integer", "minimum": 0 },
+    "flex_need_2026_opwek_mwh": { "type": "integer", "minimum": 0 },
+    "flex_need_2030_afname_mwh": { "type": "integer", "minimum": 0 },
+    "flex_need_2030_opwek_mwh": { "type": "integer", "minimum": 0 },
+    "flex_need_2035_afname_mwh": { "type": "integer", "minimum": 0 },
+    "flex_need_2035_opwek_mwh": { "type": "integer", "minimum": 0 },
+    "investment_ids": { "type": "string", "minLength": 1 },
+    "investment_status": { "type": "string", "minLength": 1 },
+    "joint_ibn_year": { "type": "string", "minLength": 1 },
+    "planned_measure": { "type": "string", "minLength": 1 },
+    "lat_wgs84": { "type": "number", "minimum": 50.7, "maximum": 53.6 },
+    "lon_wgs84": { "type": "number", "minimum": 3.3, "maximum": 7.3 },
+    "rd_x_m": { "type": "number", "minimum": 40000, "maximum": 280000 },
+    "rd_y_m": { "type": "number", "minimum": 300000, "maximum": 620000 },
+    "coord_provenance": { "type": "string", "pattern": "PDOK" }
+  }
+}

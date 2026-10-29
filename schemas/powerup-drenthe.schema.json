@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://enexis-research.local/schemas/powerup-drenthe.schema.json",
+  "title": "PowerUp Drenthe Netcongestie Hackathon (12-13 Nov 2026) 5-Track Coverage & DON-Regio Decision Dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset_id",
+    "version",
+    "reference_date",
+    "event_metadata",
+    "jury_criteria",
+    "challenge_tracks",
+    "don_regio_stations",
+    "don_regio_clusters",
+    "don_work_packages",
+    "timetable",
+    "baseline_reconciliation",
+    "pubquiz_questions"
+  ],
+  "properties": {
+    "dataset_id": { "type": "string", "const": "powerup_drenthe_hackathon_tracks" },
+    "version": { "type": "string", "minLength": 3 },
+    "reference_date": { "type": "string", "pattern": "^202[5-9]-[0-1][0-9]-[0-3][0-9]$" },
+    "event_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_name",
+        "start_iso",
+        "deadline_iso",
+        "finale_iso",
+        "duration_hours",
+        "format",
+        "ip_policy",
+        "total_cash_prizes_eur",
+        "prizes",
+        "partners",
+        "official_links",
+        "weighted_repo_coverage_pct"
+      ],
+      "properties": {
+        "event_name": { "type": "string", "minLength": 5 },
+        "start_iso": { "type": "string", "minLength": 15 },
+        "deadline_iso": { "type": "string", "minLength": 15 },
+        "finale_iso": { "type": "string", "minLength": 15 },
+        "duration_hours": { "type": "integer", "const": 30 },
+        "format": { "type": "string", "minLength": 5 },
+        "ip_policy": { "type": "string", "minLength": 5 },
+        "total_cash_prizes_eur": { "type": "integer", "const": 3250 },
+        "prizes": { "type": "array", "minItems": 5, "maxItems": 5 },
+        "partners": { "type": "array", "minItems": 5, "maxItems": 6 },
+        "official_links": { "type": "object" },
+        "weighted_repo_coverage_pct": { "type": "number", "minimum": 50, "maximum": 100 }
+      }
+    },
+    "jury_criteria": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "weight_label", "title_nl", "title_en", "title_ennl", "desc_nl", "desc_en", "desc_ennl"]
+      }
+    },
+    "challenge_tracks": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "track_num",
+          "owner",
+          "coverage_pct",
+          "readiness_tier",
+          "title_nl",
+          "title_en",
+          "title_ennl",
+          "prompt_nl",
+          "prompt_en",
+          "prompt_ennl",
+          "covered_evidence_nl",
+          "covered_evidence_en",
+          "covered_evidence_ennl",
+          "gap_delta_nl",
+          "gap_delta_en",
+          "gap_delta_ennl",
+          "criteria_scores",
+          "repo_links"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^TRK-0[1-5]$" },
+          "track_num": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "owner": { "type": "string", "minLength": 3 },
+          "coverage_pct": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "readiness_tier": { "type": "string", "enum": ["READY_NOW", "STRONG_CORE", "ECOLOGY_GAP"] },
+          "title_nl": { "type": "string", "minLength": 5 },
+          "title_en": { "type": "string", "minLength": 5 },
+          "title_ennl": { "type": "string", "minLength": 5 },
+          "prompt_nl": { "type": "string", "minLength": 15 },
+          "prompt_en": { "type": "string", "minLength": 15 },
+          "prompt_ennl": { "type": "string", "minLength": 15 },
+          "covered_evidence_nl": { "type": "string", "minLength": 15 },
+          "covered_evidence_en": { "type": "string", "minLength": 15 },
+          "covered_evidence_ennl": { "type": "string", "minLength": 15 },
+          "gap_delta_nl": { "type": "string", "minLength": 15 },
+          "gap_delta_en": { "type": "string", "minLength": 15 },
+          "gap_delta_ennl": { "type": "string", "minLength": 15 },
+          "criteria_scores": { "type": "object" },
+          "repo_links": { "type": "array", "minItems": 2 }
+        }
+      }
+    },
+    "don_regio_stations": {
+      "type": "array",
+      "minItems": 40,
+      "items": {
+        "type": "object",
+        "required": [
+          "station_name",
+          "province",
+          "code",
+          "is_don_core",
+          "is_rendo_enclave",
+          "deficit_2026_afname_mw",
+          "deficit_2035_afname_mw",
+          "deficit_2026_opwek_mw",
+          "deficit_2035_opwek_mw",
+          "flex_2026_mwh",
+          "enexis_afname",
+          "tennet_afname",
+          "joint_ibn_year",
+          "planned_measure",
+          "lat",
+          "lon",
+          "rd_x",
+          "rd_y"
+        ]
+      }
+    },
+    "don_regio_clusters": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["name", "province", "municipality", "exist_mw", "add_mw", "domain", "lat", "lon"]
+      }
+    },
+    "don_work_packages": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "municipality",
+          "dso_zone",
+          "station_codes",
+          "title_nl",
+          "title_en",
+          "title_ennl",
+          "acm_category",
+          "mw_unlocked",
+          "homes_eq",
+          "capex_eur_m",
+          "fte_months",
+          "scores"
+        ]
+      }
+    },
+    "timetable": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "required": ["id", "day", "time", "tag", "mandatory", "title_nl", "title_en", "detail_nl", "detail_en"]
+      }
+    },
+    "baseline_reconciliation": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "metric_nl", "metric_en", "hackpack_val", "repo_val", "reconciliation_nl", "reconciliation_en"]
+      }
+    },
+    "pubquiz_questions": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["id", "q_nl", "q_en", "options_nl", "options_en", "correct_idx", "explain_nl", "explain_en"]
+      }
+    }
+  }
+}

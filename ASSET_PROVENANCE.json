@@ -1,0 +1,423 @@
+{
+  "project": "enexis-grid-congestion-research",
+  "version": "2.2.0",
+  "generated_by": "scripts/build.py",
+  "artifacts": [
+    {
+      "path": "data/enexis_hs_ms_stations_ip2026_matrix.csv",
+      "category": "dataset",
+      "license": "Public Sector Open Data (Who / CC-BY 4.0 attribution)",
+      "source": "Enexis Netbeheer Definitief Investeringsplan 2026-2035 (Bijlage 10.2-10.6) + Kadaster PDOK Locatieserver v3.1",
+      "sha256": "90e44112dd76d4fe907c984510ebc6f633d3fc6c4ade8c7ec38c41a69d4ba9e4",
+      "bytes": 41969
+    },
+    {
+      "path": "data/enexis_grootverbruikers_industrial_clusters.csv",
+      "category": "dataset",
+      "license": "CC-BY 4.0 / Public Sector Open Data",
+      "source": "PBL/TNO MIDDEN, NEa EU-ETS Registry, RVO PRTR & SDE++, CES 3.0 / pMIEK + Kadaster PDOK",
+      "sha256": "7ac6f992d69ae21305cce1c4872dc10b92c133246b070123382b1ff20697669b",
+      "bytes": 22588
+    },
+    {
+      "path": "data/nl_provinces_pdok_cbs_2024.json",
+      "category": "dataset",
+      "license": "CC0 1.0 / CC-BY 4.0 (CBS & Kadaster)",
+      "source": "Kadaster / CBS Gebiedsindelingen 2024 WFS (provincie_gegeneraliseerd)",
+      "sha256": "b6ac2ea60aadc43c0efe5718db158446e28b4c1ecd48a9af222765c79f4fb34e",
+      "bytes": 27096
+    },
+    {
+      "path": "data/enexis_v2_data_schema_and_lineage.json",
+      "category": "dataset",
+      "license": "MIT",
+      "source": "Generated deterministically from src/html_schema_and_solutions_assets.py",
+      "sha256": "a00afc920b7e46ad5f7718b42a7703282d4bf39a41ea31def5fbd9837fa34591",
+      "bytes": 30548
+    },
+    {
+      "path": "data/nl_energy_market_and_edsn.json",
+      "category": "dataset",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Generated deterministically from src/html_energy_market_assets.py (EDSN, ACM, CBS 2025 & NBNL)",
+      "sha256": "e5fa380f10267593d82d4c1f9c57fad580caec3bbd229e6ff9d23b0bcfb02998",
+      "bytes": 42674
+    },
+    {
+      "path": "data/nl_grid_congestion_economics_and_solutions.json",
+      "category": "dataset",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Generated deterministically from src/build_congestion_page.py (TNO, Ecorys/VNO-NCW, ACM, NBNL & ENTSO-E)",
+      "sha256": "5f37b5f9700d11f9a707983b4d4394f71f98506b1e6dc5161024a0faa40019ff",
+      "bytes": 95117
+    },
+    {
+      "path": "data/powerup_drenthe_hackathon_tracks.json",
+      "category": "dataset",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Generated deterministically from src/build_powerup_drenthe_page.py (PowerUp Drenthe HackPack v0.8, TenneT/Enexis/RENDO DON-regio & Enexis IP2026)",
+      "sha256": "d102bf150b32779478943ff1e62872838dd61869f5a54ce667a9e707574f6193",
+      "bytes": 102241
+    },
+    {
+      "path": "data/powerup_winning_ideas.json",
+      "category": "dataset",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Generated deterministically from src/build_hackathon_ideas_page.py (10 jury-calibrated PowerUp Drenthe 2026 winning hackathon blueprints WIN-01..WIN-10)",
+      "sha256": "2b76d4c38907ede7023ef342fc5e7c9819dbea9f60dc0293dd9b541947620065",
+      "bytes": 141746
+    },
+    {
+      "path": "index.html",
+      "category": "compiled-ui",
+      "license": "MIT",
+      "source": "Compiled deterministically by src/build_interactive_html_demo.py (zero external CDN dependencies)",
+      "sha256": "069d454c729eb1e2fcd5c138de47cb609964b37a2e89041cb92ff01d956a9eb1",
+      "bytes": 1422936
+    },
+    {
+      "path": "pages/start.html",
+      "category": "compiled-ui",
+      "license": "MIT",
+      "source": "Standalone project starting page & interactive 12-province Hero portal (src/build_starting_page.py)",
+      "sha256": "dc3fec4deb653c5fa1ee70cc05def980b7e460cc53826016edfcda4a9de9b1e7",
+      "bytes": 328721
+    },
+    {
+      "path": "pages/grid_congestion_3d.html",
+      "category": "compiled-ui",
+      "license": "MIT",
+      "source": "Standalone WebGL 3D Dutch Grid Congestion Digital Twin & stakeholder simulator (src/build_3d_congestion_page.py)",
+      "sha256": "f6af2e76a5da24aad1abc309afd54dd7c36b4b2df298be91fcb77a915ea09669",
+      "bytes": 341837
+    },
+    {
+      "path": "pages/energy_market_nl.html",
+      "category": "compiled-ui",
+      "license": "MIT",
+      "source": "Standalone 1-page interactive Dutch Energy Industry, EDSN & Market-Share guide (src/build_energy_market_page.py)",
+      "sha256": "069540218d97b0bc44940a83bd776ce205c3c67ecb385051b7dd98d07b1b5a5a",
+      "bytes": 423519
+    },
+    {
+      "path": "pages/grid_congestion_nl.html",
+      "category": "compiled-ui",
+      "license": "MIT",
+      "source": "Standalone 1-page Dutch Network Congestion Economics, International Benchmarks & Top-5 Solutions portal (src/build_congestion_page.py)",
+      "sha256": "84ff6949c6e3b1fc72df9258390de0b1adb15348519f41e04ad0a02eb5a777c7",
+      "bytes": 463701
+    },
+    {
+      "path": "pages/congestion_scale_dashboard.html",
+      "category": "compiled-ui",
+      "license": "MIT",
+      "source": "Standalone Dutch Network Congestion Cost & Scale Bento Dashboard (€10B–€40B/yr & 75.98 GW, src/build_scale_dashboard_page.py)",
+      "sha256": "8dbb666d879252466a2397c7879bbfc4c536cab21234e1e943aacc2d23019a60",
+      "bytes": 424332
+    },
+    {
+      "path": "pages/powerup_drenthe.html",
+      "category": "compiled-ui",
+      "license": "MIT",
+      "source": "Standalone PowerUp Drenthe 2026 Netcongestie Hackathon 5-Track Coverage Matrix & DON-Regio Beslismodel (src/build_powerup_drenthe_page.py)",
+      "sha256": "f4bd7159f3aff3c2817878382a18e27063322659f55fa2003a8eed91d7026c75",
+      "bytes": 428333
+    },
+    {
+      "path": "pages/hackathon_winning_ideas.html",
+      "category": "compiled-ui",
+      "license": "MIT",
+      "source": "Standalone PowerUp Drenthe 2026 Winning Hackathon Ideas Lab, Jury Win-Probability Simulator & 30h Blueprints (src/build_hackathon_ideas_page.py)",
+      "sha256": "18ef80c2b7ae3fd6a807beb600d5eec715d4ad1c30dc9a03a7e47377fbf35735",
+      "bytes": 452621
+    },
+    {
+      "path": "assets/enexis_congestion_map_inline_widget.html",
+      "category": "compiled-ui",
+      "license": "MIT",
+      "source": "Standalone embeddable PDOK province & substation congestion map widget",
+      "sha256": "738e9eeead1e63349033a58d78d66ea13a66c42e67b1c7ac66ef4decc3cae21a",
+      "bytes": 58521
+    },
+    {
+      "path": "assets/vendor/framer-motion.js",
+      "category": "compiled-ui",
+      "license": "MIT (Copyright (c) 2018 Framer B.V.)",
+      "source": "Bundled deterministically from framer-motion@14.6.0 (framer-motion/dom) via scripts/bundle_framer_motion.mjs",
+      "sha256": "85761d72162d982f750b6bd939405c014c6e754a927a9e8593eff2bb08e30560",
+      "bytes": 78352
+    },
+    {
+      "path": "assets/design-tokens.json",
+      "category": "dataset",
+      "license": "MIT",
+      "source": "Three-layer W3C DTCG design & physics motion token specification (Primitive -> Semantic -> Component)",
+      "sha256": "519e0e2db3e6569c48b25802b66a5392dd0281f8a1c368ec4fd7b26c39c45eb2",
+      "bytes": 6054
+    },
+    {
+      "path": "docs/Enexis_Grid_Congestion_Technical_Report.md",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Primary technical research monograph on Enexis distribution grid congestion",
+      "sha256": "c5c42a9c8943d45e45abd73ad0d4e7f84f3ab0169bdf790411da112a8a793994",
+      "bytes": 223293
+    },
+    {
+      "path": "docs/Data_Schema_Lineage_and_Solutions_Leads.md",
+      "category": "documentation",
+      "license": "MIT",
+      "source": "Generated deterministically by src/export_schema_and_solutions_markdown.py",
+      "sha256": "922543ae54e493ac6475a48f2396f5c7ef0d95c521165d429329f946c4925469",
+      "bytes": 186800
+    },
+    {
+      "path": "docs/Dutch_Energy_Industry_and_Market_Structure.md",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Generated deterministically by src/build_energy_market_page.py (Dutch Energy Industry & EDSN monograph)",
+      "sha256": "5a9b9cec36feb09a5a2dbf34790def6c895fa1ec41d4790913de15222cbd20b3",
+      "bytes": 25103
+    },
+    {
+      "path": "docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Generated deterministically by src/build_congestion_page.py (Dutch Grid Congestion Economics & Top-5 Solutions monograph)",
+      "sha256": "2529b806e5120e01e3f91f5d56ba68fa5f2ac203de0371d9587893d054bfbb31",
+      "bytes": 40385
+    },
+    {
+      "path": "docs/Adversarial_Audit_and_Revision_Log.md",
+      "category": "documentation",
+      "license": "MIT",
+      "source": "Two-round adversarial audit and verification dossier",
+      "sha256": "4e444179a61b4126f20997154e862f242d5f29a25f7b5244c2b4b29900565aeb",
+      "bytes": 32533
+    },
+    {
+      "path": "docs/reading_series/01_Problem_Description_and_National_Grid_Scarcity.md",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 01 of 07 (Markdown) — Problem Description, €25B/yr Economics & National Scarcity",
+      "sha256": "926397e7e2a4dc5ba47cb824cf27a4d33eb1482bbccbb196ee162245cbe995ca",
+      "bytes": 22537
+    },
+    {
+      "path": "docs/reading_series/01_Problem_Description_and_National_Grid_Scarcity.pdf",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 01 of 07 (Matching Vector PDF) — Problem Description, €25B/yr Economics & National Scarcity",
+      "sha256": "67fb2f25fe5a2dee87a4eac37567dea2860b527343218df04ae6b57c623fff3d",
+      "bytes": 1251686
+    },
+    {
+      "path": "docs/reading_series/02_Dutch_Energy_Market_EDSN_and_Sector_Architecture.md",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 02 of 07 (Markdown) — Dutch Energy Industry, Market Unbundling & EDSN Spine",
+      "sha256": "78fcf156979448a5b6be06bbd9dba86092d5ab8e4bdb184bf967dc866782313a",
+      "bytes": 21734
+    },
+    {
+      "path": "docs/reading_series/02_Dutch_Energy_Market_EDSN_and_Sector_Architecture.pdf",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 02 of 07 (Matching Vector PDF) — Dutch Energy Industry, Market Unbundling & EDSN Spine",
+      "sha256": "afcf44f8afdf7d8f8fcc5e8bda094abfe563030664ec675afbdd3e20e0ded50c",
+      "bytes": 793963
+    },
+    {
+      "path": "docs/reading_series/03_Regional_GIS_Congestion_Atlas_5_Provinces_119_Stations.md",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 03 of 07 (Markdown) — Regional GIS Atlas, PowerUp Drenthe DON-Regio & 119 Substations",
+      "sha256": "749c7978af9a69daed289a58fb7d78394b5c137b376a8ac8eb6baa7e1471346e",
+      "bytes": 42496
+    },
+    {
+      "path": "docs/reading_series/03_Regional_GIS_Congestion_Atlas_5_Provinces_119_Stations.pdf",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 03 of 07 (Matching Vector PDF) — Regional GIS Atlas, PowerUp Drenthe DON-Regio & 119 Substations",
+      "sha256": "51fda4418151a0e2a7ba89f42b17e261645a85c3ede140754ba8cd06a4f31b24",
+      "bytes": 2710820
+    },
+    {
+      "path": "docs/reading_series/04_Root_Causes_Industrial_Electrification_and_Dunkelflaute.md",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 04 of 07 (Markdown) — Root Causes: Industrial Electrification, Dunkelflaute & Battery Herding",
+      "sha256": "d76087708675d90e770b85cc40bf63057b05de70fb6244b0f7a815ff66672d73",
+      "bytes": 13983
+    },
+    {
+      "path": "docs/reading_series/04_Root_Causes_Industrial_Electrification_and_Dunkelflaute.pdf",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 04 of 07 (Matching Vector PDF) — Root Causes: Industrial Electrification, Dunkelflaute & Battery Herding",
+      "sha256": "9728e243065cd2b464a3c6104f8202ec6d65f95dc12ab71b68ca87fafb852c35",
+      "bytes": 1031790
+    },
+    {
+      "path": "docs/reading_series/05_Network_Topology_AC_DistFlow_and_Power_Electronics.md",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 05 of 07 (Markdown) — Multi-Voltage Topology, AC DistFlow & Power Electronics",
+      "sha256": "9ea986b379419a35dca93689faecd27c4f356456d9713e84b8ee1414fdf25e75",
+      "bytes": 10500
+    },
+    {
+      "path": "docs/reading_series/05_Network_Topology_AC_DistFlow_and_Power_Electronics.pdf",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 05 of 07 (Matching Vector PDF) — Multi-Voltage Topology, AC DistFlow & Power Electronics",
+      "sha256": "836cce971a91a8ca222f5a0962c6cd8887bc66f8340627edcbd7ad0ef583260d",
+      "bytes": 562452
+    },
+    {
+      "path": "docs/reading_series/06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.md",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 06 of 07 (Markdown) — Solutions Compendium: Benchmarks, MCDA Top-5 & 33 Interventions",
+      "sha256": "9b6833ad85b50ff4f60fdb84b80aad6eb15f773cfe92d965a792646496c1e1e5",
+      "bytes": 54562
+    },
+    {
+      "path": "docs/reading_series/06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.pdf",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 06 of 07 (Matching Vector PDF) — Solutions Compendium: Benchmarks, MCDA Top-5 & 33 Interventions",
+      "sha256": "e2a3607a3a265c5ef6144e29c7e4f2124946e9bc130aac1f383a16895a3baf2a",
+      "bytes": 935463
+    },
+    {
+      "path": "docs/reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.md",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 07 of 07 (Markdown) — Data Governance, 7 JSON Schemas, 76 Audited Claims & Glossary",
+      "sha256": "8fca5e98860c00f2e680041a8b0f7342bc0040a072dd8b2e7329b1e5e7e21c8f",
+      "bytes": 99950
+    },
+    {
+      "path": "docs/reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.pdf",
+      "category": "documentation",
+      "license": "MIT / CC-BY 4.0",
+      "source": "Volume 07 of 07 (Matching Vector PDF) — Data Governance, 7 JSON Schemas, 76 Audited Claims & Glossary",
+      "sha256": "89b6183973934c33795e59b9852a1b18a9078209b501d7232b4ae6c923e09e96",
+      "bytes": 1461467
+    },
+    {
+      "path": "src/enexis_graph_topology_pipeline.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "SpatialGridIndex2D, multi-root Kruskal forest, Farivar-Low AC DistFlow & process-CO2 solver",
+      "sha256": "1c9e8a47c4f2a5640129f41e5013b46d03862d64ad6fcf8b7d9436f9d6152115",
+      "bytes": 47435
+    },
+    {
+      "path": "src/html_energy_market_assets.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "Audited Dutch energy market-share distributions, EDSN/MFFBAS modules, SVG generators & 24-entity directory",
+      "sha256": "ba00e3e32ead97770dbf378d73d0ec7da22a1623172dd140ffd70afc165d3718",
+      "bytes": 89401
+    },
+    {
+      "path": "src/build_starting_page.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "Deterministic compiler for pages/start.html standalone project starting page & Hero portal",
+      "sha256": "214886b526fca507798b60a759373ef784668848c59ec776e4350c28b2370537",
+      "bytes": 159146
+    },
+    {
+      "path": "src/build_3d_congestion_page.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "Deterministic compiler for pages/grid_congestion_3d.html standalone 3D WebGL Digital Twin",
+      "sha256": "33f648265b9fe5a8b8a67398ae926184b5d20b07c4adde67a9485fe39f51f12f",
+      "bytes": 23823
+    },
+    {
+      "path": "src/html_standalone_delight_runtime.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "Shared 50-item physics motion, keyboard choreography, 6-format export studio & fault-recovery runtime",
+      "sha256": "f79d538f06b0a6d5216f6b7a171e59638125f23b5140b82b2d60e529c927ccf7",
+      "bytes": 93178
+    },
+    {
+      "path": "src/build_visual_figures.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "Deterministic compiler for all 28 vector SVG cartographic maps, diagrams & engineering plots",
+      "sha256": "5e674d99c993676a453142217c8d3c3114a2b299ecd4d7e83c717832a0ba02e1",
+      "bytes": 68571
+    },
+    {
+      "path": "src/build_reading_series.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "Deterministic compiler for the 7-Volume Markdown & matching 1:1 A4 vector PDF reading series",
+      "sha256": "810f0a6b93f0b48663160959cb1af1d25064408aaa00cf088a7a33be2ce07f26",
+      "bytes": 21409
+    },
+    {
+      "path": "src/build_congestion_page.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "Deterministic compiler for pages/grid_congestion_nl.html, congestion JSON dataset & Top-5 Solutions monograph",
+      "sha256": "07daca2fd3f146bc97c4a5fa252024633a8bc5e59b1ce2f447bec52202450dd2",
+      "bytes": 21096
+    },
+    {
+      "path": "src/scale_dashboard_assets.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "Bento CSS tokens, multi-horizon congestion cost/scale trajectories & 3-mode localization assets",
+      "sha256": "443891cb00b1eb260d5858ac5ed7d78769beed7272b202577a99fabfa3909950",
+      "bytes": 42613
+    },
+    {
+      "path": "src/build_scale_dashboard_page.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "Deterministic compiler for pages/congestion_scale_dashboard.html interactive Cost & Scale Bento Dashboard",
+      "sha256": "279efebb1c29394b424bdb9c4da5a12ecb9d35913a46f7d1f3110e2070715662",
+      "bytes": 117580
+    },
+    {
+      "path": "src/powerup_drenthe_assets.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "PowerUp Drenthe 2026 HackPack v0.8 tracks, DON-regio 43-station PDOK cartography, Track 5 work packages & 3-mode localization assets",
+      "sha256": "45de453b6aca33852c0895e7552fff7c7e08437e80ad332da7e2c499dcb7bb1b",
+      "bytes": 76591
+    },
+    {
+      "path": "src/build_powerup_drenthe_page.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "Deterministic compiler for pages/powerup_drenthe.html & data/powerup_drenthe_hackathon_tracks.json",
+      "sha256": "a916f22566a14ffbbcc90d1405aadfcd3f6db9ca3dee7b1b71c5cb30341f3e26",
+      "bytes": 87422
+    },
+    {
+      "path": "src/hackathon_ideas_assets.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "10 jury-calibrated PowerUp Drenthe 2026 winning hackathon blueprints (WIN-01..WIN-10), 30h sprint plans & 3-mode localization assets",
+      "sha256": "dcb617cfd02d6df02d0cd884f3a0c1323c2b781d91c47ce880906ffc9cdf3563",
+      "bytes": 170507
+    },
+    {
+      "path": "src/build_hackathon_ideas_page.py",
+      "category": "source-code",
+      "license": "MIT",
+      "source": "Deterministic compiler for pages/hackathon_winning_ideas.html & data/powerup_winning_ideas.json",
+      "sha256": "a3aa64da4ae8f0a17e7e3c4c5136b4c86dcc33c4a77e7e2bdd95e9fbfba23ef9",
+      "bytes": 71931
+    }
+  ]
+}

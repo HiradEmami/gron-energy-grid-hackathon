@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 592" width="1160" height="592" role="img" aria-label="7 JSON Schema Contracts (65 Core Columns), 76 Audited Claims &amp; Trilingual Glossary">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .t-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+      .t-kicker:not([fill]) { fill: #1d4ed8; }
+      .t-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+      .t-title:not([fill]) { fill: #0f172a; }
+      .t-sub { font-size: 12px; font-weight: 500; }
+      .t-sub:not([fill]) { fill: #475569; }
+      .t-foot { font-size: 10px; font-weight: 500; }
+      .t-foot:not([fill]) { fill: #64748b; }
+      .t-h2 { font-size: 13px; font-weight: 700; }
+      .t-h2:not([fill]) { fill: #0f172a; }
+      .t-lbl { font-size: 11px; font-weight: 600; }
+      .t-lbl:not([fill]) { fill: #1e293b; }
+      .t-sm { font-size: 10px; font-weight: 500; }
+      .t-sm:not([fill]) { fill: #475569; }
+      .t-xs { font-size: 9px; font-weight: 600; }
+      .t-xs:not([fill]) { fill: #64748b; }
+      .halo { paint-order: stroke fill; stroke: rgba(255,255,255,0.92); stroke-width: 3.2px; stroke-linejoin: round; }
+      .halo-dark { paint-order: stroke fill; stroke: rgba(15,23,42,0.88); stroke-width: 3px; stroke-linejoin: round; }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="hdr-band" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="45%" stop-color="#0f766e"/>
+      <stop offset="78%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="sea-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0edf7"/>
+      <stop offset="100%" stop-color="#eef4f9"/>
+    </linearGradient>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    
+  </defs>
+  <rect x="0.5" y="0.5" width="1159" height="591" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="1" y="1" width="1158" height="5" rx="3" fill="url(#hdr-band)"/>
+  <g class="f-sans">
+    <text x="24" y="27" class="t-kicker">Figure 25 • Reference Governance &amp; Trilingual Lexicon</text>
+    <text x="24" y="49" class="t-title">7 JSON Schema Contracts (65 Core Columns), 76 Audited Claims &amp; Trilingual Glossary</text>
+    <text x="24" y="68" class="t-sub">Complete reference architecture underpinning Volume 07 across Dutch (NL), IEEE English (EN) &amp; Bilingual (EN+NL) registers</text>
+    <line x1="24" y1="80" x2="1136" y2="80" stroke="#e2e8f0" stroke-width="1"/>
+    <rect x="28" y="96" width="356" height="436" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="44" y="119" class="t-kicker">65-COLUMN DICTIONARY • 7 JSON SCHEMAS</text>
+    <text x="44" y="139" class="t-h2">Draft 2020-12 Schema Contracts</text>
+    <rect x="44" y="154" width="324" height="63" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="56" y="173" class="t-lbl" fill="#1d4ed8">DS-01</text>
+    <text x="356" y="173" text-anchor="end" class="t-xs f-mono" font-weight="800">119 × 30</text>
+    <text x="56" y="191" class="t-xs" fill="#334155">Enexis HS/MS Primary Substations Bottleneck,</text>
+    <text x="56" y="207" class="t-xs f-mono" fill="#64748b">CRS: EPSG:4326 (WGS84) &amp; EPSG:28992 (RD</text>
+    <rect x="44" y="226" width="324" height="63" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="56" y="245" class="t-lbl" fill="#1d4ed8">DS-02</text>
+    <text x="356" y="245" text-anchor="end" class="t-xs f-mono" font-weight="800">20 × 22</text>
+    <text x="56" y="263" class="t-xs" fill="#334155">Triangulated Grootverbruiker (&gt;3x80A) &amp; EHV/</text>
+    <text x="56" y="279" class="t-xs f-mono" fill="#64748b">CRS: EPSG:4326 (WGS84) &amp; EPSG:28992 (RD</text>
+    <rect x="44" y="298" width="324" height="63" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="56" y="317" class="t-lbl" fill="#1d4ed8">DS-03</text>
+    <text x="356" y="317" text-anchor="end" class="t-xs f-mono" font-weight="800">12 × 4</text>
+    <text x="56" y="335" class="t-xs" fill="#334155">Official Kadaster / CBS Dutch Provincial Mul</text>
+    <text x="56" y="351" class="t-xs f-mono" fill="#64748b">CRS: EPSG:4326 (converted from Kadaster</text>
+    <rect x="44" y="370" width="324" height="63" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="56" y="389" class="t-lbl" fill="#1d4ed8">DS-04</text>
+    <text x="356" y="389" text-anchor="end" class="t-xs f-mono" font-weight="800">81 × 9</text>
+    <text x="56" y="407" class="t-xs" fill="#334155">Primary-Source Data Audit Ledger (48 Sources</text>
+    <text x="56" y="423" class="t-xs f-mono" fill="#64748b">CRS: N/A (Relational Provenance Metadat</text>
+    <rect x="44" y="446" width="324" height="72" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="56" y="465" class="t-lbl" fill="#1e40af">+ 3 Companion Suite Schemas (7 Total)</text>
+    <text x="56" y="483" class="t-xs" fill="#1e293b">• congestion-economics.schema.json (CNG-01..28)</text>
+    <text x="56" y="499" class="t-xs" fill="#1e293b">• powerup-drenthe.schema.json (DON-01..10 &amp; Tracks)</text>
+    <text x="56" y="514" class="t-xs" fill="#475569">• asset-provenance.schema.json (SHA-256 manifest)</text>
+    <rect x="402" y="96" width="356" height="436" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="418" y="119" class="t-kicker">76-CLAIM HTTP-200 AUDIT LEDGER</text>
+    <text x="418" y="139" class="t-h2">48 Core + 28 Macro/Benchmark Claims</text>
+    <text x="418" y="176" class="t-xs" font-weight="700" fill="#0f172a">Enexis Netbeheer (IP 2026-2035, GTO, Blokstroom)</text>
+    <rect x="418" y="184" width="256" height="14" rx="4" fill="#f1f5f9"/>
+    <rect x="418" y="184" width="156" height="14" rx="4" fill="#1d4ed8"/>
+    <text x="742" y="195" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">13 claims</text>
+    <text x="418" y="244" class="t-xs" font-weight="700" fill="#0f172a">TenneT TSO &amp; Netbeheer NL (Capaciteitskaart, H1 </text>
+    <rect x="418" y="252" width="256" height="14" rx="4" fill="#f1f5f9"/>
+    <rect x="418" y="252" width="192" height="14" rx="4" fill="#dc2626"/>
+    <text x="742" y="263" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#dc2626">16 claims</text>
+    <text x="418" y="312" class="t-xs" font-weight="700" fill="#0f172a">ACM, KGG, IBO, Ecorys &amp; CPB Macro-Economics</text>
+    <rect x="418" y="320" width="256" height="14" rx="4" fill="#f1f5f9"/>
+    <rect x="418" y="320" width="228" height="14" rx="4" fill="#d97706"/>
+    <text x="742" y="331" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#d97706">19 claims</text>
+    <text x="418" y="380" class="t-xs" font-weight="700" fill="#0f172a">NEa, PBL/TNO MIDDEN, RVO, LAN &amp; CBS StatLine</text>
+    <rect x="418" y="388" width="256" height="14" rx="4" fill="#f1f5f9"/>
+    <rect x="418" y="388" width="168" height="14" rx="4" fill="#059669"/>
+    <text x="742" y="399" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#059669">14 claims</text>
+    <text x="418" y="448" class="t-xs" font-weight="700" fill="#0f172a">PDOK, EDSN, GOPACS &amp; International Peers (DE/AU/</text>
+    <rect x="418" y="456" width="256" height="14" rx="4" fill="#f1f5f9"/>
+    <rect x="418" y="456" width="168" height="14" rx="4" fill="#7c3aed"/>
+    <text x="742" y="467" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#7c3aed">14 claims</text>
+    <rect x="776" y="96" width="356" height="436" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="792" y="119" class="t-kicker">112-TERM TRILINGUAL GLOSSARY</text>
+    <text x="792" y="139" class="t-h2">NL • EN • EN+NL Domain Registers</text>
+    <text x="792" y="176" class="t-xs" font-weight="700" fill="#0f172a">Physics &amp; Assets</text>
+    <rect x="792" y="184" width="250" height="12" rx="3" fill="#f1f5f9"/>
+    <rect x="792" y="184" width="220" height="12" rx="3" fill="#0f766e"/>
+    <text x="1116" y="194" text-anchor="end" class="t-xs f-mono" fill="#0f766e">22 terms</text>
+    <text x="792" y="232" class="t-xs" font-weight="700" fill="#0f172a">Grid &amp; Voltage</text>
+    <rect x="792" y="240" width="250" height="12" rx="3" fill="#f1f5f9"/>
+    <rect x="792" y="240" width="190" height="12" rx="3" fill="#0f766e"/>
+    <text x="1116" y="250" text-anchor="end" class="t-xs f-mono" fill="#0f766e">19 terms</text>
+    <text x="792" y="288" class="t-xs" font-weight="700" fill="#0f172a">Congestion &amp; Planning</text>
+    <rect x="792" y="296" width="250" height="12" rx="3" fill="#f1f5f9"/>
+    <rect x="792" y="296" width="190" height="12" rx="3" fill="#0f766e"/>
+    <text x="1116" y="306" text-anchor="end" class="t-xs f-mono" fill="#0f766e">19 terms</text>
+    <text x="792" y="344" class="t-xs" font-weight="700" fill="#0f172a">ACM &amp; Market</text>
+    <rect x="792" y="352" width="250" height="12" rx="3" fill="#f1f5f9"/>
+    <rect x="792" y="352" width="190" height="12" rx="3" fill="#0f766e"/>
+    <text x="1116" y="362" text-anchor="end" class="t-xs f-mono" fill="#0f766e">19 terms</text>
+    <text x="792" y="400" class="t-xs" font-weight="700" fill="#0f172a">GIS &amp; Industry</text>
+    <rect x="792" y="408" width="250" height="12" rx="3" fill="#f1f5f9"/>
+    <rect x="792" y="408" width="190" height="12" rx="3" fill="#0f766e"/>
+    <text x="1116" y="418" text-anchor="end" class="t-xs f-mono" fill="#0f766e">19 terms</text>
+    <text x="792" y="456" class="t-xs" font-weight="700" fill="#0f172a">Dutch Grid Phrases</text>
+    <rect x="792" y="464" width="250" height="12" rx="3" fill="#f1f5f9"/>
+    <rect x="792" y="464" width="140" height="12" rx="3" fill="#0f766e"/>
+    <text x="1116" y="474" text-anchor="end" class="t-xs f-mono" fill="#0f766e">14 terms</text>
+    <line x1="24" y1="550" x2="1136" y2="550" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="24" y="570" class="t-foot">Sources: schemas/*.schema.json, src/html_demo_assets.py, src/congestion_evidence_ledger.py &amp; src/html_glossary_assets.py.</text>
+    <text x="1136" y="570" text-anchor="end" class="t-foot f-mono">Enexis Grid Congestion Research • v2.2</text>
+  </g>
+</svg>

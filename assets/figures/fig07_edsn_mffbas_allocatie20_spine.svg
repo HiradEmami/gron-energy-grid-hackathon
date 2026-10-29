@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 590" width="1160" height="590" role="img" aria-label="EDSN &amp; MFFBAS Clearinghouse Architecture: C-AR, Allocatie 2.0 (cSMA), MLOEA &amp; GOPACS">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .t-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+      .t-kicker:not([fill]) { fill: #1d4ed8; }
+      .t-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+      .t-title:not([fill]) { fill: #0f172a; }
+      .t-sub { font-size: 12px; font-weight: 500; }
+      .t-sub:not([fill]) { fill: #475569; }
+      .t-foot { font-size: 10px; font-weight: 500; }
+      .t-foot:not([fill]) { fill: #64748b; }
+      .t-h2 { font-size: 13px; font-weight: 700; }
+      .t-h2:not([fill]) { fill: #0f172a; }
+      .t-lbl { font-size: 11px; font-weight: 600; }
+      .t-lbl:not([fill]) { fill: #1e293b; }
+      .t-sm { font-size: 10px; font-weight: 500; }
+      .t-sm:not([fill]) { fill: #475569; }
+      .t-xs { font-size: 9px; font-weight: 600; }
+      .t-xs:not([fill]) { fill: #64748b; }
+      .halo { paint-order: stroke fill; stroke: rgba(255,255,255,0.92); stroke-width: 3.2px; stroke-linejoin: round; }
+      .halo-dark { paint-order: stroke fill; stroke: rgba(15,23,42,0.88); stroke-width: 3px; stroke-linejoin: round; }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="hdr-band" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="45%" stop-color="#0f766e"/>
+      <stop offset="78%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="sea-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0edf7"/>
+      <stop offset="100%" stop-color="#eef4f9"/>
+    </linearGradient>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    
+  </defs>
+  <rect x="0.5" y="0.5" width="1159" height="589" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="1" y="1" width="1158" height="5" rx="3" fill="url(#hdr-band)"/>
+  <g class="f-sans">
+    <text x="24" y="27" class="t-kicker">Figure 07 • Digital Settlement &amp; Telemetry Spine</text>
+    <text x="24" y="49" class="t-title">EDSN &amp; MFFBAS Clearinghouse Architecture: C-AR, Allocatie 2.0 (cSMA), MLOEA &amp; GOPACS</text>
+    <text x="24" y="68" class="t-sub">How &gt;16.4 million Dutch EAN-18 endpoints connect grid operators, metering companies, BRPs, suppliers, and congestion markets</text>
+    <line x1="24" y1="80" x2="1136" y2="80" stroke="#e2e8f0" stroke-width="1"/>
+    <rect x="250" y="198" width="660" height="236" rx="12" fill="#0f172a" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="580" y="224" text-anchor="middle" class="t-kicker" fill="#60a5fa">ENERGIE DATA SERVICES NEDERLAND (EDSN) &amp; MFFBAS B2B CLEARINGHOUSE</text>
+    <text x="580" y="244" text-anchor="middle" class="t-xs" fill="#cbd5e1">100% Jointly Owned by TenneT, GTS &amp; the 6 Regional DSOs • Connects 100+ Market Parties Across &gt;16.4M E+G EANs</text>
+    <rect x="268" y="260" width="200" height="70" rx="7" fill="#1e293b" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="278" y="278" class="t-xs" fill="#38bdf8" font-weight="800">C-AR Register</text>
+    <text x="458" y="278" text-anchor="end" class="t-xs f-mono" fill="#e2e8f0">18.3M EAN-18 Master</text>
+    <text x="278" y="296" class="t-xs" fill="#cbd5e1">Authoritative connection registry</text>
+    <text x="278" y="310" class="t-xs" fill="#94a3b8">: supplier, BRP, tariff, switch &amp; m</text>
+    <text x="278" y="322" class="t-xs" fill="#94a3b8">ove workflows.</text>
+    <rect x="480" y="260" width="200" height="70" rx="7" fill="#1e293b" stroke="#34d399" stroke-width="1.3"/>
+    <text x="490" y="278" class="t-xs" fill="#34d399" font-weight="800">Allocatie 2.0 (cSMA)</text>
+    <text x="670" y="278" text-anchor="end" class="t-xs f-mono" fill="#e2e8f0">Live 1 May 2026</text>
+    <text x="490" y="296" class="t-xs" fill="#cbd5e1">Replaces static profiles with 15-</text>
+    <text x="490" y="310" class="t-xs" fill="#94a3b8">min smart-meter allocation for ever</text>
+    <text x="490" y="322" class="t-xs" fill="#94a3b8">y BRP &amp; supplier.</text>
+    <rect x="692" y="260" width="200" height="70" rx="7" fill="#1e293b" stroke="#fbbf24" stroke-width="1.3"/>
+    <text x="702" y="278" class="t-xs" fill="#fbbf24" font-weight="800">P4 Batch &amp; MV Hub</text>
+    <text x="882" y="278" text-anchor="end" class="t-xs f-mono" fill="#e2e8f0">KV Smart + GV Telemetry</text>
+    <text x="702" y="296" class="t-xs" fill="#cbd5e1">Encrypted P4 smart-meter reads &amp; </text>
+    <text x="702" y="310" class="t-xs" fill="#94a3b8">certified GV Meetverantwoordelijke </text>
+    <text x="702" y="322" class="t-xs" fill="#94a3b8">(Kenter/Fudura) streams.</text>
+    <rect x="268" y="340" width="200" height="70" rx="7" fill="#1e293b" stroke="#a78bfa" stroke-width="1.3"/>
+    <text x="278" y="358" class="t-xs" fill="#a78bfa" font-weight="800">CER &amp; Switching</text>
+    <text x="458" y="358" text-anchor="end" class="t-xs f-mono" fill="#e2e8f0">2.7M+ Switches/Yr</text>
+    <text x="278" y="376" class="t-xs" fill="#cbd5e1">Contract Einde Register &amp; automat</text>
+    <text x="278" y="390" class="t-xs" fill="#94a3b8">ed leveranciersmodel supplier switc</text>
+    <text x="278" y="402" class="t-xs" fill="#94a3b8">hes.</text>
+    <rect x="480" y="340" width="200" height="70" rx="7" fill="#1e293b" stroke="#fb7185" stroke-width="1.3"/>
+    <text x="490" y="358" class="t-xs" fill="#fb7185" font-weight="800">MLOEA Sub-Metering</text>
+    <text x="670" y="358" text-anchor="end" class="t-xs f-mono" fill="#e2e8f0">Multi-Supplier EAN</text>
+    <text x="490" y="376" class="t-xs" fill="#cbd5e1">Splits 1 physical connection into</text>
+    <text x="490" y="390" class="t-xs" fill="#94a3b8"> multiple virtual commercial alloca</text>
+    <text x="490" y="402" class="t-xs" fill="#94a3b8">tion points for BESS/EV.</text>
+    <rect x="692" y="340" width="200" height="70" rx="7" fill="#1e293b" stroke="#f97316" stroke-width="1.3"/>
+    <text x="702" y="358" class="t-xs" fill="#f97316" font-weight="800">GOPACS Bridge</text>
+    <text x="882" y="358" text-anchor="end" class="t-xs f-mono" fill="#e2e8f0">IDCONS Redispatch</text>
+    <text x="702" y="376" class="t-xs" fill="#cbd5e1">Links TenneT + 4 DSOs to ETPA &amp; E</text>
+    <text x="702" y="390" class="t-xs" fill="#94a3b8">PEX SPOT for location-tagged balanc</text>
+    <text x="702" y="402" class="t-xs" fill="#94a3b8">e-neutral congestion bids.</text>
+    <rect x="48" y="102" width="248" height="58" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="172" y="126" text-anchor="middle" class="t-lbl" fill="#1e40af">TenneT TSO &amp; GTS</text>
+    <text x="172" y="144" text-anchor="middle" class="t-xs" fill="#475569">National System Balance &amp; HV</text>
+    <line x1="172" y1="160" x2="280" y2="196" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+    <rect x="316" y="102" width="248" height="58" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="440" y="126" text-anchor="middle" class="t-lbl" fill="#1e40af">6 Regional DSOs (RNBs)</text>
+    <text x="440" y="144" text-anchor="middle" class="t-xs" fill="#475569">Smart Meters, GTV &amp; Grid State</text>
+    <line x1="440" y1="160" x2="440" y2="196" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+    <rect x="584" y="102" width="248" height="58" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="708" y="126" text-anchor="middle" class="t-lbl" fill="#1e40af">GV Metering (MVs)</text>
+    <text x="708" y="144" text-anchor="middle" class="t-xs" fill="#475569">Kenter • Fudura • TUMS (15-min)</text>
+    <line x1="708" y1="160" x2="708" y2="196" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+    <rect x="852" y="102" width="248" height="58" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="976" y="126" text-anchor="middle" class="t-lbl" fill="#1e40af">Prosumer P1 vs. EDSN P4</text>
+    <text x="976" y="144" text-anchor="middle" class="t-xs" fill="#475569">Local Real-Time vs. D+1 Settlement</text>
+    <line x1="976" y1="160" x2="880" y2="196" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+    <rect x="48" y="472" width="248" height="58" rx="8" fill="#ecfdf5" stroke="#059669"/>
+    <text x="172" y="496" text-anchor="middle" class="t-lbl" fill="#065f46">~58 Retail Suppliers</text>
+    <text x="172" y="514" text-anchor="middle" class="t-xs" fill="#475569">Switches, Billing &amp; Dynamic Tariffs</text>
+    <line x1="280" y1="434" x2="172" y2="470" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+    <rect x="316" y="472" width="248" height="58" rx="8" fill="#ecfdf5" stroke="#059669"/>
+    <text x="440" y="496" text-anchor="middle" class="t-lbl" fill="#065f46">BRPs (PVs)</text>
+    <text x="440" y="514" text-anchor="middle" class="t-xs" fill="#475569">15-min cSMA Volume Reconciliation</text>
+    <line x1="440" y1="434" x2="440" y2="470" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+    <rect x="584" y="472" width="248" height="58" rx="8" fill="#ecfdf5" stroke="#059669"/>
+    <text x="708" y="496" text-anchor="middle" class="t-lbl" fill="#065f46">CSPs &amp; Aggregators</text>
+    <text x="708" y="514" text-anchor="middle" class="t-xs" fill="#475569">GOPACS Congestion &amp; Flex Bids</text>
+    <line x1="708" y1="434" x2="708" y2="470" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+    <rect x="852" y="472" width="248" height="58" rx="8" fill="#ecfdf5" stroke="#059669"/>
+    <text x="976" y="496" text-anchor="middle" class="t-lbl" fill="#065f46">Energy Hubs (GTO) &amp; BESS</text>
+    <text x="976" y="514" text-anchor="middle" class="t-xs" fill="#475569">Shared GTV + MLOEA Virtual Split</text>
+    <line x1="880" y1="434" x2="976" y2="470" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+    <line x1="24" y1="548" x2="1136" y2="548" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="24" y="568" class="t-foot">Sources: EDSN B.V. (edsn.nl), MFFBAS Programma Allocatie 2.0 (1 May 2026 Go-Live), Netbeheer Nederland MLOEA &amp; GOPACS.</text>
+    <text x="1136" y="568" text-anchor="end" class="t-foot f-mono">Enexis Grid Congestion Research • v2.2</text>
+  </g>
+</svg>

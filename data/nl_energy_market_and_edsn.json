@@ -1,0 +1,656 @@
+{
+  "reference_framework": "Dutch Energiewet (effective 1 Jan 2026), EDSN Allocatie 2.0 Tranche 4 (1 May 2026), ACM Retail Monitor & CBS 2025 Electricity Balance (132 TWh)",
+  "dso_market_share": [
+    {
+      "id": "liander",
+      "name": "Liander N.V. (Alliander)",
+      "share_pct": 37.6,
+      "connections_m": 3.36,
+      "total_ean_m": 5.9,
+      "provinces": "Noord-Holland, Gelderland, Flevoland, Friesland, parts of Zuid-Holland",
+      "provinces_nl": "Noord-Holland, Gelderland, Flevoland, Friesland, deel Zuid-Holland",
+      "color": "#059669"
+    },
+    {
+      "id": "enexis",
+      "name": "Enexis Netbeheer B.V.",
+      "share_pct": 33.6,
+      "connections_m": 2.99,
+      "total_ean_m": 5.35,
+      "provinces": "Groningen, Drenthe, Overijssel, Noord-Brabant, Limburg",
+      "provinces_nl": "Groningen, Drenthe, Overijssel, Noord-Brabant, Limburg",
+      "color": "#1d4ed8"
+    },
+    {
+      "id": "stedin",
+      "name": "Stedin Netbeheer B.V.",
+      "share_pct": 26.4,
+      "connections_m": 2.36,
+      "total_ean_m": 4.55,
+      "provinces": "Zuid-Holland (Randstad), Utrecht, Zeeland, parts of Noord-Holland/Friesland",
+      "provinces_nl": "Zuid-Holland (Randstad), Utrecht, Zeeland, delen NH/FR",
+      "color": "#d97706"
+    },
+    {
+      "id": "regional_dso",
+      "name": "Westland Infra, Coteq, N.V. RENDO & Private GDS",
+      "share_pct": 2.4,
+      "connections_m": 0.22,
+      "total_ean_m": 0.62,
+      "provinces": "Westland/Midden-Delfland (0.8%), Almelo/Oldenzaal (0.7%), S-Drenthe/N-Overijssel (0.5%), Industrial GDS (0.4%)",
+      "provinces_nl": "Westland/Midden-Delfland (0.8%), Almelo/Oldenzaal (0.7%), Z-Drenthe/N-Overijssel (0.5%), GDS (0.4%)",
+      "color": "#64748b"
+    }
+  ],
+  "supplier_market_share": [
+    {
+      "id": "essent_group",
+      "name": "Essent Group (E.ON SE)",
+      "brands": "Essent, Energiedirect, Vandebron, Powerhouse",
+      "share_pct": 29.0,
+      "customers_est": "~3.3M contracts (NL #1)",
+      "hq_owner": "E.ON SE (Essen, DE)",
+      "color": "#dc2626"
+    },
+    {
+      "id": "eneco_group",
+      "name": "Eneco Group",
+      "brands": "Eneco, Oxxio, AgroEnergy",
+      "share_pct": 22.0,
+      "customers_est": "~2.1M customers",
+      "hq_owner": "Mitsubishi Corp. 80% & Chubu Electric 20% (JP)",
+      "color": "#1d4ed8"
+    },
+    {
+      "id": "vattenfall_group",
+      "name": "Vattenfall Nederland",
+      "brands": "Vattenfall (ex-Nuon), DELTA Energie, Powerpeers",
+      "share_pct": 21.0,
+      "customers_est": "~2.0M customers",
+      "hq_owner": "Kingdom of Sweden 100% (SE)",
+      "color": "#d97706"
+    },
+    {
+      "id": "budget_energie",
+      "name": "Budget Energie (Nuts Groep)",
+      "brands": "Budget Energie",
+      "share_pct": 8.5,
+      "customers_est": "~0.85M customers",
+      "hq_owner": "Nuts Groep B.V. (Amsterdam, NL)",
+      "color": "#059669"
+    },
+    {
+      "id": "greenchoice",
+      "name": "Greenchoice",
+      "brands": "Greenchoice, KiesZon",
+      "share_pct": 7.5,
+      "customers_est": "~0.70M customers",
+      "hq_owner": "Coöperatie / Eneco 30% minority (Rotterdam, NL)",
+      "color": "#0f766e"
+    },
+    {
+      "id": "engie_uc",
+      "name": "ENGIE NL & UnitedConsumers",
+      "brands": "ENGIE, UnitedConsumers",
+      "share_pct": 4.0,
+      "customers_est": "~0.40M customers",
+      "hq_owner": "ENGIE S.A. (Paris, FR) / UC (NL)",
+      "color": "#4338ca"
+    },
+    {
+      "id": "dynamic_challengers",
+      "name": "Dynamic EPEX & 45+ Challengers",
+      "brands": "ANWB Energie, Zonneplan, Tibber, Frank Energie, NextEnergy, Coolblue, Pure Energie",
+      "share_pct": 8.0,
+      "customers_est": "~0.80M+ (fastest-growing hourly/15-min segment)",
+      "hq_owner": "55–60 ACM-licensed suppliers total",
+      "color": "#64748b"
+    }
+  ],
+  "contract_modality_share": [
+    {
+      "label_ennl": "Fixed Contracts (1–3 Yr)",
+      "label_nl": "Vaste contracten (1–3 jr)",
+      "label_en": "Fixed-Term Contracts (1–3 Yr)",
+      "pct": 49.0,
+      "color": "#1d4ed8"
+    },
+    {
+      "label_ennl": "Variable Tariffs (Model/Periodic)",
+      "label_nl": "Variabele contracten",
+      "label_en": "Variable Tariffs",
+      "pct": 39.0,
+      "color": "#d97706"
+    },
+    {
+      "label_ennl": "Dynamic Spot (EPEX Hourly/15-min)",
+      "label_nl": "Dynamische uur-/kwartierprijzen",
+      "label_en": "Dynamic Spot Contracts",
+      "pct": 12.0,
+      "color": "#059669"
+    }
+  ],
+  "generation_mix_2025": [
+    {
+      "source_ennl": "Natural Gas (CCGT & WKK CHP)",
+      "source_nl": "Aardgas (STEG-centrales & WKK)",
+      "source_en": "Natural Gas (CCGT & CHP)",
+      "share_pct": 36.5,
+      "twh": 48.2,
+      "color": "#d97706"
+    },
+    {
+      "source_ennl": "Wind Power (Offshore 4.7+ GW & Onshore)",
+      "source_nl": "Windenergie (Wind op zee & op land)",
+      "source_en": "Wind Power (Offshore & Onshore)",
+      "share_pct": 26.5,
+      "twh": 35.0,
+      "color": "#059669"
+    },
+    {
+      "source_ennl": "Solar PV (2.8M+ Rooftops & Solar Parks)",
+      "source_nl": "Zonnestroom (2,8 mln+ daken & zonneparken)",
+      "source_en": "Solar PV (Rooftop & Utility Scale)",
+      "share_pct": 18.5,
+      "twh": 24.4,
+      "color": "#eab308"
+    },
+    {
+      "source_ennl": "Hard Coal Dispatch (Export & Wind-Dip Backup)",
+      "source_nl": "Steenkool (Eemshaven, MPP3, Amer)",
+      "source_en": "Hard Coal Thermal Dispatch",
+      "share_pct": 6.5,
+      "twh": 8.6,
+      "color": "#475569"
+    },
+    {
+      "source_ennl": "Biomass & Waste-to-Energy (AVI)",
+      "source_nl": "Biomassa & Afvalverbranding (AVI)",
+      "source_en": "Biomass & Waste-to-Energy",
+      "share_pct": 5.5,
+      "twh": 7.3,
+      "color": "#0f766e"
+    },
+    {
+      "source_ennl": "Nuclear Power (Borssele 485 MW)",
+      "source_nl": "Kernenergie (Borssele 485 MW)",
+      "source_en": "Nuclear Power (Borssele 485 MW)",
+      "share_pct": 3.4,
+      "twh": 4.5,
+      "color": "#4338ca"
+    },
+    {
+      "source_ennl": "Industrial Gas, Hydro & Other",
+      "source_nl": "Restgassen, waterkracht & overig",
+      "source_en": "Industrial Gas, Hydro & Other",
+      "share_pct": 3.1,
+      "twh": 4.0,
+      "color": "#94a3b8"
+    }
+  ],
+  "producer_fleet_share": [
+    {
+      "id": "rwe_nl",
+      "name": "RWE Generation NL",
+      "share_pct": 18.0,
+      "assets": "Eemshaven (1.56 GW), Magnum CCGT (1.4 GW, ex-Vattenfall), Claus C Maasbracht (1.3 GW), Amer 9, Offshore/Onshore Wind",
+      "color": "#1d4ed8"
+    },
+    {
+      "id": "prosumers_wkk",
+      "name": "Decentralized Prosumers, Glastuinbouw WKK & Co-ops",
+      "share_pct": 18.0,
+      "assets": "2.8M+ residential/SME solar rooftops (>25 GWp PV) + ~3.5 GW horticultural CHP (WKK) & wind cooperatives",
+      "color": "#059669"
+    },
+    {
+      "id": "vattenfall_prod",
+      "name": "Vattenfall Nederland",
+      "share_pct": 15.0,
+      "assets": "Hollandse Kust Zuid (1.5 GW offshore wind), Diemen, Velsen & IJmond CCGTs, Prinses Alexia & onshore wind",
+      "color": "#d97706"
+    },
+    {
+      "id": "eneco_prod",
+      "name": "Eneco (incl. CrossWind / Ecowende JVs)",
+      "share_pct": 12.0,
+      "assets": "Enecogen 50% (870 MW CCGT), Borssele III/IV, Hollandse Kust Noord (759 MW w/ Shell), Luchterduinen",
+      "color": "#0f766e"
+    },
+    {
+      "id": "offshore_consortia",
+      "name": "Offshore Wind Consortia (Ørsted, Shell, Northland)",
+      "share_pct": 10.0,
+      "assets": "Borssele I & II (752 MW Ørsted), Gemini (600 MW Northland), Blauwwind, Hollandse Kust West",
+      "color": "#0284c7"
+    },
+    {
+      "id": "ep_nl",
+      "name": "EP Netherlands (EPH Group)",
+      "share_pct": 9.0,
+      "assets": "Sloecentrale (870 MW), Rijnmond (800 MW), MaasStroom (426 MW), Enecogen 50% (~2.6 GW flexible gas fleet)",
+      "color": "#dc2626"
+    },
+    {
+      "id": "uniper_nl",
+      "name": "Uniper Benelux",
+      "share_pct": 8.0,
+      "assets": "Maasvlakte MPP3 (1,070 MW coal/biomass), Leiden, Den Haag & Roosendaal CCGT/district-heat units",
+      "color": "#4338ca"
+    },
+    {
+      "id": "engie_prod",
+      "name": "ENGIE Energie Nederland",
+      "share_pct": 6.0,
+      "assets": "Maxima Centrale Lelystad (880 MW CCGT), Eemscentrale units, industrial CHP & solar parks",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "epz_borssele",
+      "name": "EPZ / PZEM (Kerncentrale Borssele)",
+      "share_pct": 4.0,
+      "assets": "Borssele PWR nuclear station (485 MW net; PZEM 70% / Essent 30%; ~4.0 TWh baseload)",
+      "color": "#64748b"
+    }
+  ],
+  "edsn_platforms": [
+    {
+      "code": "C-AR",
+      "badge": "16.4M+ EAN-18",
+      "title_ennl": "C-AR — Centraal Aansluitingen Register",
+      "title_nl": "C-AR — Centraal Aansluitingen Register",
+      "title_en": "C-AR — Central Connection Registry",
+      "body_ennl": "Authoritative national master register of all ~8.95M electricity and ~7.45M gas 18-digit EAN connection points, recording physical grid operator, contracted supplier, BRP (PV), metering company (MV), and allocation method.",
+      "body_nl": "Het wettelijke landelijke stamregister van alle ~8,95 mln elektriciteits- en ~7,45 mln gasaansluitingen (EAN-18), met vastlegging van netbeheerder, leverancier, programmaverantwoordelijke (PV), meetverantwoordelijke (MV) en allocatiemethode.",
+      "body_en": "Authoritative national master registry of all ~8.95M electricity and ~7.45M gas 18-digit EAN connection points, tracking grid operator, retail supplier, balance responsible party (BRP), metering company, and settlement method."
+    },
+    {
+      "code": "Allocatie 2.0",
+      "badge": "1 May 2026 Tranche 4",
+      "title_ennl": "Allocatie 2.0 & cSMA (15-Min Smart-Meter Settlement)",
+      "title_nl": "Allocatie 2.0 & cSMA (Kwartierallocatie Slimme Meter)",
+      "title_en": "Allocation 2.0 & cSMA (15-Min Smart-Meter Settlement)",
+      "body_ennl": "Multi-tranche market overhaul culminating in Tranche 4 (1 May 2026): migrates ~6.9M smart-metered Kleinverbruik connections from synthetic profile curves to actual 15-minute interval allocation, cutting financial reconciliation from 21 months to 4 months.",
+      "body_nl": "Gefaseerde marktherziening met Tranche 4 live op 1 mei 2026: zet ~6,9 mln slim-bemeten kleinverbruikaansluitingen over van statische profielen naar werkelijke kwartierstanden (cSMA) en verkort de financiële reconciliatie van 21 naar 4 maanden.",
+      "body_en": "Multi-stage settlement reform culminating in Tranche 4 (1 May 2026): migrates ~6.9M smart-metered small-consumer connections from synthetic load profiles to actual 15-minute smart-meter readings, shortening financial reconciliation from 21 to 4 months."
+    },
+    {
+      "code": "MFFBAS",
+      "badge": "Energiewet Forum",
+      "title_ennl": "MFFBAS — Market Facilitation Forum & Code Governance",
+      "title_nl": "MFFBAS — Marktfaciliteringsforum & Beheerder Afsprakenstelsel",
+      "title_en": "MFFBAS — Market Facilitation Forum & Data Governance",
+      "body_ennl": "Statutory governance body under the 2026 Energiewet uniting Netbeheerders, suppliers, BRPs, and metering firms to define binding B2B message standards (SOAP/REST/XML), release calendars, and privacy-compliant data exchange.",
+      "body_nl": "Wettelijk samenwerkingsorgaan onder de Energiewet (2026) waarin netbeheerders, leveranciers, PV's en MV's bindende afspraken maken over berichtstandaarden, ketenreleases en veilige gegevensuitwisseling.",
+      "body_en": "Statutory governance body under the 2026 Energy Act uniting grid operators, suppliers, BRPs, and metering companies to govern binding B2B message standards, sector IT releases, and privacy-safe data exchange."
+    },
+    {
+      "code": "P4 / MV Spine",
+      "badge": "9.3B+ Msgs / Yr",
+      "title_ennl": "P4 Smart-Meter Gateway & Grootverbruik MV Clearing",
+      "title_nl": "P4 Slimme-Meterpoort & Grootverbruik-Meetketen (MV)",
+      "title_en": "P4 Smart-Meter Gateway & Commercial Metering Spine",
+      "body_ennl": "Routes >9.3 billion encrypted market messages annually: DSOs collect Kleinverbruik smart-meter intervals via the P4 port (with explicit customer consent) while ACM-certified Meetverantwoordelijken (MVs) submit telemetry for >3x80 A Grootverbruikers.",
+      "body_nl": "Verwerkt jaarlijks >9,3 miljard versleutelde marktberichten: netbeheerders lezen kleinverbruik-slimmemeters uit via de P4-poort (op basis van klantmandaat), terwijl gecertificeerde meetverantwoordelijken (MV's) kwartierdata voor >3x80 A aanleveren.",
+      "body_en": "Processes >9.3 billion encrypted market messages per year: DSOs retrieve small-consumer smart-meter intervals via the P4 port (subject to consumer consent) while certified metering companies submit 15-minute telemetry for >3x80 A commercial sites."
+    },
+    {
+      "code": "CER & Switching",
+      "badge": "2.7M+ Switches / Yr",
+      "title_ennl": "CER (Contract Einde Register) & Automated Switching",
+      "title_nl": "CER (Contract Einde Register) & Leveranciersswitch",
+      "title_en": "CER (Contract End Registry) & Supplier Switching",
+      "body_ennl": "Executes >2.7M seamless supplier switches, move-ins, and move-outs per year under the 'leveranciersmodel' (single combined bill for retail energy + DSO transport tariffs), checking notice dates and early-termination fees via CER.",
+      "body_nl": "Faciliteert jaarlijks >2,7 mln foutloze leveranciersswitches en verhuizingen binnen het leveranciersmodel (één gecombineerde factuur voor levering én netbeheertarieven), inclusief einddatumcontrole via het Contract Einde Register (CER).",
+      "body_en": "Executes >2.7M automated supplier switches and move-ins/outs annually under the Dutch supplier-hub billing model (single combined invoice covering both retail energy and DSO network charges), verifying contract end dates via CER."
+    },
+    {
+      "code": "GOPACS & MLOEA",
+      "badge": "EAN Flexibility",
+      "title_ennl": "GOPACS EAN Routing, MLOEA & Cable-Pooling Administration",
+      "title_nl": "GOPACS EAN-routering, MLOEA & Cable Pooling",
+      "title_en": "GOPACS EAN Routing, Sub-Metering & Cable Pooling",
+      "body_ennl": "Links physical EAN-18 substation topology to commercial flexibility: enables MLOEA (multiple suppliers/BRPs on one connection for EV/BESS/solar), Energiewet Art. 3.109 Cable Pooling, and GOPACS intraday congestion redispatch.",
+      "body_nl": "Koppelt fysieke EAN-18-nettopologie aan marktflexibiliteit: ondersteunt MLOEA (meerdere leveranciers op één aansluiting voor laadpalen/batterijen), Cable Pooling (Energiewet art. 3.109) en GOPACS-congestiebiedingen zonder onbalansverstoring.",
+      "body_en": "Bridges physical EAN-18 substation topology with market flexibility: enables multi-supplier allocation Points (MLOEA) for EV/BESS assets, Energy Act Art. 3.109 Cable Pooling, and balance-neutral GOPACS congestion redispatch."
+    }
+  ],
+  "entities": [
+    {
+      "id": "MKT-01",
+      "role": "TSO & DSO",
+      "name": "TenneT Holding B.V. (TenneT TSO)",
+      "ownership": "100% Dutch State (Ministry of Finance)",
+      "ownership_nl": "100% Nederlandse Staat (Ministerie van Financiën)",
+      "share_metric": "100% National EHV/HV TSO (110–380 kV + Offshore)",
+      "share_metric_nl": "100% Landelijke TSO (110–380 kV + Net op Zee)",
+      "footprint": "~11,000+ km HV/EHV circuits; cross-border interconnectors (NorNed, BritNed, COBRAcable, DE/BE); 2 GW offshore HVDC program.",
+      "footprint_nl": "~11.000+ km HS/EHS-verbindingen; landsgrensoverschrijdende interconnectoren (NorNed, BritNed, COBRAcable, DE/BE) en 2 GW HVDC Net op Zee.",
+      "congestion_role": "System balance (50 Hz) & upstream bottleneck on 115 of 119 Enexis HS/MS station records (Fase 2 met CM).",
+      "congestion_role_nl": "Systeembalanshandhaving (50 Hz) & bovenliggend knelpunt op 115 van de 119 Enexis HS/MS-stationrecords (Fase 2 met CM).",
+      "url": "https://capaciteitskaart.netbeheernederland.nl/"
+    },
+    {
+      "id": "MKT-02",
+      "role": "TSO & DSO",
+      "name": "N.V. Nederlandse Gasunie / GTS",
+      "ownership": "100% Dutch State (Ministry of Finance)",
+      "ownership_nl": "100% Nederlandse Staat (Ministerie van Financiën)",
+      "share_metric": "100% National Gas TSO (>12,000 km) & H2 Backbone",
+      "share_metric_nl": "100% Landelijke Gas-TSO (>12.000 km) & Waterstofnet",
+      "footprint": "Operates Gasunie Transport Services (GTS) high-pressure gas grid, Eemshaven/Gate LNG links, and Hynetwork Services national hydrogen backbone.",
+      "footprint_nl": "Beheert via GTS het landelijke hogedrukgasnet, LNG-koppelingen (Eemshaven/Gate) en via Hynetwork Services het landelijke waterstofnetwerk.",
+      "congestion_role": "Co-owner of EDSN; Hynetwork hydrogen conversion relieves GW-scale industrial electric-heating peaks in coastal & CES 3.0 clusters.",
+      "congestion_role_nl": "Mede-eigenaar van EDSN; het waterstofnet ontlast het elektriciteitsnet van GW-pieken bij verduurzaming van de zware industrie.",
+      "url": "https://www.gasunietransportservices.nl/"
+    },
+    {
+      "id": "MKT-03",
+      "role": "TSO & DSO",
+      "name": "Liander N.V. (Alliander N.V.)",
+      "ownership": "100% Public (75+ Provinces & Municipalities: Gelderland 44.7%, Friesland, Noord-Holland, Amsterdam)",
+      "ownership_nl": "100% Publiek (provincies & gemeenten, o.a. Gelderland 44,7%, Friesland, Noord-Holland, Amsterdam)",
+      "share_metric": "37.6% NL Electricity DSO (#1 — ~3.36M E-connections)",
+      "share_metric_nl": "37,6% NL Elektriciteits-DSO (#1 — ~3,36 mln E-aansl.)",
+      "footprint": "Largest regional DSO (~5.9M E+G EANs) serving Noord-Holland, Gelderland, Flevoland, Friesland, and parts of Zuid-Holland.",
+      "footprint_nl": "Grootste regionale netbeheerder (~5,9 mln E+G EAN's) in Noord-Holland, Gelderland, Flevoland, Friesland en delen van Zuid-Holland.",
+      "congestion_role": "Co-founder of GOPACS & EDSN; pioneered time-bound transport rights and smart-meter LV load monitoring across Amsterdam & Flevopolder.",
+      "congestion_role_nl": "Medeoprichter van GOPACS & EDSN; koploper met tijdsduurgebonden contracten en LS-monitoring in o.a. Amsterdam en de Flevopolder.",
+      "url": "https://www.alliander.com/nl/"
+    },
+    {
+      "id": "MKT-04",
+      "role": "TSO & DSO",
+      "name": "Enexis Netbeheer B.V. (Enexis Groep)",
+      "ownership": "100% Public (Provinces of NB 30.8%, OV 19.7%, LB 16.1%, GR 6.6%, DR 2.4% + 85+ Municipalities)",
+      "ownership_nl": "100% Publiek (provincies NB 30,8%, OV 19,7%, LB 16,1%, GR 6,6%, DR 2,4% + >85 gemeenten)",
+      "share_metric": "33.6% NL Electricity DSO (#2 — 2.99M E-connections)",
+      "share_metric_nl": "33,6% NL Elektriciteits-DSO (#2 — 2,99 mln E-aansl.)",
+      "footprint": "117,900 km active electricity grid (48,400 km MS + 69,400 km LS + 100 km TS), 118 physical HS/MS sites, ~5.35M E+G EANs across 5 provinces.",
+      "footprint_nl": "117.900 km elektriciteitsnet (48.400 km MS + 69.400 km LS + 100 km TS), 118 fysieke HS/MS-locaties en ~5,35 mln E+G EAN's in 5 provincies.",
+      "congestion_role": "Subject of this Atlas: 1,252.6 MW '26 Afname deficit, 596.4 GWh flex need, €6.91B '26–'28 CAPEX, Blokstroom, FUN (542 MW) & 1st NL regular GTO.",
+      "congestion_role_nl": "Kernobject van deze Atlas: 1.252,6 MW afnametekort ('26), 596,4 GWh flexbehoefte, €6,91 mrd investeringsplan '26–'28, Blokstroom, FUN en eerste reguliere GTO.",
+      "url": "https://www.enexisgroep.nl/"
+    },
+    {
+      "id": "MKT-05",
+      "role": "TSO & DSO",
+      "name": "Stedin Netbeheer B.V. (Stedin Groep)",
+      "ownership": "100% Public (42 Municipalities incl. Rotterdam, Den Haag, Utrecht + Dutch State 11.9% stake)",
+      "ownership_nl": "100% Publiek (42 gemeenten waaronder Rotterdam, Den Haag, Utrecht + Nederlandse Staat 11,9%)",
+      "share_metric": "26.4% NL Electricity DSO (#3 — ~2.36M E-connections)",
+      "share_metric_nl": "26,4% NL Elektriciteits-DSO (#3 — ~2,36 mln E-aansl.)",
+      "footprint": "Serves dense urban Randstad (Zuid-Holland, Utrecht), Port of Rotterdam MS distribution, and Zeeland (~4.55M E+G EANs).",
+      "footprint_nl": "Bedient de dichtbebouwde Zuidvleugel/Randstad (Zuid-Holland, Utrecht), het Rotterdamse havengebied (MS) en Zeeland (~4,55 mln E+G EAN's).",
+      "congestion_role": "Severe structural TenneT/Stedin scarcity in Utrecht and Zeeland; co-leads EV smart-charging ('Netbewust Laden') with Enexis & Liander.",
+      "congestion_role_nl": "Zware structurele schaarste in provincie Utrecht en Zeeland; trekt samen met Enexis en Liander 'Netbewust Laden' voor publieke laadpalen.",
+      "url": "https://www.stedin.net/"
+    },
+    {
+      "id": "MKT-06",
+      "role": "TSO & DSO",
+      "name": "Westland Infra Netbeheer B.V.",
+      "ownership": "100% Public (Municipalities of Westland & Midden-Delfland via Juva)",
+      "ownership_nl": "100% Publiek (gemeenten Westland & Midden-Delfland via N.V. Juva)",
+      "share_metric": "0.8% NL Connections (~68k E-EANs; High MW Density)",
+      "share_metric_nl": "0,8% NL Aansluitingen (~68k E-EAN's; hoge MW-dichtheid)",
+      "footprint": "Specialized regional DSO for Europe's densest greenhouse horticulture cluster (Westland & Midden-Delfland).",
+      "footprint_nl": "Gespecialiseerde regionale netbeheerder voor het glastuinbouwcluster in Westland en Midden-Delfland.",
+      "congestion_role": "Extreme bidirectional power density from horticultural CHP (WKK), LED assimilation lighting, e-boilers, and geothermal heat pumps.",
+      "congestion_role_nl": "Uitzonderlijk hoge tweerichtingsbelasting door tuinders-WKK's, LED-groeibelichting, e-boilers en geothermie.",
+      "url": "https://www.westlandinfra.nl/"
+    },
+    {
+      "id": "MKT-07",
+      "role": "TSO & DSO",
+      "name": "Coteq Netbeheer B.V.",
+      "ownership": "100% Public (Twente Municipalities via Cogas Holding)",
+      "ownership_nl": "100% Publiek (Twentse gemeenten via Cogas Holding)",
+      "share_metric": "0.7% NL Electricity (~60k E-EANs + ~145k Gas)",
+      "share_metric_nl": "0,7% NL Elektriciteit (~60k E-EAN's + ~145k gas)",
+      "footprint": "Operates urban electricity grids in Almelo, Oldenzaal, and Goor (surrounded by Enexis Overijssel territory) plus Twente gas grids.",
+      "footprint_nl": "Beheert elektriciteitsnetten in Almelo, Oldenzaal en Goor (ingesloten door Enexis Overijssel) en gasnetten in Twente/Salland.",
+      "congestion_role": "Directly interfaces with TenneT/Enexis Twente 110 kV pocket (Almelo Mosterdpot / Tusveld & Hengelo substations).",
+      "congestion_role_nl": "Direct gekoppeld aan de TenneT/Enexis 110 kV-pocket in Twente (stations Almelo Mosterdpot, Tusveld en Hengelo).",
+      "url": "https://www.coteqnetbeheer.nl/"
+    },
+    {
+      "id": "MKT-08",
+      "role": "TSO & DSO",
+      "name": "N.V. RENDO",
+      "ownership": "100% Public (9 Municipalities in South Drenthe & North Overijssel)",
+      "ownership_nl": "100% Publiek (9 gemeenten in Zuid-Drenthe en Noord-Overijssel)",
+      "share_metric": "0.5% NL Electricity (~36k E-EANs + ~105k Gas)",
+      "share_metric_nl": "0,5% NL Elektriciteit (~36k E-EAN's + ~105k gas)",
+      "footprint": "Regional electricity & gas DSO serving Hoogeveen, Meppel, Steenwijkerland, and Westerveld enclaves.",
+      "footprint_nl": "Regionale elektriciteits- en gasnetbeheerder in o.a. Hoogeveen, Meppel, Steenwijkerland en Westerveld.",
+      "congestion_role": "Coupled upstream to TenneT 110 kV Regio Noord (Hoogeveen & Meppel corridors) alongside Enexis Drenthe/Overijssel.",
+      "congestion_role_nl": "Bovenliggend gekoppeld aan het TenneT 110 kV-net in Regio Noord (Hoogeveen/Meppel) grenzend aan Enexis Drenthe/Overijssel.",
+      "url": "https://www.rendonetwerken.nl/"
+    },
+    {
+      "id": "MKT-09",
+      "role": "Data & Market Hub",
+      "name": "EDSN B.V. (Energie Data Services Nederland)",
+      "ownership": "100% Jointly Owned by TenneT, GTS & the Regional DSOs",
+      "ownership_nl": "100% Gezamenlijk eigendom van TenneT, GTS en de regionale netbeheerders",
+      "share_metric": "100% National Clearinghouse (16.4M+ EANs • 9.3B+ msgs/yr)",
+      "share_metric_nl": "100% Landelijk dataknooppunt (16,4 mln+ EAN's • 9,3 mrd+ ber./jr)",
+      "footprint": "Central IT & data backbone (Amersfoort): operates C-AR, CER, P4 smart-meter gateway, switching hub (>2.7M/yr), and Allocatie 2.0 (cSMA).",
+      "footprint_nl": "Centrale IT- en datruggengraat (Amersfoort): beheert C-AR, CER, P4-poort, switchverkeer (>2,7 mln/jr) en Allocatie 2.0 (cSMA).",
+      "congestion_role": "Delivers 15-min smart-meter allocation (Tranche 4 live 1 May 2026), MLOEA multi-supplier routing, and GOPACS EAN validation.",
+      "congestion_role_nl": "Levert kwartierallocatie (Tranche 4 per 1 mei 2026), MLOEA-faciliteringsprocessen en EAN-validatie voor GOPACS-congestiemanagement.",
+      "url": "https://www.edsn.nl/"
+    },
+    {
+      "id": "MKT-10",
+      "role": "Data & Market Hub",
+      "name": "MFFBAS & Netbeheer Nederland",
+      "ownership": "Statutory Sector Governance (MFFBAS) & Association of All 8 Grid Operators (NBNL)",
+      "ownership_nl": "Wettelijk Marktfaciliteringsforum (MFFBAS) & Koepel van alle 8 netbeheerders (NBNL)",
+      "share_metric": "Statutory Market Rulebook & Landelijke Capaciteitskaart",
+      "share_metric_nl": "Wettelijk Afsprakenstelsel & Landelijke Capaciteitskaart",
+      "footprint": "MFFBAS governs market processes under the 2026 Energiewet; Netbeheer Nederland coordinates grid investment scenarios (II3050) and the national Capacity Map.",
+      "footprint_nl": "MFFBAS beheert het afsprakenstelsel onder de Energiewet; Netbeheer Nederland coördineert II3050-scenario's en de landelijke Capaciteitskaart.",
+      "congestion_role": "Standardizes GTO contracts, TDTR/TBTR tariffs, Netbewust Laden, and uniform national scarcity phase definitions (Fase 0 / 1 / 2 / 3).",
+      "congestion_role_nl": "Standaardiseert GTO-contracten, TDTR/TBTR, Netbewust Laden en de uniforme kleurcodes op de landelijke Capaciteitskaart.",
+      "url": "https://www.mffbas.nl/"
+    },
+    {
+      "id": "MKT-11",
+      "role": "Data & Market Hub",
+      "name": "ACM (Autoriteit Consument & Markt)",
+      "ownership": "Independent Crown Regulator (Ministry of Economic Affairs & Climate)",
+      "ownership_nl": "Onafhankelijke markttoezichthouder (ZBO onder EZ / KGG)",
+      "share_metric": "National Energy Regulator (x-factor WACC, Netcode & ~58 Licenses)",
+      "share_metric_nl": "Nationale Energietoezichthouder (tarieven, Netcode & ~58 vergunningen)",
+      "footprint": "Sets DSO allowed revenues, approves Netcode elektriciteit code decisions, licenses retail suppliers, and publishes the Retail Energy Monitor.",
+      "footprint_nl": "Stelt toegestane netbeheerinkomsten vast, wijzigt de Netcode elektriciteit, verleent leveringsvergunningen en publiceert de Energiemonitor.",
+      "congestion_role": "Enacted >1 MW CM participation duty (ACM/UIT/626951), Blokstroom/TDTR (619367), GTOs (636594), and societal prioritization (652233).",
+      "congestion_role_nl": "Stelde de >1 MW deelnameplicht (626951), alternatieve transportrechten (619367), GTO's (636594) en maatschappelijk prioriteren (652233) vast.",
+      "url": "https://www.acm.nl/nl/energie"
+    },
+    {
+      "id": "MKT-12",
+      "role": "Data & Market Hub",
+      "name": "EPEX SPOT, ICE Endex & GOPACS",
+      "ownership": "Euronext / EEX Group (PEX) & Joint NL Grid Operators (GOPACS)",
+      "ownership_nl": "Euronext / EEX Group (beurzen) & Gezamenlijke NL netbeheerders (GOPACS)",
+      "share_metric": "Day-Ahead / 15-min Intraday Spot, TTF/Power Futures & IDCONS",
+      "share_metric_nl": "Day-Ahead / Intraday spotbeurs, futures & GOPACS IDCONS",
+      "footprint": "EPEX SPOT clears Dutch Day-Ahead & Intraday electricity (coupled across EU SDAC/SIDC); ICE Endex (Amsterdam) clears power & TTF futures; GOPACS links intraday orders to EAN grid zones.",
+      "footprint_nl": "EPEX SPOT vormt de Nederlandse Day-Ahead en Intraday stroomprijs; ICE Endex (Amsterdam) verhandelt futures; GOPACS koppelt orders aan EAN-congestiezones.",
+      "congestion_role": "EPEX hourly/15-min prices drive ~12% dynamic retail contracts; GOPACS settles locational Intraday Congestion Spreads (IDCONS) without national imbalance.",
+      "congestion_role_nl": "EPEX-prijzen sturen ~12% dynamische klantcontracten; GOPACS verrekent locatiegebonden congestiespreads (IDCONS) met behoud van landelijke balans.",
+      "url": "https://www.gopacs.eu/"
+    },
+    {
+      "id": "MKT-13",
+      "role": "Supplier",
+      "name": "Essent N.V. (incl. Energiedirect, Vandebron & Powerhouse)",
+      "ownership": "100% E.ON SE (Essen, Germany; HQ 's-Hertogenbosch)",
+      "ownership_nl": "100% E.ON SE (Duitsland; hoofdkantoor 's-Hertogenbosch)",
+      "share_metric": "~29.0% NL Retail Share (#1 — ~3.3M Customer Contracts)",
+      "share_metric_nl": "~29,0% NL Retail-marktaandeel (#1 — ~3,3 mln klantcontracten)",
+      "footprint": "Largest Dutch retail supplier group; operates mass-market Essent, digital challenger Energiedirect, green P2P platform Vandebron, and B2B Powerhouse.",
+      "footprint_nl": "Grootste Nederlandse energieleverancier; voert de merken Essent, Energiedirect, Vandebron (groene stroom/curtailment) en B2B-platform Powerhouse.",
+      "congestion_role": "Major BRP (PV) & CSP; Vandebron and Powerhouse actively curtail wind/solar and steer EV/BESS fleets during negative EPEX & GOPACS congestion hours.",
+      "congestion_role_nl": "Grote PV en CSP; Vandebron en Powerhouse sturen wind/zon-afschakeling en slim laden actief op negatieve EPEX-prijzen en GOPACS.",
+      "url": "https://www.essent.nl/"
+    },
+    {
+      "id": "MKT-14",
+      "role": "Supplier",
+      "name": "Eneco Groep (incl. Oxxio & AgroEnergy)",
+      "ownership": "Mitsubishi Corporation (80%) & Chubu Electric Power (20%) (HQ Rotterdam)",
+      "ownership_nl": "Mitsubishi Corporation (80%) & Chubu Electric Power (20%) (HQ Rotterdam)",
+      "share_metric": "~22.0% NL Retail Share (#2) + ~12% NL Generation Fleet",
+      "share_metric_nl": "~22,0% NL Retail-marktaandeel (#2) + ~12% NL Productievloot",
+      "footprint": "Integrated clean-energy supplier, producer, and district-heating operator (~2.1M NL customers); AgroEnergy is market leader in greenhouse WKK trading.",
+      "footprint_nl": "Geïntegreerd energie- en warmtebedrijf (~2,1 mln klanten); dochter AgroEnergy is marktleider in glastuinbouw-WKK en e-boiler optimalisatie.",
+      "congestion_role": "Operates giant virtual power plant (CrowdNett / e-boilers / industrial BESS / offshore wind curtailment) and accredits CSPs across Enexis & Stedin.",
+      "congestion_role_nl": "Beheert een grote virtuele centrale (e-boilers, batterijen, glastuinbouw-WKK en windcurtailment) als CSP in congestiegebieden.",
+      "url": "https://www.eneco.nl/"
+    },
+    {
+      "id": "MKT-15",
+      "role": "Supplier",
+      "name": "Vattenfall N.V. (ex-Nuon; incl. DELTA Energie & Powerpeers)",
+      "ownership": "100% Kingdom of Sweden (HQ Amsterdam)",
+      "ownership_nl": "100% Zweedse Staat (hoofdkantoor Amsterdam)",
+      "share_metric": "~21.0% NL Retail Share (#3) + ~15% NL Generation Fleet",
+      "share_metric_nl": "~21,0% NL Retail-marktaandeel (#3) + ~15% NL Productievloot",
+      "footprint": "Integrated retail supplier (~2.0M customers), largest Dutch district-heating operator, public EV charging network (InCharge), and #2 Dutch power producer.",
+      "footprint_nl": "Geïntegreerde leverancier (~2,0 mln klanten), grootste stadsverwarmingsbeheerder, publiek laadnetwerk (InCharge) en top-2 stroomproducent.",
+      "congestion_role": "Pioneered subsidy-free 1.5 GW Hollandse Kust Zuid offshore wind (coupled to industrial off-take) and smart public EV peak-shaving.",
+      "congestion_role_nl": "Bouwde het subsidievrije windpark Hollandse Kust Zuid (1,5 GW) en past grootschalig 'Netbewust Laden' toe op duizenden publieke laadpunten.",
+      "url": "https://www.vattenfall.nl/"
+    },
+    {
+      "id": "MKT-16",
+      "role": "Supplier",
+      "name": "Budget Energie (Nuts Groep B.V.)",
+      "ownership": "Independent Dutch Private Group (Nuts Groep, Amsterdam)",
+      "ownership_nl": "Onafhankelijke Nederlandse groep (Nuts Groep B.V., Amsterdam)",
+      "share_metric": "~8.5% NL Retail Share (#4 — Largest Non-Big-3 Challenger)",
+      "share_metric_nl": "~8,5% NL Retail-marktaandeel (#4 — grootste uitdager na Grote Drie)",
+      "footprint": "Bundles electricity, gas, and telecom/fiber for ~850k+ Dutch households with low-overhead digital operations.",
+      "footprint_nl": "Combineert elektriciteit, gas en telecom voor ruim 850.000 Nederlandse huishoudens via een efficiënt digitaal platform.",
+      "congestion_role": "Introduced off-peak/free-weekend solar hours encouraging residential load shifting into midday PV surplus windows.",
+      "congestion_role_nl": "Introduceerde dal- en gratis-stroomuren in het weekend om huishoudelijk verbruik naar zonnige middagpieken te verschuiven.",
+      "url": "https://www.budgetthuis.nl/energie/"
+    },
+    {
+      "id": "MKT-17",
+      "role": "Supplier",
+      "name": "Greenchoice",
+      "ownership": "70% Energie Beheer Nederland Cooperatives / Founders & 30% Eneco (Rotterdam)",
+      "ownership_nl": "70% Duurzame coöperaties/oprichters & 30% minderheidsbelang Eneco (Rotterdam)",
+      "share_metric": "~7.5% NL Retail Share (#5 — ~700k Green Customers)",
+      "share_metric_nl": "~7,5% NL Retail-marktaandeel (#5 — ~700k groene klanten)",
+      "footprint": "100% renewable-focused supplier partnering with >130 local Dutch citizen energy cooperatives (*energiecoöperaties*) and home-battery programs.",
+      "footprint_nl": "100% groene leverancier en partner van >130 lokale burger-energiecoöperaties, zonneparken en thuisbatterijprojecten.",
+      "congestion_role": "Active partner in Enexis residential flexibility & home-battery/inverter curtailment pilots to relieve 0.4 kV LS voltage rise.",
+      "congestion_role_nl": "Actieve partner in Enexis-pilots met thuisbatterijen en slimme omvormers tegen spanningsopdrijving op het 0,4 kV LS-net.",
+      "url": "https://www.greenchoice.nl/"
+    },
+    {
+      "id": "MKT-18",
+      "role": "Supplier",
+      "name": "Dynamic EPEX Suppliers (ANWB Energie, Zonneplan, Tibber, Frank, NextEnergy)",
+      "ownership": "Dutch Mobility Association (ANWB), Solar/Tech Specialists & European Scale-ups",
+      "ownership_nl": "ANWB (EnergyZero), Nederlandse zon-/techbedrijven (Zonneplan) & Europese scale-ups",
+      "share_metric": "~8.0% Combined Retail Share (~12% of KV on Dynamic Tariffs)",
+      "share_metric_nl": "~8,0% Gezamenlijk aandeel (~12% KV op dynamische contracten)",
+      "footprint": "Pass through direct EPEX SPOT hourly/15-min wholesale prices + fixed procurement fee, paired with P1 dongles, EV apps, and home batteries.",
+      "footprint_nl": "Berekenen directe EPEX SPOT uur-/kwartierprijzen door zonder risicomarge voor vaste contracten, gekoppeld aan P1-dongles, laadapps en thuisaccu's.",
+      "congestion_role": "Fastest-growing ACM segment; Allocatie 2.0 (1 May 2026) allows dynamic BRPs to settle actual 15-min household EV & battery steering directly.",
+      "congestion_role_nl": "Snelst groeiende ACM-categorie; dankzij Allocatie 2.0 (1 mei 2026) wordt werkelijke kwartiersturing van EV's en thuisaccu's direct verrekend.",
+      "url": "https://www.epexspot.com/en"
+    },
+    {
+      "id": "MKT-19",
+      "role": "Producer",
+      "name": "RWE Generation NL B.V.",
+      "ownership": "100% RWE AG (Essen, Germany; NL Hub Geertruidenberg)",
+      "ownership_nl": "100% RWE AG (Essen, Duitsland; NL-hoofdkantoor Geertruidenberg)",
+      "share_metric": "~18.0% NL Generation Share (#1 Dispatchable + Wind Fleet)",
+      "share_metric_nl": "~18,0% NL Productieaandeel (#1 Regelbare + Windvloot)",
+      "footprint": "Operates Eemshaven (1,560 MW coal/biomass), Magnum Eemshaven (1,410 MW H2-ready CCGT acquired from Vattenfall), Claus C Maasbracht (1,304 MW CCGT), Amer 9 (biomass), Moerdijk, and OranjeWind (795 MW offshore).",
+      "footprint_nl": "Exploiteert Eemshaven (1.560 MW), Magnum Eemshaven (1.410 MW H2-ready STEG overgenomen van Vattenfall), Claus C Maasbracht (1.304 MW), Amer 9 en OranjeWind.",
+      "congestion_role": "Anchors 380 kV voltage/inertia at Enexis's core EHV nodes (Eemshaven, Maasbracht, Geertruidenberg, Moerdijk) and develops H2 electrolyzers.",
+      "congestion_role_nl": "Verankert 380 kV-spanning en regelvermogen op cruciale Enexis/TenneT-knooppunten (Eemshaven, Maasbracht, Geertruidenberg, Moerdijk).",
+      "url": "https://www.rwe.com/en/"
+    },
+    {
+      "id": "MKT-20",
+      "role": "Producer",
+      "name": "EP Netherlands B.V. (EP NL / EPH Group)",
+      "ownership": "Energetický a průmyslový holding (EPH, Czechia)",
+      "ownership_nl": "Energetický a průmyslový holding (EPH, Tsjechië)",
+      "share_metric": "~9.0% NL Generation Share (~2.6 GW Flexible Gas CCGTs)",
+      "share_metric_nl": "~9,0% NL Productieaandeel (~2,6 GW flexibele STEG-gasvloot)",
+      "footprint": "Second-largest gas-fired operator in NL following 2023–2024 acquisitions: Sloecentrale (870 MW, Zeeland), Rijnmond (800 MW), MaasStroom (426 MW), and 50% of Enecogen (870 MW).",
+      "footprint_nl": "Op één na grootste gasproducent in NL met Sloecentrale (870 MW), Rijnmond Energie (800 MW), MaasStroom (426 MW) en 50% van Enecogen (870 MW).",
+      "congestion_role": "Provides rapid ramp-up dispatch during Dunkelflaute wind dips and 2025's record 132 TWh export surges to Germany & Belgium.",
+      "congestion_role_nl": "Levert snel opregelbaar gasvermogen tijdens windluwe periodes (Dunkelflaute) en de recordexport van 2025 (132 TWh nationale productie).",
+      "url": "https://epnl.nl/"
+    },
+    {
+      "id": "MKT-21",
+      "role": "Producer",
+      "name": "Uniper Benelux N.V.",
+      "ownership": "Federal Republic of Germany (~99% state-stabilized parent Uniper SE; HQ Rotterdam)",
+      "ownership_nl": "Bondsrepubliek Duitsland (~99% moederbedrijf Uniper SE; HQ Rotterdam)",
+      "share_metric": "~8.0% NL Generation Share (~1.6 GW Thermal & District CHP)",
+      "share_metric_nl": "~8,0% NL Productieaandeel (~1,6 GW thermisch & warmte-WKK)",
+      "footprint": "Operates Maasvlakte Power Plant 3 (MPP3, 1,070 MW ultra-supercritical coal/biomass) plus urban/industrial CHP & CCGT plants in Leiden, Den Haag, and Roosendaal.",
+      "footprint_nl": "Exploiteert Maasvlakte Centrale MPP3 (1.070 MW kolen/biomassa) plus stadsverwarmings- en industriële WKK/STEG-eenheden in Leiden, Den Haag en Roosendaal.",
+      "congestion_role": "Supplies Maasvlakte 380 kV backbone and local MS/HS industrial steam-electricity nodes (including Roosendaal in Noord-Brabant).",
+      "congestion_role_nl": "Voedt het 380 kV-knooppunt Maasvlakte en regionale warmte/kracht-netten (waaronder Roosendaal in Noord-Brabant).",
+      "url": "https://www.emissieautoriteit.nl/"
+    },
+    {
+      "id": "MKT-22",
+      "role": "Producer",
+      "name": "ENGIE Energie Nederland N.V.",
+      "ownership": "100% ENGIE S.A. (Paris, France; NL Hub Zwolle / Rotterdam)",
+      "ownership_nl": "100% ENGIE S.A. (Frankrijk; NL-vestigingen o.a. Zwolle / Rotterdam)",
+      "share_metric": "~6.0% NL Generation Share + ~4% B2C/B2B Supply",
+      "share_metric_nl": "~6,0% NL Productieaandeel + ~4% B2C/B2B Levering",
+      "footprint": "Operates Maxima Centrale Lelystad (880 MW gas CCGT), Eemscentrale units, industrial utility services, and onshore solar/wind + BESS.",
+      "footprint_nl": "Exploiteert de Maxima Centrale in Lelystad (880 MW STEG), eenheden op de Eemscentrale, industriële energievoorziening en zonne-/batterijparken.",
+      "congestion_role": "Major B2B congestion-service provider (CSP) and co-located battery developer at Eemshaven and Flevoland/Overijssel corridors.",
+      "congestion_role_nl": "Grote zakelijke CSP en ontwikkelaar van grootschalige batterijopslag bij o.a. Eemshaven en Lelystad.",
+      "url": "https://www.engie.nl/"
+    },
+    {
+      "id": "MKT-23",
+      "role": "Producer",
+      "name": "EPZ N.V. / PZEM (Kerncentrale Borssele)",
+      "ownership": "70% PZEM Energy Company B.V. & 30% Essent / E.ON (Zeeland)",
+      "ownership_nl": "70% PZEM Energy Company & 30% Essent / E.ON (Borssele, Zeeland)",
+      "share_metric": "~3.4%–4.0% NL Electricity (~4.0–4.5 TWh CO2-Free Baseload)",
+      "share_metric_nl": "~3,4%–4,0% NL Stroomproductie (~4,0–4,5 TWh CO2-vrije basislast)",
+      "footprint": "Operates the Netherlands' sole commercial nuclear power plant at Borssele (485 MW net PWR, operating license extension & two new 1+ GW reactor studies underway).",
+      "footprint_nl": "Exploiteert de enige commerciële kerncentrale van Nederland in Borssele (485 MW netto drukwaterreactor; bedrijfsduurverlenging & nieuwbouwstudies lopen).",
+      "congestion_role": "Shares the Borssele 380 kV TenneT hub with >1.5 GW offshore wind farms, requiring tight TenneT/Stedin Zeeland export corridor management.",
+      "congestion_role_nl": "Deelt het 380 kV-station Borssele met >1,5 GW wind op zee, cruciaal voor het congestiebeheer op de Zeeuwse/Brabantse 380 kV-corridor.",
+      "url": "https://epz.nl/"
+    },
+    {
+      "id": "MKT-24",
+      "role": "Producer",
+      "name": "Offshore Wind Consortia & 2.8M+ Decentralized Prosumers",
+      "ownership": "Ørsted, Shell, Northland Power, TotalEnergies + >2.8M Dutch Households, Farmers & Horticulturists",
+      "ownership_nl": "Ørsted, Shell, Northland Power, TotalEnergies + >2,8 mln huishoudens, agrariërs & tuinders",
+      "share_metric": "~28.0% Combined Generation (~10% Offshore Consortia + ~18% Prosumers/WKK)",
+      "share_metric_nl": "~28,0% Gezamenlijk aandeel (~10% Noordzee-consortia + ~18% decentraal/WKK)",
+      "footprint": "4.7+ GW operational North Sea wind (scaling toward 21 GW) plus >25 GWp distributed solar PV (1.24M PV rooftops in Enexis alone) and ~3.5 GW greenhouse CHP.",
+      "footprint_nl": "4,7+ GW operationele wind op zee (groeiend richting 21 GW) plus >25 GWp decentrale zon-PV (waarvan 1,24 mln daken bij Enexis) en ~3,5 GW tuinders-WKK.",
+      "congestion_role": "Primary driver of reverse-power Opwek congestion (2,228.3 MW Enexis '35 Opwek deficit) and midday negative EPEX prices.",
+      "congestion_role_nl": "Hoofdoorzaak van teruglevercongestie (2.228,3 MW Enexis opwektekort in 2035) en negatieve EPEX-middagprijzen.",
+      "url": "https://www.cbs.nl/nl-nl"
+    }
+  ]
+}

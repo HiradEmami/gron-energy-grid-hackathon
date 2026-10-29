@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 594" width="1160" height="594" role="img" aria-label="Unlocking Trapped Grid Headroom: TDTR, Enexis Blokstroom, GOTORK &amp; AMvB Spitsstrook">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .t-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+      .t-kicker:not([fill]) { fill: #1d4ed8; }
+      .t-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+      .t-title:not([fill]) { fill: #0f172a; }
+      .t-sub { font-size: 12px; font-weight: 500; }
+      .t-sub:not([fill]) { fill: #475569; }
+      .t-foot { font-size: 10px; font-weight: 500; }
+      .t-foot:not([fill]) { fill: #64748b; }
+      .t-h2 { font-size: 13px; font-weight: 700; }
+      .t-h2:not([fill]) { fill: #0f172a; }
+      .t-lbl { font-size: 11px; font-weight: 600; }
+      .t-lbl:not([fill]) { fill: #1e293b; }
+      .t-sm { font-size: 10px; font-weight: 500; }
+      .t-sm:not([fill]) { fill: #475569; }
+      .t-xs { font-size: 9px; font-weight: 600; }
+      .t-xs:not([fill]) { fill: #64748b; }
+      .halo { paint-order: stroke fill; stroke: rgba(255,255,255,0.92); stroke-width: 3.2px; stroke-linejoin: round; }
+      .halo-dark { paint-order: stroke fill; stroke: rgba(15,23,42,0.88); stroke-width: 3px; stroke-linejoin: round; }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="hdr-band" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="45%" stop-color="#0f766e"/>
+      <stop offset="78%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="sea-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0edf7"/>
+      <stop offset="100%" stop-color="#eef4f9"/>
+    </linearGradient>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    
+  </defs>
+  <rect x="0.5" y="0.5" width="1159" height="593" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="1" y="1" width="1158" height="5" rx="3" fill="url(#hdr-band)"/>
+  <g class="f-sans">
+    <text x="24" y="27" class="t-kicker">Figure 21 • Regulatory &amp; Contractual Scarcity Remedies</text>
+    <text x="24" y="49" class="t-title">Unlocking Trapped Grid Headroom: TDTR, Enexis Blokstroom, GOTORK &amp; AMvB Spitsstrook</text>
+    <text x="24" y="68" class="t-sub">Four deployed regulatory/contractual mechanisms bridging the 2026–2032 physical commissioning gap</text>
+    <line x1="24" y1="80" x2="1136" y2="80" stroke="#e2e8f0" stroke-width="1"/>
+    <rect x="28" y="96" width="544" height="206" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+    <rect x="28" y="96" width="544" height="32" rx="9" fill="#1d4ed8"/>
+    <text x="44" y="117" class="t-lbl" fill="#ffffff">1. ACM TDTR (85% Time-Bound Right)</text>
+    <text x="556" y="117" text-anchor="end" class="t-xs f-mono" fill="#ffffff">9.1 GW National Pipeline</text>
+    <text x="46" y="158" class="t-sm" fill="#1e293b">• Guarantees transport capacity ≥85% of annual hours (≥7,446 h/yr).</text>
+    <text x="46" y="190" class="t-sm" fill="#1e293b">• DSO can curtail up to 15% of hours (1,314 h/yr) during winter/solar peaks.</text>
+    <text x="46" y="222" class="t-sm" fill="#1e293b">• Up to 50–65% transport tariff discount aligned with variable grid utilization.</text>
+    <text x="46" y="254" class="t-sm" fill="#1e293b">• Ideal for Regime A (&lt;50 h) &amp; B (50–400 h) industrial batch loads + BESS.</text>
+    <rect x="588" y="96" width="544" height="206" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+    <rect x="588" y="96" width="544" height="32" rx="9" fill="#059669"/>
+    <text x="604" y="117" class="t-lbl" fill="#ffffff">2. Enexis &#x27;Blokstroom&#x27; Night Contract</text>
+    <text x="1116" y="117" text-anchor="end" class="t-xs f-mono" fill="#ffffff">00:00–06:00 Window • -75% Tariff</text>
+    <text x="606" y="158" class="t-sm" fill="#1e293b">• Standardized night-valley product launched by Enexis for queued GV sites.</text>
+    <text x="606" y="190" class="t-sm" fill="#1e293b">• Grants firm GTV strictly during 00:00–06:00 night hours (zero peak overlap).</text>
+    <text x="606" y="222" class="t-sm" fill="#1e293b">• Up to 75% discount on kW_contracted/month capacity tariff component!</text>
+    <text x="606" y="254" class="t-sm" fill="#1e293b">• Enables immediate e-truck depot charging, cold-stores &amp; thermal storage.</text>
+    <rect x="28" y="320" width="544" height="206" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+    <rect x="28" y="320" width="544" height="32" rx="9" fill="#d97706"/>
+    <text x="44" y="341" class="t-lbl" fill="#ffffff">3. ACM GOTORK &amp; Societal Priority</text>
+    <text x="556" y="341" text-anchor="end" class="t-xs f-mono" fill="#ffffff">Use-It-Or-Lose-It + 195 MW Civic</text>
+    <text x="46" y="382" class="t-sm" fill="#1e293b">• GOTORK claws back structural unused GTV hoarded on congested stations.</text>
+    <text x="46" y="414" class="t-sm" fill="#1e293b">• Prevents speculative capacity reservation (&#x27;spookcapaciteit&#x27;) blocking peers.</text>
+    <text x="46" y="446" class="t-sm" fill="#1e293b">• Paired with 1 Oct 2024 Prioriteringskader (~195 MW Enexis pool) so</text>
+    <text x="46" y="478" class="t-sm" fill="#1e293b">  hospitals, schools, housing grids &amp; water boards bypass FIFO queues.</text>
+    <rect x="588" y="320" width="544" height="206" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+    <rect x="588" y="320" width="544" height="32" rx="9" fill="#dc2626"/>
+    <text x="604" y="341" class="t-lbl" fill="#ffffff">4. AMvB &#x27;Spitsstrook op het Net&#x27;</text>
+    <text x="1116" y="341" text-anchor="end" class="t-xs f-mono" fill="#ffffff">~1,300 MW Temporary N-1 Release</text>
+    <text x="606" y="382" class="t-sm" fill="#1e293b">• Dutch statutory decree permitting temporary conditional use of the N-1</text>
+    <text x="606" y="414" class="t-sm" fill="#1e293b">  redundant reserve transformer at selected TenneT/DSO interface stations.</text>
+    <text x="606" y="446" class="t-sm" fill="#1e293b">• Unlocks ~1,300 MW immediate bridge capacity while permanent bays build.</text>
+    <text x="606" y="478" class="t-sm" fill="#1e293b">• Guarded by automated fast load-shedding / BESS trip if a trafo faults.</text>
+    <line x1="24" y1="552" x2="1136" y2="552" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="24" y="572" class="t-foot">Sources: ACM Codebesluiten TDTR, GOTORK &amp; Prioriteringskader, Enexis Blokstroom Product Sheet &amp; KGG AMvB Spitsstrook.</text>
+    <text x="1136" y="572" text-anchor="end" class="t-foot f-mono">Enexis Grid Congestion Research • v2.2</text>
+  </g>
+</svg>

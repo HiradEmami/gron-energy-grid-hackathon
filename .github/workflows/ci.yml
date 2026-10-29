@@ -1,0 +1,36 @@
+name: Quality Gate & Reproducible Build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, Schemas, Python DistFlow & Headless DOM Suite
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify deterministic build & SHA-256 provenance
+        run: python -B scripts/build.py
+
+      - name: Run master quality gate (structure, schemas, Python + Node tests)
+        run: npm run quality:gate

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enexis Grid Congestion Atlas &amp; Top Contributors (v2.0 Quality-Gate Verified)</title>
+  <style>
+    html {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+      --dur-fast: 150ms;
+      --dur-med: 260ms;
+      --dur-slow: 420ms;
+      --w-accent: #1d4ed8;
+      --w-red: #dc2626;
+      --w-amber: #d97706;
+      --w-emerald: #059669;
+      scrollbar-width: thin;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 8px; background: transparent; color: var(--foreground, #0f172a);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(29, 78, 216, 0.16); color: inherit; }
+    .wrap {
+      position: relative; overflow: hidden;
+      background: var(--card, #ffffff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px;
+      padding: 16px 18px 14px 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+      container-type: inline-size;
+    }
+    .hdr { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; padding-bottom: 11px; margin-bottom: 12px; border-bottom: 1px solid var(--border, #e2e8f0); }
+    .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-foreground, #64748b); margin-bottom: 2px; }
+    .title { font-size: 15px; font-weight: 700; margin: 0; color: var(--foreground, #0f172a); letter-spacing: -0.015em; }
+    .sub { font-size: 12px; color: var(--muted-foreground, #64748b); margin: 3px 0 0 0; }
+    .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 12px; }
+    .chip { padding: 2px 8px; border-radius: 6px; background: var(--secondary, #f8fafc); color: var(--secondary-foreground, #334155); font-weight: 600; border: 1px solid var(--border, #e2e8f0); }
+    .act-btn {
+      background: var(--card, #ffffff); color: var(--foreground, #0f172a); border: 1px solid var(--border, #e2e8f0);
+      border-radius: 6px; padding: 3px 9px; font-size: 12px; font-weight: 500; cursor: pointer;
+      transition: transform var(--dur-fast) var(--ease-spring), border-color var(--dur-fast) var(--ease-out-expo);
+    }
+    .act-btn:hover { border-color: #94a3b8; }
+    .act-btn.is-copied { border-color: #059669; color: #059669; }
+    .w-lang-grp { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 7px; background: var(--secondary, #f8fafc); border: 1px solid var(--border, #e2e8f0); }
+    .w-lbtn { background: transparent; color: var(--muted-foreground, #64748b); border: 1px solid transparent; border-radius: 5px; padding: 2px 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .w-lbtn:hover { color: var(--foreground, #0f172a); }
+    .w-lbtn.active { background: var(--card, #ffffff); color: #1d4ed8; border-color: rgba(29, 78, 216, 0.32); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
+    .w-lbtn:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: stretch; }
+    @media (min-width: 680px) { .grid { grid-template-columns: 5fr 7fr; } }
+    @container (min-width: 660px) { .grid { grid-template-columns: 5fr 7fr; } }
+    .map-box { position: relative; background: var(--secondary, #eef2f6); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+    .map-box svg > circle { stroke: #ffffff; stroke-width: 0.75px; }
+    .enexis-poly {
+      fill: rgba(29, 78, 216, 0.16);
+      stroke: #64748b;
+      stroke-width: 1.1px;
+      cursor: pointer;
+      transition: fill var(--dur-fast) var(--ease-out-expo), stroke-width var(--dur-fast) var(--ease-out-expo);
+    }
+    .enexis-poly:hover { fill: rgba(29, 78, 216, 0.25); }
+    .enexis-poly.is-active {
+      fill: rgba(29, 78, 216, 0.30);
+      stroke: #1d4ed8;
+      stroke-width: 2.1px;
+    }
+    .prov-btns { position: relative; display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; width: 100%; justify-content: center; }
+    .flip-pill {
+      position: absolute; top: 0; left: 0; pointer-events: none; z-index: 0;
+      border-radius: 6px; background: rgba(29, 78, 216, 0.09); border: 1px solid rgba(29, 78, 216, 0.34);
+      opacity: 0; transition: opacity var(--dur-fast) var(--ease-out-expo);
+    }
+    .pbtn {
+      position: relative; z-index: 1; background: var(--card, #ffffff); color: var(--foreground, #0f172a);
+      border: 1px solid var(--border, #e2e8f0); border-radius: 6px; padding: 3px 8px;
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      transition: border-color var(--dur-fast) var(--ease-out-expo), background var(--dur-fast) var(--ease-out-expo);
+    }
+    .prov-btns.pill-ready .pbtn.active { background: transparent; border-color: transparent; color: #1d4ed8; font-weight: 600; }
+    .pbtn:hover { border-color: #94a3b8; }
+    .pbtn.active { border-color: rgba(29, 78, 216, 0.34); background: rgba(29, 78, 216, 0.09); color: #1d4ed8; font-weight: 600; }
+    .pbtn:focus-visible, .act-btn:focus-visible, path:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+    .panel {
+      background: var(--card, #ffffff); border: 1px solid var(--border, #e2e8f0); border-radius: 10px;
+      padding: 12px 14px; font-size: 12px; height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+    .kpi { background: var(--secondary, #f8fafc); border: 1px solid var(--border, #e2e8f0); border-radius: 7px; padding: 7px 9px; }
+    .spark { width: 100%; height: 3.5px; background: rgba(148, 163, 184, 0.25); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+    .spark-in { height: 100%; border-radius: 3px; transition: width var(--dur-med) var(--ease-out-expo); }
+    .leg-strip { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; font-size: 12px; color: var(--muted-foreground, #64748b); margin-top: 4px; }
+    .muted { color: var(--muted-foreground, #64748b); }
+    .bold { font-weight: 600; }
+    @media (max-width: 768px) {
+      .pbtn, .act-btn, .w-lbtn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+      .kpis { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+    @media print {
+      .act-btn { display: none !important; }
+      .wrap { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <div>
+        <div class="kicker" id="w-kicker">Enexis Netbeheer N.V. &bull; Official PDOK / Kadaster GIS</div>
+        <h2 class="title" id="w-title">Regional Grid Congestion Atlas &amp; Top Contributors (IP 2026–2035)</h2>
+        <p class="sub" id="w-sub">Select any of the 5 Enexis provinces (or press <code>R</code> / <code>L</code> / Arrow keys) to inspect audited bottlenecks &amp; contributors.</p>
+      </div>
+      <div class="chips">
+        <div class="w-lang-grp" role="group" aria-label="Language Mode">
+          <button type="button" class="w-lbtn" id="wl-nl" data-widget-lang="nl" aria-pressed="false" title="Volledig Nederlands (Shortcut: L)">NL</button>
+          <button type="button" class="w-lbtn" id="wl-en" data-widget-lang="en" aria-pressed="false" title="Full International English (Shortcut: L)">EN</button>
+          <button type="button" class="w-lbtn active" id="wl-en-nl" data-widget-lang="en-nl" aria-pressed="true" title="English with Dutch Domain Terms Preserved (Shortcut: L)">EN+NL</button>
+        </div>
+        <span class="chip" id="w-chip-rec">119 Records (118 Sites)</span>
+        <span class="chip" id="w-chip-mw">1,252.6 MW ('26 Sum)</span>
+        <button type="button" class="act-btn" id="w-surprise-btn" data-widget-action="surprise" title="Cycle provinces without repeats (Shortcut: R)">&#9861; Surprise</button>
+        <button type="button" class="act-btn" id="w-copy-btn" data-widget-action="copy" title="Click: Summary • Shift+Click: Markdown Citation • Alt+Click: JSON">Copy</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="map-box">
+        <div class="prov-btns" id="w-prov-group" role="group" aria-label="Select Enexis Province">
+          <span class="flip-pill" id="w-flip-pill" aria-hidden="true"></span>
+          <button type="button" class="pbtn active" tabindex="0" id="wb-Noord-Brabant" data-prov="Noord-Brabant">N-Brabant</button>
+          <button type="button" class="pbtn" tabindex="-1" id="wb-Limburg" data-prov="Limburg">Limburg</button>
+          <button type="button" class="pbtn" tabindex="-1" id="wb-Overijssel" data-prov="Overijssel">Overijssel</button>
+          <button type="button" class="pbtn" tabindex="-1" id="wb-Groningen" data-prov="Groningen">Groningen</button>
+          <button type="button" class="pbtn" tabindex="-1" id="wb-Drenthe" data-prov="Drenthe">Drenthe</button>
+        </div>
+        <svg viewBox="0 0 320 356" style="width:100%; max-height:252px; aspect-ratio: 320 / 356; display:block;" aria-label="Official Kadaster CBS Map of the Netherlands with 119 Enexis Substations">
+          <g><line x1="0" y1="313.6" x2="320" y2="313.6" stroke="rgba(100,116,139,0.14)" stroke-width="0.6" stroke-dasharray="2,3"/><line x1="0" y1="255.7" x2="320" y2="255.7" stroke="rgba(100,116,139,0.14)" stroke-width="0.6" stroke-dasharray="2,3"/><line x1="0" y1="197.8" x2="320" y2="197.8" stroke="rgba(100,116,139,0.14)" stroke-width="0.6" stroke-dasharray="2,3"/><line x1="0" y1="139.9" x2="320" y2="139.9" stroke="rgba(100,116,139,0.14)" stroke-width="0.6" stroke-dasharray="2,3"/><line x1="0" y1="82.0" x2="320" y2="82.0" stroke="rgba(100,116,139,0.14)" stroke-width="0.6" stroke-dasharray="2,3"/><line x1="0" y1="24.1" x2="320" y2="24.1" stroke="rgba(100,116,139,0.14)" stroke-width="0.6" stroke-dasharray="2,3"/><line x1="65.7" y1="0" x2="65.7" y2="356" stroke="rgba(100,116,139,0.14)" stroke-width="0.6" stroke-dasharray="2,3"/><line x1="136.8" y1="0" x2="136.8" y2="356" stroke="rgba(100,116,139,0.14)" stroke-width="0.6" stroke-dasharray="2,3"/><line x1="207.9" y1="0" x2="207.9" y2="356" stroke="rgba(100,116,139,0.14)" stroke-width="0.6" stroke-dasharray="2,3"/><line x1="278.9" y1="0" x2="278.9" y2="356" stroke="rgba(100,116,139,0.14)" stroke-width="0.6" stroke-dasharray="2,3"/></g>
+          <path d="M143.9,47.2 L134.8,51.3 L134.8,51.7 L135.3,52.6 L135.3,53.2 L131.1,57.0 L125.8,57.9 L126.3,56.5 L126.4,56.3 L132.0,52.4 L134.0,50.6 L136.9,48.5 L139.4,47.0 L140.0,46.8 L141.3,46.4 L144.0,46.9 L143.9,47.2 Z M220.9,34.0 L220.5,44.9 L222.1,43.3 L220.7,40.6 L224.8,43.2 L228.7,46.3 L224.2,56.8 L227.3,69.1 L233.8,76.0 L236.5,88.6 L229.4,90.7 L213.8,100.6 L212.1,102.1 L202.9,101.1 L192.7,104.1 L182.6,98.2 L162.7,96.7 L167.5,85.4 L165.1,78.2 L163.8,71.4 L160.7,74.5 L148.6,82.0 L166.0,64.4 L166.3,62.4 L178.5,47.2 L220.4,34.0 Z M175.4,31.1 L175.8,31.6 L175.7,32.1 L170.6,33.7 L170.2,34.9 L164.1,35.5 L157.7,39.1 L155.0,38.8 L150.4,41.8 L148.0,41.7 L147.6,41.5 L147.9,40.5 L148.5,39.2 L150.0,37.1 L150.5,36.5 L151.1,36.3 L170.4,30.9 L174.9,30.9 L175.4,31.1 Z M188.7,28.6 L205.0,28.4 L191.8,31.9 L188.7,30.7 L185.1,32.8 L181.3,31.9 L180.6,31.1 L180.4,30.3 L180.4,29.8 L180.5,29.5 L183.1,27.6 L183.7,27.4 L184.2,27.5 L186.2,28.5 L188.7,28.6 Z M234.7,23.3 L231.2,23.3 L222.2,27.8 L219.3,27.4 L218.0,29.0 L217.5,27.9 L216.4,28.7 L216.1,28.4 L216.3,26.1 L216.7,25.6 L217.7,24.9 L218.5,24.4 L233.9,22.1 L235.4,22.1 L235.7,22.4 L235.6,22.9 L234.7,23.3 Z" fill="#94a3b8" fill-opacity="0.22" stroke="#cbd5e1" stroke-width="0.8"/>
+          <path d="M190.0,100.6 L205.3,117.0 L205.3,123.8 L182.3,127.4 L197.7,134.6 L180.3,156.0 L174.2,166.1 L147.1,160.3 L167.2,135.5 L169.2,129.1 L156.8,118.5 L166.3,124.0 L167.1,135.8 L176.5,129.2 L181.8,104.9 L190.0,100.6 Z" fill="#94a3b8" fill-opacity="0.22" stroke="#cbd5e1" stroke-width="0.8"/>
+          <path d="M202.2,141.9 L215.1,146.2 L216.4,153.8 L212.6,161.0 L216.6,168.4 L219.5,172.6 L232.8,169.8 L251.3,178.9 L261.9,184.0 L256.7,193.2 L267.0,201.3 L256.5,207.3 L235.4,213.8 L229.6,215.3 L219.9,209.2 L219.7,213.8 L205.2,216.7 L207.2,222.9 L207.3,224.4 L198.5,223.8 L183.9,221.6 L172.0,217.4 L162.2,225.8 L146.6,224.1 L137.7,218.6 L139.0,216.2 L140.7,212.5 L154.0,200.3 L179.8,204.4 L178.7,193.8 L174.6,185.9 L169.4,188.5 L171.9,183.4 L168.1,178.0 L165.0,171.2 L180.4,156.5 L194.4,147.3 L199.8,137.9 Z" fill="#94a3b8" fill-opacity="0.22" stroke="#cbd5e1" stroke-width="0.8"/>
+          <path d="M138.3,162.8 L141.4,164.8 L139.4,174.4 L139.8,176.5 L145.4,176.8 L165.5,169.2 L168.1,174.0 L173.3,182.1 L171.3,186.9 L175.0,187.5 L176.4,192.1 L181.4,203.3 L159.8,203.0 L144.8,210.8 L138.7,211.5 L131.8,203.6 L126.4,197.2 L125.9,195.7 L126.5,189.8 L122.0,183.6 L128.8,179.3 L127.6,168.5 L134.5,165.4 Z" fill="#94a3b8" fill-opacity="0.22" stroke="#cbd5e1" stroke-width="0.8"/>
+          <path d="M140.7,88.9 L144.5,99.0 L147.8,112.3 L157.3,115.0 L157.1,117.8 L148.1,125.6 L140.0,123.5 L141.1,141.4 L140.3,146.9 L143.5,145.9 L138.2,156.5 L141.7,159.5 L154.0,162.4 L157.8,164.2 L145.4,176.8 L139.8,176.5 L139.4,174.4 L141.4,164.8 L131.6,165.4 L125.6,170.5 L115.8,170.7 L105.1,172.1 L109.2,161.5 L105.7,146.1 L107.4,144.9 L107.9,138.3 L121.5,85.9 L121.9,87.8 L122.0,89.4 L134.6,90.1 L140.7,88.9 Z M128.2,63.8 L130.3,66.6 L129.5,72.9 L122.1,81.7 L118.8,80.8 L120.7,82.4 L117.6,83.9 L116.9,83.0 L116.2,78.1 L116.6,76.0 L117.1,74.2 L118.0,72.5 L125.5,60.8 L126.9,60.8 L128.1,63.7 L128.2,63.8 Z" fill="#94a3b8" fill-opacity="0.22" stroke="#cbd5e1" stroke-width="0.8"/>
+          <path d="M87.9,227.1 L91.2,228.7 L87.8,229.3 L84.1,226.9 L86.9,226.8 L87.9,227.1 Z M104.6,161.4 L109.7,173.0 L121.4,171.3 L122.8,174.5 L127.9,181.7 L124.4,185.4 L127.8,189.8 L126.6,197.0 L126.9,201.5 L136.4,209.1 L136.4,213.9 L138.8,218.2 L122.4,221.0 L94.6,230.0 L85.7,237.8 L69.3,231.2 L65.2,220.7 L58.3,222.7 L55.2,226.4 L56.1,223.5 L68.3,218.2 L64.6,207.3 L63.2,201.6 L83.7,185.8 L100.8,159.8 Z" fill="#94a3b8" fill-opacity="0.22" stroke="#cbd5e1" stroke-width="0.8"/>
+          <path d="M31.6,266.4 L49.4,273.2 L52.5,273.9 L63.9,266.5 L75.3,274.6 L76.8,270.9 L78.3,271.0 L82.4,273.3 L66.8,285.2 L57.0,289.5 L51.2,283.9 L36.6,278.2 L31.5,281.1 L21.4,281.5 L20.7,279.4 L20.1,277.1 L30.6,266.5 Z M54.5,226.0 L63.7,228.6 L78.1,236.3 L78.7,236.8 L77.6,237.6 L81.0,240.9 L81.3,255.1 L85.5,270.0 L82.2,267.9 L66.6,262.7 L66.2,262.6 L58.7,267.8 L42.6,261.8 L45.8,262.3 L46.2,260.5 L44.7,259.5 L35.6,262.8 L33.9,245.3 L42.1,241.6 L45.6,228.4 L52.9,227.7 Z" fill="#94a3b8" fill-opacity="0.22" stroke="#cbd5e1" stroke-width="0.8"/>
+          <path id="poly-Groningen" class="enexis-poly" data-prov="Groningen" d="M263.2,28.7 L267.1,29.4 L265.6,29.8 L266.1,30.5 L267.7,28.7 L279.3,45.3 L284.9,47.5 L294.3,59.4 L295.1,61.1 L291.6,66.0 L291.8,88.8 L285.1,99.5 L281.8,96.7 L280.8,91.4 L260.3,68.2 L249.2,63.1 L242.1,58.4 L222.5,68.6 L223.3,54.0 L227.8,45.8 L226.1,40.4 L221.0,35.3 L229.8,36.5 L261.6,28.1 Z M243.7,18.2 L245.7,20.3 L242.4,18.2 L244.1,20.2 L241.5,20.0 L242.6,21.4 L241.9,22.5 L240.6,19.4 L243.4,17.9 L243.7,18.2 Z" tabindex="0" role="button" aria-label="Select province Groningen"/>
+          <path id="poly-Drenthe" class="enexis-poly" data-prov="Drenthe" d="M243.0,59.1 L249.2,63.1 L274.4,82.8 L282.1,91.7 L284.3,99.4 L284.0,104.0 L274.5,123.9 L258.2,122.7 L244.7,126.7 L235.1,126.9 L219.4,119.0 L219.8,109.0 L226.1,90.4 L234.1,91.0 L233.6,78.1 L229.5,72.6 L232.3,71.9 L243.0,59.1 Z" tabindex="0" role="button" aria-label="Select province Drenthe"/>
+          <path id="poly-Overijssel" class="enexis-poly" data-prov="Overijssel" d="M217.6,100.7 L219.9,118.3 L227.0,120.8 L239.3,126.5 L247.1,120.7 L259.5,126.6 L262.3,132.8 L257.2,135.8 L259.5,142.7 L274.8,147.4 L284.1,155.3 L275.4,176.8 L255.0,182.7 L255.6,178.6 L249.8,176.7 L230.6,171.7 L218.3,171.4 L218.7,169.2 L217.1,167.6 L214.6,156.5 L215.7,150.6 L209.8,138.8 L202.6,142.9 L194.7,130.4 L196.6,130.2 L203.0,126.7 L202.3,110.8 L194.4,103.5 L202.9,101.1 L212.1,102.1 L216.4,98.9 Z" tabindex="0" role="button" aria-label="Select province Overijssel"/>
+          <path id="poly-Noord-Brabant" class="enexis-poly is-active" data-prov="Noord-Brabant" d="M174.9,219.0 L190.7,226.3 L205.4,238.0 L208.2,247.6 L196.4,248.0 L184.6,277.1 L181.1,284.7 L176.3,282.7 L166.5,283.2 L153.7,283.3 L151.0,276.2 L141.9,268.0 L142.5,259.2 L139.6,257.2 L129.7,265.6 L124.6,264.7 L121.2,255.2 L113.1,262.1 L103.8,264.6 L100.3,258.3 L93.2,262.0 L96.4,271.4 L89.5,269.9 L84.9,267.2 L81.3,255.1 L92.5,238.1 L103.1,234.8 L126.4,220.9 L143.6,222.4 L152.6,227.5 L161.9,226.1 L168.7,219.8 L174.3,218.8 Z" tabindex="0" role="button" aria-label="Select province Noord-Brabant"/>
+          <path id="poly-Limburg" class="enexis-poly" data-prov="Limburg" d="M203.1,227.7 L207.4,228.1 L216.2,237.6 L223.7,259.3 L223.1,268.5 L216.7,281.8 L214.0,287.8 L220.7,292.0 L214.4,298.0 L201.7,305.8 L200.5,316.5 L205.6,316.0 L214.5,322.8 L211.8,330.1 L209.8,339.8 L200.9,342.4 L196.8,340.7 L185.3,341.7 L182.2,331.2 L188.3,323.9 L192.0,311.0 L193.4,303.0 L195.4,294.1 L183.5,292.2 L182.7,290.4 L181.1,284.7 L183.1,279.1 L198.7,261.5 L201.2,249.7 L209.3,241.6 L198.2,225.8 L200.3,223.5 Z" tabindex="0" role="button" aria-label="Select province Limburg"/>
+          <circle cx="264.3" cy="30.1" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="269.6" cy="32.2" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="250.1" cy="57.7" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="248.0" cy="55.8" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="246.6" cy="57.4" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="250.0" cy="58.0" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="259.1" cy="63.5" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="275.1" cy="67.5" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="276.6" cy="84.8" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="270.4" cy="71.5" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="239.2" cy="55.9" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="244.0" cy="59.1" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="275.8" cy="46.9" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="283.2" cy="66.3" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="243.4" cy="41.5" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="273.7" cy="109.6" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="244.7" cy="94.9" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="258.3" cy="121.5" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="272.5" cy="104.3" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="266.3" cy="83.6" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="241.7" cy="112.4" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="279.7" cy="112.4" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="249.2" cy="80.4" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="221.3" cy="118.6" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="281.1" cy="92.0" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="267.7" cy="115.0" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="249.2" cy="80.4" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="252.6" cy="156.5" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="256.8" cy="159.4" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="242.8" cy="127.8" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="221.2" cy="169.7" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="217.5" cy="165.7" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="269.5" cy="171.5" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="266.9" cy="173.0" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="272.1" cy="170.4" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="271.1" cy="174.8" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="249.8" cy="168.7" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="258.7" cy="180.4" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="250.3" cy="131.3" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="261.8" cy="169.0" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="262.9" cy="166.1" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="205.0" cy="131.6" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="199.3" cy="133.0" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="279.3" cy="168.8" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="241.3" cy="154.8" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="273.1" cy="162.5" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="216.8" cy="156.4" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="236.9" cy="136.6" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="241.6" cy="162.8" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="227.1" cy="154.1" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="218.0" cy="107.8" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="262.1" cy="152.2" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="248.1" cy="145.9" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="203.3" cy="120.0" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="212.4" cy="137.3" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="221.1" cy="136.3" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="216.6" cy="139.7" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="213.9" cy="124.2" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="184.5" cy="254.5" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="122.0" cy="224.7" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="120.8" cy="243.2" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="85.0" cy="255.1" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="166.1" cy="257.1" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="159.6" cy="246.9" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="196.8" cy="227.9" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="93.8" cy="241.6" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="168.4" cy="260.1" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="174.5" cy="261.9" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="167.6" cy="264.1" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="169.9" cy="266.2" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="171.6" cy="243.4" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="108.9" cy="247.3" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="125.0" cy="232.4" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="185.7" cy="259.8" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="184.2" cy="260.4" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="199.7" cy="234.8" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="156.0" cy="270.3" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="158.0" cy="231.5" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="156.3" cy="231.1" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="107.1" cy="234.2" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="181.6" cy="276.8" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="176.0" cy="225.0" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="131.6" cy="238.7" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="117.4" cy="246.2" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="100.2" cy="250.2" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="142.8" cy="248.4" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="142.8" cy="244.8" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="138.6" cy="244.2" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="140.5" cy="251.3" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="182.9" cy="235.0" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="87.4" cy="259.5" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="143.1" cy="231.9" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="194.2" cy="320.2" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="216.5" cy="276.2" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="219.1" cy="270.1" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="215.9" cy="268.4" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="195.8" cy="307.9" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="186.2" cy="329.6" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="205.6" cy="287.6" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="215.2" cy="264.7" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="205.5" cy="233.3" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="188.0" cy="333.0" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="206.6" cy="278.1" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="213.8" cy="261.2" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="205.6" cy="325.5" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="194.7" cy="286.2" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="187.1" cy="329.4" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="194.9" cy="315.7" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="211.6" cy="290.3" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="205.1" cy="294.4" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="202.0" cy="296.3" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="189.1" cy="282.3" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="206.0" cy="292.5" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="199.7" cy="330.4" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="209.1" cy="328.8" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="203.7" cy="321.1" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="207.2" cy="250.9" r="2.2" fill="#f59e0b" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="183.4" cy="284.9" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/><circle cx="187.4" cy="330.8" r="2.2" fill="#10b981" stroke="#0f172a" stroke-width="0.5" pointer-events="none"/>
+          <g opacity="0.65"><line x1="269.6" y1="32.2" x2="275.1" y2="67.5" stroke="#64748b" stroke-width="1.15" stroke-dasharray="3.5,3.5" pointer-events="none"/><line x1="275.1" y1="67.5" x2="241.6" y2="57.5" stroke="#64748b" stroke-width="1.15" stroke-dasharray="3.5,3.5" pointer-events="none"/><line x1="275.1" y1="67.5" x2="221.1" y2="136.3" stroke="#64748b" stroke-width="1.15" stroke-dasharray="3.5,3.5" pointer-events="none"/><line x1="221.1" y1="136.3" x2="262.9" y2="166.1" stroke="#64748b" stroke-width="1.15" stroke-dasharray="3.5,3.5" pointer-events="none"/><line x1="107.1" y1="234.2" x2="125.0" y2="232.4" stroke="#64748b" stroke-width="1.15" stroke-dasharray="3.5,3.5" pointer-events="none"/><line x1="125.0" y1="232.4" x2="174.5" y2="261.9" stroke="#64748b" stroke-width="1.15" stroke-dasharray="3.5,3.5" pointer-events="none"/><line x1="174.5" y1="261.9" x2="202.0" y2="296.3" stroke="#64748b" stroke-width="1.15" stroke-dasharray="3.5,3.5" pointer-events="none"/></g>
+          <g><circle cx="205.6" cy="287.6" r="10.5" fill="#dc2626" fill-opacity="0.14" pointer-events="none"/><circle cx="125.0" cy="232.4" r="9.5" fill="#dc2626" fill-opacity="0.14" pointer-events="none"/><circle cx="107.1" cy="234.2" r="9.2" fill="#dc2626" fill-opacity="0.14" pointer-events="none"/><circle cx="131.6" cy="238.7" r="8.8" fill="#dc2626" fill-opacity="0.14" pointer-events="none"/><circle cx="100.2" cy="250.2" r="8.6" fill="#dc2626" fill-opacity="0.14" pointer-events="none"/><circle cx="167.6" cy="264.1" r="8.4" fill="#dc2626" fill-opacity="0.14" pointer-events="none"/><circle cx="256.8" cy="159.4" r="8.0" fill="#dc2626" fill-opacity="0.14" pointer-events="none"/><circle cx="239.2" cy="55.9" r="7.8" fill="#dc2626" fill-opacity="0.14" pointer-events="none"/><circle cx="276.6" cy="84.8" r="7.5" fill="#dc2626" fill-opacity="0.14" pointer-events="none"/><circle cx="205.6" cy="287.6" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.1" pointer-events="none"/><circle cx="125.0" cy="232.4" r="5.1" fill="#dc2626" stroke="#ffffff" stroke-width="1.1" pointer-events="none"/><circle cx="107.1" cy="234.2" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.1" pointer-events="none"/><circle cx="131.6" cy="238.7" r="4.7" fill="#dc2626" stroke="#ffffff" stroke-width="1.1" pointer-events="none"/><circle cx="100.2" cy="250.2" r="4.6" fill="#dc2626" stroke="#ffffff" stroke-width="1.1" pointer-events="none"/><circle cx="167.6" cy="264.1" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.1" pointer-events="none"/><circle cx="256.8" cy="159.4" r="4.3" fill="#dc2626" stroke="#ffffff" stroke-width="1.1" pointer-events="none"/><circle cx="241.6" cy="57.5" r="4.1" fill="#dc2626" stroke="#ffffff" stroke-width="1.1" pointer-events="none"/><circle cx="276.6" cy="84.8" r="3.9" fill="#dc2626" stroke="#ffffff" stroke-width="1.1" pointer-events="none"/><circle cx="221.3" cy="118.6" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.1" pointer-events="none"/></g>
+          <g transform="translate(22, 24)" pointer-events="none">
+            <circle cx="0" cy="0" r="9.5" fill="rgba(255,255,255,0.88)" stroke="#94a3b8" stroke-width="0.8"/>
+            <polygon points="0,-7 2.8,2.5 0,0.5 -2.8,2.5" fill="#334155"/>
+          </g>
+          <g transform="translate(248, 344)" pointer-events="none">
+            <rect x="0" y="-3" width="26.0" height="2.8" fill="#334155"/>
+            <rect x="26.0" y="-3" width="26.0" height="2.8" fill="#94a3b8" opacity="0.5"/>
+            <line x1="0" y1="-5" x2="0" y2="2" stroke="#64748b" stroke-width="0.9"/>
+            <line x1="52.0" y1="-5" x2="52.0" y2="2" stroke="#64748b" stroke-width="0.9"/>
+            <text x="26.0" y="-6" fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" opacity="0.78">50 km</text>
+          </g>
+        </svg>
+        <div class="leg-strip">
+          <span><span style="color:#dc2626;">&#9679;</span> &ge;20 MW</span>
+          <span><span style="color:#d97706;">&#9679;</span> &gt;0 MW</span>
+          <span><span style="color:#059669;">&#9679;</span> 0 MW Local</span>
+          <span><span style="color:#64748b;">&#9476;</span> 380 kV</span>
+        </div>
+      </div>
+
+      <div id="prov-detail" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = Object.freeze({
+      "Noord-Brabant": Object.freeze({
+        badge: "Regio Zuid • #1 Congestion Hotspot (57.9% of '26 MW Sum | 72.9% of Flex MWh)",
+        stations: "34 Stations (43 exp + 13 new) | 172 CM Studies",
+        def_a: "725.0 MW ('26) → 1,578.1 MW ('35)", mw_pct: 57.9,
+        def_o: "127.9 MW ('26) → 1,130.5 MW ('35)", op_pct: 51.4,
+        flex: "434,738 MWh ('26: 430.2k A + 4.5k O)", fl_pct: 72.9,
+        stations_list: "Moerdijk (124,516 MWh Afname flex, 66.1 MW), Geertruidenberg (68.3 MW, 66,976 MWh), Oosteind (54.0→102.4 MW), Roosendaal (50.0 MW, 61,687 MWh), Eindhoven West* (46.9→101.5 MW), Maarheeze (39.6 MW), Hapert* (local Blok A en B withdrawn 19-10-2026 after HPT-i1*; 279.6 MW Opwek in '35), 's-Hertogenbosch Noord (19.2→107.6 MW; mandatory CM).",
+        contributors: "Port of Moerdijk [Mixed TSO+DSO] (~210 MW → +950 MW), Brainport Eindhoven [Mixed TSO+DSO] (ASML Project Beethoven, DAF, VDL: ~190 MW → +650 MW), West/Midden-Brabant (NexPoint Materials ex-SABIC Aug 2026, Isover: ~160 MW → +390 MW), Veghel/Oss [Enexis MS] (~135 MW → +280 MW), Nyrstar Budel 150kV & KBP Hapert GTO (~195 MW → +180 MW).",
+        source: "Audited: Enexis Definitief IP 2026–2035 (peildatum 01-01-2026 / pub. 23-04-2026) Bijlage 10.2–10.6 & CM Portal (19-10-2026)."
+      }),
+      "Limburg": Object.freeze({
+        badge: "Regio Zuid • 100% TenneT 150 kV Saturation + Chemical & Mineral Load",
+        stations: "27 Stations (33 exp + 8 new) | 100 CM Studies",
+        def_a: "222.7 MW ('26) → 467.0 MW ('35)", mw_pct: 17.8,
+        def_o: "51.3 MW ('26) → 472.1 MW ('35)", op_pct: 20.6,
+        flex: "59,127 MWh ('26: 55.1k A + 4.0k O)", fl_pct: 9.9,
+        stations_list: "Buggenum* (#1 single-station MW deficit: 119.2 MW in '26 → 151.9 MW in '35; 36,309 MWh flex), Horst* (26.8→45.5 MW; 11,585→24,582 MWh), Venray* (#1 Opwek flex in 2035: 48,313 MWh, 173.4 MW), Maasbracht (93 vs 43 MW Opwek), Boekend (Enexis CM withdrawn 25-11-2022 on TSO handover to TenneT).",
+        contributors: "Chemelot Sittard-Geleen [Private GDS + TenneT 380kV Graetheide] (AEQUITA ex-SABIC Olefins 4 Sep 2026 [Olefins 3 closed Apr 2024; Fuenix bankrupt Jul '25; 3 Fibrant plants closed Oct '25], OCI Nitrogen / Agrofert Jun 2026: ~170 MW → +1,000 MW), Rockwool & Smurfit Paper + Enexis's 1st Regular GTO at Pannenweg II Nederweert on Station Weert (~95 MW → +210 MW), Greenport Venlo [Enexis MS] (~110 MW → +240 MW).",
+        source: "Audited: Enexis Definitief IP 2026–2035 (23-04-2026) Bijlage 10.2–10.6 & Enexis GTO Release (26-11-2025)."
+      }),
+      "Overijssel": Object.freeze({
+        badge: "Regio Noord • 100% TenneT 110 kV Saturation + Logistics & Twente Industry",
+        stations: "31 Stations (31 exp + 7 new) | 147 CM Studies",
+        def_a: "142.4 MW ('26) → 439.4 MW ('35)", mw_pct: 11.4,
+        def_o: "24.3 MW ('26) → 233.0 MW ('35)", op_pct: 9.8,
+        flex: "47,593 MWh ('26: 47.1k A + 0.5k O)", fl_pct: 8.0,
+        stations_list: "Almelo Urenco (38.6 MW deficit, 29,627 MWh flex), Ommen Dante (20.8→41.7 MW, 8,981 MWh), Zwolle Hessenweg (17.5→31.3 MW in B10.2; 134.0 vs 91.4 MW in CM report; 13,274 MWh in '30), Hengelo Weideweg (6.3→35.5 MW), Almelo Mosterdpot (blok MS00-MS40 withdrawn 16-05-2024 on TenneT HS handover; MST Netdeel 1-3 active; Joint IBN 2030).",
+        contributors: "Twente Salt/Defense [Mixed TSO+DSO] (Nobian Hengelo, Twence, Thales: ~110 MW → +160 MW), Regio Zwolle & Hessenpoort Smart Energy Hub [Enexis MS] (CEURZ 14.7 MW cap, 20 MW BESS, H2-GO, Scania: ~90 MW → +190 MW), Almelo Urenco & XL Businesspark GTO (~75 MW → +115 MW), Enschede Grolsch (~38 MW → +75 MW; Apollo Vredestein closed Summer 2026).",
+        source: "Audited: Enexis Definitief IP 2026–2035 (23-04-2026) Bijlage 10.2, 10.3 p. 113, 10.6 & Overijssel CM Portal."
+      }),
+      "Groningen": Object.freeze({
+        badge: "Regio Noord • Offshore Wind / Solar Surge + Eemshaven & Chemport Hubs",
+        stations: "15 Records / 14 Physical Sites (VVL10/20 shared) | 73 CM Studies",
+        def_a: "110.4 MW ('26) → 202.4 MW ('35)", mw_pct: 8.8,
+        def_o: "19.3 MW ('26) → 118.8 MW ('35)", op_pct: 7.8,
+        flex: "43,006 MWh ('26) → 102,772 MWh ('30)", fl_pct: 7.2,
+        stations_list: "Vierverlaten 10 (33.0→82.5 MW; 86 vs 86 MW in Blok MS70; 22,257 MWh in '26 → 99,179 MWh in '30!), Stadskanaal (27.5 MW, 15,716 MWh), Weiwerd (19.0 MW purely local Enexis Afname deficit; 617 vs 501 MW Opwek), Winsum-Ranum (Blok MS10 local CM withdrawn 19-10-2026 after upgrade), Kropswolde (4.2 MW A '26).",
+        contributors: "Eemshaven & Oostpolder Hub [TenneT EHV/HS Direct] (Google DC, RWE, 4.7–5.7 GW offshore wind & GW-scale H2: ~250 MW → +3,500 MW), Chemport Delfzijl [Private GDS + TenneT/WEW] (Nobian, ESD-SIC, DeltaNor; BioMCN mothballed Jul 2021 & sold to Methanex 2025: ~220 MW → +850 MW), East Groningen Board/Starch (~85 MW → +190 MW).",
+        source: "Audited: Enexis Definitief IP 2026–2035 (23-04-2026) Bijlage 10.2–10.6 & CES Noord-NL 3.0."
+      }),
+      "Drenthe": Object.freeze({
+        badge: "Regio Noord • Rural 10 kV Solar Saturation + Emmen & Dairy Electrification",
+        stations: "12 Stations (10 exp + 8 new) | 57 CM Studies",
+        def_a: "52.1 MW ('26) → 165.9 MW ('35)", mw_pct: 4.2,
+        def_o: "25.9 MW ('26) → 273.9 MW ('35)", op_pct: 10.4,
+        flex: "11,921 MWh ('26: 11.2k A + 0.7k O)", fl_pct: 2.0,
+        stations_list: "Meppel (20.4→46.2 MW, 7,790 MWh flex in '26), Veenoord (15.8→29.7 MW, 2,593→7,372 MWh), Zeyerveen Assen (5.8 MW local Blok MS10 withdrawn 19-10-2026 after ZYV-i1 upgrade), Marsdijk Assen (4.9→30.8 MW A, 47.9 MW O), Hoogeveen (4.8→34.3 MW A, 0.9→71.1 MW O), Emmen Weerdinge (0.5→11.0 MW A, 65.3 MW O).",
+        contributors: "EMMTEC Park.Emmen [Private GDS + 110kV] (Envalior, Teijin Aramid, Senbis, GZI Next H2: ~65 MW → +180 MW), Central Drenthe Dairy & Circular [Mixed] (FrieslandCampina Beilen, Attero Wijster, Avebe: ~55 MW → +130 MW), SW Drenthe [Enexis MS + RENDO Hoogeveen] (Solidus, Fokker/GKN, Scania: ~40 MW → +95 MW).",
+        source: "Audited: Enexis Definitief IP 2026–2035 (23-04-2026) Bijlage 10.2–10.6 & Drenthe CM Portal."
+      })
+    });
+
+    const DATA_NL = Object.freeze({
+      "Noord-Brabant": Object.freeze({
+        badge: "Regio Zuid • #1 Congestiehotspot (57,9% van MW-som '26 | 72,9% van Flex-MWh)",
+        stations: "34 Stations (43 uitbr. + 13 nieuw) | 172 CM-onderzoeken",
+        stations_list: "Moerdijk (124.516 MWh afnameflex, 66,1 MW), Geertruidenberg (68,3 MW, 66.976 MWh), Oosteind (54,0→102,4 MW), Roosendaal (50,0 MW, 61.687 MWh), Eindhoven West* (46,9→101,5 MW), Maarheeze (39,6 MW), Hapert* (lokaal Blok A en B ingetrokken 19-10-2026 na HPT-i1*; 279,6 MW opwek in '35), 's-Hertogenbosch Noord (19,2→107,6 MW; verplicht CM).",
+        contributors: "Haven en Industrieterrein Moerdijk [Gemengd TSO+DSO] (~210 MW → +950 MW), Brainport Eindhoven [Gemengd TSO+DSO] (ASML Project Beethoven, DAF, VDL: ~190 MW → +650 MW), West-/Midden-Brabant (~160 MW → +390 MW), Veghel/Oss [Enexis MS] (~135 MW → +280 MW), Nyrstar Budel 150kV & KBP Hapert GTO (~195 MW → +180 MW).",
+        source: "Geverifieerd: Enexis Definitief IP 2026–2035 (peildatum 01-01-2026 / pub. 23-04-2026) Bijlage 10.2–10.6 & CM-portaal (19-10-2026)."
+      }),
+      "Limburg": Object.freeze({
+        badge: "Regio Zuid • 100% TenneT 150 kV-verzadiging + Chemie- & Mineralenindustrie",
+        stations: "27 Stations (33 uitbr. + 8 nieuw) | 100 CM-onderzoeken",
+        stations_list: "Buggenum* (#1 enkelvoudig stationstekort: 119,2 MW in '26 → 151,9 MW in '35; 36.309 MWh flex), Horst* (26,8→45,5 MW; 11.585→24.582 MWh), Venray* (#1 opwekflex in 2035: 48.313 MWh, 173,4 MW), Maasbracht (93 vs. 43 MW opwek), Boekend (Enexis CM ingetrokken 25-11-2022 bij overdracht aan TenneT).",
+        contributors: "Chemelot Sittard-Geleen [Particulier GDS + TenneT 380kV Graetheide] (AEQUITA ex-SABIC Olefins 4 sep 2026 [Olefins 3 gesloten apr 2024; Fuenix failliet jul '25; 3 Fibrant-fabrieken dicht okt '25], OCI Nitrogen / Agrofert jun 2026: ~170 MW → +1.000 MW), Rockwool & Smurfit + 1e reguliere GTO van Enexis op Pannenweg II Nederweert (~95 MW → +210 MW), Greenport Venlo [Enexis MS] (~110 MW → +240 MW).",
+        source: "Geverifieerd: Enexis Definitief IP 2026–2035 (23-04-2026) Bijlage 10.2–10.6 & Enexis GTO-bericht (26-11-2025)."
+      }),
+      "Overijssel": Object.freeze({
+        badge: "Regio Noord • 100% TenneT 110 kV-verzadiging + Logistiek & Twentse Maakindustrie",
+        stations: "31 Stations (31 uitbr. + 7 nieuw) | 147 CM-onderzoeken",
+        stations_list: "Almelo Urenco (38,6 MW tekort, 29.627 MWh flex), Ommen Dante (20,8→41,7 MW, 8.981 MWh), Zwolle Hessenweg (17,5→31,3 MW in B10.2; 134,0 vs. 91,4 MW in CM-rapport; 13.274 MWh in '30), Hengelo Weideweg (6,3→35,5 MW), Almelo Mosterdpot (blok MS00-MS40 ingetrokken 16-05-2024; gezamenlijk IBN 2030).",
+        contributors: "Twente Zout/Defensie [Gemengd TSO+DSO] (Nobian Hengelo, Twence, Thales: ~110 MW → +160 MW), Regio Zwolle & Hessenpoort Smart Energy Hub [Enexis MS] (CEURZ 14,7 MW plafond, 20 MW BESS, H2-GO, Scania: ~90 MW → +190 MW), Almelo Urenco & XL Businesspark GTO (~75 MW → +115 MW), Enschede Grolsch (~38 MW → +75 MW).",
+        source: "Geverifieerd: Enexis Definitief IP 2026–2035 (23-04-2026) Bijlage 10.2, 10.3 p. 113, 10.6 & Overijssel CM-portaal."
+      }),
+      "Groningen": Object.freeze({
+        badge: "Regio Noord • Wind op Zee / Zonnepiek + Eemshaven & Chemport Hubs",
+        stations: "15 Records / 14 Fysieke Locaties (VVL10/20 gedeeld) | 73 CM-onderzoeken",
+        stations_list: "Vierverlaten 10 (33,0→82,5 MW; 86 vs. 86 MW in Blok MS70; 22.257 MWh in '26 → 99.179 MWh in '30!), Stadskanaal (27,5 MW, 15.716 MWh), Weiwerd (19,0 MW louter lokaal Enexis-afnametekort; 617 vs. 501 MW opwek), Winsum-Ranum (Blok MS10 lokaal CM ingetrokken 19-10-2026 na verzwaring), Kropswolde (4,2 MW A '26).",
+        contributors: "Eemshaven & Oostpolder Hub [Direct TenneT EHV/HS] (Google DC, RWE, 4,7–5,7 GW wind op zee & GW-schaal H2: ~250 MW → +3.500 MW), Chemport Delfzijl [Particulier GDS + TenneT/WEW] (Nobian, ESD-SIC, DeltaNor; BioMCN stilgelegd jul 2021 & verkocht aan Methanex 2025: ~220 MW → +850 MW), Oost-Groningen Karton/Zetmeel (~85 MW → +190 MW).",
+        source: "Geverifieerd: Enexis Definitief IP 2026–2035 (23-04-2026) Bijlage 10.2–10.6 & CES Noord-NL 3.0."
+      }),
+      "Drenthe": Object.freeze({
+        badge: "Regio Noord • Landelijke 10 kV Zonne-verzadiging + Emmen & Zuivelelektrificatie",
+        stations: "12 Stations (10 uitbr. + 8 nieuw) | 57 CM-onderzoeken",
+        stations_list: "Meppel (20,4→46,2 MW, 7.790 MWh flex in '26), Veenoord (15,8→29,7 MW, 2.593→7.372 MWh), Zeyerveen Assen (5,8 MW lokaal Blok MS10 ingetrokken 19-10-2026 na ZYV-i1 verzwaring), Marsdijk Assen (4,9→30,8 MW A, 47,9 MW O), Hoogeveen (4,8→34,3 MW A, 0,9→71,1 MW O), Emmen Weerdinge (0,5→11,0 MW A, 65,3 MW O).",
+        contributors: "EMMTEC Park.Emmen [Particulier GDS + 110kV] (Envalior, Teijin Aramid, Senbis, GZI Next H2: ~65 MW → +180 MW), Midden-Drenthe Zuivel & Circulair [Gemengd] (FrieslandCampina Beilen, Attero Wijster, Avebe: ~55 MW → +130 MW), Zuidwest-Drenthe [Enexis MS + RENDO Hoogeveen] (Solidus, Fokker/GKN, Scania: ~40 MW → +95 MW).",
+        source: "Geverifieerd: Enexis Definitief IP 2026–2035 (23-04-2026) Bijlage 10.2–10.6 & Drenthe CM-portaal."
+      })
+    });
+
+    const PROV_KEYS = Object.keys(DATA);
+    let activeProv = 'Noord-Brabant';
+    let widgetLang = 'en-nl';
+    let copyTimer = 0;
+    let shuffleBag = [];
+
+    function toPureEnWidget(str) {
+      return String(str || '')
+        .replace(/Regio Zuid/g, 'South Region')
+        .replace(/Regio Noord/g, 'North Region')
+        .replace(/Afname/g, 'Demand')
+        .replace(/Opwek/g, 'Feed-In')
+        .replace(/Definitief IP/g, 'Final Investment Plan')
+        .replace(/Bijlage /g, 'Appendix ')
+        .replace(/peildatum/g, 'ref. date')
+        .replace(/Private GDS/g, 'Private CDS')
+        .replace(/Enexis MS/g, 'Enexis MV')
+        .replace(/GTO/g, 'Group Transport Agreement')
+        .replace(/10\/20-regel/g, '10/20 confidentiality rule');
+    }
+
+    function getWidgetRecord(name) {
+      const base = DATA[name];
+      if (!base) return null;
+      if (widgetLang === 'nl' && DATA_NL[name]) return { ...base, ...DATA_NL[name] };
+      if (widgetLang === 'en') {
+        return {
+          ...base,
+          badge: toPureEnWidget(base.badge),
+          stations_list: toPureEnWidget(base.stations_list),
+          contributors: toPureEnWidget(base.contributors),
+          source: toPureEnWidget(base.source)
+        };
+      }
+      return base;
+    }
+
+    function setWidgetLang(mode) {
+      widgetLang = ['nl', 'en', 'en-nl'].includes(mode) ? mode : 'en-nl';
+      document.documentElement.setAttribute('lang', widgetLang === 'nl' ? 'nl' : 'en');
+      ['nl', 'en', 'en-nl'].forEach(m => {
+        const b = document.getElementById('wl-' + m);
+        if (b) {
+          b.classList.toggle('active', m === widgetLang);
+          b.setAttribute('aria-pressed', m === widgetLang ? 'true' : 'false');
+        }
+      });
+      const isNl = widgetLang === 'nl';
+      const isEn = widgetLang === 'en';
+      document.getElementById('w-kicker').textContent = isNl
+        ? 'Enexis Netbeheer N.V. \u2022 Officiële PDOK / Kadaster GIS-geometrie'
+        : 'Enexis Netbeheer N.V. \u2022 Official PDOK / Kadaster GIS';
+      document.getElementById('w-title').textContent = isNl
+        ? 'Regionale Netcongestie-Atlas & Belangrijkste Bijdragers (IP 2026–2035)'
+        : (isEn ? 'Regional Grid Congestion Atlas & Top Contributors (2026–2035 Plan)' : 'Regional Grid Congestion Atlas & Top Contributors (IP 2026–2035)');
+      document.getElementById('w-sub').innerHTML = isNl
+        ? 'Selecteer een van de 5 Enexis-provincies (of druk op <code>R</code> / <code>L</code> / pijltjestoetsen) voor geverifieerde knelpunten.'
+        : 'Select any of the 5 Enexis provinces (or press <code>R</code> / <code>L</code> / Arrow keys) to inspect audited bottlenecks &amp; contributors.';
+      document.getElementById('w-chip-rec').textContent = isNl ? '119 Records (118 Locaties)' : '119 Records (118 Sites)';
+      document.getElementById('w-chip-mw').textContent = isNl ? "1.252,6 MW ('26 Som)" : "1,252.6 MW ('26 Sum)";
+      document.getElementById('w-surprise-btn').innerHTML = isNl ? '&#9861; Willekeurig' : '&#9861; Surprise';
+      document.getElementById('w-copy-btn').textContent = isNl ? 'Kopieer' : 'Copy';
+      const nbBtn = document.getElementById('wb-Noord-Brabant');
+      if (nbBtn) nbBtn.textContent = isEn ? 'North Brabant' : 'N-Brabant';
+      selProv(activeProv, true);
+    }
+
+    function canAnimate() {
+      if (typeof window === 'undefined') return false;
+      if (typeof window.matchMedia === 'function') {
+        try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false; } catch (_) {}
+      }
+      return typeof window.requestAnimationFrame === 'function';
+    }
+
+    function nextSurpriseProvince() {
+      if (!shuffleBag.length) {
+        shuffleBag = PROV_KEYS.filter(k => k !== activeProv);
+        for (let i = shuffleBag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = shuffleBag[i]; shuffleBag[i] = shuffleBag[j]; shuffleBag[j] = t;
+        }
+      }
+      return shuffleBag.pop() || PROV_KEYS[0];
+    }
+
+    function syncPill(immediate) {
+      const grp = document.getElementById('w-prov-group');
+      const pill = document.getElementById('w-flip-pill');
+      const btn = document.getElementById('wb-' + activeProv);
+      if (!grp || !pill || !btn || !btn.offsetWidth) return;
+      grp.classList.add('pill-ready');
+      pill.style.opacity = '1';
+      pill.style.transition = (immediate || !canAnimate())
+        ? 'none'
+        : 'transform 220ms cubic-bezier(0.22, 1.18, 0.36, 1), width 220ms cubic-bezier(0.22, 1.18, 0.36, 1), height 220ms cubic-bezier(0.22, 1.18, 0.36, 1)';
+      pill.style.width = btn.offsetWidth + 'px';
+      pill.style.height = btn.offsetHeight + 'px';
+      pill.style.transform = `translate3d(${btn.offsetLeft}px, ${btn.offsetTop}px, 0)`;
+    }
+
+    function selProv(name, immediate) {
+      const d = getWidgetRecord(name);
+      if (!d) return;
+      activeProv = name;
+      document.querySelectorAll('.pbtn').forEach(b => {
+        const isAct = b.getAttribute('data-prov') === name;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('tabindex', isAct ? '0' : '-1');
+      });
+      PROV_KEYS.forEach(p => {
+        const el = document.getElementById('poly-' + p);
+        if (el) el.classList.toggle('is-active', p === name);
+      });
+      const isNl = widgetLang === 'nl';
+      const isEn = widgetLang === 'en';
+      const dispName = (isEn && name === 'Noord-Brabant') ? 'North Brabant' : name;
+      const k1 = isNl ? 'Afnamesom (KM)' : (isEn ? 'Demand Sum (CP)' : 'Afname Sum (KM)');
+      const k2 = isNl ? 'Opweksom (KM)' : (isEn ? 'Feed-In Sum (CP)' : 'Opwek Sum (KM)');
+      const k3 = isNl ? 'Flexbehoefte (B10.6)' : (isEn ? 'Flex Need (A10.6)' : 'Flex Need (B10.6)');
+      const stHdr = isNl ? 'Knelpuntstations:' : 'Congested Stations:';
+      const coHdr = isNl ? 'Bijdragers [Domein | 10/20-regel raming]:'
+        : (isEn ? 'Contributors [Domain | 10/20 Rule Est.]:' : 'Contributors [Domain | 10/20-regel Est.]:');
+      const prHdr = isNl ? 'Herkomst:' : 'Provenance:';
+      const detail = document.getElementById('prov-detail');
+      detail.innerHTML = `
+        <div class="panel" id="w-panel-card">
+          <div>
+            <div class="kicker">${d.badge}</div>
+            <div class="bold" style="font-size:14px; margin-top:2px;">${dispName} — ${d.stations}</div>
+            <div class="kpis">
+              <div class="kpi">
+                <div class="muted" style="font-size:12px;">${k1}</div>
+                <div class="bold">${d.def_a}</div>
+                <div class="spark"><div class="spark-in" style="width:${d.mw_pct}%; background:#dc2626;"></div></div>
+              </div>
+              <div class="kpi">
+                <div class="muted" style="font-size:12px;">${k2}</div>
+                <div class="bold">${d.def_o}</div>
+                <div class="spark"><div class="spark-in" style="width:${d.op_pct}%; background:#d97706;"></div></div>
+              </div>
+              <div class="kpi">
+                <div class="muted" style="font-size:12px;">${k3}</div>
+                <div class="bold">${d.flex}</div>
+                <div class="spark"><div class="spark-in" style="width:${d.fl_pct}%; background:#1d4ed8;"></div></div>
+              </div>
+            </div>
+            <div style="margin-top:6px;"><strong>${stHdr}</strong> <span class="muted">${d.stations_list}</span></div>
+            <div style="margin-top:6px;"><strong>${coHdr}</strong> <span class="muted">${d.contributors}</span></div>
+          </div>
+          <div style="margin-top:8px; padding-top:6px; border-top:1px solid var(--border, #e2e8f0);" class="muted"><strong>${prHdr}</strong> ${d.source}</div>
+        </div>
+      `;
+      syncPill(immediate);
+      if (!immediate && canAnimate()) {
+        const card = document.getElementById('w-panel-card');
+        if (card && typeof card.animate === 'function') {
+          card.animate([{ opacity: 0.4, transform: 'translate3d(0, 6px, 0)' }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }], { duration: 200, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+        }
+      }
+    }
+
+    function copyActiveProv(ev) {
+      const d = getWidgetRecord(activeProv);
+      const dispName = (widgetLang === 'en' && activeProv === 'Noord-Brabant') ? 'North Brabant' : activeProv;
+      const aLbl = widgetLang === 'en' ? 'Demand' : 'Afname';
+      const text = ev && ev.altKey
+        ? JSON.stringify({ province: dispName, lang: widgetLang, ...d }, null, 2)
+        : (ev && ev.shiftKey
+            ? `**${dispName}** (${d.stations}): ${aLbl} ${d.def_a}, Flex ${d.flex} — *${d.source}*`
+            : `${dispName} | ${d.stations} | ${aLbl}: ${d.def_a} | Flex: ${d.flex}`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const btn = document.getElementById('w-copy-btn');
+      if (btn) {
+        clearTimeout(copyTimer);
+        btn.textContent = widgetLang === 'nl' ? 'Gekopieerd \u2713' : 'Copied \u2713';
+        btn.classList.add('is-copied');
+        copyTimer = setTimeout(() => { btn.textContent = widgetLang === 'nl' ? 'Kopieer' : 'Copy'; btn.classList.remove('is-copied'); }, 1200);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!t || typeof t.closest !== 'function') return;
+      const lEl = t.closest('[data-widget-lang]');
+      if (lEl) { setWidgetLang(lEl.getAttribute('data-widget-lang')); return; }
+      const pEl = t.closest('[data-prov]');
+      if (pEl) { selProv(pEl.getAttribute('data-prov'), false); return; }
+      const act = t.closest('[data-widget-action]');
+      if (act) {
+        const kind = act.getAttribute('data-widget-action');
+        if (kind === 'surprise') selProv(nextSurpriseProvince(), false);
+        else if (kind === 'copy') copyActiveProv(e);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const t = e.target;
+      if (t && (e.key === 'Enter' || e.key === ' ') && t.tagName && t.tagName.toUpperCase() === 'PATH' && t.hasAttribute('data-prov')) {
+        e.preventDefault();
+        selProv(t.getAttribute('data-prov'), false);
+        return;
+      }
+      if (t && t.classList && t.classList.contains('pbtn') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        e.preventDefault();
+        const idx = PROV_KEYS.indexOf(t.getAttribute('data-prov'));
+        const next = PROV_KEYS[(idx + (e.key === 'ArrowRight' ? 1 : PROV_KEYS.length - 1)) % PROV_KEYS.length];
+        selProv(next, false);
+        const nb = document.getElementById('wb-' + next);
+        if (nb) nb.focus();
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = t && t.tagName ? t.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+      if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        selProv(nextSurpriseProvince(), false);
+      } else if (e.key === 'l' || e.key === 'L') {
+        e.preventDefault();
+        const order = ['en-nl', 'nl', 'en'];
+        setWidgetLang(order[(order.indexOf(widgetLang) + 1) % order.length]);
+      }
+    });
+
+    window.addEventListener('resize', () => syncPill(true), { passive: true });
+    selProv('Noord-Brabant', true);
+  </script>
+</body>
+</html>

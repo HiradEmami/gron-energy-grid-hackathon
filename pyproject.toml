@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enexis-grid-congestion"
+version = "2.2.0"
+description = "Multi-voltage spatial graph reconstruction, exact radial AC DistFlow reconfiguration, industrial process-CO2 load triangulation, and offline GIS workbench compiler for the Enexis Netbeheer distribution network."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Enexis Grid Congestion Research Contributors" }
+]
+urls = { Repository = "https://github.com/HiradEmami/gron-energy-grid-hackathon" }
+keywords = [
+  "enexis",
+  "grid-congestion",
+  "distflow",
+  "power-flow",
+  "epsg-28992",
+  "pdok",
+  "energy-transition"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering"
+]
+dependencies = []
+
+[project.optional-dependencies]
+geospatial = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "geopandas>=0.14",
+  "shapely>=2.0",
+  "networkx>=3.2",
+  "scipy>=1.11"
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+  "mypy>=1.11"
+]
+
+[tool.setuptools]
+package-dir = {"enexis_congestion" = "src"}
+packages = ["enexis_congestion"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true

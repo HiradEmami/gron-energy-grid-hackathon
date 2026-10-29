@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://enexis-grid-congestion.local/schemas/data-lineage.schema.json",
+  "title": "Enexis Grid Congestion Formal Data Dictionary & Lineage Manifest",
+  "description": "Validates data/enexis_v2_data_schema_and_lineage.json across all 4 underlying datasets (65 total columns).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stations_matrix",
+    "industrial_clusters",
+    "province_polygons",
+    "audit_and_solutions_ledgers"
+  ],
+  "patternProperties": {
+    "^[a-z0-9_]+$": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_id",
+        "file_path",
+        "title",
+        "record_granularity",
+        "row_count",
+        "column_count",
+        "crs",
+        "reference_date",
+        "primary_source",
+        "source_url",
+        "columns"
+      ],
+      "properties": {
+        "dataset_id": { "type": "string", "pattern": "^DS-0[1-9]$" },
+        "file_path": { "type": "string", "minLength": 3 },
+        "title": { "type": "string", "minLength": 5 },
+        "record_granularity": { "type": "string", "minLength": 5 },
+        "row_count": { "type": "integer", "minimum": 1 },
+        "column_count": { "type": "integer", "minimum": 1 },
+        "crs": { "type": "string", "minLength": 3 },
+        "reference_date": { "type": "string", "minLength": 4 },
+        "primary_source": { "type": "string", "minLength": 5 },
+        "source_url": { "type": "string", "pattern": "^https://" },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pos",
+              "name",
+              "type",
+              "unit",
+              "nullable",
+              "lineage",
+              "description",
+              "validation"
+            ],
+            "properties": {
+              "pos": { "type": "integer", "minimum": 1 },
+              "name": { "type": "string", "minLength": 1 },
+              "type": { "type": "string", "minLength": 1 },
+              "unit": { "type": "string", "minLength": 1 },
+              "nullable": { "type": "string", "minLength": 1 },
+              "lineage": { "type": "string", "minLength": 1 },
+              "description": { "type": "string", "minLength": 3 },
+              "validation": { "type": "string", "minLength": 3 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

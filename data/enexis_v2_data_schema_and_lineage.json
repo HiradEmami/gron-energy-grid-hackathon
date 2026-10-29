@@ -1,0 +1,708 @@
+{
+  "stations_matrix": {
+    "dataset_id": "DS-01",
+    "file_path": "data/enexis_hs_ms_stations_ip2026_matrix.csv",
+    "title": "Enexis HS/MS Primary Substations Bottleneck, Scarcity & Investment Matrix",
+    "record_granularity": "1 row per HS/MS primary station assessment record in Enexis IP 2026-2035 (119 records across 118 physical substation sites; Vierverlaten 10 kV and 20 kV are co-located).",
+    "row_count": 119,
+    "column_count": 30,
+    "crs": "EPSG:4326 (WGS84) & EPSG:28992 (RD New / Amersfoort)",
+    "reference_date": "Peildatum 2026-01-01 (Bijlage 10.4 scarcity snapshot 2025-09-01) / Published 2026-04-23",
+    "primary_source": "Enexis Netbeheer Definitief Investeringsplan 2026-2035 (Bijlage 10.2 pp. 85-110, Bijlage 10.3 pp. 112-120, Bijlage 10.4 pp. 125-132, Bijlage 10.6 pp. 134-140) + PDOK Locatieserver v3.1",
+    "source_url": "https://edge-www.enexis.nl/v1/media/edge/images/project/enexisnl/enexisnl/over-ons-pdf/enexis-netbeheer-investeringsplan-2026-definitief.pdf",
+    "columns": [
+      {
+        "pos": 1,
+        "name": "province",
+        "type": "enum[string]",
+        "unit": "Admin name",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.2 (pp. 85-110)",
+        "description": "Enexis service province: Groningen (15), Drenthe (12), Overijssel (31), Noord-Brabant (34), or Limburg (27).",
+        "validation": "Must belong to the 5 Enexis provinces and match spatial polygon in nl_provinces_pdok_cbs_2024.json."
+      },
+      {
+        "pos": 2,
+        "name": "station_name",
+        "type": "string",
+        "unit": "Identifier",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.2 & 10.4",
+        "description": "Official Enexis HS/MS station name. Trailing '*' denotes TenneT-joint or boundary naming convention in IP 2026.",
+        "validation": "Non-empty; exact match to IP 2026 station tables."
+      },
+      {
+        "pos": 3,
+        "name": "voltage_kv",
+        "type": "enum[string]",
+        "unit": "kV",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.2",
+        "description": "Secondary Enexis medium-voltage busbar level(s): 10kV, 20kV, 10/20kV, 10/30kV, or 10/50kV.",
+        "validation": "Valid MS voltage tier string."
+      },
+      {
+        "pos": 4,
+        "name": "bottleneck_id_afname",
+        "type": "string",
+        "unit": "Code",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.2",
+        "description": "Unique Enexis demand bottleneck identifier (<STATION_CODE>-a, e.g., ZLH-a, MDK-a, BUGG-a).",
+        "validation": "Unique across all 119 rows; ends with '-a'."
+      },
+      {
+        "pos": 5,
+        "name": "bottleneck_id_opwek",
+        "type": "string",
+        "unit": "Code",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.2",
+        "description": "Unique Enexis feed-in/generation bottleneck identifier (<STATION_CODE>-o, e.g., ZLH-o, VENR-o).",
+        "validation": "Unique across all 119 rows; ends with '-o'."
+      },
+      {
+        "pos": 6,
+        "name": "first_year_km_afname",
+        "type": "string",
+        "unit": "Calendar year",
+        "nullable": "Sentinel 'n.v.t.'",
+        "lineage": "IP 2026 Bijlage 10.2 ('Jaar van optreden')",
+        "description": "First year a demand (Afname) capacity deficit occurs under central scenario Koersvaste Middenweg (KM), or 'n.v.t.' if none through 2040.",
+        "validation": "'n.v.t.' or integer year in [2026, 2040]."
+      },
+      {
+        "pos": 7,
+        "name": "first_year_km_opwek",
+        "type": "string",
+        "unit": "Calendar year",
+        "nullable": "Sentinel 'n.v.t.'",
+        "lineage": "IP 2026 Bijlage 10.2 ('Jaar van optreden')",
+        "description": "First year a feed-in (Opwek) capacity deficit occurs under central scenario KM, or 'n.v.t.'.",
+        "validation": "'n.v.t.' or integer year in [2026, 2040]."
+      },
+      {
+        "pos": 8,
+        "name": "deficit_1st_yr_km_afname_mw",
+        "type": "float64",
+        "unit": "MW",
+        "nullable": "No (0.0 if n.v.t.)",
+        "lineage": "IP 2026 Bijlage 10.2 ('Capaciteitstekort 1e jaar')",
+        "description": "Pre-expansion demand deficit in the first year of occurrence (non-coincident sum = 1,295.5 MW; 2026 subset = 1,252.6 MW). Includes MS-switchgear limits underlined in PDF.",
+        "validation": ">= 0.0; sum across 119 rows == 1,295.5 MW."
+      },
+      {
+        "pos": 9,
+        "name": "deficit_1st_yr_km_opwek_mw",
+        "type": "float64",
+        "unit": "MW",
+        "nullable": "No (0.0 if n.v.t.)",
+        "lineage": "IP 2026 Bijlage 10.2 ('Capaciteitstekort 1e jaar')",
+        "description": "Pre-expansion feed-in deficit in the first year of occurrence (non-coincident sum = 398.1 MW; 2026 subset = 248.7 MW).",
+        "validation": ">= 0.0; sum across 119 rows == 398.1 MW."
+      },
+      {
+        "pos": 10,
+        "name": "deficit_2035_km_afname_mw",
+        "type": "float64",
+        "unit": "MW",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.2 ('Capaciteitstekort 2035')",
+        "description": "Whole-station unmitigated demand deficit in 2035 under KM prior to planned expansions (sum = 2,852.8 MW).",
+        "validation": ">= 0.0; sum across 119 rows == 2,852.8 MW."
+      },
+      {
+        "pos": 11,
+        "name": "deficit_2035_km_opwek_mw",
+        "type": "float64",
+        "unit": "MW",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.2 ('Capaciteitstekort 2035')",
+        "description": "Whole-station unmitigated feed-in deficit in 2035 under KM prior to planned expansions (sum = 2,228.3 MW).",
+        "validation": ">= 0.0; sum across 119 rows == 2,228.3 MW."
+      },
+      {
+        "pos": 12,
+        "name": "enexis_scarcity_afname",
+        "type": "enum[string]",
+        "unit": "ACM Phase",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.4 (pp. 125-132)",
+        "description": "Local Enexis HS/MS station scarcity status for Demand: Fase 0 (83), Fase 1 (2), Fase 1a (7), Fase 2 zonder CM (1), Fase 2 met CM (26).",
+        "validation": "Exact count: 83 Fase 0 + 36 scarcity = 119."
+      },
+      {
+        "pos": 13,
+        "name": "enexis_scarcity_opwek",
+        "type": "enum[string]",
+        "unit": "ACM Phase",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.4 (pp. 125-132)",
+        "description": "Local Enexis HS/MS station scarcity status for Feed-in (Opwek): Fase 0, Fase 1, Fase 1a, Fase 2 zonder CM, or Fase 2 met CM.",
+        "validation": "Valid ACM congestion phase enum."
+      },
+      {
+        "pos": 14,
+        "name": "tennet_scarcity_afname",
+        "type": "enum[string]",
+        "unit": "ACM Phase",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.4 (pp. 125-132)",
+        "description": "Upstream TenneT 110/150 kV transmission scarcity status for Demand: 115/119 stations are in 'Fase 2 met CM' (82 of the 83 Enexis Fase 0 stations + 33 double-congested).",
+        "validation": "Exact count: 115 'Fase 2 met CM', 1 'Fase 1', 3 'Fase 0'."
+      },
+      {
+        "pos": 15,
+        "name": "tennet_scarcity_opwek",
+        "type": "enum[string]",
+        "unit": "ACM Phase",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.4 (pp. 125-132)",
+        "description": "Upstream TenneT 110/150 kV transmission scarcity status for Feed-in (Opwek).",
+        "validation": "Valid ACM congestion phase enum."
+      },
+      {
+        "pos": 16,
+        "name": "flex_need_2026_afname_mwh",
+        "type": "int64",
+        "unit": "MWh/yr",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.6 (pp. 134-140)",
+        "description": "Theoretical annual demand-side flexibility volume required at this station in 2026 (sum = 586,180 MWh).",
+        "validation": ">= 0; sum == 586,180 MWh."
+      },
+      {
+        "pos": 17,
+        "name": "flex_need_2026_opwek_mwh",
+        "type": "int64",
+        "unit": "MWh/yr",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.6 (pp. 134-140)",
+        "description": "Theoretical annual feed-in curtailment/flexibility volume required in 2026 (sum = 10,205 MWh; combined 2026 = 596,385 MWh).",
+        "validation": ">= 0; sum == 10,205 MWh."
+      },
+      {
+        "pos": 18,
+        "name": "flex_need_2030_afname_mwh",
+        "type": "int64",
+        "unit": "MWh/yr",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.6 (pp. 134-140)",
+        "description": "Theoretical annual demand flexibility volume in 2030 (sum = 467,396 MWh).",
+        "validation": ">= 0; sum == 467,396 MWh."
+      },
+      {
+        "pos": 19,
+        "name": "flex_need_2030_opwek_mwh",
+        "type": "int64",
+        "unit": "MWh/yr",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.6 (pp. 134-140)",
+        "description": "Theoretical annual feed-in flexibility volume in 2030 (sum = 38,424 MWh; combined 2030 = 505,820 MWh).",
+        "validation": ">= 0; sum == 38,424 MWh."
+      },
+      {
+        "pos": 20,
+        "name": "flex_need_2035_afname_mwh",
+        "type": "int64",
+        "unit": "MWh/yr",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.6 (pp. 134-140)",
+        "description": "Residual annual demand flexibility volume in 2035 after scheduled reinforcements (sum = 521 MWh).",
+        "validation": ">= 0; sum == 521 MWh."
+      },
+      {
+        "pos": 21,
+        "name": "flex_need_2035_opwek_mwh",
+        "type": "int64",
+        "unit": "MWh/yr",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.6 (pp. 134-140)",
+        "description": "Residual annual feed-in flexibility volume in 2035 (sum = 89,671 MWh; dominated by Venray 48,313 MWh & Hapert 39,273 MWh).",
+        "validation": ">= 0; sum == 89,671 MWh."
+      },
+      {
+        "pos": 22,
+        "name": "investment_ids",
+        "type": "string",
+        "unit": "Project ID(s)",
+        "nullable": "Sentinel 'Geen'",
+        "lineage": "IP 2026 Bijlage 10.3 (pp. 112-120) & 10.11",
+        "description": "Slash-separated Enexis expansion IDs (<CODE>-i1) and/or new greenfield HS/MS station IDs (NB-<CODE>-i1).",
+        "validation": "Non-empty project code string."
+      },
+      {
+        "pos": 23,
+        "name": "investment_status",
+        "type": "string",
+        "unit": "Phase",
+        "nullable": "Sentinel 'n.v.t.'",
+        "lineage": "IP 2026 Bijlage 10.3",
+        "description": "Execution maturity: Verkenning, Studie, Opdracht (contracted/in execution), Uitvoering, or combinations.",
+        "validation": "Non-empty phase string."
+      },
+      {
+        "pos": 24,
+        "name": "joint_ibn_year",
+        "type": "string",
+        "unit": "Year(s)",
+        "nullable": "Sentinel 'n.v.t.'",
+        "lineage": "IP 2026 Bijlage 10.3 & 10.11 ('Gezamenlijke IBN')",
+        "description": "Scheduled joint Enexis/TenneT commissioning year(s) (Inbedrijfname, e.g., '2029', '2030 / >2035').",
+        "validation": "Non-empty year/horizon string."
+      },
+      {
+        "pos": 25,
+        "name": "planned_measure",
+        "type": "string",
+        "unit": "Engineering scope",
+        "nullable": "No",
+        "lineage": "IP 2026 Bijlage 10.2, 10.3 & 10.11 + NBNL Enclave Registry",
+        "description": "Physical reinforcement scope (HS bay, HS/MS transformer uprating, MS switchgear replacement, or greenfield HS/MS station incl. NB-MSK-i1 Oct 2026), explicitly flagging all 12 Bijlage 10.2 'Tekort MS velden' bay-shortage stations (17 directional IDs), VVL20 customer switchboard status, and 6 Coteq/RENDO net-op-net enclave stations.",
+        "validation": "Non-empty scope description."
+      },
+      {
+        "pos": 26,
+        "name": "lat_wgs84",
+        "type": "float64",
+        "unit": "deg N (EPSG:4326)",
+        "nullable": "No",
+        "lineage": "OpenStreetMap NL HV/MS Switchyard Parcels + PDOK EPSG:28992",
+        "description": "Verified WGS84 latitude of the physical HV/MS substation switchyard footprint centroid (119/119 = 100% parcel precision).",
+        "validation": "[50.7, 53.6] and point-in-polygon inside declared province."
+      },
+      {
+        "pos": 27,
+        "name": "lon_wgs84",
+        "type": "float64",
+        "unit": "deg E (EPSG:4326)",
+        "nullable": "No",
+        "lineage": "OpenStreetMap NL HV/MS Switchyard Parcels + PDOK EPSG:28992",
+        "description": "Verified WGS84 longitude of the physical HV/MS substation switchyard footprint centroid (119/119 = 100% parcel precision).",
+        "validation": "[3.3, 7.3] and point-in-polygon inside declared province."
+      },
+      {
+        "pos": 28,
+        "name": "rd_x_m",
+        "type": "float64",
+        "unit": "m (EPSG:28992)",
+        "nullable": "No",
+        "lineage": "OpenStreetMap HV/MS Switchyard + PDOK Rijksdriehoeksstelsel",
+        "description": "Dutch RD New easting coordinate in meters on the physical substation switchyard parcel.",
+        "validation": "[40000, 280000]; ZLH/ZLF synced to AC DistFlow solver."
+      },
+      {
+        "pos": 29,
+        "name": "rd_y_m",
+        "type": "float64",
+        "unit": "m (EPSG:28992)",
+        "nullable": "No",
+        "lineage": "OpenStreetMap HV/MS Switchyard + PDOK Rijksdriehoeksstelsel",
+        "description": "Dutch RD New northing coordinate in meters on the physical substation switchyard parcel.",
+        "validation": "[300000, 620000]; ZLH/ZLF synced to AC DistFlow solver."
+      },
+      {
+        "pos": 30,
+        "name": "coord_provenance",
+        "type": "string",
+        "unit": "OSM Way/Relation + PDOK CRS",
+        "nullable": "No",
+        "lineage": "OpenStreetMap Overpass HV/MS Footprints + Kadaster PDOK",
+        "description": "Exact OpenStreetMap HV/MS switchyard object ID/name with PDOK EPSG:28992 verification.",
+        "validation": "Must contain 'PDOK' and 'OSM HV/MS Switchyard'."
+      }
+    ]
+  },
+  "industrial_clusters": {
+    "dataset_id": "DS-02",
+    "file_path": "data/enexis_grootverbruikers_industrial_clusters.csv",
+    "title": "Triangulated Grootverbruiker (>3x80A) & EHV/GDS Industrial Clusters Matrix",
+    "record_granularity": "1 row per major regional industrial/logistics/horticultural cluster in Enexis's 5 provinces (20 clusters total).",
+    "row_count": 20,
+    "column_count": 22,
+    "crs": "EPSG:4326 (WGS84) & EPSG:28992 (RD New)",
+    "reference_date": "2024-2026 (incorporating closures/M&A through October 2026)",
+    "primary_source": "Triangulated from PBL/TNO MIDDEN, NEa EU-ETS Registry, RVO Emissieregistratie (PRTR), RVO SDE++ Projecten in Beheer, CES 3.0 / pMIEK, PDOK IBIS, and Enexis Congestieonderzoeken (due to Dutch 10/20-regel smart-meter privacy law).",
+    "source_url": "https://www.pbl.nl/en/middenweb",
+    "columns": [
+      {
+        "pos": 1,
+        "name": "province",
+        "type": "enum[string]",
+        "unit": "Admin name",
+        "nullable": "No",
+        "lineage": "PDOK / Provincial pMIEK",
+        "description": "Enexis province hosting the industrial cluster (Groningen 4, Drenthe 3, Overijssel 4, Noord-Brabant 5, Limburg 4).",
+        "validation": "Must match spatial polygon in nl_provinces_pdok_cbs_2024.json."
+      },
+      {
+        "pos": 2,
+        "name": "cluster_or_park_name",
+        "type": "string",
+        "unit": "Name",
+        "nullable": "No",
+        "lineage": "PDOK IBIS / CES 3.0 / Smart Energy Hubs",
+        "description": "Canonical name of the industrial park, port cluster, or Smart Energy Hub.",
+        "validation": "Unique across all 20 rows."
+      },
+      {
+        "pos": 3,
+        "name": "municipality",
+        "type": "string",
+        "unit": "Gemeente(n)",
+        "nullable": "No",
+        "lineage": "CBS / PDOK BAG",
+        "description": "Host Dutch municipality or municipalities.",
+        "validation": "Non-empty string."
+      },
+      {
+        "pos": 4,
+        "name": "key_industrial_facilities",
+        "type": "string",
+        "unit": "Facility list",
+        "nullable": "No",
+        "lineage": "MIDDEN / EU-ETS / Municipal & Corporate Filings",
+        "description": "Named anchor facilities updated for 2024-2026 closures & M&A (e.g., Apollo Vredestein closed Summer 2026; SABIC Olefins 3 closed Apr 2024 & Olefins 4 -> AEQUITA Sep 2026; NexPoint Materials Aug 2026; BioMCN -> Methanex).",
+        "validation": "Audited against 2024-2026 corporate/regulatory filings."
+      },
+      {
+        "pos": 5,
+        "name": "sector_sbi",
+        "type": "string",
+        "unit": "CBS SBI 2008",
+        "nullable": "No",
+        "lineage": "CBS StatLine SBI Classification",
+        "description": "Dutch Standard Industrial Classification codes (e.g., C20 Chemicals, C10 Food/Dairy, C23 Glass/Mineral Wool, J63 Data Centers, H52 Logistics).",
+        "validation": "Non-empty SBI sector tag."
+      },
+      {
+        "pos": 6,
+        "name": "connection_tier",
+        "type": "string",
+        "unit": "Voltage tier",
+        "nullable": "No",
+        "lineage": "Netcode Elektriciteit / CES / MIDDEN",
+        "description": "Physical grid connection voltage level(s): TenneT EHV/HS (110/150/220/380 kV), Private GDS, and/or Enexis MS-T / MS-D (10/20/30/50 kV).",
+        "validation": "Non-empty voltage tier string."
+      },
+      {
+        "pos": 7,
+        "name": "existing_load_mw_est",
+        "type": "float64",
+        "unit": "MW_e",
+        "nullable": "No",
+        "lineage": "Triangulated Midpoint (MIDDEN + EU-ETS + CES)",
+        "description": "Central triangulated estimate of existing electrical baseload/peak demand (sum across 20 clusters = 2,408 MW; subject to 10/20-regel).",
+        "validation": "> 0; falls inside est_existing_load_mw_range."
+      },
+      {
+        "pos": 8,
+        "name": "electrification_add_mw_2030_2035",
+        "type": "float64",
+        "unit": "MW_e",
+        "nullable": "No",
+        "lineage": "CES 3.0 + pMIEK + RVO SDE++ + MIDDEN",
+        "description": "Projected 2030-2035 incremental electrical demand from e-boilers, MVR heat pumps, electric crackers/furnaces, H2 electrolysis, and EV freight (+9,640 MW total: +8,760 MW EHV/HS/GDS/Mixed + +880 MW Enexis_MS_Primary [= +785 MW pure Enexis MS + +95 MW Enexis/RENDO Hoogeveen-Coevorden-Meppel]).",
+        "validation": ">= 0; sum == 9,640 MW."
+      },
+      {
+        "pos": 9,
+        "name": "process_co2_fraction_psi",
+        "type": "float64",
+        "unit": "Dimensionless [0,1)",
+        "nullable": "No",
+        "lineage": "NEa EU-ETS / RVO PRTR / MIDDEN stoichiometry",
+        "description": "Non-fuel calcination/feedstock/biogenic CO2 share psi_proc deducted prior to boiler thermal load triangulation (e.g., 0.38 SMR ammonia at Chemelot, 0.26 Rockwool cupola/calcination).",
+        "validation": "0.0 <= psi < 0.95."
+      },
+      {
+        "pos": 10,
+        "name": "fuel_ef_kg_per_gj",
+        "type": "float64",
+        "unit": "kg CO2 / GJ_LHV",
+        "nullable": "No",
+        "lineage": "RVO / NIR Dutch Fuel List",
+        "description": "Cluster-weighted combustion fuel emission factor EF_fuel (56.6 kg/GJ standard Dutch natural gas; 61.5-75.0 kg/GJ where refinery gas, foundry coke, or MSW co-firing applies).",
+        "validation": ">= 50.0 kg/GJ."
+      },
+      {
+        "pos": 11,
+        "name": "primary_decarbonization_tech",
+        "type": "string",
+        "unit": "Technology list",
+        "nullable": "No",
+        "lineage": "MIDDEN / SDE++ / GTO Releases",
+        "description": "Specific electrification and flexibility assets (MVR evaporators, e-boilers, submerged-arc furnaces, GTO EMS + BESS).",
+        "validation": "Non-empty string."
+      },
+      {
+        "pos": 12,
+        "name": "coupled_enexis_tennet_stations",
+        "type": "string",
+        "unit": "Station Name (CODE)",
+        "nullable": "No",
+        "lineage": "Spatial join to IP 2026 Bijlage 10.2 & TenneT Grid Maps",
+        "description": "Slash-separated canonical Enexis HS/MS station references (`Name (CODE)`), greenfield stations (`[New: NB-...]`), and TenneT EHV/HS nodes (`[TenneT]`).",
+        "validation": "100% referential integrity check against stations_matrix CSV in Gate 2."
+      },
+      {
+        "pos": 13,
+        "name": "status_2024_2026_notes",
+        "type": "string",
+        "unit": "Audit note",
+        "nullable": "No",
+        "lineage": "Enexis CM Reports + IP 2026 Zienswijzen + Corporate Filings",
+        "description": "Verified 2024-2026 operational, congestion-study (incl. Ingetrokken causes), and M&A audit notes.",
+        "validation": "Zero stale v-1 MW numbers (checked in Gate 2)."
+      },
+      {
+        "pos": 14,
+        "name": "data_sources",
+        "type": "string",
+        "unit": "Source tags",
+        "nullable": "No",
+        "lineage": "Multi-source triangulation",
+        "description": "Primary institutional datasets used to triangulate the cluster row.",
+        "validation": "Non-empty citation list."
+      },
+      {
+        "pos": 15,
+        "name": "grid_operator_domain",
+        "type": "enum[string]",
+        "unit": "TSO/GDS/DSO Domain",
+        "nullable": "No",
+        "lineage": "ACM GDS Registry / TenneT / Enexis Voltage Boundary",
+        "description": "Explicitly separates TenneT_EHV_HS_Direct (1), Private_GDS_TenneT_Coupled (3), Mixed_TenneT_HS_and_Enexis_MS (11), and Enexis_MS_Primary (5).",
+        "validation": "Strict 4-value enum checked in Gate 2."
+      },
+      {
+        "pos": 16,
+        "name": "est_existing_load_mw_range",
+        "type": "string",
+        "unit": "MW_e interval",
+        "nullable": "No",
+        "lineage": "Triangulation uncertainty band",
+        "description": "Uncertainty interval around existing_load_mw_est reflecting anonymized connection-level smart-meter data under the 10/20-regel.",
+        "validation": "Contains 'MW' range string."
+      },
+      {
+        "pos": 17,
+        "name": "estimation_methodology_note",
+        "type": "string",
+        "unit": "Methodology",
+        "nullable": "No",
+        "lineage": "Energiedatawijzer 10/20-regel & Section 2.2 Eq.",
+        "description": "Documents why open triangulation is required under Dutch privacy aggregation rules and how psi_proc & EF_fuel are applied.",
+        "validation": "Must reference '10/20-regel'."
+      },
+      {
+        "pos": 18,
+        "name": "lat_wgs84",
+        "type": "float64",
+        "unit": "deg N (EPSG:4326)",
+        "nullable": "No",
+        "lineage": "PDOK Locatieserver v3.1 (BAG/NWB)",
+        "description": "Verified WGS84 latitude of the industrial park/facility anchor.",
+        "validation": "Point-in-polygon inside declared province (Gate 1)."
+      },
+      {
+        "pos": 19,
+        "name": "lon_wgs84",
+        "type": "float64",
+        "unit": "deg E (EPSG:4326)",
+        "nullable": "No",
+        "lineage": "PDOK Locatieserver v3.1 (BAG/NWB)",
+        "description": "Verified WGS84 longitude of the industrial park/facility anchor.",
+        "validation": "Point-in-polygon inside declared province (Gate 1)."
+      },
+      {
+        "pos": 20,
+        "name": "rd_x_m",
+        "type": "float64",
+        "unit": "m (EPSG:28992)",
+        "nullable": "No",
+        "lineage": "PDOK Locatieserver v3.1",
+        "description": "Dutch RD New easting coordinate in meters.",
+        "validation": "[40000, 280000]."
+      },
+      {
+        "pos": 21,
+        "name": "rd_y_m",
+        "type": "float64",
+        "unit": "m (EPSG:28992)",
+        "nullable": "No",
+        "lineage": "PDOK Locatieserver v3.1",
+        "description": "Dutch RD New northing coordinate in meters.",
+        "validation": "[300000, 620000]."
+      },
+      {
+        "pos": 22,
+        "name": "coord_provenance",
+        "type": "string",
+        "unit": "PDOK ID & Address",
+        "nullable": "No",
+        "lineage": "PDOK BAG / NWB",
+        "description": "Official Kadaster/PDOK object ID and street/park address.",
+        "validation": "Contains 'PDOK'."
+      }
+    ]
+  },
+  "province_polygons": {
+    "dataset_id": "DS-03",
+    "file_path": "data/nl_provinces_pdok_cbs_2024.json",
+    "title": "Official Kadaster / CBS Dutch Provincial MultiPolygon Boundaries (2024)",
+    "record_granularity": "12 Dutch provinces (5 Enexis service provinces + 7 non-Enexis context provinces).",
+    "row_count": 12,
+    "column_count": 4,
+    "crs": "EPSG:4326 (converted from Kadaster/CBS EPSG:28992 WFS)",
+    "reference_date": "2024-01-01 (CBS/Kadaster Gebiedsindelingen 2024)",
+    "primary_source": "PDOK / Kadaster / CBS WFS gebiedsindelingen:provincie_gegeneraliseerd",
+    "source_url": "https://service.pdok.nl/cbs/gebiedsindelingen/2024/wfs/v1_0?request=GetCapabilities&service=WFS",
+    "columns": [
+      {
+        "pos": 1,
+        "name": "crs",
+        "type": "string",
+        "unit": "EPSG code",
+        "nullable": "No",
+        "lineage": "OGC CRS metadata",
+        "description": "Coordinate reference system identifier ('EPSG:4326').",
+        "validation": "== 'EPSG:4326'."
+      },
+      {
+        "pos": 2,
+        "name": "source",
+        "type": "string",
+        "unit": "Citation",
+        "nullable": "No",
+        "lineage": "Kadaster / CBS WFS",
+        "description": "Official dataset title ('Kadaster / CBS Gebiedsindelingen 2024 WFS (provincie_gegeneraliseerd)').",
+        "validation": "Non-empty string."
+      },
+      {
+        "pos": 3,
+        "name": "url",
+        "type": "string (URL)",
+        "unit": "HTTPS WFS URL",
+        "nullable": "No",
+        "lineage": "PDOK Service Registry",
+        "description": "Direct GetCapabilities WFS endpoint URL.",
+        "validation": "Live HTTP 200 verified."
+      },
+      {
+        "pos": 4,
+        "name": "provinces",
+        "type": "dict[province -> list[ring[[lon,lat]]]]",
+        "unit": "deg E, deg N",
+        "nullable": "No",
+        "lineage": "Kadaster / CBS MultiPolygon rings",
+        "description": "Mapping of all 12 Dutch province names to closed exterior polygon rings used for SVG true-aspect projection (cos 52.145 deg) and Gate 1 point-in-polygon validation.",
+        "validation": "len(provinces) == 12; 119/119 stations & 20/20 clusters inside declared province (<=150m harbor WFS tolerance)."
+      }
+    ]
+  },
+  "audit_and_solutions_ledgers": {
+    "dataset_id": "DS-04",
+    "file_path": "src/html_demo_assets.py & src/html_schema_and_solutions_assets.py",
+    "title": "Primary-Source Data Audit Ledger (48 Sources) & 3-Tier Solutions Catalog (33 Entries)",
+    "record_granularity": "1 record per audited quantitative claim/source (AUD-01..AUD-48) and 1 record per solution/pilot/R&D lead (SOL-01..12, TRL-01..12, RND-01..09).",
+    "row_count": 81,
+    "column_count": 9,
+    "crs": "N/A (Relational Provenance Metadata)",
+    "reference_date": "Verified live on 2026-10-25",
+    "primary_source": "Enexis Netbeheer, Enexis Groep, TenneT, ACM, Staatscourant, GOPACS, Netbeheer Nederland, RVO, LAN, ElaadNL, Gasunie/Hynetwork, PBL/TNO, NEa, CBS, Kadaster/PDOK, KNMI",
+    "source_url": "https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties",
+    "columns": [
+      {
+        "pos": 1,
+        "name": "id",
+        "type": "string",
+        "unit": "Key",
+        "nullable": "No",
+        "lineage": "Internal primary key",
+        "description": "Unique identifier: AUD-01..AUD-48 for audit ledger; SOL-01..12, TRL-01..12, RND-01..09 for solutions catalog.",
+        "validation": "Unique across ledger."
+      },
+      {
+        "pos": 2,
+        "name": "tier / category",
+        "type": "enum[string]",
+        "unit": "Classification",
+        "nullable": "No",
+        "lineage": "Scientific taxonomy",
+        "description": "Maturity tier ('Deployed at Scale', 'In Trial / Pilot', 'High-Potential R&D Lead') and technical domain.",
+        "validation": "Valid enum."
+      },
+      {
+        "pos": 3,
+        "name": "title / claim",
+        "type": "string",
+        "unit": "Audited statement",
+        "nullable": "No",
+        "lineage": "Primary PDF / Portal OCR",
+        "description": "Exact engineering mechanism or quantitative claim with zero unverified extrapolation.",
+        "validation": "Cross-checked against primary text."
+      },
+      {
+        "pos": 4,
+        "name": "quantified_impact",
+        "type": "string",
+        "unit": "MW / MWh / % / EUR",
+        "nullable": "No",
+        "lineage": "Primary empirical metric or DistFlow benchmark",
+        "description": "Measured or physics-simulated effect size (e.g., '542 MW in 2025 + 219 MW H1 2026', '~1,300 MW Opwek', '112.8% -> 67.5% feeder loading').",
+        "validation": "Traceable to cited report or reproducible Python solver."
+      },
+      {
+        "pos": 5,
+        "name": "target_bottleneck",
+        "type": "string",
+        "unit": "Grid layer",
+        "nullable": "No",
+        "lineage": "Voltage & congestion mapping",
+        "description": "Specific Enexis voltage tier (HS/MS, MS-T/MS-D, MS/LS, LS 400V) and bottleneck stations/queues addressed.",
+        "validation": "Non-empty."
+      },
+      {
+        "pos": 6,
+        "name": "date",
+        "type": "string",
+        "unit": "ISO / Peildatum",
+        "nullable": "No",
+        "lineage": "Document colophon / press date",
+        "description": "Exact signing, publication, peildatum, or pilot window date.",
+        "validation": "Audited in Round 2 Quality Gate."
+      },
+      {
+        "pos": 7,
+        "name": "validity",
+        "type": "string",
+        "unit": "Audit status",
+        "nullable": "No",
+        "lineage": "Automated HTTP & OCR gate",
+        "description": "Verification status confirming primary-source accuracy and HTTP 200 reachability.",
+        "validation": "Verified in Gate 6 & Gate 7."
+      },
+      {
+        "pos": 8,
+        "name": "source_title",
+        "type": "string",
+        "unit": "Citation",
+        "nullable": "No",
+        "lineage": "Institutional publisher",
+        "description": "Exact document title, Bijlage/Table/Page number, or innovation project page.",
+        "validation": "Non-empty."
+      },
+      {
+        "pos": 9,
+        "name": "url",
+        "type": "string (URL)",
+        "unit": "HTTPS URL",
+        "nullable": "No",
+        "lineage": "Canonical institutional URL",
+        "description": "Direct primary-source link with zero broken slugs or third-party placeholders.",
+        "validation": "100% HTTP 200 asserted via curl.exe + urllib in Gate 6/7."
+      }
+    ]
+  }
+}

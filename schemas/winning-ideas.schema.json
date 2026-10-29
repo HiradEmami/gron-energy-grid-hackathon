@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://enexis-research.local/schemas/winning-ideas.schema.json",
+  "title": "PowerUp Drenthe 2026 High-Win-Probability Hackathon Ideas & Jury Blueprint Dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset_id",
+    "version",
+    "reference_date",
+    "scoring_dimensions",
+    "strategy_presets",
+    "team_skills",
+    "winning_ideas",
+    "submission_checklist"
+  ],
+  "properties": {
+    "dataset_id": { "type": "string", "const": "powerup_winning_ideas" },
+    "version": { "type": "string", "minLength": 3 },
+    "reference_date": { "type": "string", "pattern": "^202[5-9]-[0-1][0-9]-[0-3][0-9]$" },
+    "scoring_dimensions": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "code", "default_weight", "label_nl", "label_en", "label_ennl"],
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": ["knelpunt", "architecture", "impact", "mvp_30h", "blue_ocean"]
+          },
+          "code": { "type": "string", "minLength": 3 },
+          "default_weight": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "label_nl": { "type": "string", "minLength": 4 },
+          "label_en": { "type": "string", "minLength": 4 },
+          "label_ennl": { "type": "string", "minLength": 4 }
+        }
+      }
+    },
+    "strategy_presets": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "prize_eur", "label_nl", "label_en", "label_ennl", "weights"],
+        "properties": {
+          "id": { "type": "string", "minLength": 3 },
+          "prize_eur": { "type": "string", "minLength": 2 },
+          "label_nl": { "type": "string", "minLength": 4 },
+          "label_en": { "type": "string", "minLength": 4 },
+          "label_ennl": { "type": "string", "minLength": 4 },
+          "weights": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["knelpunt", "architecture", "impact", "mvp_30h", "blue_ocean"],
+            "properties": {
+              "knelpunt": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "architecture": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "impact": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "mvp_30h": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "blue_ocean": { "type": "integer", "minimum": 0, "maximum": 100 }
+            }
+          }
+        }
+      }
+    },
+    "team_skills": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label_nl", "label_en", "label_ennl"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": ["SKILL_DATA_GIS", "SKILL_POWER_MATH", "SKILL_UI_3D", "SKILL_POLICY_PITCH"]
+          },
+          "label_nl": { "type": "string", "minLength": 4 },
+          "label_en": { "type": "string", "minLength": 4 },
+          "label_ennl": { "type": "string", "minLength": 4 }
+        }
+      }
+    },
+    "winning_ideas": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "track_id",
+          "track_num",
+          "owner",
+          "is_blue_ocean",
+          "prize_targets",
+          "ideal_skills",
+          "scores",
+          "metrics",
+          "title_nl",
+          "title_en",
+          "title_ennl",
+          "tagline_nl",
+          "tagline_en",
+          "tagline_ennl",
+          "knelpunt_nl",
+          "knelpunt_en",
+          "knelpunt_ennl",
+          "architecture_nl",
+          "architecture_en",
+          "architecture_ennl",
+          "impact_nl",
+          "impact_en",
+          "impact_ennl",
+          "why_it_wins_nl",
+          "why_it_wins_en",
+          "why_it_wins_ennl",
+          "sprint_30h",
+          "video_storyboard_120s",
+          "jury_qa_defense",
+          "repo_accelerators"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^WIN-(0[1-9]|10)$" },
+          "track_id": { "type": "string", "pattern": "^TRK-0[1-5]$" },
+          "track_num": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "owner": { "type": "string", "minLength": 4 },
+          "is_blue_ocean": { "type": "boolean" },
+          "prize_targets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "enum": ["OVERALL_1000", "STUDENT_1000", "DESIGN_500", "IMPACT_500", "PUBLIC_250", "PARTNER_PILOT"]
+            }
+          },
+          "ideal_skills": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "enum": ["SKILL_DATA_GIS", "SKILL_POWER_MATH", "SKILL_UI_3D", "SKILL_POLICY_PITCH"]
+            }
+          },
+          "scores": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["knelpunt", "architecture", "impact", "mvp_30h", "blue_ocean", "design_ux", "student_fit"],
+            "properties": {
+              "knelpunt": { "type": "integer", "minimum": 60, "maximum": 100 },
+              "architecture": { "type": "integer", "minimum": 60, "maximum": 100 },
+              "impact": { "type": "integer", "minimum": 60, "maximum": 100 },
+              "mvp_30h": { "type": "integer", "minimum": 60, "maximum": 100 },
+              "blue_ocean": { "type": "integer", "minimum": 60, "maximum": 100 },
+              "design_ux": { "type": "integer", "minimum": 60, "maximum": 100 },
+              "student_fit": { "type": "integer", "minimum": 60, "maximum": 100 }
+            }
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mw_or_hosting_gain", "lead_time_saved", "bc_ratio", "anchor_stations", "pilot_horizon"],
+            "properties": {
+              "mw_or_hosting_gain": { "type": "string", "minLength": 3 },
+              "lead_time_saved": { "type": "string", "minLength": 3 },
+              "bc_ratio": { "type": "number", "minimum": 1.0, "maximum": 25.0 },
+              "anchor_stations": { "type": "string", "minLength": 2 },
+              "pilot_horizon": { "type": "string", "minLength": 4 }
+            }
+          },
+          "title_nl": { "type": "string", "minLength": 6 },
+          "title_en": { "type": "string", "minLength": 6 },
+          "title_ennl": { "type": "string", "minLength": 6 },
+          "tagline_nl": { "type": "string", "minLength": 12 },
+          "tagline_en": { "type": "string", "minLength": 12 },
+          "tagline_ennl": { "type": "string", "minLength": 12 },
+          "knelpunt_nl": { "type": "string", "minLength": 25 },
+          "knelpunt_en": { "type": "string", "minLength": 25 },
+          "knelpunt_ennl": { "type": "string", "minLength": 25 },
+          "architecture_nl": { "type": "string", "minLength": 25 },
+          "architecture_en": { "type": "string", "minLength": 25 },
+          "architecture_ennl": { "type": "string", "minLength": 25 },
+          "impact_nl": { "type": "string", "minLength": 25 },
+          "impact_en": { "type": "string", "minLength": 25 },
+          "impact_ennl": { "type": "string", "minLength": 25 },
+          "why_it_wins_nl": { "type": "string", "minLength": 20 },
+          "why_it_wins_en": { "type": "string", "minLength": 20 },
+          "why_it_wins_ennl": { "type": "string", "minLength": 20 },
+          "sprint_30h": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["window", "milestone", "deliverable_nl", "deliverable_en", "deliverable_ennl"],
+              "properties": {
+                "window": { "type": "string", "minLength": 4 },
+                "milestone": { "type": "string", "minLength": 4 },
+                "deliverable_nl": { "type": "string", "minLength": 10 },
+                "deliverable_en": { "type": "string", "minLength": 10 },
+                "deliverable_ennl": { "type": "string", "minLength": 10 }
+              }
+            }
+          },
+          "video_storyboard_120s": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["timecode", "scene", "script_nl", "script_en", "script_ennl"],
+              "properties": {
+                "timecode": { "type": "string", "minLength": 5 },
+                "scene": { "type": "string", "minLength": 4 },
+                "script_nl": { "type": "string", "minLength": 12 },
+                "script_en": { "type": "string", "minLength": 12 },
+                "script_ennl": { "type": "string", "minLength": 12 }
+              }
+            }
+          },
+          "jury_qa_defense": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["question_nl", "question_en", "question_ennl", "answer_nl", "answer_en", "answer_ennl"],
+              "properties": {
+                "question_nl": { "type": "string", "minLength": 12 },
+                "question_en": { "type": "string", "minLength": 12 },
+                "question_ennl": { "type": "string", "minLength": 12 },
+                "answer_nl": { "type": "string", "minLength": 20 },
+                "answer_en": { "type": "string", "minLength": 20 },
+                "answer_ennl": { "type": "string", "minLength": 20 }
+              }
+            }
+          },
+          "repo_accelerators": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "href"],
+              "properties": {
+                "label": { "type": "string", "minLength": 4 },
+                "href": { "type": "string", "minLength": 4 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "submission_checklist": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "category", "label_nl", "label_en", "label_ennl", "detail_nl", "detail_en", "detail_ennl"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^CHK-0[1-8]$" },
+          "category": { "type": "string", "minLength": 3 },
+          "label_nl": { "type": "string", "minLength": 6 },
+          "label_en": { "type": "string", "minLength": 6 },
+          "label_ennl": { "type": "string", "minLength": 6 },
+          "detail_nl": { "type": "string", "minLength": 12 },
+          "detail_en": { "type": "string", "minLength": 12 },
+          "detail_ennl": { "type": "string", "minLength": 12 }
+        }
+      }
+    }
+  }
+}
