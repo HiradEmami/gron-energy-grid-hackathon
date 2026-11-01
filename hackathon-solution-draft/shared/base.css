@@ -9,8 +9,10 @@
   --shadow: 0 1px 2px rgba(20, 30, 25, .06), 0 6px 18px rgba(20, 30, 25, .05);
   font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+/* Dark follows the operating system unless the reader picked a theme on the research pages (shared/theme.js sets
+   html.sitenav-light or html.sitenav-dark); the two dark blocks carry the same tokens. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(.sitenav-light) {
     color-scheme: dark;
     --bg: #131816; --surface: #1b211e; --ink: #e6ebe8; --muted: #9ba7a1; --line: #2d3531;
     --accent: #6cc4a8; --accent-ink: #0f1513; --accent-soft: #1e3a31;
@@ -20,9 +22,20 @@
     --shadow: none;
   }
 }
+html.sitenav-dark {
+  color-scheme: dark;
+  --bg: #131816; --surface: #1b211e; --ink: #e6ebe8; --muted: #9ba7a1; --line: #2d3531;
+  --accent: #6cc4a8; --accent-ink: #0f1513; --accent-soft: #1e3a31;
+  --warn: #ff8e7c; --warn-soft: #3b2420; --ok: #82d394;
+  --c1: #7ba6ff; --c2: #4fd1c5; --c3: #b69cff; --c4: #ff9b66; --c5: #f2c14e; --c6: #f472b6; --c7: #a1a9b3; --c8: #60b8f0;
+  --authored-bg: #3a3214; --authored-ink: #f2d27a; --measured-bg: #1e3a31; --measured-ink: #8fdcc2; --official-bg: #222c4f; --official-ink: #a9b8ff;
+  --shadow: none;
+}
 * { box-sizing: border-box; }
 /* Component display rules (button { display: inline-block }) would otherwise override the hidden attribute. */
 [hidden] { display: none !important; }
+/* A demo inside a deck's live-demo slide: the deck has its own navigation, so the demo drops its site chrome. */
+.framed .topbar, .framed .sitenav, .framed [data-sitenav] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); }
 .page { max-width: 1120px; margin: 0 auto; padding: 20px 16px 56px; }
 a { color: var(--accent); }
@@ -95,8 +108,9 @@ html[lang="fa"] * { letter-spacing: normal !important; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 560px) { .kv { grid-template-columns: 1fr; } .metric b { font-size: 19px; } }
 @media print {
-  /* Paper is white, so print always uses the light palette, whatever the screen's colour scheme. */
-  :root {
+  /* Paper is white, so print always uses the light palette, whatever the screen's colour scheme or chosen theme.
+     The second selector matches the dark blocks' specificity, so this later block wins over both. */
+  :root, :root:not(.sitenav-light) {
     color-scheme: light;
     --bg: #fff; --surface: #fff; --ink: #1c2421; --muted: #5a6560; --line: #dfddd4; --shadow: none;
     --accent: #1f5e4f; --accent-ink: #ffffff; --accent-soft: #e2eee8; --warn: #a8372a; --warn-soft: #f8e2dd; --ok: #2e6b39;

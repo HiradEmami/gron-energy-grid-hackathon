@@ -15,7 +15,9 @@
 .theme-slate { --accent: #3c4a58; --accent-strong: #2b3540; --accent-mid: #5f6f80; --accent-soft: #eef1f4; --accent-tint: #d5dce3; }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+/* The site header (site-nav.css) is sticky above the guide; the guide's tab bar sticks just below it. */
+:root { --site-header: 57px; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(120px + var(--site-header)); }
 body { margin: 0; font-size: 17px; line-height: 1.65; }
 button, input, select { font: inherit; }
 button, a, input, select { touch-action: manipulation; }
@@ -82,7 +84,7 @@ li { padding-left: 4px; margin: 10px 0; }
 .shortlist-foot { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
 
 /* Tabs take the accent of their idea */
-.tab-shell { position: sticky; top: 0; z-index: 20; background: var(--paper); border-block: 1px solid var(--line); }
+.tab-shell { position: sticky; top: var(--site-header); z-index: 20; background: var(--paper); border-block: 1px solid var(--line); }
 .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding-block: 12px; }
 .tabs button { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 12px 16px; border: 1px solid transparent; border-radius: 10px; background: transparent; text-align: left; line-height: 1.35; transition: background .18s, border-color .18s; }
 .tabs button:hover { background: var(--accent-soft); }
@@ -382,20 +384,17 @@ td:first-child { font-weight: 600; }
 .empty-state { padding: 25px; border: 1px dashed var(--line); border-radius: 12px; background: var(--white); }
 
 /* Footer */
+.guide-scope { margin-block: 40px 0; font-size: 12px; color: var(--muted); }
 .footer { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-block: 28px 48px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .footer > span { font-weight: 750; letter-spacing: .1em; white-space: nowrap; }
 .footer p { max-width: 60ch; margin: 0; }
 .footer a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
 
-/* Dashboard page: one card per guide section */
-.dashboard { padding-block: 56px 64px; }
-.dashboard h1 { font-size: clamp(40px, 4.6vw, 64px); }
-.dashboard .intro-copy { margin-bottom: 36px; }
-.dash-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-/* Solution drafts: a demo and a presentation per idea, kept in each idea's accent */
-.dash-drafts { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
-.dash-drafts h2 { max-width: 24ch; font-size: clamp(30px, 3.2vw, 44px); }
-.dash-section-copy { max-width: 66ch; margin: 16px 0 28px; color: var(--muted); font-size: 16px; }
+/* Solution drafts: a demo and a pitch deck per idea, kept in each idea's accent */
+.shortlist-drafts { margin-top: 36px; }
+.shortlist-drafts > .small-label { margin-bottom: 12px; }
+.draft-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.draft-links .small-label { flex-basis: 100%; }
 .draft-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
 .draft-card { position: relative; display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 26px 24px 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); box-shadow: var(--shadow); overflow: hidden; }
 .draft-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--accent); }
@@ -404,9 +403,6 @@ td:first-child { font-weight: 600; }
 .draft-top .idea-meta { margin: 0; }
 .draft-name { font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 2.3vw, 30px); font-weight: 400; letter-spacing: -.03em; color: var(--accent-strong); overflow-wrap: anywhere; }
 .draft-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
-.draft-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 18px; color: var(--green); font-size: 14px; font-weight: 650; }
-.draft-all .icon { width: 18px; height: 18px; transition: transform .2s ease; }
-.draft-all:hover .icon { transform: translateX(4px); }
 
 @media (min-width: 1500px) {
   .wrap { width: min(1280px, calc(100% - 120px)); }
@@ -434,6 +430,7 @@ td:first-child { font-weight: 600; }
   .draft-actions { margin-top: 0; }
 }
 @media (max-width: 900px) {
+  :root { --site-header: 53px; }
   .shortlist-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .idea-card { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 4px 16px; padding: 22px 20px 18px; }
   .idea-card-top { display: contents; }
@@ -446,9 +443,7 @@ td:first-child { font-weight: 600; }
 }
 @media (max-width: 780px) {
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .problem-grid, .vote-strip, .questions, .dash-grid { grid-template-columns: minmax(0, 1fr); }
-  .dashboard { padding-block: 36px 44px; }
-  .dash-drafts { margin-top: 44px; padding-top: 36px; }
+  .problem-grid, .vote-strip, .questions { grid-template-columns: minmax(0, 1fr); }
   .draft-card { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
   .draft-actions .button { flex: 1 1 140px; justify-content: center; }
   .plain-summary > summary { padding: 14px 18px; }
@@ -456,7 +451,7 @@ td:first-child { font-weight: 600; }
 }
 @media (max-width: 680px) {
   :root { --tab-height: 142px; }
-  html { scroll-padding-top: 165px; }
+  html { scroll-padding-top: calc(165px + var(--site-header)); }
   body { font-size: 16px; }
   .wrap { width: calc(100% - 36px); }
   .masthead { padding-block: 20px; }

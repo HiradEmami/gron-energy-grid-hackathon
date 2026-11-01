@@ -24,6 +24,14 @@
   clock.setAttribute('role', 'timer');
   if (cut.length) nav.insertBefore(pitchButton, nav.querySelector('[data-go="notes"]'));
   nav.insertBefore(clock, count);
+  // Site links in the bar: all solutions before the Demo link, and on to the next idea (the Library after the last one).
+  const demoLink = nav.querySelector('a[href^="index.html"]');
+  if (demoLink) {
+    demoLink.before(Object.assign(document.createElement('a'), { href: '../index.html', textContent: I.t('sitenav.solutions.overview') }));
+    const { nextHref, nextKey } = document.body.dataset;
+    if (nextHref && nextKey) demoLink.after(Object.assign(document.createElement('a'), { href: nextHref, textContent: I.t('sitenav.ui.nextIdea', { name: I.t(nextKey) }) }));
+    I.carry(nav);
+  }
   slides.forEach(slide => {
     const notes = slide.querySelector('.notes');
     if (notes && slide.dataset.pitch) notes.dataset.budget = I.t('deck.budget', { s: I.digits(slide.dataset.pitch) });

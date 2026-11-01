@@ -109,10 +109,18 @@ test('Root page has exactly four tabs; assets stay inside the requested folder',
   assert.equal([...html.matchAll(/role="tab"/g)].length, 4);
   assert.equal([...html.matchAll(/role="tabpanel"/g)].length, 4);
   assert.doesNotMatch(html, /\son\w+\s*=|<script\s*>|{{PANELS}}|{{REFERENCES}}/);
-  for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+  // Assets (images, stylesheets, scripts) stay inside the guide's folder; page links (the site navigation)
+  // may point anywhere in the repository, but must resolve to a file that exists.
+  for (const match of html.matchAll(/<(?:img|link|script)[^>]*(?:src|href)="([^"]+)"/g)) {
     const target = match[1];
     if (target.startsWith('#') || target.startsWith('https://')) continue;
     assert.ok(target.startsWith('hackathon-idea-prep/'), target);
+    assert.ok(fs.existsSync(path.join(root, target)), target);
+  }
+  for (const match of html.matchAll(/<a[^>]*href="([^"]+)"/g)) {
+    const target = match[1].split('#')[0];
+    if (!target || match[1].startsWith('https://')) continue;
+    assert.doesNotMatch(target, /^(\/|[a-z]+:)/, target);
     assert.ok(fs.existsSync(path.join(root, target)), target);
   }
   for (const match of html.matchAll(/<script[^>]+src="([^"]+)"/g)) assert.ok(match[1].startsWith('hackathon-idea-prep/'));

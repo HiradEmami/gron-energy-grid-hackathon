@@ -9,13 +9,20 @@
   --bs-pop: 0 6px 22px rgba(20, 30, 25, .16);
   --bs-dir: right;
 }
+/* html.sitenav-light / html.sitenav-dark: the theme chosen on the research pages (shared/theme.js) wins over the OS. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(.sitenav-light) {
     --bs-glow: rgba(108, 196, 168, .36);
     --bs-warn-tint: rgba(255, 142, 124, .38);
     --bs-ok-tint: rgba(130, 211, 148, .32);
     --bs-pop: 0 8px 26px rgba(0, 0, 0, .5);
   }
+}
+html.sitenav-dark {
+  --bs-glow: rgba(108, 196, 168, .36);
+  --bs-warn-tint: rgba(255, 142, 124, .38);
+  --bs-ok-tint: rgba(130, 211, 148, .32);
+  --bs-pop: 0 8px 26px rgba(0, 0, 0, .5);
 }
 html[dir="rtl"] { --bs-dir: left; }
 .bs-defs { position: absolute; width: 0; height: 0; overflow: hidden; }

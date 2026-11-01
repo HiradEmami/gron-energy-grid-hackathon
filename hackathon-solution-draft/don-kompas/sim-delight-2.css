@@ -11,9 +11,11 @@
   --dk2-swing: -70deg;
 }
 html[dir="rtl"] { --dk2-tilt: 3deg; --dk2-swing: 70deg; }
+/* html.sitenav-light / html.sitenav-dark: the theme chosen on the research pages (shared/theme.js) wins over the OS. */
 @media (prefers-color-scheme: dark) {
-  :root { --dk2-ring-strong: rgba(108, 196, 168, .6); --dk2-ring-none: rgba(108, 196, 168, 0); }
+  :root:not(.sitenav-light) { --dk2-ring-strong: rgba(108, 196, 168, .6); --dk2-ring-none: rgba(108, 196, 168, 0); }
 }
+html.sitenav-dark { --dk2-ring-strong: rgba(108, 196, 168, .6); --dk2-ring-none: rgba(108, 196, 168, 0); }
 
 /* Small drawings share one line style; the compass in them is the same one as in the title. */
 .dk2-art { flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }

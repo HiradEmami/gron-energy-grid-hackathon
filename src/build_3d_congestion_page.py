@@ -37,6 +37,9 @@ from html_3d_assets_buildings import ASSETS_BUILDINGS_JS  # noqa: E402
 from html_3d_assets_energy import ASSETS_ENERGY_JS  # noqa: E402
 from html_3d_assets_vehicles import ASSETS_VEHICLES_JS  # noqa: E402
 from html_delight_css import DELIGHT_CSS, HEAD_DELIGHT_TAGS_SUBPAGE_DARK  # noqa: E402
+import site_nav  # noqa: E402
+# SITE_NAV_CSS itself is inlined by readable_page(); the HUD's token mapping and layout live in CONGESTION_3D_CSS.
+from site_nav_ui import MARK, render as render_site_nav, render_menu, render_next  # noqa: E402
 from html_standalone_delight_runtime import (  # noqa: E402
     STANDALONE_DELIGHT_CONTROLLER_JS,
     STANDALONE_DELIGHT_CORE_JS,
@@ -90,7 +93,18 @@ def build_3d_congestion_page() -> Path:
 
     chapters_json = json.dumps(CHAPTERS_DATA, ensure_ascii=False)
     zones_json = json.dumps(ZONES_DATA, ensure_ascii=False)
-    ui_json = json.dumps(UI_STRINGS_3D, ensure_ascii=False)
+    # The site navigation's labels join the HUD dictionary, so the live NL / EN / EN+NL switch re-labels it too.
+    ui_json = json.dumps({mode: {**table, **site_nav.i18n_table(mode)} for mode, table in UI_STRINGS_3D.items()},
+                         ensure_ascii=False)
+    # The HUD top bar is this page's global header: the compact variant (no brand or background of its own) sits in
+    # the bar; in cinema mode and on phones the same menu flows inside the "Menu & tools" drawer instead.
+    page_id, prefix = "research.3d", site_nav.prefix_for(site_nav.page("research.3d")["href"])
+    nav_bar_html = render_site_nav(page_id, prefix, "en-nl", variant="compact", title_lang="nl")
+    nav_drawer_html = render_menu(page_id, prefix, "en-nl", inline=True, title_lang="nl")
+    nav_next_html = render_next(page_id, prefix, "en-nl")
+    home_href = prefix + site_nav.page("research.start")["href"]
+    home_title = site_nav.label("research.start", "nl")
+    brand_name = site_nav.BRAND["en"]
     audited_meta_json = json.dumps(
         {
             "enexis_station_records": station_count,
@@ -130,24 +144,15 @@ def build_3d_congestion_page() -> Path:
   <div id="scrollProgressBar" aria-hidden="true"></div>
 
   <!-- TOP GLASSMORPHIC NAVIGATION & VIEWPORT BAR -->
-  <header id="hud-topbar" class="hud-topbar" role="navigation" aria-label="3D Grid Congestion Twin Navigation">
-    <div style="display:flex; align-items:center; gap:8px;">
-      <a href="start.html" class="topbar-brand" style="text-decoration:none; color:inherit;">
-        <span class="topbar-mark" aria-hidden="true">3D</span>
-        <span data-i18n="brandName">NL &amp; Enexis Grid</span>
-        <span data-i18n="brandSub" class="topbar-sub">&bull; 3D Congestion Digital Twin</span>
+  <header id="hud-topbar" class="hud-topbar">
+    <div class="hud-brand-wrap">
+      <a href="{home_href}" class="topbar-brand hud-site-brand" title="{home_title}">
+        {MARK}
+        <span data-i18n="sitenav.brand">{brand_name}</span>
       </a>
     </div>
 
-    <div class="hud-nav-links">
-      <a href="start.html" class="hud-pill-link" data-i18n="navStart">&larr; Start Portal</a>
-      <a href="../index.html" class="hud-pill-link" data-i18n="navAtlas">10-Tab GIS Atlas</a>
-      <a href="congestion_scale_dashboard.html" class="hud-pill-link">Scale Bento</a>
-      <a href="energy_market_nl.html" class="hud-pill-link" data-i18n="navMarket">NL Market</a>
-      <a href="grid_congestion_nl.html" class="hud-pill-link" data-i18n="navCongestion">Congestion &amp; Top 5</a>
-      <a href="powerup_drenthe.html" class="hud-pill-link">PowerUp &apos;26</a>
-      <a href="hackathon_winning_ideas.html" class="hud-pill-link">Winning Ideas</a>
-    </div>
+    {nav_bar_html}
 
     <div class="omnibox-wrap" style="max-width:210px;">
       <svg class="omnibox-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -162,6 +167,7 @@ def build_3d_congestion_page() -> Path:
     </div>
 
     <div class="hud-topbar-actions" style="display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
+      <div class="hud-sitenav-drawer sitenav">{nav_drawer_html}</div>
       <div class="lang-switch-group" role="group" aria-label="Language Mode">
         <button type="button" id="lang-3d-nl" class="lang-btn" tabindex="-1" data-action="set-lang-3d" data-lang="nl" aria-pressed="false" title="Volledig Nederlands (Shortcut: L)">NL</button>
         <button type="button" id="lang-3d-en" class="lang-btn" tabindex="-1" data-action="set-lang-3d" data-lang="en" aria-pressed="false" title="Full International English (Shortcut: L)">EN</button>
@@ -285,6 +291,7 @@ def build_3d_congestion_page() -> Path:
         </button>
       </div>
     </div>
+    {nav_next_html}
   </aside>
 
   <!-- RIGHT PANEL: LIVE TELEMETRY, SCRUBBABLE 24H ENVELOPE & WHO IT AFFECTS -->
@@ -375,7 +382,7 @@ def build_3d_congestion_page() -> Path:
 
     out_path = base_dir / "pages" / "grid_congestion_3d.html"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(readable_page(html_out), encoding="utf-8", newline="\n")
+    out_path.write_text(readable_page(html_out, page_id="research.3d", nav="none"), encoding="utf-8", newline="\n")
     print(f"Successfully generated {out_path} ({out_path.stat().st_size:,} bytes)")
     return out_path
 

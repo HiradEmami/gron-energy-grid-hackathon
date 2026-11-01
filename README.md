@@ -108,6 +108,10 @@ gron-energy-grid-hackathon/
 │   ├── build_3d_congestion_page.py           # Deterministic compiler for pages/grid_congestion_3d.html WebGL Twin
 │   ├── build_powerup_drenthe_page.py         # Deterministic compiler for pages/powerup_drenthe.html & DON JSON
 │   ├── build_hackathon_ideas_page.py         # Deterministic compiler for pages/hackathon_winning_ideas.html & WIN JSON
+│   ├── site_nav.py                           # Site navigation data: chapters, pages, story order and labels (EN/NL/FA/ES-MX)
+│   ├── site_nav_ui.py                        # Site navigation markup and CSS: header, All pages menu, breadcrumb, Next card
+│   ├── stamp_site_nav.py                     # Stamps the navigation into the static solution drafts
+│   ├── build_library.py                      # Compiler for pages/library.html and the web versions of documents (pages/read/)
 │   ├── build_visual_figures.py               # Generator for all 28 vector SVG plates (fig01..fig28)
 │   ├── build_reading_series.py               # Deterministic 7-volume Markdown + 1:1 A4 Vector PDF compiler
 │   ├── build_fact_check_register.py          # Writes data/fact_check_claims.json from the AUD & CNG ledgers
@@ -169,7 +173,7 @@ node scripts/build_pages_site.mjs
 
 ### Published Site (GitHub Pages)
 
-[`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes the suite as this repository's project site, `https://<owner>.github.io/<repo>/`, on every push to `main`. It runs `npm run quality:gate` first and publishes nothing if the gate fails. The site holds what the local servers serve (`index.html`, `hackathon-idea-prep.html`, `pages/`, `assets/`, `data/`, `docs/`, `schemas/`, `hackathon-idea-prep/`, `hackathon-solution-draft/`), without code or tests. The main index links to the hackathon preparation guide and the solution drafts. The site publishes Energiegebiedsprofielen data, whose terms do not allow links to grid operators or the data portal without permission, so every page names those sources instead of linking them; the single host list is [`src/link_policy.py`](./src/link_policy.py), and `tests/test_link_policy.py` fails the gate if such a link returns. One-time setup: **Settings → Pages → Source: GitHub Actions**. A private repository needs a paid plan for Pages, and the published site is public either way.
+[`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes the suite as this repository's project site, `https://<owner>.github.io/<repo>/`, on every push to `main`. It runs `npm run quality:gate` first and publishes nothing if the gate fails. The site holds what the local servers serve (`index.html`, `hackathon-idea-prep.html`, `pages/`, `assets/`, `data/`, `docs/`, `schemas/`, `hackathon-idea-prep/`, `hackathon-solution-draft/`), without code or tests. Every page shares one navigation in story order: **1 Research** (Start here, 3D grid model, Cost & scale, Grid atlas, Energy market, Costs & top-5 solutions), **2 Prep** (PowerUp Drenthe 2026, Ideas compared, Prep guide), **3 Solutions** (the three demos with their pitch decks) and the **Library** ([`pages/library.html`](./pages/library.html)), which lists every document, dataset and figure and links rendered web versions of the Markdown documents (`pages/read/`), because GitHub Pages serves Markdown as raw text. Each page ends with a "Next in the story" card; the structure and labels live in [`src/site_nav.py`](./src/site_nav.py). The site publishes Energiegebiedsprofielen data, whose terms do not allow links to grid operators or the data portal without permission, so every page names those sources instead of linking them; the single host list is [`src/link_policy.py`](./src/link_policy.py), and `tests/test_link_policy.py` fails the gate if such a link returns. One-time setup: **Settings → Pages → Source: GitHub Actions**. A private repository needs a paid plan for Pages, and the published site is public either way.
 
 ---
 

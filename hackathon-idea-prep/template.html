@@ -8,17 +8,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Hackathon Idea Prep · Three ideas, one convincing demo</title>
   <link rel="icon" href="hackathon-idea-prep/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="hackathon-idea-prep/site-nav.css">
   <link rel="stylesheet" href="hackathon-idea-prep/styles.css">
   <script src="hackathon-idea-prep/data.js" defer></script>
   <script src="hackathon-idea-prep/models.js" defer></script>
   <script src="hackathon-idea-prep/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to the deep dive</a>
-  <header class="masthead wrap">
-    <a class="wordmark" href="#buurtsynergie" aria-label="Hackathon Idea Prep, first idea"><img src="hackathon-idea-prep/mark.svg" alt="" width="36" height="36"><span>HACKATHON<span class="wordmark-sub">IDEA PREP / FIELD GUIDE</span></span></a>
-    <div class="masthead-meta"><span>POWERUP DRENTHE 2026</span><span>Public data · Expert team · 30 hours</span></div>
-  </header>
+  {{SITENAV}}
   <div class="wrap intro">
     <div><p class="eyebrow">FROM REVIEW TO A BUILDABLE IDEA</p><h1>Three ideas.<br>One convincing demo.</h1><p class="intro-copy">Understand the decision, inspect the evidence, and prepare a demonstration you can defend. A focused shortlist for an expert team working with public data.</p></div>
     <aside class="shortlist-note"><span class="small-label">HOW TO USE THIS GUIDE</span><p>Start with <strong>BuurtSynergie</strong>, the shared first choice. Compare the planning and evidence routes before committing to one track.</p><p class="muted">This is a selected shortlist, not a unanimous top-three ranking. Each deep dive preserves the panel's reservations.</p><button class="text-button" type="button" data-open-tab="references">See the votes and source trail <span aria-hidden="true">↗</span></button></aside>
@@ -34,7 +31,8 @@
     {{PANELS}}
     {{REFERENCES}}
   </main>
-  <footer class="wrap footer"><span>HACKATHON IDEA PREP</span><p>Evidence checked 30 October 2026. Public and synthetic inputs; no operational approval implied.</p><a href="hackathon-idea-prep/README.md">About this guide</a></footer>
+  <p class="wrap guide-scope">Evidence checked 30 October 2026. Public and synthetic inputs; no operational approval implied.</p>
+  {{SITENAV_END}}
   <div id="status-message" class="sr-only" role="status" aria-live="polite"></div>
   <noscript><p class="noscript-note">The written deep dives remain readable below. Enable JavaScript for tabs, calculations and scenario exports.</p></noscript>
 </body>

@@ -11,9 +11,11 @@ import html
 import json
 from urllib.parse import urlparse
 
-# Host suffix -> the name shown instead of a link. Covers the Dutch grid operators, their joint bodies and the portal.
+# Host suffix -> the name shown instead of a link. Covers the Dutch grid operators (electricity, gas and hydrogen),
+# their joint bodies and the portal; an operator with several domains lists each one.
 RESTRICTED_LINK_NAMES = {
     "enexis.nl": "Enexis",
+    "enexisgroep.nl": "Enexis",
     "liander.nl": "Liander",
     "alliander.com": "Alliander",
     "stedin.net": "Stedin",
@@ -22,10 +24,16 @@ RESTRICTED_LINK_NAMES = {
     "tennet.org": "TenneT",
     "westlandinfra.nl": "Westland Infra",
     "rendo.nl": "Rendo",
+    "rendonetwerken.nl": "Rendo",
     "coteq.nl": "Coteq",
+    "coteqnetbeheer.nl": "Coteq",
     "enduris.nl": "Enduris",
+    "gasunie.nl": "Gasunie",
+    "gasunietransportservices.nl": "Gasunie Transport Services",
+    "hynetwork.nl": "Hynetwork Services",
     "edsn.nl": "EDSN",
     "mffbas.nl": "MFFBAS",
+    "gopacs.eu": "GOPACS",
     "netbeheernederland.nl": "Netbeheer Nederland",
     "partnersinenergie.nl": "Partners in Energie",
 }

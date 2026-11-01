@@ -740,18 +740,18 @@ test('D-11..D-15 & D-19: Strict modifier/input shortcut guard, roving arrow navi
   }
   assert.equal(env.window.EnexisDev.stats().activeTab, 'tab-map');
 
-  // D-14: Arrow-key roving tabindex with wrap-around on main tablist (10 tabs)
+  // D-14: Arrow-key roving tabindex with wrap-around on main tablist (8 topics; Market and Costs & top-5 are standalone pages)
   setFocused(document.body);
   const tab1 = document.getElementById('btn-tab-map');
-  const tab10 = document.getElementById('btn-tab-congestion');
+  const tab10 = document.getElementById('btn-tab-glossary');
   tab1.focus();
   const leftWrapEv = createMockEvent('keydown', { bubbles: true, target: tab1, key: 'ArrowLeft' });
   tab1.dispatchEvent(leftWrapEv);
   assert.equal(leftWrapEv.defaultPrevented, true);
-  assert.equal(document.activeElement, tab10, 'ArrowLeft on Tab 1 must wrap around to Tab 10 (Congestion & Top 5)');
+  assert.equal(document.activeElement, tab10, 'ArrowLeft on topic 01 must wrap around to the last topic (Glossary)');
   assert.equal(tab10.getAttribute('tabindex'), '0');
   assert.equal(tab1.getAttribute('tabindex'), '-1');
-  assert.equal(env.window.EnexisDev.stats().activeTab, 'tab-congestion');
+  assert.equal(env.window.EnexisDev.stats().activeTab, 'tab-glossary');
 
   // D-15 & D-19: Deterministic Escape priority stack (1 layer per press + focus restore to opener)
   const shortcutsBtn = document.getElementById('shortcuts-btn');
@@ -1132,17 +1132,17 @@ test('Tab 09 & Standalone Dutch Energy Industry Page: EDSN/Allocatie 2.0, SVG Ma
   const { document, createMockEvent, getClipboard, setFocused } = env;
 
   assert.equal(dev.stats().marketEntities, 24, 'Must embed all 24 verified Dutch energy entities');
-  assert.equal(document.getElementById('tabpill-market').textContent, '24');
+  assert.equal(document.getElementById('btn-tab-market'), null, 'Market is a standalone page, not an atlas topic');
+  assert.equal(document.getElementById('market-quick-btn'), null, 'the duplicate Market chip is gone');
 
-  // Launch Tab 09 via Top Utility Bar button (#market-quick-btn) and Shortcut 'm'
-  document.getElementById('market-quick-btn').click();
-  assert.equal(dev.stats().activeTab, 'tab-market');
+  // Shortcut 'm' opens the standalone Energy market page; the atlas keeps its current topic
   document.getElementById('btn-tab-map').click();
   setFocused(document.body);
   const mKey = createMockEvent('keydown', { bubbles: true, target: document.body, key: 'm' });
   document.dispatchEvent(mKey);
   assert.equal(mKey.defaultPrevented, true);
-  assert.equal(dev.stats().activeTab, 'tab-market');
+  assert.equal(dev.stats().lastPageLink, 'pages/energy_market_nl.html');
+  assert.equal(dev.stats().activeTab, 'tab-map');
 
   // Verify EDSN 6-module grid & graphical SVG market-share charts rendered
   assert.ok(document.getElementById('edsn-modules-grid').innerHTML.includes('Allocatie 2.0'));
@@ -1202,7 +1202,7 @@ test('Tab 09 & Standalone Dutch Energy Industry Page: EDSN/Allocatie 2.0, SVG Ma
   resetBtn.click();
   assert.ok(document.getElementById('market-count-badge').textContent.includes('Showing 24 of 24'));
 
-  // Global Omnibox finds market actors (e.g. "Essent") and jumps to #tab-market
+  // Global Omnibox finds market actors (e.g. "Essent") and opens the Energy market page
   document.getElementById('btn-tab-map').click();
   const omni = document.getElementById('global-quick-search');
   omni.value = 'Essent';
@@ -1210,7 +1210,7 @@ test('Tab 09 & Standalone Dutch Energy Industry Page: EDSN/Allocatie 2.0, SVG Ma
   const mktHit = document.querySelector('#omnibox-popover [data-jump-kind="mkt"]');
   assert.ok(mktHit, 'Global Omnibox must surface market entity match for "Essent"');
   mktHit.click();
-  assert.equal(dev.stats().activeTab, 'tab-market');
+  assert.equal(dev.stats().lastPageLink, 'pages/energy_market_nl.html');
 
   // 3-Mode localization on EDSN & Market table
   dev.lang('nl');
@@ -1777,10 +1777,10 @@ test('Standalone Network Congestion Economics & Top-5 Solutions (grid_congestion
   assert.equal(dev.stats().isDirty, true);
   assert.ok(getReplacedUrl().includes('lang=nl'));
 
-  // Verify Tab 10 (#tab-congestion) inside main index.html Atlas + shortcut '0'
+  // In index.html, shortcut 'c' opens the standalone Costs & top-5 page ('0' is no longer bound)
   const atlasEnv = createHeadlessDomHarness(fs.readFileSync(DEMO_HTML_PATH, 'utf8'), { reducedMotion: true });
-  atlasEnv.document.dispatchEvent(atlasEnv.createMockEvent('keydown', { key: '0', bubbles: true, target: atlasEnv.document.body }));
-  assert.equal(atlasEnv.window.EnexisDev.stats().activeTab, 'tab-congestion', 'Shortcut "0" in index.html must activate Tab 10 (#tab-congestion)');
+  atlasEnv.document.dispatchEvent(atlasEnv.createMockEvent('keydown', { key: 'c', bubbles: true, target: atlasEnv.document.body }));
+  assert.equal(atlasEnv.window.EnexisDev.stats().lastPageLink, 'pages/grid_congestion_nl.html', 'Shortcut "c" must open the Costs & top-5 page');
   assert.ok(atlasEnv.document.getElementById('cng-mcda-status').textContent.includes('TOP-01'), 'Tab 10 inside index.html must hydrate live MCDA #1 leader');
   assert.ok(atlasEnv.document.getElementById('cng-top5-cards-grid').innerHTML.includes('Rank #1'), 'Tab 10 inside index.html must hydrate live Top-5 MCDA cards');
 

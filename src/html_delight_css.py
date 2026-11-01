@@ -1679,10 +1679,10 @@ STUDIO_MODALS_HTML = r"""
       <div class="subcard">
         <div class="font-bold mb-2">Navigation &amp; Discovery</div>
         <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Focus Global Search</span><span><kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd></span></div>
-        <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Switch Sections (01–10)</span><span><kbd>1</kbd> &ndash; <kbd>9</kbd>, <kbd>0</kbd></span></div>
+        <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Switch Sections (01–08)</span><span><kbd>1</kbd> &ndash; <kbd>8</kbd></span></div>
         <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Abbreviations Glossary</span><span><kbd>G</kbd></span></div>
-        <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>NL Energy Market &amp; EDSN</span><span><kbd>M</kbd></span></div>
-        <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Congestion Economics &amp; Top 5</span><span><kbd>C</kbd> or <kbd>0</kbd></span></div>
+        <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Open the Energy market page</span><span><kbd>M</kbd></span></div>
+        <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Open the Costs &amp; top-5 solutions page</span><span><kbd>C</kbd></span></div>
         <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Cycle Language (NL / EN / EN+NL)</span><span><kbd>L</kbd></span></div>
         <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Step Tabs / Chips / Rows</span><span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd></span></div>
         <div class="flex justify-between" style="padding:5px 0;"><span>Random Unvisited Entity</span><span><kbd>R</kbd></span></div>

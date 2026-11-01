@@ -989,31 +989,73 @@ html, body {
   border: 1px solid var(--border);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.20);
 }
-.hud-nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px;
+/* Site navigation in the HUD (src/site_nav_ui.py): the bar is this page's global header. The --sitenav-* tokens
+   follow the five studio themes, so the chapters, the "All pages" menu and the Next card match the HUD glass. */
+.hud-topbar, .hud-side-panel {
+  --sitenav-bg: transparent;
+  --sitenav-surface: var(--card-elev);
+  --sitenav-fg: var(--fg);
+  --sitenav-muted: var(--muted);
+  --sitenav-line: var(--border-strong);
+  --sitenav-hover: color-mix(in srgb, var(--fg) 9%, transparent);
+  --sitenav-accent: var(--emerald);
+  --sitenav-on-accent: #04120c;
+  --sitenav-soft: color-mix(in srgb, var(--emerald) 20%, transparent);
+  --sitenav-focus: var(--link);
+  --sitenav-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.75);
 }
-.hud-pill-link {
+:is([data-studio-theme="academic-light"], [data-studio-theme="solar-paper"]) :is(.hud-topbar, .hud-side-panel) {
+  --sitenav-accent: var(--emerald-text);
+  --sitenav-on-accent: #ffffff;
+  --sitenav-soft: color-mix(in srgb, var(--emerald) 16%, transparent);
+  --sitenav-shadow: 0 22px 48px -24px rgba(15, 23, 42, 0.35);
+}
+.hud-brand-wrap { display: flex; align-items: center; gap: 8px; flex: none; }
+body.readable-ui .hud-topbar .hud-site-brand {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 9px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: var(--subcard);
-  color: var(--fg-soft);
-  font-size: 11.8px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
-}
-.hud-pill-link:hover {
+  gap: 9px;
+  flex: 0 0 auto;
   color: var(--fg);
-  border-color: var(--blue);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   text-decoration: none;
+  white-space: nowrap;
 }
+.hud-site-brand .sitenav-mark { width: 26px; height: 26px; }
+.hud-topbar > .sitenav--compact { flex: 1 1 auto; min-width: 0; font-size: 13px; }
+.hud-topbar .sitenav__step { min-height: 38px; padding: 4px 10px; }
+.hud-topbar .sitenav__toggle { min-height: 38px; padding: 4px 12px; background: var(--subcard); }
+.hud-topbar .sitenav--compact .sitenav__panel {
+  top: calc(100% + 8px);
+  max-height: calc(100vh - var(--topbar-offset, 66px) - 24px);
+  /* Glass tint over the opaque page colour, so the panels underneath never show through the menu. */
+  background: linear-gradient(var(--card-elev), var(--card-elev)), var(--bg);
+}
+/* Mid widths: the chapter strip gives way to "1.2 · 3D grid model" beside the menu. */
+@media (max-width: 1320px) and (min-width: 961px) {
+  .hud-topbar .sitenav__steps { display: none; }
+  .hud-topbar .sitenav__here { display: block; max-width: 220px; }
+}
+/* Cinema mode and phones: the bar keeps only brand, search and "Menu & tools"; the menu flows in that drawer. */
+/* The drawer copy carries the .sitenav class for the navigation's own resets, without the header's bar styling. */
+.hud-sitenav-drawer.sitenav { display: none; position: static; z-index: auto; flex-basis: 100%; padding-bottom: 12px;
+  background: transparent; border: 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.hud-sitenav-drawer .sitenav__menu--inline .sitenav__panel { max-height: min(52vh, 460px); overflow: auto; }
+/* Inside "Menu & tools" the toggle keeps its full name; "Menu" would repeat the drawer's own label. */
+.hud-sitenav-drawer .sitenav__toggle-wide { display: inline; }
+.hud-sitenav-drawer .sitenav__toggle-narrow { display: none; }
+body.hud-cinema .hud-topbar > .sitenav--compact { display: none; }
+body.hud-cinema .hud-sitenav-drawer.sitenav { display: block; }
+@media (max-width: 960px) {
+  .hud-topbar > .sitenav--compact { display: none; }
+  .hud-sitenav-drawer.sitenav { display: block; }
+}
+.hud-side-panel .sitenav-next { margin: 4px 0 2px; padding: 0; gap: 6px; }
+.hud-side-panel .sitenav-next__main { padding: 14px 16px; border-radius: 12px; background: var(--subcard); }
+.hud-side-panel .sitenav-next__title { font-size: 18px; }
+.hud-side-panel .sitenav-next__teaser { font-size: 13px; }
+.hud-side-panel .sitenav-next__go { min-height: 38px; padding: 7px 14px; font-size: 14px; }
 
 /* Left & Right Floating Glass Panels + Collapsible / Cinema Mode */
 .hud-side-panel {

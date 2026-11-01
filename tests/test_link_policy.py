@@ -20,8 +20,8 @@ RAW_SOURCE_HREF = re.compile(r'''href=\\?"(?:'\s*\+\s*(?:escapeHtml\()?|\$\{\{?)
 
 
 def published_pages():
-    pages = [ROOT / 'index.html', ROOT / 'hackathon-idea-prep.html', ROOT / 'hackathon-idea-prep' / 'dashboard.html']
-    pages += sorted((ROOT / 'pages').glob('*.html'))
+    pages = [ROOT / 'index.html', ROOT / 'hackathon-idea-prep.html']
+    pages += sorted((ROOT / 'pages').rglob('*.html'))  # includes pages/read/
     pages += sorted((ROOT / 'hackathon-solution-draft').rglob('*.html'))
     return [p for p in pages if p.exists()]
 
@@ -32,6 +32,10 @@ class LinkPolicyTests(unittest.TestCase):
         self.assertEqual(restricted_link_name('https://edge-www.enexis.nl/v1/media/plan.pdf'), 'Enexis')
         self.assertEqual(restricted_link_name('https://capaciteitskaart.netbeheernederland.nl/info'), 'Netbeheer Nederland')
         self.assertEqual(restricted_link_name('https://www.edsn.nl/'), 'EDSN')
+        # Operators publish under more than one domain, and their joint platforms count too.
+        self.assertEqual(restricted_link_name('https://www.enexisgroep.nl/nieuws/x'), 'Enexis')
+        self.assertEqual(restricted_link_name('https://www.rendonetwerken.nl/'), 'Rendo')
+        self.assertEqual(restricted_link_name('https://www.gopacs.eu/nieuws/'), 'GOPACS')
         self.assertIsNone(restricted_link_name('https://notenexis.nl/'))
         self.assertIsNone(restricted_link_name('https://www.acm.nl/'))
         self.assertIsNone(restricted_link_name(''))

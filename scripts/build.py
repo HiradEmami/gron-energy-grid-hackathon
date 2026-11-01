@@ -452,7 +452,7 @@ def build_provenance_manifest() -> Path:
     for stage in ("initial", "final"):
         tracked_specs.append((f"docs/fact-check/hackathon/fable/evaluator-{stage}.json", "documentation", "MIT", "Preserved Claude Fable 5.1 solo evaluator ballot; model opinion, not empirical verification"))
 
-    for name in ("build.py", "content.json", "template.html", "styles.css", "models.js", "app.js", "data.js", "mark.svg", "README.md", "dashboard.html", "data/stations.json", "data/review-snapshot.json", "data/provenance.json", "data/astra-votes.json", "data/argon-votes.json", "data/fable-votes.json"):
+    for name in ("build.py", "content.json", "template.html", "styles.css", "models.js", "app.js", "data.js", "mark.svg", "README.md", "data/stations.json", "data/review-snapshot.json", "data/provenance.json", "data/astra-votes.json", "data/argon-votes.json", "data/fable-votes.json"):
         tracked_specs.append((f"hackathon-idea-prep/{name}", "documentation" if name.endswith(".md") else "source-code", "MIT", "Standalone preparation guide; authored examples and preserved source snapshots"))
     tracked_specs.append(("hackathon-idea-prep.html", "compiled-ui", "MIT", "Generated from hackathon-idea-prep/build.py; explicitly requested root entry point"))
 
@@ -495,6 +495,8 @@ def main() -> None:
     from build_starting_page import build_starting_page  # noqa: WPS433
     from export_schema_and_solutions_markdown import export_markdown  # noqa: WPS433
     from build_fact_check_register import build_fact_check_register
+    from build_library import build_library  # noqa: WPS433
+    from stamp_site_nav import stamp as stamp_site_nav  # noqa: WPS433
 
     if (ROOT_DIR / "node_modules" / "framer-motion" / "package.json").exists():
         subprocess.run(["node", str(ROOT_DIR / "scripts" / "bundle_framer_motion.mjs")], check=True, cwd=str(ROOT_DIR))
@@ -510,6 +512,10 @@ def main() -> None:
     export_markdown()
     build_reading_series()
     build_fact_check_register()
+    # The Library and the web versions of the documents read the Markdown the steps above generate.
+    build_library()
+    # The static solution drafts get the site header, Next card and nav phrases stamped between markers.
+    stamp_site_nav()
     runpy.run_path(str(ROOT_DIR / "hackathon-idea-prep" / "build.py"))["build"]()
     norm_files = normalize_root_lf_and_prune_pycache()
     prov_path = build_provenance_manifest()

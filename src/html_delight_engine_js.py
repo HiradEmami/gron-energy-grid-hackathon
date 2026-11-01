@@ -2748,6 +2748,7 @@ DELIGHT_ENGINE_JS = r"""
         langMode: currentLangMode,
         glossaryCompareAll,
         activeTab: workspaceState.activeTab,
+        lastPageLink: workspaceState.lastPageLink || null,
         theme: currentStudioTheme,
         canAnimate: canAnimate(),
         isFramerMotion: M.isFramerMotion,
@@ -3336,12 +3337,12 @@ DELIGHT_ENGINE_JS = r"""
       } else if (key === '?') {
         e.preventDefault();
         openModal('shortcut-modal', document.getElementById('shortcuts-btn'));
-      } else if (key === '0' || key === 'c' || key === 'C') {
+      } else if (key === 'c' || key === 'C') {
         e.preventDefault();
         switchTab('tab-congestion');
         revealActiveTopic(true);
       } else if (key >= '1' && key <= '9') {
-        const tabIds = ['tab-map', 'tab-network', 'tab-contributors', 'tab-stations', 'tab-schema', 'tab-solutions', 'tab-audit', 'tab-glossary', 'tab-market', 'tab-congestion'];
+        const tabIds = ['tab-map', 'tab-network', 'tab-contributors', 'tab-stations', 'tab-solutions', 'tab-schema', 'tab-audit', 'tab-glossary'];
         const tId = tabIds[parseInt(key, 10) - 1];
         if (tId) { e.preventDefault(); switchTab(tId); revealActiveTopic(true); }
       } else if (key === 'g' || key === 'G') {
@@ -3401,7 +3402,7 @@ DELIGHT_ENGINE_JS = r"""
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) >= 72 && Math.abs(dx) > Math.abs(dy) * 2.0) {
-        const tabIds = ['tab-map', 'tab-network', 'tab-contributors', 'tab-stations', 'tab-schema', 'tab-solutions', 'tab-audit', 'tab-glossary', 'tab-market', 'tab-congestion'];
+        const tabIds = ['tab-map', 'tab-network', 'tab-contributors', 'tab-stations', 'tab-solutions', 'tab-schema', 'tab-audit', 'tab-glossary'];
         const cur = tabIds.indexOf(workspaceState.activeTab);
         if (cur >= 0) {
           const next = dx < 0 ? Math.min(tabIds.length - 1, cur + 1) : Math.max(0, cur - 1);

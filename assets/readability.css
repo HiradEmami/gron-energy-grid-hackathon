@@ -232,7 +232,9 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
 .readable-ui .atlas-sidebar .tab-btn { padding: 12px; min-height: 48px; border-color: transparent; background: transparent; gap: 12px; }
 .readable-ui .atlas-sidebar .tab-btn[aria-selected="true"] { background: var(--glider-bg); border-color: var(--border-strong); color: var(--blue-text); }
 .readable-ui .atlas-sidebar .tab-num { color: var(--muted); width: 18px; flex-shrink: 0; font-size: 11px; }
-.readable-ui .atlas-sidebar .tab-btn:nth-of-type(5), .readable-ui .atlas-sidebar .tab-btn:nth-of-type(9) { margin-top: 16px; }
+.readable-ui .atlas-sidebar .tab-group-label { padding: 14px 12px 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); }
+.readable-ui .atlas-sidebar .tab-group-label:first-child { padding-top: 0; }
 .atlas-panels { container-type: inline-size; min-width: 0; }
 .readable-ui .atlas-panels .map-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
 .readable-ui .atlas-panels .card { padding: 24px; }

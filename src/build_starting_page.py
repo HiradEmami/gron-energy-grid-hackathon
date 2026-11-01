@@ -3111,7 +3111,7 @@ def build_starting_page() -> Path:
 
     out_path = base_dir / "pages" / "start.html"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(readable_page(html_out), encoding="utf-8", newline="\n")
+    out_path.write_text(readable_page(html_out, page_id="research.start"), encoding="utf-8", newline="\n")
     print(f"Successfully generated {out_path} ({out_path.stat().st_size:,} bytes)")
     return out_path
 

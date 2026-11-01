@@ -1513,7 +1513,7 @@ def build_powerup_drenthe_page() -> Path:
 
     html_out = base_dir / "pages" / "powerup_drenthe.html"
     html_out.parent.mkdir(parents=True, exist_ok=True)
-    html_out.write_text(readable_page(html_content), encoding="utf-8", newline="\n")
+    html_out.write_text(readable_page(html_content, page_id="prep.powerup"), encoding="utf-8", newline="\n")
     print(f"Successfully generated {html_out} ({html_out.stat().st_size:,} bytes) & {json_out.name}")
     return html_out
 

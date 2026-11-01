@@ -32,7 +32,9 @@ function checkTable(i18n, keys) {
     }
   }
   // Farsi uses another script, so an unchanged English sentence there was never translated.
-  const untranslated = keys.filter(k => i18n.phrases.fa[k] === en[k] && /[a-z]{4,}/.test(en[k]));
+  // A phrase that is the same in all four languages is a name (BuurtSynergie, PowerUp Drenthe 2026) and stays as it is.
+  const isName = k => i18n.CODES.every(code => i18n.phrases[code][k] === en[k]);
+  const untranslated = keys.filter(k => i18n.phrases.fa[k] === en[k] && /[a-z]{4,}/.test(en[k]) && !isName(k));
   assert.deepEqual(untranslated, [], 'Farsi phrases are translated');
 }
 

@@ -1323,10 +1323,13 @@ CONGESTION_3D_ENGINE_JS = r"""
   const hoverTooltip = document.getElementById('hover-3d-tooltip');
   const pinEls = {};
 
+  // The HUD top bar is also the site header; its real height (one or two rows) sets where panels and labels start.
+  let topbarOffsetPx = 66;
   function syncTopbarOffset() {
     const tb = document.getElementById('hud-topbar');
     if (tb && tb.offsetHeight && tb.offsetHeight > 24) {
-      document.documentElement.style.setProperty('--topbar-offset', (tb.offsetHeight + 18) + 'px');
+      topbarOffsetPx = tb.offsetHeight + 18;
+      document.documentElement.style.setProperty('--topbar-offset', topbarOffsetPx + 'px');
     }
   }
 
@@ -1566,6 +1569,13 @@ CONGESTION_3D_ENGINE_JS = r"""
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
       const k = el.getAttribute('data-i18n-placeholder');
       if (k && Object.prototype.hasOwnProperty.call(ui, k)) el.setAttribute('placeholder', ui[k]);
+    });
+    // "attr:key; attr:key" pairs, e.g. the site navigation's aria-labels.
+    document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+      el.getAttribute('data-i18n-attr').split(';').forEach(pair => {
+        const [attr, k] = pair.split(':').map(s => s.trim());
+        if (attr && k && Object.prototype.hasOwnProperty.call(ui, k)) el.setAttribute(attr, ui[k]);
+      });
     });
 
     syncDrawerClasses();
@@ -3108,7 +3118,8 @@ CONGESTION_3D_ENGINE_JS = r"""
       const selected = z.id === state.selectedZoneId;
       const underSidePanel = (scr.x < leftGuardX || scr.x > rightGuardX) && !selected;
       const clampLeft = l => Math.max(8, Math.min(cssW - w - 8, l));
-      const clampTop = t => Math.max(isDesktop ? 84 : 58, Math.min(cssH - h - 28, t));
+      // Desktop: below the fixed top bar (whatever its height); phones: the bar sits above the canvas, not over it.
+      const clampTop = t => Math.max(isDesktop ? topbarOffsetPx + 18 : 58, Math.min(cssH - h - 28, t));
       const free = (l, t) => !placedRects.some(r => l < r.left + r.w + 6 && l + w + 6 > r.left && t < r.top + r.h + 4 && t + h + 4 > r.top);
       let left = clampLeft(scr.x - w / 2);
       let top = clampTop(scr.y - h - 8);

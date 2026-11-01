@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enexis Netbeheer Grid Congestion Interactive Atlas, DistFlow Solver &amp; Audit Ledger (v2.0)</title>
+  <title>Grid atlas · Grid Congestion NL</title>
   
   <meta id="meta-color-scheme" name="color-scheme" content="light dark" />
   <link id="dyn-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ffffff' stroke-width='2.8'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23ffffff'/%3E%3C/svg%3E" />
@@ -2524,7 +2524,9 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
 .readable-ui .atlas-sidebar .tab-btn { padding: 12px; min-height: 48px; border-color: transparent; background: transparent; gap: 12px; }
 .readable-ui .atlas-sidebar .tab-btn[aria-selected="true"] { background: var(--glider-bg); border-color: var(--border-strong); color: var(--blue-text); }
 .readable-ui .atlas-sidebar .tab-num { color: var(--muted); width: 18px; flex-shrink: 0; font-size: 11px; }
-.readable-ui .atlas-sidebar .tab-btn:nth-of-type(5), .readable-ui .atlas-sidebar .tab-btn:nth-of-type(9) { margin-top: 16px; }
+.readable-ui .atlas-sidebar .tab-group-label { padding: 14px 12px 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); }
+.readable-ui .atlas-sidebar .tab-group-label:first-child { padding-top: 0; }
 .atlas-panels { container-type: inline-size; min-width: 0; }
 .readable-ui .atlas-panels .map-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
 .readable-ui .atlas-panels .card { padding: 24px; }
@@ -2767,6 +2769,257 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Site navigation (src/site_nav_ui.py). Tokens live on :root (light); a host overrides them on any ancestor,
+   e.g. `.hud-topbar { --sitenav-fg: var(--fg); }`. sitenav-dark forces dark, sitenav-auto follows the OS. */
+:root {
+  --sitenav-bg: #fbfbf8; --sitenav-surface: #ffffff; --sitenav-fg: #16211f; --sitenav-muted: #56635f;
+  --sitenav-line: #dde3e0; --sitenav-hover: #eef3f0; --sitenav-accent: #12614c; --sitenav-on-accent: #ffffff;
+  --sitenav-soft: #e3f0ea; --sitenav-focus: #0a74b8; --sitenav-shadow: 0 18px 40px -22px rgba(14, 33, 28, .45);
+  --sitenav-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --sitenav-max: 1320px; --sitenav-gutter: 16px;
+}
+.sitenav-dark {
+  --sitenav-bg: #11171a; --sitenav-surface: #172024; --sitenav-fg: #e6ece9; --sitenav-muted: #9daaa5;
+  --sitenav-line: #29343a; --sitenav-hover: #1d282c; --sitenav-accent: #5cc4a4; --sitenav-on-accent: #07120e;
+  --sitenav-soft: #193a30; --sitenav-focus: #6cb6ff; --sitenav-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+}
+@media (prefers-color-scheme: dark) {
+  .sitenav-auto {
+    --sitenav-bg: #11171a; --sitenav-surface: #172024; --sitenav-fg: #e6ece9; --sitenav-muted: #9daaa5;
+    --sitenav-line: #29343a; --sitenav-hover: #1d282c; --sitenav-accent: #5cc4a4; --sitenav-on-accent: #07120e;
+    --sitenav-soft: #193a30; --sitenav-focus: #6cb6ff; --sitenav-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+  }
+}
+
+/* An explicit choice on <html> beats the OS: html.sitenav-light or html.sitenav-dark overrides sitenav-auto. */
+.sitenav-light .sitenav-auto {
+  --sitenav-bg: #fbfbf8; --sitenav-surface: #ffffff; --sitenav-fg: #16211f; --sitenav-muted: #56635f;
+  --sitenav-line: #dde3e0; --sitenav-hover: #eef3f0; --sitenav-accent: #12614c; --sitenav-on-accent: #ffffff;
+  --sitenav-soft: #e3f0ea; --sitenav-focus: #0a74b8; --sitenav-shadow: 0 18px 40px -22px rgba(14, 33, 28, .45);
+}
+.sitenav-dark .sitenav-auto {
+  --sitenav-bg: #11171a; --sitenav-surface: #172024; --sitenav-fg: #e6ece9; --sitenav-muted: #9daaa5;
+  --sitenav-line: #29343a; --sitenav-hover: #1d282c; --sitenav-accent: #5cc4a4; --sitenav-on-accent: #07120e;
+  --sitenav-soft: #193a30; --sitenav-focus: #6cb6ff; --sitenav-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+}
+
+/* Resets: page styles for links, lists and summaries must not leak into the navigation. */
+.sitenav, .sitenav-bar, .sitenav-next, .sitenav-back, .sitenav-skip { font-family: var(--sitenav-font); box-sizing: border-box; }
+.sitenav *, .sitenav-bar *, .sitenav-next * { box-sizing: border-box; }
+.sitenav ol, .sitenav-bar ol, .sitenav__menu ol { list-style: none; margin: 0; padding: 0; }
+.sitenav li, .sitenav-bar li, .sitenav__menu li { margin: 0; padding: 0; }
+.sitenav a, .sitenav-bar a, .sitenav-next a, .sitenav-back, .sitenav__menu a { text-decoration: none; }
+.sitenav__menu { font-family: var(--sitenav-font); font-size: 14px; line-height: 1.3; color: var(--sitenav-fg); }
+.sitenav__menu * { box-sizing: border-box; }
+.sitenav__menu a:focus-visible, .sitenav__menu summary:focus-visible { outline: 3px solid var(--sitenav-focus); outline-offset: 2px; border-radius: 8px; }
+.sitenav a:focus-visible, .sitenav summary:focus-visible, .sitenav-bar a:focus-visible, .sitenav-next a:focus-visible,
+.sitenav-back:focus-visible, .sitenav-skip:focus-visible { outline: 3px solid var(--sitenav-focus); outline-offset: 2px; border-radius: 8px; }
+.sitenav-arrow { display: inline-block; flex: none; vertical-align: -3px; }
+.sitenav-arrow--back .sitenav-arrow { transform: scaleX(-1); }
+[dir="rtl"] .sitenav-arrow { transform: scaleX(-1); }
+[dir="rtl"] .sitenav-arrow--back .sitenav-arrow { transform: none; }
+
+/* Skip link: first focusable element on every page. */
+.sitenav-skip { position: absolute; inset-inline-start: 12px; top: -80px; z-index: 1000; padding: 10px 16px; border-radius: 10px;
+  background: var(--sitenav-surface); color: var(--sitenav-fg); border: 1px solid var(--sitenav-line); font-size: 14px; font-weight: 600; }
+.sitenav-skip:focus { top: 12px; }
+
+/* Header */
+.sitenav { position: sticky; top: 0; z-index: 900; background: var(--sitenav-bg); color: var(--sitenav-fg);
+  border-bottom: 1px solid var(--sitenav-line); font-size: 14px; line-height: 1.3; }
+.sitenav__row { display: flex; align-items: center; gap: 14px; min-height: 56px;
+  padding: 6px max(var(--sitenav-gutter), calc((100% - var(--sitenav-max)) / 2 + var(--sitenav-gutter))); }
+.sitenav__brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--sitenav-fg); font-weight: 700;
+  font-size: 15px; letter-spacing: -.01em; white-space: nowrap; flex: none; }
+.sitenav-mark { color: var(--sitenav-accent); flex: none; }
+.sitenav__steps { flex: 1 1 auto; min-width: 0; }
+.sitenav__steps ol { display: flex; align-items: center; gap: 2px; }
+.sitenav__item + .sitenav__item:not(.sitenav__item--library)::before { content: "\203A"; direction: ltr; unicode-bidi: isolate;
+  color: var(--sitenav-muted); padding: 0 4px; font-size: 16px; }
+[dir="rtl"] .sitenav__item + .sitenav__item:not(.sitenav__item--library)::before { content: "\2039"; }
+.sitenav__item--library { margin-inline-start: 14px; padding-inline-start: 14px; border-inline-start: 1px solid var(--sitenav-line); }
+.sitenav__step { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border-radius: 10px;
+  color: var(--sitenav-muted); font-weight: 600; white-space: nowrap; }
+.sitenav__step:hover { background: var(--sitenav-hover); color: var(--sitenav-fg); }
+.sitenav__step.is-current { color: var(--sitenav-fg); background: var(--sitenav-soft); }
+.sitenav__num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none;
+  border: 1.5px solid currentColor; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sitenav__step.is-current .sitenav__num { background: var(--sitenav-accent); border-color: var(--sitenav-accent); color: var(--sitenav-on-accent); }
+.sitenav__num.sitenav__num--library { border: 0; border-radius: 0; background: none; color: inherit; }
+.sitenav__step.is-current .sitenav__num--library { background: none; color: var(--sitenav-accent); }
+.sitenav__here { display: none; min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--sitenav-fg); font-weight: 600; }
+.sitenav__end { display: flex; align-items: center; gap: 8px; flex: none; margin-inline-start: auto; }
+.sitenav__slot { display: flex; align-items: center; }
+/* A language select dropped into a slot (the drafts) gets a full-size target. */
+.sitenav__slot select { min-height: 44px; border-radius: 10px; }
+
+/* All pages menu */
+.sitenav__menu { position: relative; }
+.sitenav__toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 10px;
+  border: 1px solid var(--sitenav-line); background: var(--sitenav-surface); color: var(--sitenav-fg); font-weight: 600;
+  cursor: pointer; list-style: none; white-space: nowrap; user-select: none; }
+.sitenav__toggle::-webkit-details-marker { display: none; }
+.sitenav__toggle::marker { content: ""; }
+.sitenav__toggle:hover { background: var(--sitenav-hover); }
+.sitenav__menu[open] > .sitenav__toggle { border-color: var(--sitenav-accent); }
+.sitenav__menu[open] > .sitenav__toggle .sitenav-chevron { transform: rotate(180deg); }
+.sitenav-chevron { transition: transform .15s ease; }
+.sitenav__toggle-narrow { display: none; }
+.sitenav__panel { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); width: min(920px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px); overflow: auto; padding: 18px; border-radius: 14px; background: var(--sitenav-surface);
+  color: var(--sitenav-fg); border: 1px solid var(--sitenav-line); box-shadow: var(--sitenav-shadow); z-index: 950; }
+.sitenav__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.sitenav__colhead { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 0 8px 8px; border-bottom: 1px solid var(--sitenav-line);
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sitenav-muted); }
+.sitenav__colhead .sitenav__num { width: 20px; height: 20px; font-size: 11px; letter-spacing: 0; }
+.sitenav__page { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px; border-radius: 8px;
+  color: var(--sitenav-fg); font-weight: 500; }
+.sitenav__page:hover { background: var(--sitenav-hover); }
+.sitenav__page[aria-current="page"] { background: var(--sitenav-soft); color: var(--sitenav-fg); font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--sitenav-accent); }
+[dir="rtl"] .sitenav__page[aria-current="page"] { box-shadow: inset -3px 0 0 var(--sitenav-accent); }
+.sitenav__page--sub { color: var(--sitenav-muted); font-size: 13px; }
+.sitenav__pnum { min-width: 26px; color: var(--sitenav-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.sitenav__deck { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: 34px; padding: 0 8px; border-radius: 6px;
+  color: var(--sitenav-accent); font-size: 12px; font-weight: 600; }
+.sitenav__deck:hover { background: var(--sitenav-hover); }
+.sitenav__menu:not([open]) > .sitenav__panel { display: none; }
+.sitenav__menu--inline .sitenav__panel { position: static; width: auto; max-height: none; box-shadow: none; margin-top: 8px; }
+.sitenav__menu--inline .sitenav__cols { grid-template-columns: minmax(0, 1fr); }
+
+/* Compact variant: inside a host bar, so no background, border or stickiness of its own. */
+.sitenav--compact { position: static; display: flex; align-items: center; gap: 10px; min-width: 0; background: transparent; border: 0; }
+/* In a host bar the menu opens across the bar: the host (positioned) is the containing block. */
+.sitenav--compact .sitenav__menu { position: static; }
+.sitenav--compact .sitenav__panel { inset-inline: 0; width: auto; }
+
+/* Second bar: breadcrumb, then the page's own navigation, then an end slot. */
+.sitenav-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px;
+  padding: 8px max(var(--sitenav-gutter), calc((100% - var(--sitenav-max)) / 2 + var(--sitenav-gutter)));
+  border-bottom: 1px solid var(--sitenav-line); background: var(--sitenav-bg); color: var(--sitenav-muted); font-size: 13px; }
+.sitenav-bar__crumb ol { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.sitenav-bar__crumb li + li::before { content: "\203A"; direction: ltr; unicode-bidi: isolate; padding: 0 6px; color: var(--sitenav-muted); }
+[dir="rtl"] .sitenav-bar__crumb li + li::before { content: "\2039"; }
+.sitenav-bar__crumb a { color: var(--sitenav-muted); display: inline-flex; align-items: center; min-height: 32px; }
+.sitenav-bar__crumb a:hover { color: var(--sitenav-fg); text-decoration: underline; text-underline-offset: 3px; }
+.sitenav-bar__crumb [aria-current="page"] { color: var(--sitenav-fg); font-weight: 600; }
+.sitenav-bar__local { flex: 1 1 auto; min-width: 0; }
+.sitenav-bar__end { margin-inline-start: auto; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; }
+
+/* Next in the story */
+.sitenav-next { display: grid; gap: 10px; max-width: var(--sitenav-max); margin: 48px auto 32px; padding: 0 var(--sitenav-gutter);
+  box-sizing: border-box; color: var(--sitenav-fg); }
+.sitenav-next__main { display: grid; gap: 6px; padding: 22px 24px; border-radius: 16px; border: 1px solid var(--sitenav-line);
+  background: var(--sitenav-surface); color: var(--sitenav-fg); transition: border-color .15s ease, transform .15s ease; }
+.sitenav-next__main:hover { border-color: var(--sitenav-accent); transform: translateY(-2px); }
+.sitenav-next__kicker { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sitenav-accent); }
+.sitenav-next__title { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.sitenav-next__teaser { max-width: 70ch; color: var(--sitenav-muted); font-size: 15px; line-height: 1.5; }
+.sitenav-next__cross { justify-self: start; padding: 4px 10px; border-radius: 999px; background: var(--sitenav-soft); color: var(--sitenav-fg);
+  font-size: 12px; font-weight: 600; }
+.sitenav-next__go { display: inline-flex; align-items: center; gap: 8px; justify-self: start; margin-top: 6px; min-height: 44px; padding: 10px 18px;
+  border-radius: 10px; background: var(--sitenav-accent); color: var(--sitenav-on-accent); font-weight: 700; font-size: 15px; }
+.sitenav-next__prev { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 44px; padding: 8px 4px;
+  color: var(--sitenav-muted); font-size: 14px; }
+.sitenav-next__prev:hover { color: var(--sitenav-fg); text-decoration: underline; text-underline-offset: 3px; }
+
+/* One footer for every page */
+.sitenav-foot { margin-top: 24px; border-top: 1px solid var(--sitenav-line); background: var(--sitenav-bg); color: var(--sitenav-muted);
+  font-family: var(--sitenav-font); font-size: 14px; }
+.sitenav-foot__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; max-width: var(--sitenav-max); margin: 0 auto;
+  padding: 20px var(--sitenav-gutter) 28px; box-sizing: border-box; }
+.sitenav-foot__num { margin-inline-end: 6px; color: var(--sitenav-muted); font-variant-numeric: tabular-nums; }
+.sitenav-foot__brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--sitenav-fg); font-weight: 700; text-decoration: none; }
+.sitenav-foot__story ol { display: flex; flex-wrap: wrap; gap: 4px 6px; list-style: none; margin: 0; padding: 0; }
+.sitenav-foot__story li { margin: 0; padding: 0; }
+.sitenav-foot__story a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: var(--sitenav-fg);
+  font-weight: 600; text-decoration: none; }
+.sitenav-foot__story a:hover { background: var(--sitenav-hover); }
+.sitenav-foot__sources { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding-top: 12px;
+  border-top: 1px solid var(--sitenav-line); }
+.sitenav-foot__sources a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sitenav-accent); font-weight: 600; }
+.sitenav-foot a:focus-visible { outline: 3px solid var(--sitenav-focus); outline-offset: 2px; border-radius: 8px; }
+
+/* Small helpers shared by the integrations */
+.sitenav-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid var(--sitenav-line); background: var(--sitenav-surface); color: var(--sitenav-fg); font-size: 12px; font-weight: 600;
+  text-decoration: none; white-space: nowrap; }
+.sitenav-pill:hover { border-color: var(--sitenav-accent); }
+.sitenav-newhere { margin: 12px 0 0; padding: 0 max(var(--sitenav-gutter), calc((100% - var(--sitenav-max)) / 2 + var(--sitenav-gutter)));
+  font-family: var(--sitenav-font); font-size: 14px; }
+.sitenav-newhere a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 10px;
+  background: var(--sitenav-soft); color: var(--sitenav-fg); font-weight: 600; text-decoration: none; }
+.sitenav-newhere a:hover { box-shadow: inset 0 0 0 1px var(--sitenav-accent); }
+.sitenav-note { color: var(--sitenav-muted); font-family: var(--sitenav-font); font-size: 12px; white-space: nowrap; }
+.sitenav-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Back link for full-screen pages */
+.sitenav-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 10px;
+  border: 1px solid var(--sitenav-line); background: var(--sitenav-surface); color: var(--sitenav-fg); font-family: var(--sitenav-font);
+  font-size: 14px; font-weight: 600; }
+
+/* Narrower screens: the brand keeps its mark, then the chapters collapse into one Menu. */
+@media (max-width: 1180px) {
+  .sitenav__brand-name { display: none; }
+  .sitenav__item--library { margin-inline-start: 6px; padding-inline-start: 6px; }
+}
+@media (max-width: 900px) {
+  .sitenav-bar__end { flex: 1 1 100%; flex-wrap: wrap; margin-inline-start: 0; }
+  .sitenav-note { white-space: normal; }
+  .sitenav__slot select { max-width: 96px; text-overflow: ellipsis; }
+  .sitenav__row { min-height: 52px; gap: 10px; }
+  .sitenav__steps { display: none; }
+  .sitenav__here { display: block; }
+  .sitenav__toggle-wide { display: none; }
+  .sitenav__toggle-narrow { display: inline; }
+  .sitenav__toggle { padding-inline: 12px; }
+  .sitenav__panel { position: fixed; inset-inline: 8px; top: 60px; width: auto; max-height: calc(100vh - 72px); }
+  .sitenav__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .sitenav__cols { grid-template-columns: minmax(0, 1fr); }
+  .sitenav-next__main { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sitenav-chevron, .sitenav-next__main { transition: none; }
+  .sitenav-next__main:hover { transform: none; }
+}
+@media print {
+  .sitenav, .sitenav-bar, .sitenav-next, .sitenav-skip, .sitenav-back, .sitenav-newhere, .sitenav-foot__story { display: none !important; }
+  /* Paper is white: the drafts print light, so their footer does too, whatever the OS or a stored dark theme says. */
+  html .sitenav-auto, html.sitenav-dark .sitenav-auto {
+    --sitenav-bg: #ffffff; --sitenav-surface: #ffffff; --sitenav-fg: #16211f; --sitenav-muted: #56635f;
+    --sitenav-line: #dde3e0; --sitenav-hover: #eef3f0; --sitenav-accent: #12614c; --sitenav-on-accent: #ffffff;
+    --sitenav-soft: #e3f0ea; --sitenav-focus: #0a74b8; --sitenav-shadow: none;
+  }
+}
+
+.readable-ui { --sitenav-bg: var(--card); --sitenav-surface: var(--card-elev, var(--card)); --sitenav-fg: var(--fg);
+  --sitenav-muted: var(--muted); --sitenav-line: var(--border-strong); --sitenav-hover: var(--row-hover);
+  --sitenav-max: 1320px; --sitenav-gutter: 32px; }
+.readable-ui:has(.atlas-shell) { --sitenav-max: 1520px; }
+[data-studio-theme="control-dark"] .readable-ui, [data-studio-theme="midnight-oled"] .readable-ui,
+[data-studio-theme="nordic-slate"] .readable-ui {
+  --sitenav-accent: #5cc4a4; --sitenav-on-accent: #07120e; --sitenav-soft: rgba(92, 196, 164, .16);
+  --sitenav-focus: #6cb6ff; --sitenav-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+}
+.readable-ui .sitenav-bar .omnibox-wrap { flex: 0 1 300px; min-width: 160px; }
+.sitenav-lang { display: inline-flex; align-items: center; gap: 8px; }
+.sitenav-lang__label { flex: none; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--sitenav-muted); }
+.sitenav .workspace-menu > summary.sitenav__toggle { gap: 8px; padding: 6px 12px; border: 1px solid var(--sitenav-line);
+  border-radius: 10px; background: var(--sitenav-surface); color: var(--sitenav-fg); font-size: 14px; }
+.sitenav .workspace-menu > summary.sitenav__toggle::after { content: none; }
+.sitenav .workspace-menu-panel { top: calc(100% + 8px); }
+@media (max-width: 900px) {
+  .readable-ui { --sitenav-gutter: 16px; }
+  .readable-ui .sitenav-bar .sitenav-pill { display: none; }
+  .sitenav .sitenav-tools__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .readable-ui .sitenav-bar__end { flex: 1 1 100%; flex-wrap: wrap; margin-inline-start: 0; }
+  .readable-ui .sitenav-bar .omnibox-wrap { order: 3; flex: 1 0 100%; max-width: none !important; }
+  .sitenav .workspace-menu-panel { position: fixed; top: 60px; left: 8px; right: 8px; width: auto; }
+}
 </style>
 </head>
 <body class="readable-ui">
@@ -2775,86 +3028,24 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
   <div id="scrollProgressBar" aria-hidden="true"></div>
 
   <!-- CLEAN INSTITUTIONAL TOP APPLICATION BAR -->
-  <div class="topbar-shell">
-    <div class="utility-bar" role="region" aria-label="Workspace Command, Language, Theme & Export Controls">
-      <a href="pages/start.html" class="topbar-brand" style="text-decoration:none; color:inherit;" title="Open Project Starting Page (pages/start.html)">
-        <span class="topbar-mark" aria-hidden="true">EN</span>
-        <span data-i18n="brandTitle">Enexis Grid Research</span>
-        <span class="topbar-sub" data-i18n="brandSub">&bull; IP 2026&ndash;2035 Atlas</span>
-      </a>
+  <a class="sitenav-skip" href="#main-content" data-i18n="sitenav.ui.skip">Skip to content</a><div class="sitenav" data-sitenav="research.atlas"><div class="sitenav__row"><a class="sitenav__brand" href="pages/start.html"><svg class="sitenav-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="7" fill="currentColor"/><path d="M7 8.5h10M7 8.5l5 8M17 8.5l-5 8" fill="none" stroke="var(--sitenav-on-accent)" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="8.5" r="2.1" fill="var(--sitenav-on-accent)"/><circle cx="17" cy="8.5" r="2.1" fill="var(--sitenav-on-accent)"/><circle cx="12" cy="16.5" r="2.1" fill="var(--sitenav-on-accent)"/></svg><span class="sitenav__brand-name" data-i18n="sitenav.brand">Grid Congestion NL</span></a><nav class="sitenav__steps" aria-label="The story" data-i18n-attr="aria-label:sitenav.ui.story"><ol><li class="sitenav__item"><a class="sitenav__step is-current" aria-current="true" href="pages/start.html" title="Onderzoek"><span class="sitenav__num">1</span><span data-i18n="sitenav.chapter.research">Research</span></a></li><li class="sitenav__item"><a class="sitenav__step" href="pages/powerup_drenthe.html" title="Voorbereiding"><span class="sitenav__num">2</span><span data-i18n="sitenav.chapter.prep">Prep</span></a></li><li class="sitenav__item"><a class="sitenav__step" href="hackathon-solution-draft/index.html" title="Oplossingen"><span class="sitenav__num">3</span><span data-i18n="sitenav.chapter.solutions">Solutions</span></a></li><li class="sitenav__item sitenav__item--library"><a class="sitenav__step" href="pages/library.html" title="Bibliotheek"><span class="sitenav__num sitenav__num--library" aria-hidden="true"><svg class="sitenav-book" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span data-i18n="sitenav.chapter.library">Library</span></a></li></ol></nav><span class="sitenav__here">1.4 · <span data-i18n="sitenav.research.atlas">Grid atlas</span></span><div class="sitenav__end"><details class="sitenav__menu"><summary class="sitenav__toggle"><span class="sitenav__toggle-wide" data-i18n="sitenav.ui.allPages">All pages</span><span class="sitenav__toggle-narrow" data-i18n="sitenav.ui.menu">Menu</span><svg class="sitenav-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="sitenav__panel"><nav aria-label="All pages" data-i18n-attr="aria-label:sitenav.ui.allPages"><div class="sitenav__cols"><div class="sitenav__col"><p class="sitenav__colhead"><span class="sitenav__num">1</span><span data-i18n="sitenav.chapter.research">Research</span></p><ol><li><a class="sitenav__page" href="pages/start.html" title="Begin hier"><span class=sitenav__pnum>1.1</span><span data-i18n="sitenav.research.start">Start here</span></a></li><li><a class="sitenav__page" href="pages/grid_congestion_3d.html" title="3D-netmodel"><span class=sitenav__pnum>1.2</span><span data-i18n="sitenav.research.3d">3D grid model</span></a></li><li><a class="sitenav__page" href="pages/congestion_scale_dashboard.html" title="Kosten &amp; schaal"><span class=sitenav__pnum>1.3</span><span data-i18n="sitenav.research.scale">Cost &amp; scale</span></a></li><li><a class="sitenav__page" href="index.html" aria-current="page" title="Netatlas"><span class=sitenav__pnum>1.4</span><span data-i18n="sitenav.research.atlas">Grid atlas</span></a></li><li><a class="sitenav__page" href="pages/energy_market_nl.html" title="Energiemarkt"><span class=sitenav__pnum>1.5</span><span data-i18n="sitenav.research.market">Energy market</span></a></li><li><a class="sitenav__page" href="pages/grid_congestion_nl.html" title="Kosten &amp; top-5 oplossingen"><span class=sitenav__pnum>1.6</span><span data-i18n="sitenav.research.top5">Costs &amp; top-5 solutions</span></a></li></ol></div><div class="sitenav__col"><p class="sitenav__colhead"><span class="sitenav__num">2</span><span data-i18n="sitenav.chapter.prep">Prep</span></p><ol><li><a class="sitenav__page" href="pages/powerup_drenthe.html" title="PowerUp Drenthe 2026"><span class=sitenav__pnum>2.1</span><span data-i18n="sitenav.prep.powerup">PowerUp Drenthe 2026</span></a></li><li><a class="sitenav__page" href="pages/hackathon_winning_ideas.html" title="Ideeën vergeleken"><span class=sitenav__pnum>2.2</span><span data-i18n="sitenav.prep.ideas">Ideas compared</span></a></li><li><a class="sitenav__page" href="hackathon-idea-prep.html" title="Voorbereidingsgids"><span class=sitenav__pnum>2.3</span><span data-i18n="sitenav.prep.guide">Prep guide</span></a></li></ol></div><div class="sitenav__col"><p class="sitenav__colhead"><span class="sitenav__num">3</span><span data-i18n="sitenav.chapter.solutions">Solutions</span></p><ol><li><a class="sitenav__page" href="hackathon-solution-draft/index.html" title="Onze oplossingen"><span class=sitenav__pnum>3.1</span><span data-i18n="sitenav.solutions.overview">Our solutions</span></a></li><li><a class="sitenav__page" href="hackathon-solution-draft/buurtsynergie/index.html" title="BuurtSynergie"><span class=sitenav__pnum>3.2</span><span data-i18n="sitenav.solutions.buurtsynergie">BuurtSynergie</span></a><a class="sitenav__deck" href="hackathon-solution-draft/buurtsynergie/presentation.html" data-i18n="sitenav.ui.pitchDeck">Pitch deck</a></li><li><a class="sitenav__page" href="hackathon-solution-draft/don-kompas/index.html" title="DON-Kompas"><span class=sitenav__pnum>3.3</span><span data-i18n="sitenav.solutions.donkompas">DON-Kompas</span></a><a class="sitenav__deck" href="hackathon-solution-draft/don-kompas/presentation.html" data-i18n="sitenav.ui.pitchDeck">Pitch deck</a></li><li><a class="sitenav__page" href="hackathon-solution-draft/maatregelpaspoort/index.html" title="MaatregelPaspoort"><span class=sitenav__pnum>3.4</span><span data-i18n="sitenav.solutions.maatregelpaspoort">MaatregelPaspoort</span></a><a class="sitenav__deck" href="hackathon-solution-draft/maatregelpaspoort/presentation.html" data-i18n="sitenav.ui.pitchDeck">Pitch deck</a></li></ol></div><div class="sitenav__col"><p class="sitenav__colhead"><span class="sitenav__num sitenav__num--library" aria-hidden="true"><svg class="sitenav-book" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span data-i18n="sitenav.chapter.library">Library</span></p><ol><li><a class="sitenav__page" href="pages/library.html" title="Bibliotheek"><span data-i18n="sitenav.library">Library</span></a></li><li><a class="sitenav__page sitenav__page--sub" href="pages/library.html#series"><span data-i18n="sitenav.library.series">Reading series</span></a></li><li><a class="sitenav__page sitenav__page--sub" href="pages/library.html#reports"><span data-i18n="sitenav.library.reports">Reports</span></a></li><li><a class="sitenav__page sitenav__page--sub" href="pages/library.html#evidence"><span data-i18n="sitenav.library.evidence">Evidence &amp; fact check</span></a></li><li><a class="sitenav__page sitenav__page--sub" href="pages/library.html#panels"><span data-i18n="sitenav.library.panels">Hackathon review panels</span></a></li><li><a class="sitenav__page sitenav__page--sub" href="pages/library.html#data"><span data-i18n="sitenav.library.data">Data, schemas &amp; figures</span></a></li><li><a class="sitenav__page sitenav__page--sub" href="pages/library.html#about"><span data-i18n="sitenav.library.about">About the project</span></a></li></ol></div></div></nav></div></details><div class="sitenav__slot"><details class="workspace-menu sitenav-tools"><summary class="sitenav__toggle"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h12M4 14h12"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="12" cy="14" r="2" fill="currentColor"/></svg><span class="sitenav-tools__label" data-i18n="sitenav.ui.tools">Tools</span></summary><div class="workspace-menu-panel"><div class="utility-actions">
+        
 
-      <div class="omnibox-wrap">
-        <svg class="omnibox-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="8.5" cy="8.5" r="5.5"></circle>
-          <line x1="13" y1="13" x2="17.5" y2="17.5"></line>
-        </svg>
-        <label for="global-quick-search" class="sr-only">Quick Search Across 119 Stations, 20 Clusters, 33 Solutions and 112 Glossary Terms</label>
-        <input id="global-quick-search" type="text" class="omnibox-input" autocomplete="off"
-               data-i18n-placeholder="omniPlaceholder"
-               placeholder="Search stations, clusters, solutions, abbreviations..." />
-        <span class="omnibox-kbd"><kbd>/</kbd></span>
-        <div id="omnibox-popover" class="omnibox-popover hidden" role="listbox" aria-label="Instant Search Results"></div>
-      </div>
+        
 
-      <details class="workspace-menu"><summary><span class="ui-en">Menu &amp; tools</span><span class="ui-nl">Menu &amp; opties</span></summary><div class="workspace-menu-panel"><div class="utility-actions">
-        <div class="lang-switch-group" role="group" aria-label="Language and Terminology Mode">
-          <button type="button" id="lang-btn-nl" class="lang-btn" tabindex="-1" data-action="set-lang-mode" data-lang="nl" aria-pressed="false"
-                  title="Volledig Nederlands — 100% Dutch interface, grid terms &amp; definitions (Shortcut: L)">NL</button>
-          <button type="button" id="lang-btn-en" class="lang-btn" tabindex="-1" data-action="set-lang-mode" data-lang="en" aria-pressed="false"
-                  title="Full English — Pure international IEEE / ENTSO-E English without Dutch jargon (Shortcut: L)">EN</button>
-          <button type="button" id="lang-btn-en-nl" class="lang-btn active" tabindex="0" data-action="set-lang-mode" data-lang="en-nl" aria-pressed="true"
-                  title="English + Dutch Domain Terms Preserved — Professional English retaining authoritative Dutch grid &amp; statutory terminology (Shortcut: L)">EN+NL</button>
-        </div>
+        
 
-        <button type="button" id="glossary-quick-btn" class="btn-chip" data-action="open-glossary"
-                title="Open Abbreviations &amp; Domain Glossary (Shortcut: G)">
-          <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M4 4.5h5a2 2 0 0 1 2 2v10a1.5 1.5 0 0 0-1.5-1.5H4v-10.5zm12 0h-5a2 2 0 0 0-2 2v10a1.5 1.5 0 0 1 1.5-1.5H16v-10.5z"></path>
-          </svg>
-          <span class="ml-1" data-i18n="btnGlossary">Glossary</span>
-        </button>
+        
 
-        <button type="button" id="market-quick-btn" class="btn-chip" data-action="open-market"
-                title="Open Dutch Energy Industry, EDSN &amp; Market Shares (Shortcut: M)">
-          <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <circle cx="10" cy="10" r="7"></circle>
-            <path d="M10 3v7l4.8 4.8" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-          <span class="ml-1" data-i18n="btnMarket">NL Market</span>
-        </button>
+        
 
-        <button type="button" id="congestion-quick-btn" class="btn-chip" data-action="open-congestion"
-                title="Open Network Congestion Economics, International Benchmarks &amp; Top-5 Solutions (Shortcut: C)">
-          <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M11 2.5L4.5 11h5l-1 6.5L15.5 9h-5l.5-6.5z" stroke-linejoin="round"></path>
-          </svg>
-          <span class="ml-1" data-i18n="btnCongestion">Congestion &amp; Top 5</span>
-        </button>
+        
 
-        <a href="pages/congestion_scale_dashboard.html" id="scale-bento-quick-link" class="btn-chip" style="text-decoration:none;"
-           title="Open Standalone Congestion Cost &amp; Scale Bento Dashboard (€10B–€40B/yr &amp; 75.98 GW)">
-          <span class="ml-1">Cost &amp; Scale Bento &nearr;</span>
-        </a>
+        
 
-        <a href="pages/powerup_drenthe.html" id="powerup-quick-link" class="btn-chip" style="text-decoration:none;"
-           title="Open PowerUp Drenthe 2026 Netcongestie Hackathon: 5-Track Coverage Matrix &amp; Live DON-Regio Beslismodel">
-          <span class="ml-1">PowerUp Drenthe &apos;26 &nearr;</span>
-        </a>
+        
 
-        <a href="pages/hackathon_winning_ideas.html" id="winning-ideas-quick-link" class="btn-chip" style="text-decoration:none;"
-           title="Open PowerUp Drenthe 2026 Winning Hackathon Ideas Lab: 10 High-Win-Probability Blueprints &amp; Jury Simulator">
-          <span class="ml-1">Winning Ideas Lab &nearr;</span>
-        </a>
-
-        <a href="hackathon-idea-prep.html" id="hackathon-prep-quick-link" class="btn-chip" style="text-decoration:none;"
-           title="Open the PowerUp Drenthe 2026 hackathon preparation guide: BuurtSynergie, DON-Kompas, MaatregelPaspoort and references">
-          <span class="ml-1">Hackathon Prep &nearr;</span>
-        </a>
-
-        <a href="hackathon-solution-draft/index.html" id="solution-drafts-quick-link" class="btn-chip" style="text-decoration:none;"
-           title="Open the three runnable solution drafts with their presentations (English, Nederlands, فارسی, Español)">
-          <span class="ml-1">Solution Drafts &nearr;</span>
-        </a>
+        
 
         <button type="button" id="surprise-me-btn" class="btn-chip" data-action="surprise-me"
                 title="Inspect a random unvisited station, cluster, or solution (Shortcut: R)">
@@ -2898,9 +3089,25 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
                 aria-label="Open Keyboard Shortcuts Cheat-Sheet" title="Keyboard Shortcuts (Shortcut: ?)">
           <kbd>?</kbd>
         </button>
-      </div></div></details>
-    </div>
-  </div>
+      </div></div></details></div></div></div></div><div class="sitenav-bar"><nav class="sitenav-bar__crumb" aria-label="You are here" data-i18n-attr="aria-label:sitenav.ui.youAreHere"><ol><li><a href="pages/start.html" data-i18n="sitenav.chapter.research">Research</a></li><li aria-current="page" data-i18n="sitenav.research.atlas">Grid atlas</li></ol></nav><div class="sitenav-bar__end"><div class="sitenav-lang"><span class="sitenav-lang__label" data-i18n="sitenav.ui.language">Language</span><div class="lang-switch-group" role="group" aria-label="Language and Terminology Mode">
+          <button type="button" id="lang-btn-nl" class="lang-btn" tabindex="-1" data-action="set-lang-mode" data-lang="nl" aria-pressed="false"
+                  title="Volledig Nederlands — 100% Dutch interface, grid terms &amp; definitions (Shortcut: L)">NL</button>
+          <button type="button" id="lang-btn-en" class="lang-btn" tabindex="-1" data-action="set-lang-mode" data-lang="en" aria-pressed="false"
+                  title="Full English — Pure international IEEE / ENTSO-E English without Dutch jargon (Shortcut: L)">EN</button>
+          <button type="button" id="lang-btn-en-nl" class="lang-btn active" tabindex="0" data-action="set-lang-mode" data-lang="en-nl" aria-pressed="true"
+                  title="English + Dutch Domain Terms Preserved — Professional English retaining authoritative Dutch grid &amp; statutory terminology (Shortcut: L)">EN+NL</button>
+        </div></div><div class="omnibox-wrap">
+        <svg class="omnibox-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5"></circle>
+          <line x1="13" y1="13" x2="17.5" y2="17.5"></line>
+        </svg>
+        <label for="global-quick-search" class="sr-only">Quick Search Across 119 Stations, 20 Clusters, 33 Solutions and 112 Glossary Terms</label>
+        <input id="global-quick-search" type="text" class="omnibox-input" autocomplete="off"
+               data-i18n-placeholder="omniPlaceholder"
+               placeholder="Search stations, clusters, solutions, abbreviations..." />
+        <span class="omnibox-kbd"><kbd>/</kbd></span>
+        <div id="omnibox-popover" class="omnibox-popover hidden" role="listbox" aria-label="Instant Search Results"></div>
+      </div><a class="sitenav-pill" href="pages/read/fact-check.html"><span class="ui-en">Evidence review · 30 Oct 2026</span><span class="ui-nl">Broncontrole · 30 okt 2026</span></a></div></div><p class="sitenav-newhere"><a href="pages/start.html"><span data-i18n="sitenav.ui.newHere">New here? Start with the story (3 min)</span><svg class="sitenav-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 
   <!-- D-45: GRACEFUL ERROR-BOUNDARY RECOVERY BANNER -->
   <div id="error-boundary-banner" class="error-boundary-banner hidden" role="alert">
@@ -2917,7 +3124,7 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
     </div>
   </div>
 
-<main id="main-content" class="container atlas-shell"><aside class="evidence-review-note" aria-label="Evidence review"><strong><span class="ui-en">Evidence review · 30 October 2026</span><span class="ui-nl">Broncontrole · 30 oktober 2026</span></strong><p><span class="ui-en">Source claims, assumptions and unverified data are labeled throughout.</span><span class="ui-nl">Bronclaims, aannames en ongeverifieerde gegevens zijn afzonderlijk aangeduid.</span></p><a href="docs/fact-check/FINAL_REPORT.md"><span class="ui-en">Read findings and limitations</span><span class="ui-nl">Lees bevindingen en beperkingen</span></a></aside>
+<main id="main-content" class="container atlas-shell">
 
   <!-- EXECUTIVE MASTHEAD -->
   <header class="atlas-masthead">
@@ -2967,20 +3174,21 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
   </header>
   <div id="atlas-workspace" class="atlas-workspace">
     <aside class="atlas-sidebar">
-      <div class="atlas-nav-heading"><span class="ui-en">Explore the atlas</span><span class="ui-nl">Verken de atlas</span></div>
+      <div class="atlas-nav-heading"><span class="ui-en">Atlas topics</span><span class="ui-nl">Atlasonderwerpen</span></div>
       <details id="atlas-topic-picker" class="topic-picker" open>
         <summary><span class="topic-picker-label"><span class="ui-en">Choose a topic</span><span class="ui-nl">Kies een onderwerp</span></span><span id="atlas-current-topic">GIS Atlas</span></summary>
     <nav class="tablist" role="tablist" aria-orientation="vertical" data-flip-group="main-tabs" aria-label="Enexis Congestion Demonstration Sections">
+      <div class="tab-group-label" role="presentation" aria-hidden="true"><span class="ui-en">Explore</span><span class="ui-nl">Verkennen</span></div>
       <button type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="tab-map" id="btn-tab-map" class="tab-btn" data-action="switch-tab" data-tab="tab-map" title="1. Official PDOK GIS Map &amp; Provincial/Station Inspector"><span class="tab-num">01</span><span class="ellipsis-guard" data-i18n="tab1">GIS Atlas</span><span class="count-pill" id="tabpill-map">119</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-network" id="btn-tab-network" class="tab-btn" data-action="switch-tab" data-tab="tab-network" title="2. Multi-Voltage Architecture &amp; Exact AC DistFlow Solver"><span class="tab-num">02</span><span class="ellipsis-guard" data-i18n="tab2">Network &amp; DistFlow</span><span class="count-pill" id="tabpill-network">6 sw</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-contributors" id="btn-tab-contributors" class="tab-btn" data-action="switch-tab" data-tab="tab-contributors" title="3. Congestion Contributors &amp; 20 Regional Industrial Clusters"><span class="tab-num">03</span><span class="ellipsis-guard" data-i18n="tab3">Clusters &amp; Demand</span><span class="count-pill" id="tabpill-clusters">20</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-stations" id="btn-tab-stations" class="tab-btn" data-action="switch-tab" data-tab="tab-stations" title="4. Verbatim 119 HS/MS Stations Explorer"><span class="tab-num">04</span><span class="ellipsis-guard" data-i18n="tab4">Stations Register</span><span class="count-pill" id="tabpill-stations">119</span></button>
-      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-schema" id="btn-tab-schema" class="tab-btn" data-action="switch-tab" data-tab="tab-schema" title="5. Formal 65-Column Data Schema &amp; Primary-Source Lineage"><span class="tab-num">05</span><span class="ellipsis-guard" data-i18n="tab5">Data Schema</span><span class="count-pill" id="tabpill-schema">65</span></button>
-      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-solutions" id="btn-tab-solutions" class="tab-btn" data-action="switch-tab" data-tab="tab-solutions" title="6. Deployed Solutions, Active Field Pilots &amp; R&amp;D Leads"><span class="tab-num">06</span><span class="ellipsis-guard" data-i18n="tab6">Solutions &amp; Pilots</span><span class="count-pill" id="tabpill-solutions">33</span></button>
+      <div class="tab-group-label" role="presentation" aria-hidden="true"><span class="ui-en">Solutions</span><span class="ui-nl">Oplossingen</span></div>
+      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-solutions" id="btn-tab-solutions" class="tab-btn" data-action="switch-tab" data-tab="tab-solutions" title="5. Deployed Solutions, Active Field Pilots &amp; R&amp;D Leads"><span class="tab-num">05</span><span class="ellipsis-guard" data-i18n="tab6">Solutions &amp; Pilots</span><span class="count-pill" id="tabpill-solutions">33</span></button>
+      <div class="tab-group-label" role="presentation" aria-hidden="true"><span class="ui-en">Reference</span><span class="ui-nl">Naslag</span></div>
+      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-schema" id="btn-tab-schema" class="tab-btn" data-action="switch-tab" data-tab="tab-schema" title="6. Formal 65-Column Data Schema &amp; Primary-Source Lineage"><span class="tab-num">06</span><span class="ellipsis-guard" data-i18n="tab5">Data Schema</span><span class="count-pill" id="tabpill-schema">65</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-audit" id="btn-tab-audit" class="tab-btn" data-action="switch-tab" data-tab="tab-audit" title="7. Sources and Evidence Status"><span class="tab-num">07</span><span class="ellipsis-guard" data-i18n="tab7">Source Audit</span><span class="count-pill" id="tabpill-audit">48</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-glossary" id="btn-tab-glossary" class="tab-btn" data-action="switch-tab" data-tab="tab-glossary" title="8. Complete Dutch, English &amp; Domain-Preserved Glossary (Shortcut: G)"><span class="tab-num">08</span><span class="ellipsis-guard" data-i18n="tab8">Glossary</span><span class="count-pill" id="tabpill-glossary">112</span></button>
-      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-market" id="btn-tab-market" class="tab-btn" data-action="switch-tab" data-tab="tab-market" title="9. Dutch Energy Industry Architecture, EDSN &amp; Market Shares (Shortcut: M)"><span class="tab-num">09</span><span class="ellipsis-guard" data-i18n="tab9">NL Energy Market</span><span class="count-pill" id="tabpill-market">24</span></button>
-      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-congestion" id="btn-tab-congestion" class="tab-btn" data-action="switch-tab" data-tab="tab-congestion" title="10. Network Congestion Economics, International Benchmarks &amp; Top-5 Ranked Solutions (Shortcut: C / 0)"><span class="tab-num">10</span><span class="ellipsis-guard" data-i18n="tab10">Congestion &amp; Top 5</span><span class="count-pill" id="tabpill-congestion">28</span></button>
     </nav>
       </details>
     </aside>
@@ -4570,18 +4778,9 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
 
     </div>
   </div>
-  <footer class="card mt-4 text-xs text-muted text-center" style="padding:14px 18px;">
-    <strong>Netherlands &amp; Enexis Grid Congestion Suite (v2.2)</strong> &bull;
-    <a href="pages/start.html">Starting Portal</a> &bull;
-    <a href="pages/grid_congestion_nl.html">Network Congestion &amp; Top-5 Solutions</a> &bull;
-    <a href="pages/energy_market_nl.html">NL Energy Market &amp; EDSN</a> &bull;
-    <a href="pages/grid_congestion_3d.html">3D Substation Twin</a> &bull;
-    <a href="hackathon-idea-prep.html">Hackathon Prep</a> &bull;
-    <a href="hackathon-solution-draft/index.html">Solution Drafts</a> &bull;
-    <a href="docs/Enexis_Grid_Congestion_Technical_Report.md">Technical Monograph</a>
-  </footer>
+  
 
-</main>
+</main><nav class="sitenav-next" aria-label="Next in the story" data-i18n-attr="aria-label:sitenav.ui.next"><a class="sitenav-next__main" href="pages/energy_market_nl.html"><span class="sitenav-next__kicker"><span data-i18n="sitenav.ui.next">Next in the story</span> · 1.5</span><span class="sitenav-next__title" data-i18n="sitenav.research.market">Energy market</span><span class="sitenav-next__teaser" data-i18n="sitenav.teaser.research.market">Who runs the system: grid operators, suppliers, EDSN and how market data flows.</span><span class="sitenav-next__go"><span data-i18n="sitenav.ui.continue">Continue</span><svg class="sitenav-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="sitenav-next__prev" href="pages/congestion_scale_dashboard.html"><span class="sitenav-arrow--back"><svg class="sitenav-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span data-i18n="sitenav.ui.previous">Previous</span>: <span data-i18n="sitenav.research.scale">Cost &amp; scale</span></span></a></nav><footer class="sitenav-foot" data-sitenav-foot="research.atlas"><div class="sitenav-foot__inner"><a class="sitenav-foot__brand" href="pages/start.html"><svg class="sitenav-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="7" fill="currentColor"/><path d="M7 8.5h10M7 8.5l5 8M17 8.5l-5 8" fill="none" stroke="var(--sitenav-on-accent)" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="8.5" r="2.1" fill="var(--sitenav-on-accent)"/><circle cx="17" cy="8.5" r="2.1" fill="var(--sitenav-on-accent)"/><circle cx="12" cy="16.5" r="2.1" fill="var(--sitenav-on-accent)"/></svg><span class="sitenav__brand-name" data-i18n="sitenav.brand">Grid Congestion NL</span></a><nav class="sitenav-foot__story" aria-label="The story" data-i18n-attr="aria-label:sitenav.ui.story"><ol><li><a href="pages/start.html"><span class="sitenav-foot__num">1</span><span data-i18n="sitenav.chapter.research">Research</span></a></li><li><a href="pages/powerup_drenthe.html"><span class="sitenav-foot__num">2</span><span data-i18n="sitenav.chapter.prep">Prep</span></a></li><li><a href="hackathon-solution-draft/index.html"><span class="sitenav-foot__num">3</span><span data-i18n="sitenav.chapter.solutions">Solutions</span></a></li><li><a href="pages/library.html"><span data-i18n="sitenav.chapter.library">Library</span></a></li></ol></nav><div class="sitenav-foot__sources"><a href="pages/read/technical-report.html"><span class="ui-en">Read the report</span><span class="ui-nl">Lees het rapport</span></a><a href="pages/read/fact-check.html"><span class="ui-en">Evidence review and limitations</span><span class="ui-nl">Broncontrole en beperkingen</span></a></div></div></footer>
 
 <!-- D-21: CONTEXT-AWARE RICH TOAST NOTIFICATION STACK -->
 <div id="toast-stack" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -4601,10 +4800,10 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
       <div class="subcard">
         <div class="font-bold mb-2">Navigation &amp; Discovery</div>
         <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Focus Global Search</span><span><kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd></span></div>
-        <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Switch Sections (01–10)</span><span><kbd>1</kbd> &ndash; <kbd>9</kbd>, <kbd>0</kbd></span></div>
+        <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Switch Sections (01–08)</span><span><kbd>1</kbd> &ndash; <kbd>8</kbd></span></div>
         <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Abbreviations Glossary</span><span><kbd>G</kbd></span></div>
-        <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>NL Energy Market &amp; EDSN</span><span><kbd>M</kbd></span></div>
-        <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Congestion Economics &amp; Top 5</span><span><kbd>C</kbd> or <kbd>0</kbd></span></div>
+        <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Open the Energy market page</span><span><kbd>M</kbd></span></div>
+        <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Open the Costs &amp; top-5 solutions page</span><span><kbd>C</kbd></span></div>
         <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Cycle Language (NL / EN / EN+NL)</span><span><kbd>L</kbd></span></div>
         <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Step Tabs / Chips / Rows</span><span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd></span></div>
         <div class="flex justify-between" style="padding:5px 0;"><span>Random Unvisited Entity</span><span><kbd>R</kbd></span></div>
@@ -4753,7 +4952,7 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
 <script>
 
   // Named, not linked: the data terms do not allow links to grid operators or the data portal (src/link_policy.py).
-  var RESTRICTED_LINK_NAMES = {"enexis.nl": "Enexis", "liander.nl": "Liander", "alliander.com": "Alliander", "stedin.net": "Stedin", "stedin.nl": "Stedin", "tennet.eu": "TenneT", "tennet.org": "TenneT", "westlandinfra.nl": "Westland Infra", "rendo.nl": "Rendo", "coteq.nl": "Coteq", "enduris.nl": "Enduris", "edsn.nl": "EDSN", "mffbas.nl": "MFFBAS", "netbeheernederland.nl": "Netbeheer Nederland", "partnersinenergie.nl": "Partners in Energie"};
+  var RESTRICTED_LINK_NAMES = {"enexis.nl": "Enexis", "enexisgroep.nl": "Enexis", "liander.nl": "Liander", "alliander.com": "Alliander", "stedin.net": "Stedin", "stedin.nl": "Stedin", "tennet.eu": "TenneT", "tennet.org": "TenneT", "westlandinfra.nl": "Westland Infra", "rendo.nl": "Rendo", "rendonetwerken.nl": "Rendo", "coteq.nl": "Coteq", "coteqnetbeheer.nl": "Coteq", "enduris.nl": "Enduris", "gasunie.nl": "Gasunie", "gasunietransportservices.nl": "Gasunie Transport Services", "hynetwork.nl": "Hynetwork Services", "edsn.nl": "EDSN", "mffbas.nl": "MFFBAS", "gopacs.eu": "GOPACS", "netbeheernederland.nl": "Netbeheer Nederland", "partnersinenergie.nl": "Partners in Energie"};
   function restrictedLinkName(url) {
     var host = '';
     try { host = new URL(String(url || ''), location.href).hostname.toLowerCase(); } catch (e) { return null; }
@@ -7544,6 +7743,7 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
         langMode: currentLangMode,
         glossaryCompareAll,
         activeTab: workspaceState.activeTab,
+        lastPageLink: workspaceState.lastPageLink || null,
         theme: currentStudioTheme,
         canAnimate: canAnimate(),
         isFramerMotion: M.isFramerMotion,
@@ -8132,12 +8332,12 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
       } else if (key === '?') {
         e.preventDefault();
         openModal('shortcut-modal', document.getElementById('shortcuts-btn'));
-      } else if (key === '0' || key === 'c' || key === 'C') {
+      } else if (key === 'c' || key === 'C') {
         e.preventDefault();
         switchTab('tab-congestion');
         revealActiveTopic(true);
       } else if (key >= '1' && key <= '9') {
-        const tabIds = ['tab-map', 'tab-network', 'tab-contributors', 'tab-stations', 'tab-schema', 'tab-solutions', 'tab-audit', 'tab-glossary', 'tab-market', 'tab-congestion'];
+        const tabIds = ['tab-map', 'tab-network', 'tab-contributors', 'tab-stations', 'tab-solutions', 'tab-schema', 'tab-audit', 'tab-glossary'];
         const tId = tabIds[parseInt(key, 10) - 1];
         if (tId) { e.preventDefault(); switchTab(tId); revealActiveTopic(true); }
       } else if (key === 'g' || key === 'G') {
@@ -8197,7 +8397,7 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) >= 72 && Math.abs(dx) > Math.abs(dy) * 2.0) {
-        const tabIds = ['tab-map', 'tab-network', 'tab-contributors', 'tab-stations', 'tab-schema', 'tab-solutions', 'tab-audit', 'tab-glossary', 'tab-market', 'tab-congestion'];
+        const tabIds = ['tab-map', 'tab-network', 'tab-contributors', 'tab-stations', 'tab-solutions', 'tab-schema', 'tab-audit', 'tab-glossary'];
         const cur = tabIds.indexOf(workspaceState.activeTab);
         if (cur >= 0) {
           const next = dx < 0 ? Math.min(tabIds.length - 1, cur + 1) : Math.max(0, cur - 1);
@@ -8423,6 +8623,13 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
   }
 
   function switchTab(tabId, skipUrl = false) {
+    // Market and Costs & top-5 are standalone pages: old deep links (?tab=), keys and search results go there.
+    const standalonePage = { 'tab-market': 'pages/energy_market_nl.html', 'tab-congestion': 'pages/grid_congestion_nl.html' }[tabId];
+    if (standalonePage) {
+      workspaceState.lastPageLink = standalonePage;
+      try { if (skipUrl) window.location.replace(standalonePage); else window.location.assign(standalonePage); } catch (_) {}
+      return;
+    }
     const panel = document.getElementById(tabId);
     if (!panel) return;
     TimerRegistry.clearScope('tab-transient');
@@ -10024,7 +10231,7 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
 
 
   // Named, not linked: the data terms do not allow links to grid operators or the data portal (src/link_policy.py).
-  var RESTRICTED_LINK_NAMES = {"enexis.nl": "Enexis", "liander.nl": "Liander", "alliander.com": "Alliander", "stedin.net": "Stedin", "stedin.nl": "Stedin", "tennet.eu": "TenneT", "tennet.org": "TenneT", "westlandinfra.nl": "Westland Infra", "rendo.nl": "Rendo", "coteq.nl": "Coteq", "enduris.nl": "Enduris", "edsn.nl": "EDSN", "mffbas.nl": "MFFBAS", "netbeheernederland.nl": "Netbeheer Nederland", "partnersinenergie.nl": "Partners in Energie"};
+  var RESTRICTED_LINK_NAMES = {"enexis.nl": "Enexis", "enexisgroep.nl": "Enexis", "liander.nl": "Liander", "alliander.com": "Alliander", "stedin.net": "Stedin", "stedin.nl": "Stedin", "tennet.eu": "TenneT", "tennet.org": "TenneT", "westlandinfra.nl": "Westland Infra", "rendo.nl": "Rendo", "rendonetwerken.nl": "Rendo", "coteq.nl": "Coteq", "coteqnetbeheer.nl": "Coteq", "enduris.nl": "Enduris", "gasunie.nl": "Gasunie", "gasunietransportservices.nl": "Gasunie Transport Services", "hynetwork.nl": "Hynetwork Services", "edsn.nl": "EDSN", "mffbas.nl": "MFFBAS", "gopacs.eu": "GOPACS", "netbeheernederland.nl": "Netbeheer Nederland", "partnersinenergie.nl": "Partners in Energie"};
   function restrictedLinkName(url) {
     var host = '';
     try { host = new URL(String(url || ''), location.href).hostname.toLowerCase(); } catch (e) { return null; }
@@ -10575,6 +10782,22 @@ summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3p
   animateCounter(document.getElementById('hero-kpi-queue'), 11128, v => Math.round(v).toLocaleString('en-US'));
   M.animate('.hero-card .kpi-card', { opacity: [0.92, 1], y: [6, 0] }, { ...SPRING_DEFAULT, delay: M.stagger(0.03), scope: 'hero-kpi' });
 </script>
+<script>(function () {
+  var T = {"en": {"sitenav.brand": "Grid Congestion NL", "sitenav.chapter.research": "Research", "sitenav.chapter.prep": "Prep", "sitenav.chapter.solutions": "Solutions", "sitenav.chapter.library": "Library", "sitenav.research.start": "Start here", "sitenav.teaser.research.start": "The Dutch grid in three minutes: why it is full and what this site covers.", "sitenav.research.3d": "3D grid model", "sitenav.teaser.research.3d": "See how congestion happens, step by step, in an illustrative 3D model.", "sitenav.research.scale": "Cost & scale", "sitenav.teaser.research.scale": "How big is the problem? Costs, queues and capacity, each with its source.", "sitenav.research.atlas": "Grid atlas", "sitenav.teaser.research.atlas": "The evidence, station by station: 119 Enexis substations on the map.", "sitenav.research.market": "Energy market", "sitenav.teaser.research.market": "Who runs the system: grid operators, suppliers, EDSN and how market data flows.", "sitenav.research.top5": "Costs & top-5 solutions", "sitenav.short.research.top5": "Top-5 solutions", "sitenav.teaser.research.top5": "What can be done: what congestion costs, and five directions that ease it.", "sitenav.prep.powerup": "PowerUp Drenthe 2026", "sitenav.teaser.prep.powerup": "The challenge: the PowerUp Drenthe hackathon, its five tracks and the regional context.", "sitenav.prep.ideas": "Ideas compared", "sitenav.teaser.prep.ideas": "Ten ideas, weighed by three separate review panels whose votes are never pooled.", "sitenav.prep.guide": "Prep guide", "sitenav.teaser.prep.guide": "The shortlisted three in depth: data, demo plan, pitch and open questions.", "sitenav.solutions.overview": "Our solutions", "sitenav.teaser.solutions.overview": "Three working demos, each with its own pitch deck.", "sitenav.solutions.buurtsynergie": "BuurtSynergie", "sitenav.teaser.solutions.buurtsynergie": "Share one grid limit as a business park, and see who pays the shared peak.", "sitenav.solutions.donkompas": "DON-Kompas", "sitenav.teaser.solutions.donkompas": "Choose which work packages to investigate first, and see exactly what would change the answer.", "sitenav.solutions.maatregelpaspoort": "MaatregelPaspoort", "sitenav.teaser.solutions.maatregelpaspoort": "Turn a station's planning record into the next good question for the grid operator.", "sitenav.library": "Library", "sitenav.teaser.library": "Every document, dataset and figure behind the numbers.", "sitenav.ui.skip": "Skip to content", "sitenav.ui.allPages": "All pages", "sitenav.ui.menu": "Menu", "sitenav.ui.story": "The story", "sitenav.ui.youAreHere": "You are here", "sitenav.ui.next": "Next in the story", "sitenav.ui.continue": "Continue", "sitenav.ui.previous": "Previous", "sitenav.ui.startsChapter": "Starts chapter {n}: {chapter}", "sitenav.ui.backToStart": "Back to the start", "sitenav.ui.backToSite": "Back to the site", "sitenav.ui.englishOnly": "English only", "sitenav.ui.demo": "Demo", "sitenav.ui.pitchDeck": "Pitch deck", "sitenav.ui.nextIdea": "Next: {name}", "sitenav.ui.tools": "Tools", "sitenav.ui.language": "Language", "sitenav.ui.chapterOf": "Chapter {n} of 3", "sitenav.ui.newHere": "New here? Start with the story (3 min)", "sitenav.library.series": "Reading series", "sitenav.library.reports": "Reports", "sitenav.library.evidence": "Evidence & fact check", "sitenav.library.panels": "Hackathon review panels", "sitenav.library.data": "Data, schemas & figures", "sitenav.library.about": "About the project"}, "nl": {"sitenav.brand": "Netcongestie NL", "sitenav.chapter.research": "Onderzoek", "sitenav.chapter.prep": "Voorbereiding", "sitenav.chapter.solutions": "Oplossingen", "sitenav.chapter.library": "Bibliotheek", "sitenav.research.start": "Begin hier", "sitenav.teaser.research.start": "Het Nederlandse net in drie minuten: waarom het vol is en wat deze site behandelt.", "sitenav.research.3d": "3D-netmodel", "sitenav.teaser.research.3d": "Zie stap voor stap hoe congestie ontstaat, in een illustratief 3D-model.", "sitenav.research.scale": "Kosten & schaal", "sitenav.teaser.research.scale": "Hoe groot is het probleem? Kosten, wachtrijen en capaciteit, elk met bron.", "sitenav.research.atlas": "Netatlas", "sitenav.teaser.research.atlas": "Het bewijs, station voor station: 119 Enexis-stations op de kaart.", "sitenav.research.market": "Energiemarkt", "sitenav.teaser.research.market": "Wie het systeem draait: netbeheerders, leveranciers, EDSN en hoe marktdata stroomt.", "sitenav.research.top5": "Kosten & top-5 oplossingen", "sitenav.short.research.top5": "Top-5 oplossingen", "sitenav.teaser.research.top5": "Wat er kan: wat congestie kost, en vijf richtingen die haar verlichten.", "sitenav.prep.powerup": "PowerUp Drenthe 2026", "sitenav.teaser.prep.powerup": "De uitdaging: de PowerUp Drenthe-hackathon, de vijf tracks en de regionale context.", "sitenav.prep.ideas": "Ideeën vergeleken", "sitenav.teaser.prep.ideas": "Tien ideeën, gewogen door drie afzonderlijke reviewpanels waarvan de stemmen nooit worden samengevoegd.", "sitenav.prep.guide": "Voorbereidingsgids", "sitenav.teaser.prep.guide": "De drie ideeën van de shortlist in detail: data, demoplan, pitch en open vragen.", "sitenav.solutions.overview": "Onze oplossingen", "sitenav.teaser.solutions.overview": "Drie werkende demo's, elk met een eigen pitchdeck.", "sitenav.solutions.buurtsynergie": "BuurtSynergie", "sitenav.teaser.solutions.buurtsynergie": "Deel als bedrijventerrein één netgrens en zie wie de gedeelde piek betaalt.", "sitenav.solutions.donkompas": "DON-Kompas", "sitenav.teaser.solutions.donkompas": "Kies welke werkpakketten je eerst onderzoekt, en zie precies wat het antwoord zou veranderen.", "sitenav.solutions.maatregelpaspoort": "MaatregelPaspoort", "sitenav.teaser.solutions.maatregelpaspoort": "Maak van het planningsrecord van een station de volgende goede vraag aan de netbeheerder.", "sitenav.library": "Bibliotheek", "sitenav.teaser.library": "Elk document, elke dataset en elke figuur achter de cijfers.", "sitenav.ui.skip": "Naar de inhoud", "sitenav.ui.allPages": "Alle pagina's", "sitenav.ui.menu": "Menu", "sitenav.ui.story": "Het verhaal", "sitenav.ui.youAreHere": "Je bent hier", "sitenav.ui.next": "Volgende in het verhaal", "sitenav.ui.continue": "Verder", "sitenav.ui.previous": "Vorige", "sitenav.ui.startsChapter": "Begint hoofdstuk {n}: {chapter}", "sitenav.ui.backToStart": "Terug naar het begin", "sitenav.ui.backToSite": "Terug naar de site", "sitenav.ui.englishOnly": "Alleen Engels", "sitenav.ui.demo": "Demo", "sitenav.ui.pitchDeck": "Pitchdeck", "sitenav.ui.nextIdea": "Volgende: {name}", "sitenav.ui.tools": "Tools", "sitenav.ui.language": "Taal", "sitenav.ui.chapterOf": "Hoofdstuk {n} van 3", "sitenav.ui.newHere": "Nieuw hier? Begin bij het verhaal (3 min)", "sitenav.library.series": "Leesreeks", "sitenav.library.reports": "Rapporten", "sitenav.library.evidence": "Bewijs & factcheck", "sitenav.library.panels": "Reviewpanels hackathon", "sitenav.library.data": "Data, schema's & figuren", "sitenav.library.about": "Over het project"}};
+  function apply() {
+    var t = T[document.documentElement.getAttribute('data-lang-mode') === 'nl' ? 'nl' : 'en'];
+    document.querySelectorAll('[data-i18n^="sitenav."]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n'); if (t[k] !== undefined) el.textContent = t[k]; });
+    document.querySelectorAll('[data-i18n-attr*="sitenav."]').forEach(function (el) {
+      el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+        var p = pair.split(':'), k = (p[1] || '').trim(); if (t[k] !== undefined) el.setAttribute(p[0].trim(), t[k]); }); });
+  }
+  try {
+    if (typeof MutationObserver === 'function') new MutationObserver(apply).observe(document.documentElement,
+      { attributes: true, attributeFilter: ['data-lang-mode'] });
+    apply();
+  } catch (error) { /* labels stay in the language they were built in */ }
+})();</script>
 <script>
 document.querySelectorAll('.table-frame').forEach(function (frame) {
   const viewport = frame.querySelector('.table-scroll');
@@ -10619,7 +10842,7 @@ if (topicPicker) {
 document.addEventListener('keydown', function (event) {
   if (event.key !== 'Escape' || event.defaultPrevented ||
       document.querySelector('.modal-backdrop:not(.hidden), .omnibox-popover:not(.hidden)')) return;
-  const openMenus = Array.from(document.querySelectorAll('.workspace-menu[open], .topic-picker[open]'))
+  const openMenus = Array.from(document.querySelectorAll('.workspace-menu[open], .sitenav__menu[open], .topic-picker[open]'))
     .filter(function (menu) { return menu !== topicPicker || window.matchMedia('(max-width: 900px)').matches; });
   const menu = openMenus.find(function (item) { return item.contains(document.activeElement); }) || openMenus[0];
   if (menu) {
@@ -10631,7 +10854,7 @@ document.addEventListener('keydown', function (event) {
 }, true);
 document.addEventListener('click', function (event) {
   if (event.target.closest('.modal-backdrop')) return;
-  document.querySelectorAll('.workspace-menu[open]').forEach(function (menu) {
+  document.querySelectorAll('.workspace-menu[open], .sitenav__menu[open]').forEach(function (menu) {
     if (!menu.contains(event.target)) menu.open = false;
   });
 });

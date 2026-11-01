@@ -1,0 +1,226 @@
+/* Generated from src/site_nav_ui.py. Do not edit by hand. */
+/* Site navigation (src/site_nav_ui.py). Tokens live on :root (light); a host overrides them on any ancestor,
+   e.g. `.hud-topbar { --sitenav-fg: var(--fg); }`. sitenav-dark forces dark, sitenav-auto follows the OS. */
+:root {
+  --sitenav-bg: #fbfbf8; --sitenav-surface: #ffffff; --sitenav-fg: #16211f; --sitenav-muted: #56635f;
+  --sitenav-line: #dde3e0; --sitenav-hover: #eef3f0; --sitenav-accent: #12614c; --sitenav-on-accent: #ffffff;
+  --sitenav-soft: #e3f0ea; --sitenav-focus: #0a74b8; --sitenav-shadow: 0 18px 40px -22px rgba(14, 33, 28, .45);
+  --sitenav-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --sitenav-max: 1320px; --sitenav-gutter: 16px;
+}
+.sitenav-dark {
+  --sitenav-bg: #11171a; --sitenav-surface: #172024; --sitenav-fg: #e6ece9; --sitenav-muted: #9daaa5;
+  --sitenav-line: #29343a; --sitenav-hover: #1d282c; --sitenav-accent: #5cc4a4; --sitenav-on-accent: #07120e;
+  --sitenav-soft: #193a30; --sitenav-focus: #6cb6ff; --sitenav-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+}
+@media (prefers-color-scheme: dark) {
+  .sitenav-auto {
+    --sitenav-bg: #11171a; --sitenav-surface: #172024; --sitenav-fg: #e6ece9; --sitenav-muted: #9daaa5;
+    --sitenav-line: #29343a; --sitenav-hover: #1d282c; --sitenav-accent: #5cc4a4; --sitenav-on-accent: #07120e;
+    --sitenav-soft: #193a30; --sitenav-focus: #6cb6ff; --sitenav-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+  }
+}
+
+/* An explicit choice on <html> beats the OS: html.sitenav-light or html.sitenav-dark overrides sitenav-auto. */
+.sitenav-light .sitenav-auto {
+  --sitenav-bg: #fbfbf8; --sitenav-surface: #ffffff; --sitenav-fg: #16211f; --sitenav-muted: #56635f;
+  --sitenav-line: #dde3e0; --sitenav-hover: #eef3f0; --sitenav-accent: #12614c; --sitenav-on-accent: #ffffff;
+  --sitenav-soft: #e3f0ea; --sitenav-focus: #0a74b8; --sitenav-shadow: 0 18px 40px -22px rgba(14, 33, 28, .45);
+}
+.sitenav-dark .sitenav-auto {
+  --sitenav-bg: #11171a; --sitenav-surface: #172024; --sitenav-fg: #e6ece9; --sitenav-muted: #9daaa5;
+  --sitenav-line: #29343a; --sitenav-hover: #1d282c; --sitenav-accent: #5cc4a4; --sitenav-on-accent: #07120e;
+  --sitenav-soft: #193a30; --sitenav-focus: #6cb6ff; --sitenav-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+}
+
+/* Resets: page styles for links, lists and summaries must not leak into the navigation. */
+.sitenav, .sitenav-bar, .sitenav-next, .sitenav-back, .sitenav-skip { font-family: var(--sitenav-font); box-sizing: border-box; }
+.sitenav *, .sitenav-bar *, .sitenav-next * { box-sizing: border-box; }
+.sitenav ol, .sitenav-bar ol, .sitenav__menu ol { list-style: none; margin: 0; padding: 0; }
+.sitenav li, .sitenav-bar li, .sitenav__menu li { margin: 0; padding: 0; }
+.sitenav a, .sitenav-bar a, .sitenav-next a, .sitenav-back, .sitenav__menu a { text-decoration: none; }
+.sitenav__menu { font-family: var(--sitenav-font); font-size: 14px; line-height: 1.3; color: var(--sitenav-fg); }
+.sitenav__menu * { box-sizing: border-box; }
+.sitenav__menu a:focus-visible, .sitenav__menu summary:focus-visible { outline: 3px solid var(--sitenav-focus); outline-offset: 2px; border-radius: 8px; }
+.sitenav a:focus-visible, .sitenav summary:focus-visible, .sitenav-bar a:focus-visible, .sitenav-next a:focus-visible,
+.sitenav-back:focus-visible, .sitenav-skip:focus-visible { outline: 3px solid var(--sitenav-focus); outline-offset: 2px; border-radius: 8px; }
+.sitenav-arrow { display: inline-block; flex: none; vertical-align: -3px; }
+.sitenav-arrow--back .sitenav-arrow { transform: scaleX(-1); }
+[dir="rtl"] .sitenav-arrow { transform: scaleX(-1); }
+[dir="rtl"] .sitenav-arrow--back .sitenav-arrow { transform: none; }
+
+/* Skip link: first focusable element on every page. */
+.sitenav-skip { position: absolute; inset-inline-start: 12px; top: -80px; z-index: 1000; padding: 10px 16px; border-radius: 10px;
+  background: var(--sitenav-surface); color: var(--sitenav-fg); border: 1px solid var(--sitenav-line); font-size: 14px; font-weight: 600; }
+.sitenav-skip:focus { top: 12px; }
+
+/* Header */
+.sitenav { position: sticky; top: 0; z-index: 900; background: var(--sitenav-bg); color: var(--sitenav-fg);
+  border-bottom: 1px solid var(--sitenav-line); font-size: 14px; line-height: 1.3; }
+.sitenav__row { display: flex; align-items: center; gap: 14px; min-height: 56px;
+  padding: 6px max(var(--sitenav-gutter), calc((100% - var(--sitenav-max)) / 2 + var(--sitenav-gutter))); }
+.sitenav__brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--sitenav-fg); font-weight: 700;
+  font-size: 15px; letter-spacing: -.01em; white-space: nowrap; flex: none; }
+.sitenav-mark { color: var(--sitenav-accent); flex: none; }
+.sitenav__steps { flex: 1 1 auto; min-width: 0; }
+.sitenav__steps ol { display: flex; align-items: center; gap: 2px; }
+.sitenav__item + .sitenav__item:not(.sitenav__item--library)::before { content: "\203A"; direction: ltr; unicode-bidi: isolate;
+  color: var(--sitenav-muted); padding: 0 4px; font-size: 16px; }
+[dir="rtl"] .sitenav__item + .sitenav__item:not(.sitenav__item--library)::before { content: "\2039"; }
+.sitenav__item--library { margin-inline-start: 14px; padding-inline-start: 14px; border-inline-start: 1px solid var(--sitenav-line); }
+.sitenav__step { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border-radius: 10px;
+  color: var(--sitenav-muted); font-weight: 600; white-space: nowrap; }
+.sitenav__step:hover { background: var(--sitenav-hover); color: var(--sitenav-fg); }
+.sitenav__step.is-current { color: var(--sitenav-fg); background: var(--sitenav-soft); }
+.sitenav__num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none;
+  border: 1.5px solid currentColor; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sitenav__step.is-current .sitenav__num { background: var(--sitenav-accent); border-color: var(--sitenav-accent); color: var(--sitenav-on-accent); }
+.sitenav__num.sitenav__num--library { border: 0; border-radius: 0; background: none; color: inherit; }
+.sitenav__step.is-current .sitenav__num--library { background: none; color: var(--sitenav-accent); }
+.sitenav__here { display: none; min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--sitenav-fg); font-weight: 600; }
+.sitenav__end { display: flex; align-items: center; gap: 8px; flex: none; margin-inline-start: auto; }
+.sitenav__slot { display: flex; align-items: center; }
+/* A language select dropped into a slot (the drafts) gets a full-size target. */
+.sitenav__slot select { min-height: 44px; border-radius: 10px; }
+
+/* All pages menu */
+.sitenav__menu { position: relative; }
+.sitenav__toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 10px;
+  border: 1px solid var(--sitenav-line); background: var(--sitenav-surface); color: var(--sitenav-fg); font-weight: 600;
+  cursor: pointer; list-style: none; white-space: nowrap; user-select: none; }
+.sitenav__toggle::-webkit-details-marker { display: none; }
+.sitenav__toggle::marker { content: ""; }
+.sitenav__toggle:hover { background: var(--sitenav-hover); }
+.sitenav__menu[open] > .sitenav__toggle { border-color: var(--sitenav-accent); }
+.sitenav__menu[open] > .sitenav__toggle .sitenav-chevron { transform: rotate(180deg); }
+.sitenav-chevron { transition: transform .15s ease; }
+.sitenav__toggle-narrow { display: none; }
+.sitenav__panel { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); width: min(920px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px); overflow: auto; padding: 18px; border-radius: 14px; background: var(--sitenav-surface);
+  color: var(--sitenav-fg); border: 1px solid var(--sitenav-line); box-shadow: var(--sitenav-shadow); z-index: 950; }
+.sitenav__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.sitenav__colhead { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 0 8px 8px; border-bottom: 1px solid var(--sitenav-line);
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sitenav-muted); }
+.sitenav__colhead .sitenav__num { width: 20px; height: 20px; font-size: 11px; letter-spacing: 0; }
+.sitenav__page { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px; border-radius: 8px;
+  color: var(--sitenav-fg); font-weight: 500; }
+.sitenav__page:hover { background: var(--sitenav-hover); }
+.sitenav__page[aria-current="page"] { background: var(--sitenav-soft); color: var(--sitenav-fg); font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--sitenav-accent); }
+[dir="rtl"] .sitenav__page[aria-current="page"] { box-shadow: inset -3px 0 0 var(--sitenav-accent); }
+.sitenav__page--sub { color: var(--sitenav-muted); font-size: 13px; }
+.sitenav__pnum { min-width: 26px; color: var(--sitenav-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.sitenav__deck { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: 34px; padding: 0 8px; border-radius: 6px;
+  color: var(--sitenav-accent); font-size: 12px; font-weight: 600; }
+.sitenav__deck:hover { background: var(--sitenav-hover); }
+.sitenav__menu:not([open]) > .sitenav__panel { display: none; }
+.sitenav__menu--inline .sitenav__panel { position: static; width: auto; max-height: none; box-shadow: none; margin-top: 8px; }
+.sitenav__menu--inline .sitenav__cols { grid-template-columns: minmax(0, 1fr); }
+
+/* Compact variant: inside a host bar, so no background, border or stickiness of its own. */
+.sitenav--compact { position: static; display: flex; align-items: center; gap: 10px; min-width: 0; background: transparent; border: 0; }
+/* In a host bar the menu opens across the bar: the host (positioned) is the containing block. */
+.sitenav--compact .sitenav__menu { position: static; }
+.sitenav--compact .sitenav__panel { inset-inline: 0; width: auto; }
+
+/* Second bar: breadcrumb, then the page's own navigation, then an end slot. */
+.sitenav-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px;
+  padding: 8px max(var(--sitenav-gutter), calc((100% - var(--sitenav-max)) / 2 + var(--sitenav-gutter)));
+  border-bottom: 1px solid var(--sitenav-line); background: var(--sitenav-bg); color: var(--sitenav-muted); font-size: 13px; }
+.sitenav-bar__crumb ol { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.sitenav-bar__crumb li + li::before { content: "\203A"; direction: ltr; unicode-bidi: isolate; padding: 0 6px; color: var(--sitenav-muted); }
+[dir="rtl"] .sitenav-bar__crumb li + li::before { content: "\2039"; }
+.sitenav-bar__crumb a { color: var(--sitenav-muted); display: inline-flex; align-items: center; min-height: 32px; }
+.sitenav-bar__crumb a:hover { color: var(--sitenav-fg); text-decoration: underline; text-underline-offset: 3px; }
+.sitenav-bar__crumb [aria-current="page"] { color: var(--sitenav-fg); font-weight: 600; }
+.sitenav-bar__local { flex: 1 1 auto; min-width: 0; }
+.sitenav-bar__end { margin-inline-start: auto; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; }
+
+/* Next in the story */
+.sitenav-next { display: grid; gap: 10px; max-width: var(--sitenav-max); margin: 48px auto 32px; padding: 0 var(--sitenav-gutter);
+  box-sizing: border-box; color: var(--sitenav-fg); }
+.sitenav-next__main { display: grid; gap: 6px; padding: 22px 24px; border-radius: 16px; border: 1px solid var(--sitenav-line);
+  background: var(--sitenav-surface); color: var(--sitenav-fg); transition: border-color .15s ease, transform .15s ease; }
+.sitenav-next__main:hover { border-color: var(--sitenav-accent); transform: translateY(-2px); }
+.sitenav-next__kicker { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sitenav-accent); }
+.sitenav-next__title { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.sitenav-next__teaser { max-width: 70ch; color: var(--sitenav-muted); font-size: 15px; line-height: 1.5; }
+.sitenav-next__cross { justify-self: start; padding: 4px 10px; border-radius: 999px; background: var(--sitenav-soft); color: var(--sitenav-fg);
+  font-size: 12px; font-weight: 600; }
+.sitenav-next__go { display: inline-flex; align-items: center; gap: 8px; justify-self: start; margin-top: 6px; min-height: 44px; padding: 10px 18px;
+  border-radius: 10px; background: var(--sitenav-accent); color: var(--sitenav-on-accent); font-weight: 700; font-size: 15px; }
+.sitenav-next__prev { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 44px; padding: 8px 4px;
+  color: var(--sitenav-muted); font-size: 14px; }
+.sitenav-next__prev:hover { color: var(--sitenav-fg); text-decoration: underline; text-underline-offset: 3px; }
+
+/* One footer for every page */
+.sitenav-foot { margin-top: 24px; border-top: 1px solid var(--sitenav-line); background: var(--sitenav-bg); color: var(--sitenav-muted);
+  font-family: var(--sitenav-font); font-size: 14px; }
+.sitenav-foot__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; max-width: var(--sitenav-max); margin: 0 auto;
+  padding: 20px var(--sitenav-gutter) 28px; box-sizing: border-box; }
+.sitenav-foot__num { margin-inline-end: 6px; color: var(--sitenav-muted); font-variant-numeric: tabular-nums; }
+.sitenav-foot__brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--sitenav-fg); font-weight: 700; text-decoration: none; }
+.sitenav-foot__story ol { display: flex; flex-wrap: wrap; gap: 4px 6px; list-style: none; margin: 0; padding: 0; }
+.sitenav-foot__story li { margin: 0; padding: 0; }
+.sitenav-foot__story a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: var(--sitenav-fg);
+  font-weight: 600; text-decoration: none; }
+.sitenav-foot__story a:hover { background: var(--sitenav-hover); }
+.sitenav-foot__sources { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding-top: 12px;
+  border-top: 1px solid var(--sitenav-line); }
+.sitenav-foot__sources a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sitenav-accent); font-weight: 600; }
+.sitenav-foot a:focus-visible { outline: 3px solid var(--sitenav-focus); outline-offset: 2px; border-radius: 8px; }
+
+/* Small helpers shared by the integrations */
+.sitenav-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid var(--sitenav-line); background: var(--sitenav-surface); color: var(--sitenav-fg); font-size: 12px; font-weight: 600;
+  text-decoration: none; white-space: nowrap; }
+.sitenav-pill:hover { border-color: var(--sitenav-accent); }
+.sitenav-newhere { margin: 12px 0 0; padding: 0 max(var(--sitenav-gutter), calc((100% - var(--sitenav-max)) / 2 + var(--sitenav-gutter)));
+  font-family: var(--sitenav-font); font-size: 14px; }
+.sitenav-newhere a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 10px;
+  background: var(--sitenav-soft); color: var(--sitenav-fg); font-weight: 600; text-decoration: none; }
+.sitenav-newhere a:hover { box-shadow: inset 0 0 0 1px var(--sitenav-accent); }
+.sitenav-note { color: var(--sitenav-muted); font-family: var(--sitenav-font); font-size: 12px; white-space: nowrap; }
+.sitenav-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Back link for full-screen pages */
+.sitenav-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 10px;
+  border: 1px solid var(--sitenav-line); background: var(--sitenav-surface); color: var(--sitenav-fg); font-family: var(--sitenav-font);
+  font-size: 14px; font-weight: 600; }
+
+/* Narrower screens: the brand keeps its mark, then the chapters collapse into one Menu. */
+@media (max-width: 1180px) {
+  .sitenav__brand-name { display: none; }
+  .sitenav__item--library { margin-inline-start: 6px; padding-inline-start: 6px; }
+}
+@media (max-width: 900px) {
+  .sitenav-bar__end { flex: 1 1 100%; flex-wrap: wrap; margin-inline-start: 0; }
+  .sitenav-note { white-space: normal; }
+  .sitenav__slot select { max-width: 96px; text-overflow: ellipsis; }
+  .sitenav__row { min-height: 52px; gap: 10px; }
+  .sitenav__steps { display: none; }
+  .sitenav__here { display: block; }
+  .sitenav__toggle-wide { display: none; }
+  .sitenav__toggle-narrow { display: inline; }
+  .sitenav__toggle { padding-inline: 12px; }
+  .sitenav__panel { position: fixed; inset-inline: 8px; top: 60px; width: auto; max-height: calc(100vh - 72px); }
+  .sitenav__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .sitenav__cols { grid-template-columns: minmax(0, 1fr); }
+  .sitenav-next__main { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sitenav-chevron, .sitenav-next__main { transition: none; }
+  .sitenav-next__main:hover { transform: none; }
+}
+@media print {
+  .sitenav, .sitenav-bar, .sitenav-next, .sitenav-skip, .sitenav-back, .sitenav-newhere, .sitenav-foot__story { display: none !important; }
+  /* Paper is white: the drafts print light, so their footer does too, whatever the OS or a stored dark theme says. */
+  html .sitenav-auto, html.sitenav-dark .sitenav-auto {
+    --sitenav-bg: #ffffff; --sitenav-surface: #ffffff; --sitenav-fg: #16211f; --sitenav-muted: #56635f;
+    --sitenav-line: #dde3e0; --sitenav-hover: #eef3f0; --sitenav-accent: #12614c; --sitenav-on-accent: #ffffff;
+    --sitenav-soft: #e3f0ea; --sitenav-focus: #0a74b8; --sitenav-shadow: none;
+  }
+}

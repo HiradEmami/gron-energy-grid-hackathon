@@ -1517,7 +1517,7 @@ def build_energy_market_page() -> None:
 
     html_out = base_dir / "pages" / "energy_market_nl.html"
     html_out.parent.mkdir(parents=True, exist_ok=True)
-    html_out.write_text(readable_page(html_content), encoding="utf-8", newline="\n")
+    html_out.write_text(readable_page(html_content, page_id="research.market"), encoding="utf-8", newline="\n")
 
     md_out = base_dir / "docs" / "Dutch_Energy_Industry_and_Market_Structure.md"
     md_out.write_text(build_markdown_monograph(), encoding="utf-8", newline="\n")

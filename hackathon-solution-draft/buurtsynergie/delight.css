@@ -116,7 +116,9 @@ td.share::before {
 .dx-dot[aria-current="step"] i { height: 9px; background: #ff9b66; }
 body.pitch .dx-dot.out i { background: transparent; box-shadow: inset 0 0 0 1.5px #5b6761; }
 .deck-nav :focus-visible { outline: 2px solid #9fd9c4; box-shadow: none; }
-@media (max-width: 900px) { .dx-dots { display: none; } }
+/* The dots narrow, then step aside, so the control bar stays one row in all three languages from 1000 px up. */
+@media (max-width: 1365px) { .deck-nav .dx-dot { min-width: 24px; } }
+@media (max-width: 1279px) { .dx-dots { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

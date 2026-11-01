@@ -17,6 +17,7 @@ Start at [`index.html`](index.html).
 - Open any `index.html` or `presentation.html` directly in a browser. There are no dependencies, no build step and no network requests; the scripts are classic scripts, so `file://` works.
 - Presentations: arrow keys, Page Up/Down or the buttons to move; **N** shows speaker notes; **F** toggles full screen; **P** switches to the 5-minute cut with a timer that **T** resets; the URL keeps the slide number. Print to PDF for one slide per page.
 - Every number on a slide is computed from the same model and data as the demo, so slides and demo cannot disagree.
+- The site header, the "Next in the story" card and `shared/site-nav.css` are stamped in by `npm run build` from `src/site_nav.py` (between `site-nav` marker comments); edit the data there, not the stamped copies. Decks link to all solutions and to the next idea.
 - Small touches (`delight.js`, `delight.css`), a simulation layer (`sim-delight.js`, `sim-delight.css`) and a second set of details (`sim-delight-2.js`, `sim-delight-2.css`) add readouts, share links, remembered inputs, keyboard shortcuts, print views and gentle animation. They only present what the model computes, respect reduced motion, and keep every page working without them.
 
 ## Languages

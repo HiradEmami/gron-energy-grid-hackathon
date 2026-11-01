@@ -372,7 +372,7 @@ def build_congestion_page() -> None:
 
     html_out = base_dir / "pages" / "grid_congestion_nl.html"
     html_out.parent.mkdir(parents=True, exist_ok=True)
-    html_out.write_text(readable_page(html_content), encoding="utf-8", newline="\n")
+    html_out.write_text(readable_page(html_content, page_id="research.top5"), encoding="utf-8", newline="\n")
 
     md_out = base_dir / "docs" / "Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md"
     md_out.write_text(build_congestion_monograph(), encoding="utf-8", newline="\n")

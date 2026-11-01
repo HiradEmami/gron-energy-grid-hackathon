@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 from link_policy import NAMED_SOURCE_TITLE, restricted_link_name  # noqa: E402  (one list for every page)
+import site_nav_ui  # noqa: E402  (the site header, menu, Next card and footer)
 PREFIX = "hackathon-idea-prep/"
 PANELS = {"astra": "", "argon": "_argon", "fable": "_fable"}
 LABELS = {"astra": "Astra · 3 ultra reviewers", "argon": "Argon · 4 High reviewers", "fable": "Fable · 1 High evaluator"}
@@ -168,14 +169,16 @@ def idea_cards(content, panels, link):
 def shortlist(content, panels):
     cards = idea_cards(content, panels, lambda slug: f'href="#{slug}" data-open-tab="{slug}"')
     return (f'<section class="wrap shortlist" aria-label="The three ideas at a glance"><div class="shortlist-grid">{cards}</div>'
-            f'<p class="shortlist-foot">{RANK_NOTE}</p></section>')
+            f'<p class="shortlist-foot">{RANK_NOTE}</p>'
+            f'<div class="shortlist-drafts"><p class="small-label">SEE THEM RUNNING · SOLUTION DRAFTS</p>'
+            f'<ul class="draft-grid">{draft_cards(content)}</ul></div></section>')
 
 
-DRAFTS = '../hackathon-solution-draft'
+DRAFTS = 'hackathon-solution-draft'
 
 
 def draft_cards(content):
-    """One card per idea linking its runnable demo and presentation in hackathon-solution-draft/."""
+    """One card per idea linking its runnable demo and pitch deck in hackathon-solution-draft/."""
     cards = ''
     for idea in content["shortlist"]:
         slug, name = idea["slug"], esc(idea["name"])
@@ -183,57 +186,9 @@ def draft_cards(content):
                   f'<span class="draft-top">{icon(slug, "idea-icon")}<span class="idea-meta">{esc(idea["number"])} · {esc(idea["track"])}</span></span>'
                   f'<h3 class="draft-name">{name}</h3></div><div class="draft-actions">'
                   f'<a class="button" href="{DRAFTS}/{slug}/index.html">Open the demo<span class="sr-only">, {name}</span></a>'
-                  f'<a class="button secondary" href="{DRAFTS}/{slug}/presentation.html">Presentation<span class="sr-only">, {name}</span></a></div></li>')
+                  f'<a class="button secondary" href="{DRAFTS}/{slug}/presentation.html">Pitch deck<span class="sr-only">, {name}</span></a></div></li>')
     return cards
 
-
-def dashboard(content, panels):
-    """Separate entry page linking to the guide's four sections and the three solution drafts; it needs no script."""
-    guide = '../hackathon-idea-prep.html'
-    cards = idea_cards(content, panels, lambda slug: f'href="{guide}#{slug}"')
-    primary = sum(1 for ref in content["references"] if ref["url"])
-    reviews = len(content["references"]) - primary
-    cards += (f'<a class="idea-card theme-slate" href="{guide}#references">'
-              f'<span class="idea-card-top">{icon("references", "idea-icon")}<span class="tag">Evidence before confidence</span></span>'
-              '<span class="idea-meta">04 · Sources &amp; review trail</span><span class="idea-name">References</span>'
-              '<span class="idea-line">Know what supports the story.</span>'
-              f'<span class="rank-row"><span class="rank-chip"><b>{primary}</b><span>primary sources</span></span><span class="rank-chip"><b>{reviews}</b><span>panel reviews</span></span></span>'
-              f'<span class="idea-open">Open the references {icon("arrow")}</span></a>')
-    return f'''<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dashboard for the Hackathon Idea Prep guide and the solution drafts: BuurtSynergie, DON-Kompas, MaatregelPaspoort, the references, and each idea's demo and presentation.">
-  <meta name="theme-color" content="#123e35">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-  <title>Dashboard · Hackathon Idea Prep</title>
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header class="masthead wrap">
-    <a class="wordmark" href="{guide}" aria-label="Hackathon Idea Prep guide"><img src="mark.svg" alt="" width="36" height="36"><span>HACKATHON<span class="wordmark-sub">IDEA PREP / DASHBOARD</span></span></a>
-    <div class="masthead-meta"><span>POWERUP DRENTHE 2026</span><span>Public data · Expert team · 30 hours</span></div>
-  </header>
-  <main class="wrap dashboard">
-    <p class="eyebrow">MAIN DASHBOARD</p>
-    <h1>Three ideas and their evidence.</h1>
-    <p class="intro-copy">Each card opens its section of the preparation guide. Each idea’s demo and presentation are further down.</p>
-    <nav class="dash-grid" aria-label="Guide sections">{cards}</nav>
-    <p class="shortlist-foot">{RANK_NOTE}</p>
-    <section class="dash-drafts" aria-labelledby="drafts-title">
-      <p class="eyebrow">SOLUTION DRAFTS</p>
-      <h2 id="drafts-title">A working demo and a presentation for each idea.</h2>
-      <p class="dash-section-copy">The presentations compute their numbers from the same model as the demos, and everything runs offline. The drafts were prepared before the event: until the organizers confirm that prepared work may be submitted, treat them as rehearsal material.</p>
-      <ul class="draft-grid">{draft_cards(content)}</ul>
-      <a class="draft-all" href="{DRAFTS}/index.html">See all three drafts on one page {icon("arrow")}</a>
-    </section>
-  </main>
-  <footer class="wrap footer"><span>HACKATHON IDEA PREP</span><p>Evidence checked 30 October 2026. Public and synthetic inputs; no operational approval implied.</p><a href="README.md">About this guide</a></footer>
-</body>
-</html>
-'''
 
 
 def cover(idea):
@@ -304,7 +259,10 @@ def idea_panel(idea, panels):
              f'<div class="gate-card">{icon("flag")}<div><h4>Commit / reduce-scope checkpoint</h4><p>{prose(idea["checkpoint"])}</p></div></div>')
     pitch = (f'<figure class="pitch"><span class="pitch-mark" aria-hidden="true">“</span><span class="small-label">A PITCH YOU CAN DEFEND</span><blockquote>{prose(idea["pitch"])}</blockquote></figure>'
              '<h4>Prepare for these questions</h4><div class="questions">' + ''.join(f'<details><summary>{esc(q)}</summary><p>{prose(a)}</p></details>' for q, a in idea["questions"]) + '</div>'
-             '<div class="source-links"><span class="small-label">SOURCE TRAIL</span>' + ''.join(f'<a href="#ref-{source}" data-reference="{source}">{source} ↗</a>' for source in idea["sources"]) + '</div>')
+             '<div class="source-links"><span class="small-label">SOURCE TRAIL</span>' + ''.join(f'<a href="#ref-{source}" data-reference="{source}">{source} ↗</a>' for source in idea["sources"]) + '</div>'
+             f'<div class="draft-links"><span class="small-label">SEE IT RUNNING</span>'
+             f'<a class="button" href="{DRAFTS}/{slug}/index.html">Open the demo<span class="sr-only">, {esc(idea["name"])}</span></a>'
+             f'<a class="button secondary" href="{DRAFTS}/{slug}/presentation.html">Pitch deck<span class="sr-only">, {esc(idea["name"])}</span></a></div>')
     bodies = [decision, flow, workshop(slug), plan_section(idea), proof, pitch]
     sections = ''.join(section(slug, key, f'{i:02d}', title, body) for i, ((key, title), body) in enumerate(zip(keys, bodies), 1))
     return (f'<article class="panel {THEMES[slug]}" id="panel-{slug}" role="tabpanel" aria-labelledby="tab-{slug}" tabindex="0">{cover(idea)}{plain_summary(idea)}{vote_cards(idea, panels)}'
@@ -343,6 +301,20 @@ def reference_panel(content, panels):
     </article>'''
 
 
+def site_navigation():
+    """The site header and bar above the guide (zero JS, so it works under the guide's strict CSP)."""
+    note = '<span class="sitenav-note">Public data · Expert team · 30 hours</span>'
+    english = f'<span class="sitenav-note">{site_nav_ui.ui("englishOnly")}</span>'
+    return (site_nav_ui.render('prep.guide', '', 'en', lang_html=english, skip_target='main-content')
+            + site_nav_ui.render_bar('prep.guide', '', 'en', end_html=note))
+
+
+def site_navigation_end():
+    """The Next card (on to the solutions) and the site footer, which keeps the link to this guide's README."""
+    about = '<a href="hackathon-idea-prep/README.md">About this guide</a>'
+    return site_nav_ui.render_next('prep.guide', '', 'en') + site_nav_ui.render_footer('prep.guide', '', 'en', about)
+
+
 def build():
     content = json.loads((HERE / 'content.json').read_text(encoding='utf-8'))
     data_dir = HERE / 'data'
@@ -365,9 +337,10 @@ def build():
     (HERE / 'data.js').write_text('window.IDEA_PREP_DATA = ' + json.dumps({'stations': stations, 'review': snapshot}, ensure_ascii=False).replace('</', '<\\/') + ';\n', encoding='utf-8', newline='\n')
     template = (HERE / 'template.html').read_text(encoding='utf-8')
     result = template.replace('{{SHORTLIST}}', shortlist(content, panels)).replace('{{PANELS}}', ''.join(idea_panel(i, panels) for i in content['shortlist'])).replace('{{REFERENCES}}', reference_panel(content, panels))
+    result = result.replace('{{SITENAV}}', site_navigation()).replace('{{SITENAV_END}}', site_navigation_end())
+    site_nav_ui.write_static_css(HERE / 'site-nav.css')
     (ROOT / 'hackathon-idea-prep.html').write_text(result, encoding='utf-8', newline='\n')
-    (HERE / 'dashboard.html').write_text(dashboard(content, panels), encoding='utf-8', newline='\n')
-    print('Built hackathon-idea-prep.html (3 deep dives + references; separate preserved panel votes) and hackathon-idea-prep/dashboard.html.')
+    print('Built hackathon-idea-prep.html (3 deep dives + references; separate preserved panel votes).')
 
 
 if __name__ == '__main__':

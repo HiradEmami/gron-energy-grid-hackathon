@@ -97,9 +97,17 @@ body.deck { margin: 0; background: #0e1311; color: var(--ink); overflow: hidden;
 body.deck.show-notes .slide:not([hidden]) .notes { display: block; }
 /* deck.js writes the time budget in the page language. */
 body.deck.pitch .notes[data-budget]::before { content: attr(data-budget) " · "; font-weight: 700; }
+/* One row, always: the stage is sized against this 44 px bar, so it never wraps; when it is too narrow it scrolls sideways. */
 .deck-nav {
-  position: fixed; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  position: fixed; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; justify-content: safe center; gap: 10px;
+  padding-inline: 12px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
   background: #0e1311; color: #cfd8d3; font-size: 14px; z-index: 6;
+}
+.deck-nav::-webkit-scrollbar { display: none; }
+.deck-nav > * { flex: none; white-space: nowrap; }
+@media (max-width: 1100px) {
+  .deck-nav { gap: 4px; padding-inline: 8px; font-size: 13px; }
+  .deck-nav button { padding: 4px 8px; font-size: 13px; }
 }
 .deck-nav button { background: transparent; color: #cfd8d3; border: 1px solid #3a4540; padding: 4px 12px; font-size: 14px; }
 .deck-nav button[aria-pressed="true"] { background: #ff9b66; border-color: #ff9b66; color: #0e1311; font-weight: 700; }

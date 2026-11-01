@@ -403,20 +403,21 @@ def build_html() -> None:
   </header>
   <div id="atlas-workspace" class="atlas-workspace">
     <aside class="atlas-sidebar">
-      <div class="atlas-nav-heading"><span class="ui-en">Explore the atlas</span><span class="ui-nl">Verken de atlas</span></div>
+      <div class="atlas-nav-heading"><span class="ui-en">Atlas topics</span><span class="ui-nl">Atlasonderwerpen</span></div>
       <details id="atlas-topic-picker" class="topic-picker" open>
         <summary><span class="topic-picker-label"><span class="ui-en">Choose a topic</span><span class="ui-nl">Kies een onderwerp</span></span><span id="atlas-current-topic">GIS Atlas</span></summary>
     <nav class="tablist" role="tablist" aria-orientation="vertical" data-flip-group="main-tabs" aria-label="Enexis Congestion Demonstration Sections">
+      <div class="tab-group-label" role="presentation" aria-hidden="true"><span class="ui-en">Explore</span><span class="ui-nl">Verkennen</span></div>
       <button type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="tab-map" id="btn-tab-map" class="tab-btn" data-action="switch-tab" data-tab="tab-map" title="1. Official PDOK GIS Map &amp; Provincial/Station Inspector"><span class="tab-num">01</span><span class="ellipsis-guard" data-i18n="tab1">GIS Atlas</span><span class="count-pill" id="tabpill-map">119</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-network" id="btn-tab-network" class="tab-btn" data-action="switch-tab" data-tab="tab-network" title="2. Multi-Voltage Architecture &amp; Exact AC DistFlow Solver"><span class="tab-num">02</span><span class="ellipsis-guard" data-i18n="tab2">Network &amp; DistFlow</span><span class="count-pill" id="tabpill-network">6 sw</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-contributors" id="btn-tab-contributors" class="tab-btn" data-action="switch-tab" data-tab="tab-contributors" title="3. Congestion Contributors &amp; 20 Regional Industrial Clusters"><span class="tab-num">03</span><span class="ellipsis-guard" data-i18n="tab3">Clusters &amp; Demand</span><span class="count-pill" id="tabpill-clusters">20</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-stations" id="btn-tab-stations" class="tab-btn" data-action="switch-tab" data-tab="tab-stations" title="4. Verbatim 119 HS/MS Stations Explorer"><span class="tab-num">04</span><span class="ellipsis-guard" data-i18n="tab4">Stations Register</span><span class="count-pill" id="tabpill-stations">119</span></button>
-      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-schema" id="btn-tab-schema" class="tab-btn" data-action="switch-tab" data-tab="tab-schema" title="5. Formal 65-Column Data Schema &amp; Primary-Source Lineage"><span class="tab-num">05</span><span class="ellipsis-guard" data-i18n="tab5">Data Schema</span><span class="count-pill" id="tabpill-schema">65</span></button>
-      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-solutions" id="btn-tab-solutions" class="tab-btn" data-action="switch-tab" data-tab="tab-solutions" title="6. Deployed Solutions, Active Field Pilots &amp; R&amp;D Leads"><span class="tab-num">06</span><span class="ellipsis-guard" data-i18n="tab6">Solutions &amp; Pilots</span><span class="count-pill" id="tabpill-solutions">33</span></button>
+      <div class="tab-group-label" role="presentation" aria-hidden="true"><span class="ui-en">Solutions</span><span class="ui-nl">Oplossingen</span></div>
+      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-solutions" id="btn-tab-solutions" class="tab-btn" data-action="switch-tab" data-tab="tab-solutions" title="5. Deployed Solutions, Active Field Pilots &amp; R&amp;D Leads"><span class="tab-num">05</span><span class="ellipsis-guard" data-i18n="tab6">Solutions &amp; Pilots</span><span class="count-pill" id="tabpill-solutions">33</span></button>
+      <div class="tab-group-label" role="presentation" aria-hidden="true"><span class="ui-en">Reference</span><span class="ui-nl">Naslag</span></div>
+      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-schema" id="btn-tab-schema" class="tab-btn" data-action="switch-tab" data-tab="tab-schema" title="6. Formal 65-Column Data Schema &amp; Primary-Source Lineage"><span class="tab-num">06</span><span class="ellipsis-guard" data-i18n="tab5">Data Schema</span><span class="count-pill" id="tabpill-schema">65</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-audit" id="btn-tab-audit" class="tab-btn" data-action="switch-tab" data-tab="tab-audit" title="7. Sources and Evidence Status"><span class="tab-num">07</span><span class="ellipsis-guard" data-i18n="tab7">Source Audit</span><span class="count-pill" id="tabpill-audit">48</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-glossary" id="btn-tab-glossary" class="tab-btn" data-action="switch-tab" data-tab="tab-glossary" title="8. Complete Dutch, English &amp; Domain-Preserved Glossary (Shortcut: G)"><span class="tab-num">08</span><span class="ellipsis-guard" data-i18n="tab8">Glossary</span><span class="count-pill" id="tabpill-glossary">112</span></button>
-      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-market" id="btn-tab-market" class="tab-btn" data-action="switch-tab" data-tab="tab-market" title="9. Dutch Energy Industry Architecture, EDSN &amp; Market Shares (Shortcut: M)"><span class="tab-num">09</span><span class="ellipsis-guard" data-i18n="tab9">NL Energy Market</span><span class="count-pill" id="tabpill-market">24</span></button>
-      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-congestion" id="btn-tab-congestion" class="tab-btn" data-action="switch-tab" data-tab="tab-congestion" title="10. Network Congestion Economics, International Benchmarks &amp; Top-5 Ranked Solutions (Shortcut: C / 0)"><span class="tab-num">10</span><span class="ellipsis-guard" data-i18n="tab10">Congestion &amp; Top 5</span><span class="count-pill" id="tabpill-congestion">28</span></button>
     </nav>
       </details>
     </aside>
@@ -1423,6 +1424,13 @@ def build_html() -> None:
   }}
 
   function switchTab(tabId, skipUrl = false) {{
+    // Market and Costs & top-5 are standalone pages: old deep links (?tab=), keys and search results go there.
+    const standalonePage = {{ 'tab-market': 'pages/energy_market_nl.html', 'tab-congestion': 'pages/grid_congestion_nl.html' }}[tabId];
+    if (standalonePage) {{
+      workspaceState.lastPageLink = standalonePage;
+      try {{ if (skipUrl) window.location.replace(standalonePage); else window.location.assign(standalonePage); }} catch (_) {{}}
+      return;
+    }}
     const panel = document.getElementById(tabId);
     if (!panel) return;
     TimerRegistry.clearScope('tab-transient');
@@ -2991,7 +2999,7 @@ def build_html() -> None:
 """
 
     out_path = base_dir / "index.html"
-    out_path.write_text(readable_page(html_content), encoding="utf-8", newline="\n")
+    out_path.write_text(readable_page(html_content, page_id="research.atlas"), encoding="utf-8", newline="\n")
     print(f"Successfully generated {out_path} ({out_path.stat().st_size:,} bytes)")
 
 

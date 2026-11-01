@@ -1,0 +1,3584 @@
+<!DOCTYPE html>
+<html lang="en" data-lang-mode="en-nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Dutch Energy Industry: Market Architecture, EDSN, Grid Operators, Suppliers, Producers &amp; Market Shares · Grid Congestion NL</title>
+  
+  <meta id="meta-color-scheme" name="color-scheme" content="light dark" />
+  <link id="dyn-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ffffff' stroke-width='2.8'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      var VALID_THEMES = {
+        'academic-light': 'light',
+        'solar-paper': 'light',
+        'control-dark': 'dark',
+        'nordic-slate': 'dark',
+        'midnight-oled': 'dark'
+      };
+      var VALID_LANGS = { 'en-nl': true, 'nl': true, 'en': true };
+
+      function readWinNamePrefs() {
+        try {
+          var raw = typeof window !== 'undefined' && typeof window.name === 'string' ? window.name : '';
+          if (!raw || raw.charAt(0) !== '{') return {};
+          var parsed = JSON.parse(raw);
+          return (parsed && typeof parsed === 'object' && parsed.__enexis_prefs) ? parsed.__enexis_prefs : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function writeWinNamePrefs(th, lg) {
+        try {
+          if (typeof window === 'undefined') return;
+          var base = {};
+          if (typeof window.name === 'string' && window.name.charAt(0) === '{') {
+            try { base = JSON.parse(window.name) || {}; } catch (_) { base = {}; }
+          }
+          var prev = (base.__enexis_prefs && typeof base.__enexis_prefs === 'object') ? base.__enexis_prefs : {};
+          base.__enexis_prefs = {
+            theme: (th && VALID_THEMES[th]) ? th : (prev.theme || ''),
+            lang: (lg && VALID_LANGS[lg]) ? lg : (prev.lang || '')
+          };
+          window.name = JSON.stringify(base);
+        } catch (_) {}
+      }
+
+      function decorateHref(rawHref, th, lg) {
+        if (!rawHref || typeof rawHref !== 'string') return rawHref;
+        var trimmed = rawHref.trim();
+        if (!trimmed || trimmed.charAt(0) === '#' || /^(?:https?:|mailto:|tel:|data:|blob:|javascript:)/i.test(trimmed)) {
+          return rawHref;
+        }
+        var hashIdx = trimmed.indexOf('#');
+        var hashPart = hashIdx >= 0 ? trimmed.slice(hashIdx) : '';
+        var noHash = hashIdx >= 0 ? trimmed.slice(0, hashIdx) : trimmed;
+        var qIdx = noHash.indexOf('?');
+        var pathPart = qIdx >= 0 ? noHash.slice(0, qIdx) : noHash;
+        var queryPart = qIdx >= 0 ? noHash.slice(qIdx + 1) : '';
+        if (!/\.html$/i.test(pathPart)) return rawHref;
+        var sp = new URLSearchParams(queryPart);
+        if (th && VALID_THEMES[th]) sp.set('theme', th);
+        if (lg && VALID_LANGS[lg]) sp.set('lang', lg);
+        var qs = sp.toString();
+        return pathPart + (qs ? '?' + qs : '') + hashPart;
+      }
+
+      function readPrefs(fbTheme, fbLang) {
+        var defTh = (fbTheme && VALID_THEMES[fbTheme]) ? fbTheme : 'academic-light';
+        var defLg = (fbLang && VALID_LANGS[fbLang]) ? fbLang : 'en-nl';
+        var urlTh = null;
+        var urlLg = null;
+        try {
+          var sp = new URLSearchParams((typeof window !== 'undefined' && window.location && window.location.search) || '');
+          var qt = sp.get('theme');
+          var ql = sp.get('lang');
+          if (qt && VALID_THEMES[qt]) urlTh = qt;
+          if (ql && VALID_LANGS[ql]) urlLg = ql;
+        } catch (_) {}
+
+        var wn = readWinNamePrefs();
+        var wnTh = (wn.theme && VALID_THEMES[wn.theme]) ? wn.theme : null;
+        var wnLg = (wn.lang && VALID_LANGS[wn.lang]) ? wn.lang : null;
+
+        var lsTh = null;
+        var lsLg = null;
+        try {
+          if (typeof localStorage !== 'undefined') {
+            var st = localStorage.getItem('enexis_studio_theme');
+            var sl = localStorage.getItem('enexis_lang_mode');
+            if (st && VALID_THEMES[st]) lsTh = st;
+            if (sl && VALID_LANGS[sl]) lsLg = sl;
+          }
+        } catch (_) {}
+
+        // Priority: 1) URL query (?theme=) -> 2) window.name (same-tab cross-file://) -> 3) localStorage -> 4) page default
+        var resolvedTh = urlTh || wnTh || lsTh || defTh;
+        var resolvedLg = urlLg || wnLg || lsLg || defLg;
+        return {
+          theme: resolvedTh,
+          lang: resolvedLg,
+          hasExplicitTheme: Boolean(urlTh || wnTh || lsTh),
+          hasExplicitLang: Boolean(urlLg || wnLg || lsLg)
+        };
+      }
+
+      function decorateAllInternalLinks(th, lg) {
+        try {
+          if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
+          var links = document.querySelectorAll('a[href]');
+          for (var i = 0; i < links.length; i++) {
+            var a = links[i];
+            var cur = a.getAttribute('href');
+            var next = decorateHref(cur, th, lg);
+            if (next && next !== cur) a.setAttribute('href', next);
+          }
+        } catch (_) {}
+      }
+
+      function syncPrefs(th, lg) {
+        try {
+          var root = typeof document !== 'undefined' ? document.documentElement : null;
+          var curDomTh = root ? root.getAttribute('data-studio-theme') : '';
+          var curDomLg = root ? root.getAttribute('data-lang-mode') : '';
+          var finalTh = (th && VALID_THEMES[th]) ? th : ((curDomTh && VALID_THEMES[curDomTh]) ? curDomTh : 'academic-light');
+          var finalLg = (lg && VALID_LANGS[lg]) ? lg : ((curDomLg && VALID_LANGS[curDomLg]) ? curDomLg : 'en-nl');
+          try {
+            if (typeof localStorage !== 'undefined') {
+              localStorage.setItem('enexis_studio_theme', finalTh);
+              localStorage.setItem('enexis_lang_mode', finalLg);
+            }
+          } catch (_) {}
+          writeWinNamePrefs(finalTh, finalLg);
+          decorateAllInternalLinks(finalTh, finalLg);
+        } catch (_) {}
+      }
+
+      try {
+        if (typeof window !== 'undefined') {
+          window.__enexisReadPrefs = readPrefs;
+          window.__enexisDecorateHref = decorateHref;
+          window.__enexisSyncPrefs = syncPrefs;
+        }
+        var boot = readPrefs('academic-light', 'en-nl');
+        var isLt = VALID_THEMES[boot.theme] === 'light';
+        var root = document.documentElement;
+        root.setAttribute('data-studio-theme', boot.theme);
+        root.setAttribute('data-studio-mode', isLt ? 'light' : 'dark');
+        if (isLt) root.setAttribute('data-theme', 'light');
+        else root.removeAttribute('data-theme');
+        root.setAttribute('data-lang-mode', boot.lang);
+        root.setAttribute('lang', boot.lang === 'nl' ? 'nl' : 'en');
+        var mcs = document.getElementById('meta-color-scheme');
+        if (mcs) mcs.setAttribute('content', isLt ? 'light dark' : 'dark light');
+        if (boot.hasExplicitTheme || boot.hasExplicitLang) {
+          syncPrefs(boot.theme, boot.lang);
+        }
+
+        function syncAnchorBeforeNav(ev) {
+          try {
+            var t = ev && ev.target;
+            var a = (t && typeof t.closest === 'function') ? t.closest('a[href]') : null;
+            if (!a) return;
+            var domTh = document.documentElement.getAttribute('data-studio-theme') || boot.theme;
+            var domLg = document.documentElement.getAttribute('data-lang-mode') || boot.lang;
+            syncPrefs(domTh, domLg);
+            var raw = a.getAttribute('href');
+            var updated = decorateHref(raw, domTh, domLg);
+            if (updated && updated !== raw) a.setAttribute('href', updated);
+          } catch (_) {}
+        }
+
+        if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+          document.addEventListener('pointerdown', syncAnchorBeforeNav, true);
+          document.addEventListener('click', syncAnchorBeforeNav, true);
+          document.addEventListener('auxclick', syncAnchorBeforeNav, true);
+          document.addEventListener('DOMContentLoaded', function () {
+            var domTh = document.documentElement.getAttribute('data-studio-theme') || boot.theme;
+            var domLg = document.documentElement.getAttribute('data-lang-mode') || boot.lang;
+            decorateAllInternalLinks(domTh, domLg);
+          });
+        }
+
+        if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+          window.addEventListener('pageshow', function () {
+            try {
+              var latest = readPrefs('academic-light', 'en-nl');
+              var curTh = document.documentElement.getAttribute('data-studio-theme');
+              var curLg = document.documentElement.getAttribute('data-lang-mode');
+              if (latest.hasExplicitTheme && latest.theme !== curTh && window.AppDev && typeof window.AppDev.theme === 'function') {
+                window.AppDev.theme(latest.theme);
+              }
+              if (latest.hasExplicitLang && latest.lang !== curLg && window.AppDev && typeof window.AppDev.lang === 'function') {
+                window.AppDev.lang(latest.lang);
+              }
+            } catch (_) {}
+          });
+          window.addEventListener('storage', function (ev) {
+            try {
+              if (!ev) return;
+              if (ev.key === 'enexis_studio_theme' && ev.newValue && VALID_THEMES[ev.newValue] && window.AppDev && typeof window.AppDev.theme === 'function') {
+                if (document.documentElement.getAttribute('data-studio-theme') !== ev.newValue) window.AppDev.theme(ev.newValue);
+              }
+              if (ev.key === 'enexis_lang_mode' && ev.newValue && VALID_LANGS[ev.newValue] && window.AppDev && typeof window.AppDev.lang === 'function') {
+                if (document.documentElement.getAttribute('data-lang-mode') !== ev.newValue) window.AppDev.lang(ev.newValue);
+              }
+            } catch (_) {}
+          });
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script src="../../assets/vendor/framer-motion.js"></script>
+
+  <style>
+:root {
+  --bg: #f6f8fa;
+  --fg: #0f172a;
+  --fg-soft: #334155;
+  --card: #ffffff;
+  --card-elev: #ffffff;
+  --subcard: #f8fafc;
+  --row-hover: rgba(15, 23, 42, 0.028);
+  --map-sea: #eef2f6;
+  --map-non-enexis: #e2e8f0;
+  --map-non-enexis-stroke: #cbd5e1;
+  --map-enexis-fill: #dbeafe;
+  --map-enexis-stroke: #64748b;
+  --map-enexis-hover: #bfdbfe;
+  --map-label: #1e293b;
+  --map-label-halo: rgba(255, 255, 255, 0.90);
+  --map-corridor: #64748b;
+  --map-marker-stroke: #ffffff;
+  --map-cluster-fill: #1e293b;
+  --map-graticule: rgba(100, 116, 139, 0.14);
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --muted: #64748b;
+  --link: #1d4ed8;
+  --blue: #1d4ed8;
+  --red: #dc2626;
+  --amber: #d97706;
+  --emerald: #059669;
+  --cyan: #0f766e;
+  --purple: #4338ca;
+  --red-text: #b91c1c;
+  --amber-text: #b45309;
+  --emerald-text: #047857;
+  --blue-text: #1d4ed8;
+  --cyan-text: #0f766e;
+  --purple-text: #3730a3;
+  --track: #e9eef5;
+  --glass: rgba(255, 255, 255, 0.96);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0 0 56px 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.56;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+code, .mono {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+}
+a {
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 500;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+button, select, input {
+  font-family: inherit;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+}
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 32px 22px 32px;
+}
+.hero-top-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  display: flex;
+  z-index: 2;
+}
+.hero-backdrop-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 75% 22%, #000 15%, transparent 78%);
+  mask-image: radial-gradient(ellipse 85% 75% at 75% 22%, #000 15%, transparent 78%);
+}
+.hero-showcase-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: stretch;
+}
+@media (max-width: 1080px) {
+  .hero-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+.hero-copy-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.hero-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.hero-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(5, 150, 105, 0.10);
+  color: var(--emerald-text);
+  border: 1px solid rgba(5, 150, 105, 0.28);
+}
+.hero-live-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 999px;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+.hero-super-kicker {
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue-text);
+  margin-bottom: 4px;
+}
+.hero-display-title {
+  font-size: clamp(1.48rem, 2.15vw, 1.88rem);
+  line-height: 1.2;
+  letter-spacing: -0.026em;
+  margin-bottom: 10px;
+}
+.hero-lead {
+  font-size: 13.8px;
+  line-height: 1.62;
+}
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.hero-btn-primary,
+.hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.hero-btn-primary {
+  background: var(--blue);
+  color: #ffffff;
+  border: 1px solid var(--blue);
+  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.24);
+}
+.hero-btn-primary:hover {
+  filter: brightness(1.06);
+}
+.hero-btn-secondary {
+  background: var(--subcard);
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+}
+.hero-btn-secondary:hover {
+  border-color: var(--blue);
+  color: var(--blue-text);
+}
+.hero-doc-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.hero-doc-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-right: 2px;
+}
+.hero-doc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--fg-soft);
+  background: var(--subcard);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+.hero-doc-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  text-decoration: none;
+}
+.hero-visual-panel {
+  background: var(--subcard);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hero-schematic-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.hero-schematic-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.hero-flow-fwd { stroke-dasharray: 4 3; }
+.hero-flow-rev { stroke-dasharray: 3 3; }
+.hero-lock-bar {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--track);
+}
+.hero-lock-bar > span { height: 100%; }
+.hero-lock-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.hero-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.hero-dso-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (max-width: 560px) {
+  .hero-dso-grid { grid-template-columns: 1fr; }
+}
+.hero-dso-cell {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+.hero-dso-cell.is-enexis {
+  border-color: rgba(29, 78, 216, 0.35);
+}
+.hero-mini-track {
+  width: 100%;
+  height: 3.5px;
+  background: var(--track);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 3px;
+}
+.hero-mini-track > span {
+  display: block;
+  height: 100%;
+}
+.workspace-nav-bar {
+  position: relative;
+  z-index: 1;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 66px;
+}
+.workspace-nav-bar .tablist {
+  margin-top: 8px;
+}
+@media (max-width: 960px) {
+  .hero-btn-primary,
+  .hero-btn-secondary,
+  .hero-doc-pill {
+    min-height: 44px;
+  }
+}
+.subcard {
+  background: var(--subcard);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--blue);
+  display: inline-block;
+}
+.eyebrow-sep {
+  color: var(--border-strong);
+}
+
+.section-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.hero-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.kpi-card {
+  padding: 4px 20px;
+  border-right: 1px solid var(--border);
+  background: transparent;
+}
+.kpi-card:first-child { padding-left: 0; }
+.kpi-card:last-child { border-right: none; padding-right: 0; }
+.kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.kpi-figure {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--fg);
+  margin: 6px 0 4px 0;
+}
+.kpi-unit {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.kpi-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 960px) {
+  .hero-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .kpi-card {
+    padding: 12px 14px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px;
+    background: var(--subcard);
+  }
+}
+
+.mb-1 { margin-bottom: 4px; }
+.mb-2 { margin-bottom: 10px; }
+.mb-3 { margin-bottom: 16px; }
+.mb-4 { margin-bottom: 22px; }
+.mt-1 { margin-top: 4px; }
+.mt-2 { margin-top: 10px; }
+.mt-3 { margin-top: 16px; }
+.mt-4 { margin-top: 22px; }
+.ml-1 { margin-left: 4px; }
+.ml-2 { margin-left: 8px; }
+.p-2 { padding: 8px 10px; }
+.pt-1 { padding-top: 8px; }
+.pb-2 { padding-bottom: 10px; }
+.w-full { width: 100%; }
+.hidden { display: none !important; }
+.flex { display: flex; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: 6px; }
+.gap-2 { gap: 10px; }
+.gap-3 { gap: 16px; }
+.gap-4 { gap: 22px; }
+
+.grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.inspector-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .inspector-kpis { grid-template-columns: 1fr; } }
+.grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 14px; }
+.map-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 1040px) {
+  .map-layout { grid-template-columns: 7fr 5fr; align-items: start; }
+  .sim-layout { display: grid; grid-template-columns: 8fr 4fr; gap: 20px; align-items: start; }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--subcard);
+  color: var(--fg-soft);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+.badge-blue { background: rgba(29, 78, 216, 0.07); color: var(--blue-text); border-color: rgba(29, 78, 216, 0.20); }
+.badge-emerald { background: rgba(5, 150, 105, 0.08); color: var(--emerald-text); border-color: rgba(5, 150, 105, 0.22); }
+.badge-amber { background: rgba(217, 119, 6, 0.09); color: var(--amber-text); border-color: rgba(217, 119, 6, 0.24); }
+.badge-red { background: rgba(220, 38, 38, 0.08); color: var(--red-text); border-color: rgba(220, 38, 38, 0.22); }
+.badge-cyan { background: var(--subcard); color: var(--fg-soft); border-color: var(--border-strong); }
+.badge-purple { background: rgba(67, 56, 202, 0.07); color: var(--purple-text); border-color: rgba(67, 56, 202, 0.20); }
+
+.phase-pill {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.phase-2 { background: rgba(220, 38, 38, 0.08); color: var(--red-text); border-color: rgba(220, 38, 38, 0.22); }
+.phase-1 { background: rgba(217, 119, 6, 0.09); color: var(--amber-text); border-color: rgba(217, 119, 6, 0.24); }
+.phase-0 { background: rgba(5, 150, 105, 0.08); color: var(--emerald-text); border-color: rgba(5, 150, 105, 0.20); }
+
+h1 { font-size: 1.65rem; font-weight: 700; margin: 0 0 8px 0; line-height: 1.24; letter-spacing: -0.024em; color: var(--fg); }
+h2 { font-size: 1.16rem; font-weight: 650; margin: 0 0 4px 0; letter-spacing: -0.016em; color: var(--fg); }
+h3 { font-size: 0.98rem; font-weight: 650; margin: 0 0 6px 0; letter-spacing: -0.01em; color: var(--fg); }
+p { margin: 0; }
+.lead-copy { font-size: 14px; line-height: 1.6; color: var(--muted); max-width: 86ch; }
+.text-xs { font-size: 12.5px; }
+.text-sm { font-size: 13.5px; }
+.text-lg { font-size: 19px; letter-spacing: -0.015em; }
+.font-bold { font-weight: 650; }
+.font-semibold { font-weight: 600; }
+.text-muted { color: var(--muted); }
+.text-red { color: var(--red-text); }
+.text-amber { color: var(--amber-text); }
+.text-emerald { color: var(--emerald-text); }
+.text-blue { color: var(--blue-text); }
+.text-cyan { color: var(--fg-soft); }
+.text-purple { color: var(--purple-text); }
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  background: var(--subcard);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 4px;
+  margin-top: 22px;
+}
+.tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 7px 9px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 6px;
+  display: inline-flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.tab-btn .tab-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  opacity: 0.75;
+}
+.tab-btn:hover { color: var(--fg); background: var(--row-hover); }
+.tab-btn[aria-selected="true"] {
+  color: var(--fg);
+  border-color: var(--border);
+  font-weight: 600;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+.tab-btn[aria-selected="true"] .tab-num {
+  color: var(--blue-text);
+  opacity: 1;
+}
+
+.ctrl-input {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+  color: var(--fg);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ctrl-input:hover { border-color: var(--border-strong); }
+.btn-chip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-soft);
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+.btn-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: var(--subcard);
+}
+.btn-chip.active {
+  background: rgba(29, 78, 216, 0.08);
+  border-color: rgba(29, 78, 216, 0.32);
+  color: var(--blue-text);
+  font-weight: 600;
+}
+
+input[type="range"] {
+  accent-color: var(--blue);
+  cursor: pointer;
+  height: 5px;
+}
+
+.svg-wrap {
+  position: relative;
+  background: var(--map-sea);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.non-enexis-path {
+  fill: var(--map-non-enexis);
+  stroke: var(--map-non-enexis-stroke);
+}
+.prov-path {
+  fill: var(--map-enexis-fill);
+  stroke: var(--map-enexis-stroke);
+  fill-opacity: 0.78;
+  transition: fill 0.16s ease, fill-opacity 0.16s ease, stroke-width 0.16s ease;
+  cursor: pointer;
+}
+.prov-path:hover {
+  fill: var(--map-enexis-hover);
+  fill-opacity: 0.94;
+  stroke-width: 1.8px;
+}
+.prov-path.is-selected {
+  fill: var(--map-enexis-hover);
+  fill-opacity: 0.96;
+  stroke: var(--blue);
+  stroke-width: 2px;
+}
+.station-dot {
+  cursor: pointer;
+  transition: stroke-width 0.12s ease, transform 0.12s ease;
+}
+.station-dot:hover {
+  stroke: var(--fg);
+  stroke-width: 2.2px;
+}
+.switch-hit { cursor: pointer; }
+.switch-hit:hover .cable-core { stroke-width: 5.2px; }
+
+@keyframes pulseBeacon {
+  0%, 100% { stroke-opacity: 0.85; transform: scale(1); }
+  50% { stroke-opacity: 0.30; transform: scale(1.14); }
+}
+.beacon-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseBeacon 2.4s ease-in-out infinite;
+}
+
+.map-tooltip {
+  position: absolute;
+  z-index: 30;
+  pointer-events: none;
+  max-width: 295px;
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 12px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.map-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.legend-box {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  pointer-events: none;
+  box-shadow: var(--shadow);
+}
+.zoom-toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.zoom-btn {
+  width: 32px;
+  height: 32px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-weight: 600;
+  color: var(--fg-soft);
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+.zoom-btn:hover { border-color: var(--border-strong); color: var(--fg); }
+
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  background: var(--subcard);
+  border-bottom: 1px solid var(--border-strong);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+tr.clickable-row { cursor: pointer; transition: background 0.12s ease; }
+tr.clickable-row:hover { background: var(--row-hover); }
+
+.bar-track {
+  width: 100%;
+  height: 7px;
+  background: var(--track);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 5px;
+  display: flex;
+}
+.bar-fill { height: 100%; transition: width 0.28s ease; }
+.spark-track {
+  width: 100%;
+  height: 3.5px;
+  background: var(--track);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.spark-fill { height: 100%; border-radius: 3px; }
+
+.sol-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sol-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+.impact-callout {
+  background: var(--subcard);
+  border-left: 2.5px solid var(--blue);
+  border-radius: 0 6px 6px 0;
+  padding: 8px 11px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+@media print {
+  body { background: #ffffff; color: #0f172a; padding: 0; }
+  .card, .subcard { box-shadow: none; break-inside: avoid; }
+}
+
+/* ==========================================================================
+   D-48: THREE-LAYER DESIGN SYSTEM TOKENS (PRIMITIVE -> SEMANTIC -> COMPONENT)
+   ========================================================================== */
+:root {
+  /* Layer 1: Motion, Spacing, Radius, Elevation & Z-Index Primitives */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-instant: 90ms;
+  --dur-fast: 150ms;
+  --dur-med: 250ms;
+  --dur-slow: 400ms;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 6px -1px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 20px -6px rgba(15, 23, 42, 0.10), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 18px 38px -10px rgba(15, 23, 42, 0.18), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+
+  --z-base: 1;
+  --z-sticky: 45;
+  --z-popover: 70;
+  --z-modal: 100;
+  --z-toast: 110;
+
+  /* Layer 2: Semantic Surface, Focus & Glider Aliases */
+  --focus-ring: #1d4ed8;
+  --focus-halo: rgba(29, 78, 216, 0.16);
+  --selection-bg: rgba(29, 78, 216, 0.16);
+  --selection-fg: #0f172a;
+  --glider-bg: rgba(29, 78, 216, 0.085);
+  --glider-border: rgba(29, 78, 216, 0.30);
+  --tab-glider-bg: #ffffff;
+  --tab-glider-border: #cbd5e1;
+  --spotlight-color: rgba(29, 78, 216, 0.032);
+  --kbd-bg: #f1f5f9;
+  --kbd-border: #cbd5e1;
+
+  /* Layer 3: Component Surface & Specular Highlight Tokens */
+  --card-inset-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --slider-thumb-bg: #ffffff;
+  --slider-thumb-border: #1d4ed8;
+}
+
+/* ==========================================================================
+   D-31: 5 CURATED EDITORIAL DAYLIGHT & GRAPHITE DARK THEMES (ZERO NEON)
+   ========================================================================== */
+/* Theme 1 (Default): academic-light (Editorial Daylight) */
+[data-theme="light"],
+[data-studio-theme="academic-light"] {
+  color-scheme: light;
+}
+
+/* Theme 2: solar-paper (Archival Warm Paper) */
+[data-studio-theme="solar-paper"] {
+  color-scheme: light;
+  --bg: #f5f2eb;
+  --fg: #1c1917;
+  --fg-soft: #292524;
+  --card: #fffdf9;
+  --card-elev: #fffdf9;
+  --subcard: #f7f4ed;
+  --row-hover: rgba(28, 25, 23, 0.03);
+  --map-sea: #e9eef0;
+  --map-non-enexis: #ded9ce;
+  --map-non-enexis-stroke: #c4bdb0;
+  --map-enexis-fill: #d8e4f2;
+  --map-enexis-stroke: #64748b;
+  --map-enexis-hover: #c3d6ec;
+  --map-label: #1c1917;
+  --map-label-halo: rgba(255, 253, 249, 0.90);
+  --map-corridor: #78716c;
+  --map-marker-stroke: #fffdf9;
+  --map-cluster-fill: #292524;
+  --map-graticule: rgba(120, 113, 108, 0.14);
+  --border: #e2dcd0;
+  --border-strong: #c7bfb0;
+  --muted: #57534e;
+  --link: #1e40af;
+  --blue: #1e40af;
+  --blue-text: #1e40af;
+  --red-text: #991b1b;
+  --amber-text: #92400e;
+  --emerald-text: #065f46;
+  --purple-text: #3730a3;
+  --track: #ebe5d8;
+  --glass: rgba(255, 253, 249, 0.96);
+  --tab-glider-bg: #fffdf9;
+  --tab-glider-border: #c7bfb0;
+  --kbd-bg: #efeae0;
+  --kbd-border: #c7bfb0;
+}
+
+/* Theme 3: control-dark (Graphite Slate Dark — Calm Neutral Charcoal) */
+[data-studio-theme="control-dark"] {
+  color-scheme: dark;
+  --bg: #111317;
+  --fg: #f1f5f9;
+  --fg-soft: #cbd5e1;
+  --card: #181b21;
+  --card-elev: #1e222a;
+  --subcard: #14171c;
+  --row-hover: rgba(255, 255, 255, 0.035);
+  --map-sea: #13171e;
+  --map-non-enexis: #1f2530;
+  --map-non-enexis-stroke: #334155;
+  --map-enexis-fill: #223249;
+  --map-enexis-stroke: #64748b;
+  --map-enexis-hover: #2b405d;
+  --map-label: #f1f5f9;
+  --map-label-halo: rgba(17, 19, 23, 0.88);
+  --map-corridor: #64748b;
+  --map-marker-stroke: #0f172a;
+  --map-cluster-fill: #e2e8f0;
+  --map-graticule: rgba(148, 163, 184, 0.11);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --muted: #94a3b8;
+  --link: #60a5fa;
+  --blue: #3b82f6;
+  --red: #ef4444;
+  --amber: #f59e0b;
+  --emerald: #10b981;
+  --red-text: #fca5a5;
+  --amber-text: #fcd34d;
+  --emerald-text: #6ee7b7;
+  --blue-text: #93c5fd;
+  --cyan-text: #cbd5e1;
+  --purple-text: #c7d2fe;
+  --track: rgba(255, 255, 255, 0.08);
+  --glass: rgba(24, 27, 33, 0.95);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --focus-ring: #60a5fa;
+  --focus-halo: rgba(96, 165, 250, 0.22);
+  --selection-bg: rgba(96, 165, 250, 0.26);
+  --selection-fg: #ffffff;
+  --glider-bg: rgba(96, 165, 250, 0.14);
+  --glider-border: rgba(96, 165, 250, 0.34);
+  --tab-glider-bg: #222731;
+  --tab-glider-border: rgba(255, 255, 255, 0.15);
+  --spotlight-color: rgba(96, 165, 250, 0.045);
+  --kbd-bg: #20252e;
+  --kbd-border: rgba(255, 255, 255, 0.18);
+  --card-inset-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --slider-thumb-bg: #1e293b;
+  --slider-thumb-border: #60a5fa;
+}
+
+/* Theme 4: nordic-slate (Architectural Navy-Slate) */
+[data-studio-theme="nordic-slate"] {
+  color-scheme: dark;
+  --bg: #0f1621;
+  --fg: #f1f5f9;
+  --fg-soft: #cbd5e1;
+  --card: #16202e;
+  --card-elev: #1c293a;
+  --subcard: #121b27;
+  --row-hover: rgba(255, 255, 255, 0.035);
+  --map-sea: #101824;
+  --map-non-enexis: #1d2a3b;
+  --map-non-enexis-stroke: #364961;
+  --map-enexis-fill: #243b56;
+  --map-enexis-stroke: #64748b;
+  --map-enexis-hover: #2d496b;
+  --map-label: #f1f5f9;
+  --map-label-halo: rgba(15, 22, 33, 0.88);
+  --map-corridor: #64748b;
+  --map-marker-stroke: #0f172a;
+  --map-cluster-fill: #e2e8f0;
+  --map-graticule: rgba(148, 163, 184, 0.11);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --muted: #94a3b8;
+  --link: #93c5fd;
+  --blue: #3b82f6;
+  --red-text: #fca5a5;
+  --amber-text: #fcd34d;
+  --emerald-text: #6ee7b7;
+  --blue-text: #93c5fd;
+  --cyan-text: #cbd5e1;
+  --purple-text: #c7d2fe;
+  --track: rgba(148, 163, 184, 0.12);
+  --glass: rgba(22, 32, 46, 0.95);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --focus-ring: #60a5fa;
+  --focus-halo: rgba(96, 165, 250, 0.22);
+  --selection-bg: rgba(96, 165, 250, 0.26);
+  --selection-fg: #ffffff;
+  --glider-bg: rgba(96, 165, 250, 0.14);
+  --glider-border: rgba(96, 165, 250, 0.34);
+  --tab-glider-bg: #1e2c3f;
+  --tab-glider-border: rgba(148, 163, 184, 0.26);
+  --spotlight-color: rgba(96, 165, 250, 0.05);
+  --kbd-bg: #1c293a;
+  --kbd-border: rgba(148, 163, 184, 0.26);
+  --card-inset-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --slider-thumb-bg: #1c293a;
+  --slider-thumb-border: #60a5fa;
+}
+
+/* Theme 5: midnight-oled (Pure Carbon Contrast) */
+[data-studio-theme="midnight-oled"] {
+  color-scheme: dark;
+  --bg: #0a0b0e;
+  --fg: #f8fafc;
+  --fg-soft: #cbd5e1;
+  --card: #12141a;
+  --card-elev: #181b23;
+  --subcard: #0e1015;
+  --row-hover: rgba(255, 255, 255, 0.04);
+  --map-sea: #0d1016;
+  --map-non-enexis: #181d27;
+  --map-non-enexis-stroke: #334155;
+  --map-enexis-fill: #1e2d42;
+  --map-enexis-stroke: #64748b;
+  --map-enexis-hover: #273b57;
+  --map-label: #f8fafc;
+  --map-label-halo: rgba(10, 11, 14, 0.90);
+  --map-corridor: #64748b;
+  --map-marker-stroke: #0a0b0e;
+  --map-cluster-fill: #f1f5f9;
+  --map-graticule: rgba(148, 163, 184, 0.11);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --muted: #94a3b8;
+  --link: #93c5fd;
+  --blue: #3b82f6;
+  --red-text: #fca5a5;
+  --amber-text: #fde68a;
+  --emerald-text: #6ee7b7;
+  --blue-text: #93c5fd;
+  --cyan-text: #cbd5e1;
+  --purple-text: #c7d2fe;
+  --track: rgba(255, 255, 255, 0.10);
+  --glass: rgba(18, 20, 26, 0.96);
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.40);
+  --focus-ring: #60a5fa;
+  --focus-halo: rgba(96, 165, 250, 0.24);
+  --selection-bg: rgba(96, 165, 250, 0.28);
+  --selection-fg: #ffffff;
+  --glider-bg: rgba(96, 165, 250, 0.15);
+  --glider-border: rgba(96, 165, 250, 0.38);
+  --tab-glider-bg: #1a1e28;
+  --tab-glider-border: rgba(255, 255, 255, 0.20);
+  --spotlight-color: rgba(96, 165, 250, 0.05);
+  --kbd-bg: #181c24;
+  --kbd-border: rgba(255, 255, 255, 0.22);
+  --card-inset-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  --slider-thumb-bg: #181c24;
+  --slider-thumb-border: #60a5fa;
+}
+
+/* ==========================================================================
+   D-32, D-33, D-34, D-35, D-39: TYPOGRAPHY, SELECTION, SCROLLBARS & FOCUS
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+h1, h2, h3, .hud-h2 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+button,
+a,
+select,
+summary,
+input[type="range"],
+[role="button"],
+[role="switch"],
+[role="tab"],
+[role="radio"] {
+  touch-action: manipulation;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+body, table, td, th, .kpi-card, .badge, .phase-pill, .mono, code, .tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+::-moz-selection {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+
+.ellipsis-guard {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible,
+.modal-panel button:focus-visible,
+.modal-panel input:focus-visible,
+.modal-panel [tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--focus-halo);
+}
+
+svg [tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   D-04: TOP VIEWPORT GPU SCROLL-PROGRESS RIBBON (SINGLE RESTRAINED ACCENT)
+   ========================================================================== */
+#scrollProgressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 95;
+  pointer-events: none;
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  background: var(--blue);
+}
+
+/* ==========================================================================
+   TOP APPLICATION HEADER BAR, OMNIBOX SEARCH (D-11) & KBD KEYCAPS (D-12)
+   ========================================================================== */
+.topbar-shell {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky, 45);
+  background: var(--glass, var(--card));
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 24px;
+}
+.utility-bar {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 24px;
+}
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+}
+.topbar-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--blue);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.topbar-sub {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.omnibox-wrap {
+  position: relative;
+  flex: 1 1 210px;
+  max-width: 300px;
+}
+.omnibox-input {
+  width: 100%;
+  background: var(--subcard);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 46px 6px 30px;
+  font-size: 12.5px;
+  color: var(--fg);
+  transition: border-color var(--dur-fast) var(--ease-out-expo), background var(--dur-fast) var(--ease-out-expo);
+}
+.omnibox-input:focus {
+  background: var(--card);
+  border-color: var(--focus-ring);
+}
+.omnibox-icon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.omnibox-kbd {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out-expo);
+}
+.omnibox-input:focus ~ .omnibox-kbd {
+  opacity: 0;
+}
+.omnibox-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.14);
+  max-height: 310px;
+  overflow-y: auto;
+  padding: 6px;
+}
+.omnibox-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.omnibox-item:hover,
+.omnibox-item[aria-selected="true"] {
+  background: var(--glider-bg);
+  border-color: var(--glider-border);
+}
+
+kbd, .kbd-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 18px;
+  padding: 0 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--muted);
+  background: var(--kbd-bg);
+  border: 1px solid var(--kbd-border);
+  border-radius: 4px;
+}
+
+.utility-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.lang-switch-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--subcard);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+.lang-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 3.5px 6.5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-out-expo), color var(--dur-fast) var(--ease-out-expo), border-color var(--dur-fast) var(--ease-out-expo);
+}
+.lang-btn:hover {
+  color: var(--fg);
+  background: var(--row-hover);
+}
+.lang-btn.active,
+.lang-btn[aria-pressed="true"] {
+  background: var(--card);
+  border-color: rgba(29, 78, 216, 0.30);
+  color: var(--blue-text);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+@media (min-width: 961px) {
+  .tab-btn {
+    padding: 7px 6.5px;
+    font-size: 11.6px;
+    gap: 4px;
+  }
+}
+.icon-svg {
+  width: 13.5px;
+  height: 13.5px;
+  flex-shrink: 0;
+  vertical-align: -2px;
+  color: var(--muted);
+}
+.theme-split-group {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 7px;
+}
+.theme-split-group > .btn-chip:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.theme-split-group > .btn-chip:last-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: none;
+  padding-left: 7px;
+  padding-right: 7px;
+}
+
+/* ==========================================================================
+   D-05: SHARED-LAYOUT SLIDING ACTIVE PILL (FLIP GLIDER)
+   ========================================================================== */
+[data-flip-group] {
+  position: relative;
+  isolation: isolate;
+}
+.flip-glider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 6px;
+  background: var(--glider-bg);
+  border: 1px solid var(--glider-border);
+  opacity: 0;
+}
+[data-flip-group="main-tabs"] > .flip-glider {
+  background: var(--tab-glider-bg);
+  border: 1px solid var(--tab-glider-border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+[data-flip-group] > button {
+  position: relative;
+  z-index: 1;
+}
+[data-flip-group].glider-ready > .tab-btn[aria-selected="true"],
+[data-flip-group].glider-ready > .btn-chip.active {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Count pill inside tabs & filter chips (D-28) */
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  height: 17px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: var(--track);
+  color: var(--muted);
+}
+.tab-btn[aria-selected="true"] .count-pill,
+.btn-chip.active .count-pill {
+  background: rgba(29, 78, 216, 0.09);
+  color: var(--blue-text);
+}
+
+/* ==========================================================================
+   D-08: SUBTLE ARCHITECTURAL SURFACE SHEEN (ZERO NEON GLOW)
+   ========================================================================== */
+[data-spotlight] {
+  --mx: 50%;
+  --my: 50%;
+  --spot-alpha: 0;
+  position: relative;
+}
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-alpha, 0);
+  transition: opacity var(--dur-med) var(--ease-out-expo);
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight-color),
+    transparent 70%
+  );
+}
+[data-spotlight]:hover {
+  --spot-alpha: 1;
+}
+[data-tilt] {
+  transition: transform var(--dur-med) var(--ease-out-expo), border-color var(--dur-fast) var(--ease-out-expo);
+}
+
+/* ==========================================================================
+   D-09, D-22, D-25, D-26: SHAKE, COPIED MORPH, SYNC PULSE & DROPZONE
+   ========================================================================== */
+@keyframes microShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+.is-shaking {
+  animation: microShake 0.32s var(--ease-in-out-soft);
+}
+
+.copy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 5px;
+  background: var(--subcard);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out-expo), color var(--dur-fast) var(--ease-out-expo), background var(--dur-fast) var(--ease-out-expo);
+}
+.copy-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: var(--card);
+}
+.copy-chip.is-copied,
+.btn-chip.is-copied {
+  background: rgba(5, 150, 105, 0.10) !important;
+  border-color: rgba(5, 150, 105, 0.35) !important;
+  color: var(--emerald-text) !important;
+}
+
+@keyframes syncPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.sync-pulse-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--amber);
+  animation: syncPulse 1.8s ease-in-out infinite;
+}
+
+.dropzone-box {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 9px;
+  padding: 14px 16px;
+  background: var(--subcard);
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-spring), border-color var(--dur-fast) var(--ease-out-expo), background var(--dur-fast) var(--ease-out-expo);
+}
+.dropzone-box:hover,
+.dropzone-box.drag-active {
+  transform: scale(1.015);
+  border-color: var(--focus-ring);
+  background: var(--glider-bg);
+}
+
+/* ==========================================================================
+   D-20: ZERO-DEAD-END EMPTY STATE CARD
+   ========================================================================== */
+.empty-state-card {
+  padding: 32px 20px;
+  text-align: center;
+  background: var(--subcard);
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  margin: 12px 0;
+}
+.empty-state-card svg {
+  width: 32px;
+  height: 32px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   D-07, D-12, D-17, D-24: MODALS, BACKDROP & EXPORT STUDIO
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-panel {
+  width: 100%;
+  max-width: 760px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.24);
+}
+.theme-option-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--subcard);
+  border: 1px solid var(--border);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out-expo), background var(--dur-fast) var(--ease-out-expo);
+}
+.theme-option-card:hover {
+  border-color: var(--border-strong);
+  background: var(--card);
+}
+.theme-option-card[aria-checked="true"] {
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 2px var(--focus-halo);
+}
+.code-preview-box {
+  background: var(--subcard);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  max-height: 270px;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: pre;
+  color: var(--fg-soft);
+}
+
+/* ==========================================================================
+   D-21: CONTEXT-AWARE RICH TOAST NOTIFICATIONS
+   ========================================================================== */
+#toast-stack {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.toast-card {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 10px 13px;
+  font-size: 12px;
+  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+.toast-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--blue);
+  transform-origin: 0% 50%;
+}
+
+/* ==========================================================================
+   D-36, D-37, D-38, D-45: TELEMETRY HUD, DIAGNOSTICS, ASPECT LOCKS & RECOVERY
+   ========================================================================== */
+.coord-hud {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 11px;
+  color: var(--muted);
+  pointer-events: none;
+  box-shadow: var(--shadow-sm);
+}
+
+/* D-37 Diagnostic Modes */
+html[data-diagnostic="luminance"] body {
+  filter: grayscale(100%) contrast(1.08);
+}
+html[data-diagnostic="wireframe"] .card,
+html[data-diagnostic="wireframe"] .subcard,
+html[data-diagnostic="wireframe"] .kpi-card,
+html[data-diagnostic="wireframe"] .sol-card {
+  outline: 1px dashed var(--blue) !important;
+  background-image: linear-gradient(rgba(29, 78, 216, 0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(29, 78, 216, 0.03) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+}
+
+/* D-38 Zero-CLS Aspect Ratio Locks */
+#nl-map-svg { aspect-ratio: 620 / 720; }
+#distflow-svg { aspect-ratio: 780 / 250; }
+#distflow-voltage-svg { aspect-ratio: 780 / 112; }
+.iec-cascade-svg { aspect-ratio: 980 / 96; }
+
+/* D-45 Error Boundary Banner */
+.error-boundary-banner {
+  max-width: 1400px;
+  margin: 0 auto 16px auto;
+  background: rgba(220, 38, 38, 0.07);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  border-radius: 10px;
+  padding: 12px 18px;
+}
+
+/* ==========================================================================
+   D-42: CSS CONTAINER QUERIES FOR ADAPTIVE SUB-VIEWS
+   ========================================================================== */
+.inspector-cq-wrap {
+  container-type: inline-size;
+  container-name: inspector-pane;
+}
+.solutions-cq-wrap {
+  container-type: inline-size;
+  container-name: solutions-pane;
+}
+@container inspector-pane (max-width: 440px) {
+  .inspector-cq-wrap .grid-2,
+  .inspector-cq-wrap .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+@container solutions-pane (min-width: 1120px) {
+  .solutions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  gap: 16px;
+}
+
+/* Glossary of Abbreviations Editorial Styling */
+.decoder-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 960px) {
+  .decoder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .decoder-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.glossary-abbr-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--subcard);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+tr.glossary-highlight > td {
+  background: var(--glider-bg) !important;
+  transition: background var(--dur-slow) var(--ease-out-expo);
+}
+.reg-cell-title {
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: 3px;
+}
+.reg-cell-def {
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--fg-soft);
+}
+.badge-purple-soft {
+  background: rgba(67, 56, 202, 0.08);
+  color: var(--purple-text);
+  border-color: rgba(67, 56, 202, 0.22);
+}
+
+/* ==========================================================================
+   UI-UX-PRO-MAX SURFACE ELEVATION, CUSTOM SLIDERS & EDITORIAL CARDS
+   ========================================================================== */
+.card {
+  box-shadow: var(--shadow-sm), var(--card-inset-sheen, none);
+  transition: border-color var(--dur-fast) var(--ease-out-expo), box-shadow var(--dur-med) var(--ease-out-expo);
+}
+.subcard[data-spotlight],
+.card-interactive {
+  box-shadow: var(--shadow-xs), var(--card-inset-sheen, none);
+  transition:
+    border-color var(--dur-fast) var(--ease-out-expo),
+    box-shadow var(--dur-med) var(--ease-out-expo),
+    background var(--dur-fast) var(--ease-out-expo);
+}
+.subcard[data-spotlight]:hover,
+.card-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md), var(--card-inset-sheen, none);
+}
+
+/* Precision Custom Range Sliders (MCDA, Rollout Intensity, Allocatie 2.0) */
+input[type="range"]:not(.sim-range) {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 26px;
+  background: transparent;
+  cursor: pointer;
+  margin-top: 2px;
+}
+input[type="range"]:not(.sim-range)::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track);
+  border: 1px solid var(--border);
+}
+input[type="range"]:not(.sim-range)::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--slider-thumb-bg, #ffffff);
+  border: 2.2px solid var(--slider-thumb-border, var(--blue));
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.24);
+  margin-top: -6px;
+  transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out-expo);
+}
+input[type="range"]:not(.sim-range):hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px var(--focus-halo);
+}
+input[type="range"]:not(.sim-range):active::-webkit-slider-thumb {
+  transform: scale(0.96);
+}
+input[type="range"]:not(.sim-range)::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track);
+  border: 1px solid var(--border);
+}
+input[type="range"]:not(.sim-range)::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--slider-thumb-bg, #ffffff);
+  border: 2.2px solid var(--slider-thumb-border, var(--blue));
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.24);
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+/* Sticky / Inline Section Jump Strip with Shared-Layout Glider */
+.section-jump-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+.section-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-out-expo);
+}
+.section-jump-btn:hover {
+  color: var(--fg);
+}
+.section-jump-btn.active {
+  color: var(--blue-text);
+  font-weight: 650;
+}
+.section-jump-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--track);
+  color: var(--muted);
+}
+.section-jump-btn.active .section-jump-num {
+  background: rgba(37, 99, 235, 0.14);
+  color: var(--blue-text);
+}
+
+/* Editorial KPI Stat Cards & Pro-vs-Con Split Panels */
+.kpi-stat-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 2.5px solid var(--kpi-accent, var(--blue));
+  background: var(--subcard);
+  border-radius: var(--radius-md, 10px);
+  padding: 12px 14px;
+}
+.pro-con-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+@media (max-width: 640px) {
+  .pro-con-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.pro-con-box {
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 11.6px;
+  line-height: 1.45;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.pro-con-box.is-pro {
+  border-left: 2.5px solid var(--emerald, #10b981);
+}
+.pro-con-box.is-con {
+  border-left: 2.5px solid var(--red, #ef4444);
+}
+.score-meter-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+  margin: 6px 0 8px 0;
+}
+.score-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), #10b981);
+  transform-origin: 0% 50%;
+}
+
+/* ==========================================================================
+   D-41: STRICTLY SCOPED MOBILE ERGONOMICS (<= 960px / <= 768px)
+   ========================================================================== */
+.mobile-inspector-jump {
+  display: none;
+}
+@media (max-width: 960px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  .container, .utility-bar {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .grid-2, .grid-3, .grid-5, .grid-kpi {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+  .tablist {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    padding: 5px;
+  }
+  .tab-btn {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+  .btn-chip,
+  .lang-btn,
+  .ctrl-input,
+  .zoom-btn,
+  .copy-chip {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .omnibox-input {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .mobile-inspector-jump {
+    display: inline-flex;
+  }
+  .cng-reg-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .card, .hero-card {
+    padding: 16px 14px;
+  }
+  .topbar-sub {
+    display: none;
+  }
+  #nl-map-svg {
+    height: auto !important;
+    max-height: 430px;
+  }
+  .coord-hud {
+    display: none;
+  }
+  .legend-box {
+    position: static;
+    margin-top: 8px;
+    pointer-events: auto;
+  }
+  .modal-panel {
+    padding: 16px 14px;
+    max-height: 92vh;
+  }
+}
+
+/* ==========================================================================
+   D-40: CLEAN @media print STYLESHEET
+   ========================================================================== */
+@media print {
+  #scrollProgressBar,
+  .topbar-shell,
+  .utility-bar,
+  .zoom-toolbar,
+  .coord-hud,
+  #toast-stack,
+  .modal-backdrop,
+  .error-boundary-banner,
+  .dropzone-box,
+  .mobile-inspector-jump {
+    display: none !important;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+  }
+  .card, .subcard, .kpi-card, .sol-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  div[style*="max-height"] {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  a { color: #1d4ed8 !important; text-decoration: underline !important; }
+}
+
+/* ==========================================================================
+   WCAG 2.3.3 MANDATORY VESTIBULAR SAFETY GUARD (prefers-reduced-motion)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .beacon-ring, .sync-pulse-dot {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   SHARED STANDALONE DELIGHT & ERGONOMICS EXTENSIONS (D-05 .. D-48)
+   ========================================================================== */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.btn-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--subcard);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 11.8px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--fg-soft);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    border-color var(--dur-fast) var(--ease-out-expo),
+    color var(--dur-fast) var(--ease-out-expo),
+    background var(--dur-fast) var(--ease-out-expo),
+    box-shadow var(--dur-fast) var(--ease-out-expo);
+}
+.btn-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: var(--card-elev);
+}
+.btn-chip.active {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.38);
+  color: var(--blue-text);
+  font-weight: 650;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  background: var(--subcard);
+  border: 1px solid var(--border);
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+.badge-blue {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.32);
+  color: var(--blue-text);
+}
+.badge-red {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.32);
+  color: var(--red-text);
+}
+.badge-amber {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.32);
+  color: var(--amber-text);
+}
+.badge-emerald {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.32);
+  color: var(--emerald-text);
+}
+
+.subcard {
+  background: var(--subcard);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+
+.ctrl-input {
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--subcard);
+  color: var(--fg);
+  font-size: 12px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.w-full { width: 100%; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.text-xs { font-size: 11.5px; }
+.text-sm { font-size: 12.5px; }
+.text-muted { color: var(--muted); }
+.text-red { color: var(--red-text); }
+.mt-1 { margin-top: 4px; }
+.mb-1 { margin-bottom: 4px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.p-2 { padding: 8px; }
+.pb-2 { padding-bottom: 8px; }
+
+.filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pill-group-flip,
+[data-flip-group] {
+  position: relative;
+}
+
+.pill-group-flip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--subcard);
+  border: 1px solid var(--border);
+}
+
+.pill-group-flip .flip-glider,
+[data-flip-group] > .flip-glider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 6px;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.34);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
+
+.pill-group-flip > button,
+[data-flip-group] > button {
+  position: relative;
+  z-index: 1;
+}
+
+.inline-filter-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-filter-input {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--fg);
+  font-size: 12.5px;
+  min-width: 190px;
+  transition: border-color var(--dur-fast) var(--ease-out-expo), box-shadow var(--dur-fast) var(--ease-out-expo);
+}
+
+.inline-filter-input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+.coord-telemetry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+[data-spotlight] {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+}
+
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out-expo);
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(59, 130, 246, 0.085),
+    transparent 68%
+  );
+}
+
+[data-spotlight]:hover::after {
+  opacity: 1;
+}
+
+.prov-discovery-pulse {
+  stroke: var(--blue) !important;
+  stroke-width: 2.6px !important;
+  fill-opacity: 1 !important;
+}
+
+.card-discovery-pulse {
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.24), var(--shadow) !important;
+}
+
+/* Pro-Max Typographic Balance, Tabular Metrics, Hairline Depth & Non-Obscured Focus */
+h1,
+h2,
+h3,
+h4,
+.hero-monumental-h1,
+.section-h2,
+.hud-h2,
+.module-title {
+  text-wrap: balance;
+}
+
+p,
+.hero-lead-prose,
+.section-sub,
+.module-desc,
+.chapter-narrative {
+  text-wrap: pretty;
+}
+
+.ellipsis-guard {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.mono,
+.badge,
+.proof-cell-num,
+.tel-val,
+.pin-tele,
+kbd {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  scroll-margin-top: 84px;
+}
+
+[data-studio-mode="dark"] .s-card,
+[data-studio-mode="dark"] .module-launch-card,
+[data-studio-mode="dark"] .doc-card,
+[data-studio-mode="dark"] .hud-side-panel,
+[data-studio-mode="dark"] .hud-topbar {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), var(--shadow);
+}
+
+/* Strictly scoped mobile tap-target, >=8px touch spacing & zero-overflow isolation (D-41) */
+@media (max-width: 960px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  .utility-actions,
+  .prov-pill-strip,
+  .pill-group-flip,
+  .actor-grid,
+  .mit-list {
+    gap: 8px;
+  }
+  .btn-chip,
+  .lang-btn,
+  .copy-chip,
+  .prov-jump-pill,
+  .chapter-btn,
+  .mit-toggle,
+  .actor-chip,
+  .inline-filter-input,
+  .omnibox-input {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .inline-filter-input {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+
+.lib-page .lib-main { max-width: var(--sitenav-max); margin: 0 auto; padding: 32px var(--sitenav-gutter) 24px; box-sizing: border-box; }
+.lib-page h1 { margin: 8px 0 12px; color: var(--fg); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.02em; }
+.lib-intro, .lib-lead { max-width: 72ch; color: var(--muted); font-size: 17px; line-height: 1.6; }
+.lib-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+.lib-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--card); color: var(--fg); font-size: 14px; font-weight: 600; text-decoration: none; }
+.lib-jump a:hover { border-color: var(--sitenav-accent); }
+.lib-section { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); scroll-margin-top: 72px; }
+.lib-section h2 { margin: 0 0 6px; color: var(--fg); font-size: 24px; letter-spacing: -.01em; }
+.lib-sub { margin: 28px 0 10px; color: var(--fg); font-size: 15px; font-weight: 700; }
+.lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 16px; }
+.lib-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--border-strong); border-radius: 14px;
+  background: var(--card); }
+.lib-card h3 { margin: 0; color: var(--fg); font-size: 17px; line-height: 1.3; }
+.lib-meta { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+.lib-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border-radius: 9px;
+  border: 1px solid var(--border-strong); background: var(--card-elev, var(--card)); color: var(--fg); font-size: 13px; font-weight: 600;
+  text-decoration: none; }
+.lib-actions a:first-child { border-color: var(--sitenav-accent); background: var(--sitenav-accent); color: var(--sitenav-on-accent); }
+.lib-actions a:hover { box-shadow: 0 0 0 2px var(--sitenav-soft); }
+.lib-data, .lib-more { margin-top: 16px; color: var(--muted); font-size: 14px; }
+.badge-history { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--track, rgba(0, 0, 0, .06));
+  color: var(--muted); font-size: 11px; font-weight: 700; vertical-align: middle; }
+.lib-figures { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+.lib-figures figure { margin: 0; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.lib-figures img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
+.lib-figures figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.read-doc { max-width: 78ch; margin: 0 auto; color: var(--fg); font-size: 17px; line-height: 1.72; }
+.read-doc h2 { margin: 48px 0 12px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 26px; line-height: 1.2;
+  scroll-margin-top: 72px; }
+.read-doc h3 { margin: 32px 0 8px; font-size: 20px; line-height: 1.3; scroll-margin-top: 72px; }
+.read-doc h4 { margin: 24px 0 6px; font-size: 17px; }
+.read-doc ul, .read-doc ol { padding-inline-start: 24px; }
+.read-doc a { color: var(--link); text-underline-offset: 3px; }
+.read-meta { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+.read-toc { margin: 24px 0 32px; padding: 14px 20px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--card);
+  font-size: 15px; }
+.lib-page .read-toc h2 { margin: 0 0 4px; padding: 0; border: 0; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; }
+.read-toc :is(ol, ul) { margin: 4px 0 0; padding: 0; list-style: none; columns: 2 260px; column-gap: 32px; }
+.read-toc li { break-inside: avoid; }
+.read-toc a { display: block; min-height: 44px; padding-block: 10px; color: var(--fg); line-height: 1.45; text-decoration: none; }
+.read-toc a:hover { color: var(--link); text-decoration: underline; }
+.read-fig { margin: 28px 0; }
+.read-fig img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 10px; background: #fff; }
+.read-fig figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; text-align: center; }
+.callout { margin: 20px 0; padding: 14px 18px; border: 1px solid var(--border-strong); border-inline-start: 4px solid var(--link);
+  border-radius: 12px; background: var(--card); }
+.callout-important { border-inline-start-color: var(--red-text, #991b1b); }
+.callout-tip { border-inline-start-color: var(--emerald-text, #065f46); }
+.callout-warning { border-inline-start-color: var(--amber-text, #92400e); }
+.callout-title { margin-bottom: 4px; font-weight: 700; }
+.math-display { margin: 16px 0; padding: 12px 16px; overflow-x: auto; border-radius: 10px; background: var(--card); }
+.math-inline, .math-display { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", serif; }
+.read-doc code { padding: 1px 5px; border-radius: 5px; background: var(--kbd-bg, rgba(0, 0, 0, .06));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
+.read-doc pre { overflow: auto; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.read-doc pre code { padding: 0; background: none; }
+.read-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; margin: 48px 0 0; padding-top: 20px;
+  border-top: 1px solid var(--border); }
+.read-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border-strong);
+  border-radius: 10px; color: var(--fg); font-weight: 600; text-decoration: none; }
+.read-nav a:hover { border-color: var(--sitenav-accent); }
+@media (max-width: 900px) {
+  .read-doc { font-size: 16px; }
+  .read-toc :is(ol, ul) { columns: 1; }
+}
+</style>
+<style id="readability-styles">
+/* Final, shared reading layer. Embedded by the builders for offline use. */
+.ui-nl { display: none; }
+html:is([lang="nl"], [data-lang-mode="nl"]) .ui-nl { display: inline; }
+html:is([lang="nl"], [data-lang-mode="nl"]) .ui-en { display: none; }
+.readable-ui {
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.readable-ui :is(.container, .start-container) {
+  max-width: 1320px;
+  padding-inline: 32px;
+}
+.readable-ui :is(h1, h2, h3) { text-wrap: pretty; }
+.readable-ui h1 { font-size: clamp(30px, 3vw, 42px); line-height: 1.17; letter-spacing: -.035em; }
+.readable-ui h2 { font-size: 24px; line-height: 1.3; margin-bottom: 12px; }
+.readable-ui h3 { font-size: 19px; line-height: 1.4; margin-bottom: 10px; }
+.readable-ui :is(.lead-copy, .hero-lead-prose, .ideas-hero-sub) {
+  max-width: 68ch !important;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--fg-soft);
+}
+.readable-ui .text-xs { font-size: 14px; line-height: 1.65; }
+.readable-ui .text-sm { font-size: 15px; line-height: 1.65; }
+.readable-ui p.text-muted { color: var(--fg-soft); }
+.readable-ui :is(.section-kicker, .eyebrow-row, .hero-super-kicker, .hero-kicker) {
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: .065em;
+}
+.readable-ui .card { padding: 28px; border-radius: 16px; box-shadow: none; }
+.readable-ui .hero-card { padding: 36px; }
+.readable-ui .mb-4 { margin-bottom: 28px; }
+.readable-ui :is(.grid-2, .grid-3, .grid-5, .grid-kpi) { gap: 20px; }
+.readable-ui :is(.grid-3, .grid-5) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.readable-ui :is(.btn-chip, .ctrl-input, .hero-doc-pill) {
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 10px 14px;
+  min-height: 44px;
+  max-width: 100%;
+}
+.readable-ui :is(.btn-chip, .hero-doc-pill) { white-space: normal; }
+.readable-ui .lang-btn { font-size: 13px; min-height: 40px; padding-inline: 14px; }
+.readable-ui .copy-chip { white-space: nowrap; overflow-wrap: normal; flex-shrink: 0; }
+.readable-ui :is(input, select, textarea) { max-width: 100%; }
+.readable-ui :is(.badge, .phase-pill) { font-size: 12px; white-space: normal; }
+.readable-ui table { font-size: 14px; line-height: 1.6; }
+.readable-ui :is(th, td) { font-size: 14px; padding: 13px 14px; }
+.readable-ui th { color: var(--fg-soft); }
+.readable-ui :is(.card, .grid-2 > *, .grid-3 > *, .map-layout > *, .sim-layout > *) { min-width: 0; }
+.readable-ui :is(.hero-backdrop-grid, .hero-blueprint-mesh) { opacity: .16; }
+
+/* A quiet header: identity, search, then a labeled native menu. */
+.readable-ui .topbar-shell { margin-bottom: 32px; background: var(--card); backdrop-filter: none; }
+.readable-ui .utility-bar { max-width: 1320px; padding: 12px 32px; gap: 20px; flex-wrap: nowrap; }
+.readable-ui .topbar-brand { font-size: 15px; flex: 1 1 auto; min-width: 0; }
+.readable-ui .topbar-mark { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; }
+.readable-ui .topbar-sub { display: none; }
+.readable-ui .omnibox-wrap { flex: 0 1 360px; min-width: 180px; max-width: 360px !important; }
+.readable-ui .omnibox-input { min-height: 44px; font-size: 14px; border-radius: 9px; }
+.workspace-menu { position: relative; flex-shrink: 0; }
+.workspace-menu > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 44px; padding: 9px 14px; border: 1px solid var(--border-strong);
+  border-radius: 9px; background: var(--card); color: var(--fg); cursor: pointer;
+  font-size: 14px; font-weight: 600; list-style: none; white-space: nowrap;
+}
+.workspace-menu > summary::-webkit-details-marker { display: none; }
+.workspace-menu > summary::after { content: '+'; font-size: 19px; font-weight: 400; }
+.workspace-menu[open] > summary::after { content: '−'; }
+.workspace-menu-panel {
+  position: absolute; right: 0; top: calc(100% + 12px); z-index: 80;
+  width: min(460px, calc(100vw - 32px)); padding: 22px;
+  max-height: 70vh; overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid var(--border-strong); border-radius: 14px;
+  background: linear-gradient(var(--card), var(--card)), var(--bg); box-shadow: var(--shadow-lg);
+}
+.readable-ui .workspace-menu :is(.utility-actions, .hud-topbar-actions, .start-nav-links, .hud-nav-links) {
+  display: flex; flex-wrap: wrap !important; gap: 12px; align-items: center;
+  justify-content: flex-start; padding: 0; max-width: 100%;
+}
+.workspace-menu :is(.utility-actions, .hud-topbar-actions) > .lang-switch-group {
+  flex-basis: 100%; width: fit-content; margin-bottom: 8px;
+}
+.readable-ui .workspace-menu :is(.start-nav-links, .hud-nav-links) a {
+  width: 100%; font-size: 15px; padding: 10px; border-bottom: 1px solid var(--border);
+}
+.workspace-navigation { flex-basis: 100%; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.workspace-links { display: grid; gap: 8px; }
+.workspace-links .btn-chip { text-decoration: none; }
+summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+
+/* Introduction, evidence disclosure and deliberately spaced topic navigation. */
+.readable-ui .atlas-intro { margin-top: 14px; margin-bottom: 24px; }
+.reading-details { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 4px; }
+.reading-details > summary {
+  cursor: pointer; color: var(--link); font-size: 14px; font-weight: 600;
+  padding: 14px 0; min-height: 48px;
+}
+.reading-details > .lead-copy { font-size: 15px; margin: 8px 0 24px; }
+.readable-ui .hero-kpi-strip { gap: 24px; margin-top: 16px; padding: 0 0 16px; border-top: 0; }
+.readable-ui .kpi-card { padding: 0; border: 0; }
+.readable-ui .kpi-label { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--fg-soft); }
+.readable-ui .kpi-sub { font-size: 13px; line-height: 1.6; color: var(--fg-soft); }
+.readable-ui .kpi-figure { margin-block: 8px; font-size: 29px; }
+.readable-ui .kpi-unit { display: inline-block; font-size: 14px; }
+.readable-ui .tablist {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+  padding: 0; margin-top: 28px; border: 0; border-radius: 0; background: transparent;
+  overflow: visible;
+}
+.readable-ui .tab-btn {
+  font-size: 14px; padding: 12px; min-height: 52px; justify-content: flex-start;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--subcard);
+  color: var(--fg-soft); white-space: normal; gap: 8px;
+}
+.readable-ui .tab-btn .ellipsis-guard { white-space: normal; text-overflow: clip; text-align: left; }
+.readable-ui [data-flip-group].glider-ready > .tab-btn[aria-selected="true"],
+.readable-ui .tab-btn[aria-selected="true"] { color: var(--blue-text); border-color: var(--blue); background: var(--glider-bg); }
+.readable-ui .tab-btn .count-pill { display: none; }
+.readable-ui .tab-num { font-size: 11px; }
+.readable-ui .tablist > .flip-glider { display: none; }
+.readable-ui .map-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; }
+.readable-ui .inspector-kpis { gap: 12px; }
+.readable-ui .legend-box { font-size: 12px; }
+.readable-ui .hero-monumental-h1 { font-size: clamp(34px, 3.8vw, 52px); }
+.readable-ui .hero-stage-grid { align-items: start; gap: 40px; }
+.readable-ui .hero-proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+.readable-ui :is(.proof-cell-lbl, .proof-cell-sub) { font-size: 13px; line-height: 1.6; }
+.readable-ui .proof-cell-lbl { color: var(--fg-soft); }
+.readable-ui .hero-cta-bar { gap: 12px; margin-top: 24px; }
+.readable-ui :is(.cta-primary-lg, .cta-secondary-lg) { font-size: 14px; line-height: 1.5; padding: 13px 17px; }
+.readable-ui .hero-secondary-links { padding-bottom: 16px; }
+.readable-ui .story-3d-strip { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.readable-ui :is(.module-launch-card, .scale-comp-card) { padding: 24px; }
+.readable-ui .hero-doc-strip { gap: 10px; }
+.readable-ui .section-jump-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 12px; margin-bottom: 28px; }
+.readable-ui .section-jump-btn { min-height: 44px; padding: 10px 12px; font-size: 14px; line-height: 1.5; white-space: normal; text-align: left; justify-content: flex-start; }
+.readable-ui .section-jump-btn > span:last-child { min-width: 0; }
+
+/* Chart containers remain bounded to avoid ResizeObserver feedback. */
+.readable-ui .bento-grid { gap: 24px; }
+.readable-ui .bento-h1 { height: 480px; }
+.readable-ui .bento-h2 { height: 300px; }
+.readable-ui .bento-h3 { height: 410px; }
+.readable-ui .bento-in { padding: 24px; }
+.readable-ui .bento-ttl { font-size: 19px; }
+.readable-ui :is(.bento-sub, .bento-foot, .bento-kpi-label, .bento-kpi-sub) { font-size: 13px; line-height: 1.55; }
+.readable-ui :is(.hud-kicker, .tel-lbl, .tel-sub, .pin-tele) { font-size: 12px; line-height: 1.45; }
+.readable-ui :is(.chapter-narrative, .actor-dossier, .slider-head, .mit-toggle, .queue-banner, .ch-title) { font-size: 14px; line-height: 1.6; }
+.readable-ui :is(.pin-lbl, .actor-chip, .hud-pill-link) { font-size: 13px; }
+.readable-ui .hud-h2 { font-size: 20px; }
+.readable-ui .hud-side-panel { padding: 16px; gap: 12px; }
+.readable-ui .hud-topbar { gap: 16px; }
+.readable-ui .hud-topbar .workspace-menu-panel { z-index: 90; }
+.readable-ui .chapter-btn { display: grid; grid-template-columns: 22px minmax(0, 1fr); padding: 12px; gap: 6px 8px; }
+.readable-ui .ch-tag { grid-column: 2; justify-self: start; white-space: normal; font-size: 11px; }
+.readable-ui .bento-kpi { grid-column: span 6; }
+.readable-ui .bento-card .ellipsis-guard { white-space: normal; text-overflow: clip; overflow: visible; font-size: 13px !important; }
+.readable-ui #bento-relief-meters .flex { flex-wrap: wrap; align-items: flex-start; }
+.readable-ui :is(.bento-muted, .bento-legend, .bento-cap) { font-size: 13px; line-height: 1.55; }
+.readable-ui .bento-region-row { grid-template-columns: minmax(0, 1fr) auto; }
+.readable-ui .bento-region-spark { grid-column: span 2; }
+.readable-ui .bento-region-row > :last-child { grid-column: 2; grid-row: 1; }
+.readable-ui :is(#bento-regions, #bento-unitledger) { height: auto; min-height: 300px; }
+.readable-ui :is(#bento-regions, #bento-unitledger) > .bento-in { position: relative; inset: auto; overflow: visible; }
+.readable-ui .bento-region-row > :last-child { white-space: normal !important; }
+.readable-ui .ideas-pill { white-space: normal; flex-wrap: wrap; max-width: 100%; }
+.readable-ui .flex > * { min-width: 0; }
+.readable-ui #allocatie2-sim-panel > .grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) !important; }
+
+@media (max-width: 1100px) {
+  .readable-ui .map-layout { grid-template-columns: minmax(0, 1fr); }
+  .readable-ui .tablist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .readable-ui .hero-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .readable-ui #bento-gauge { height: 520px; }
+  .readable-ui #allocatie2-sim-panel > .grid-2 { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 760px) {
+  .readable-ui .section-jump-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .readable-ui :is(.container, .start-container) { padding-inline: 16px; }
+  .readable-ui .topbar-shell { position: relative; margin-bottom: 24px; }
+  .readable-ui .utility-bar { padding: 16px; flex-wrap: wrap; gap: 12px; }
+  .readable-ui .topbar-brand { flex-basis: 55%; font-size: 14px; }
+  .readable-ui .omnibox-wrap { order: 3; flex: 1 0 100%; max-width: none !important; }
+  .readable-ui .utility-bar > .workspace-menu { position: static; margin-left: auto; }
+  .readable-ui .utility-bar > .workspace-menu > .workspace-menu-panel { top: 100%; left: 16px; right: 16px; width: auto; }
+  .readable-ui .card, .readable-ui .hero-card, .readable-ui .start-hero-stage { padding: 24px 20px; }
+  .readable-ui h1 { font-size: 32px; }
+  .readable-ui h2 { font-size: 22px; }
+  .readable-ui :is(.lead-copy, .hero-lead-prose) { font-size: 16px; }
+  .readable-ui .tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .readable-ui .tab-btn { font-size: 13px; min-height: 54px; padding: 10px; }
+  .readable-ui .hero-stage-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .readable-ui .hero-proof-grid { gap: 20px; }
+  .readable-ui .hero-kpi-strip { gap: 24px; }
+  .readable-ui .hero-doc-pill { text-align: left; }
+  .readable-ui .ctrl-input { min-width: 0; }
+  .readable-ui .bento-h1 { height: 460px; }
+  .readable-ui .bento-h3 { height: 430px; }
+  .readable-ui .bento-kpi { grid-column: span 12; height: 330px; }
+  .readable-ui :is(#bento-regions, #bento-unitledger) { height: auto; }
+  .readable-ui #bento-stream { height: 540px; }
+  .readable-ui .checklist-grid { grid-template-columns: minmax(0, 1fr); }
+  .readable-ui .hud-topbar { position: relative; }
+  .readable-ui .hud-topbar > .workspace-menu { position: static; margin-left: auto; }
+  .readable-ui .hud-topbar > .workspace-menu > .workspace-menu-panel { top: 100%; left: 8px; right: 8px; width: auto; }
+  .readable-ui .hud-topbar .omnibox-wrap { order: 3; flex: 1 0 100%; max-width: none !important; }
+}
+@media (max-width: 420px) {
+  .readable-ui .hero-kpi-strip { grid-template-columns: 1fr; }
+  .readable-ui :is(.card, .hero-card, .start-hero-stage) { padding: 22px 16px; }
+  .readable-ui .hero-monumental-h1 { font-size: 34px; }
+}
+/* The atlas is a working surface: topics beside the content, evidence on demand. */
+.readable-ui .atlas-shell { max-width: 1520px; }
+.readable-ui:has(.atlas-shell) .utility-bar { max-width: 1520px; }
+.atlas-masthead { padding: 4px 0 28px; margin-bottom: 28px; border-bottom: 1px solid var(--border); }
+.atlas-masthead .eyebrow-row > :nth-child(n+3) { display: none; }
+.readable-ui .atlas-masthead h1 { font-size: clamp(30px, 3vw, 38px); margin-block: 8px 0; }
+.readable-ui .atlas-masthead .atlas-intro { margin: 12px 0 0; max-width: 76ch !important; }
+.atlas-masthead > .reading-details { margin-top: 10px; padding: 0; border: 0; }
+.atlas-masthead > .reading-details > summary { padding-block: 8px; min-height: 40px; }
+.atlas-workspace { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 28px; align-items: start; }
+.atlas-sidebar { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow-y: auto; padding-right: 4px; }
+.atlas-nav-heading { padding: 0 12px 16px; font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.topic-picker > summary { display: none; }
+.readable-ui .atlas-sidebar .tablist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; margin: 0; }
+.readable-ui .atlas-sidebar .tab-btn { padding: 12px; min-height: 48px; border-color: transparent; background: transparent; gap: 12px; }
+.readable-ui .atlas-sidebar .tab-btn[aria-selected="true"] { background: var(--glider-bg); border-color: var(--border-strong); color: var(--blue-text); }
+.readable-ui .atlas-sidebar .tab-num { color: var(--muted); width: 18px; flex-shrink: 0; font-size: 11px; }
+.readable-ui .atlas-sidebar .tab-group-label { padding: 14px 12px 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); }
+.readable-ui .atlas-sidebar .tab-group-label:first-child { padding-top: 0; }
+.atlas-panels { container-type: inline-size; min-width: 0; }
+.readable-ui .atlas-panels .map-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.readable-ui .atlas-panels .card { padding: 24px; }
+.map-introduction h2 { margin-bottom: 6px; }
+.map-introduction p { margin-bottom: 20px; }
+.map-metric-controls { display: grid; gap: 8px; }
+.map-control-label { font-size: 13px; font-weight: 600; color: var(--fg-soft); }
+.map-metric-controls > select { width: 100%; }
+.readable-ui .map-metric-controls > label[for="toggle-clusters"] { border: 0; background: transparent; padding: 4px 0; min-height: 36px; font-size: 13px; }
+.map-filters { margin: 4px 0 16px; padding: 0; border: 0; }
+.map-filters > summary { padding-block: 6px; min-height: 36px; }
+.map-filters[open] > summary { margin-bottom: 12px; }
+.readable-ui #nl-map-svg { height: auto !important; max-height: none; aspect-ratio: 620 / 720; }
+.map-selection-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 16px; padding-block: 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+.map-selection-row .map-selection-label { font-size: 12px; color: var(--muted); }
+.readable-ui #map-inspector { scroll-margin-top: 96px; }
+.readable-ui .atlas-map-card .legend-box { position: static; display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; padding: 0; border: 0; background: transparent; box-shadow: none; max-width: none; pointer-events: auto; }
+.atlas-map-card .legend-box > :first-child, .atlas-map-card .legend-box > :last-child { flex-basis: 100%; }
+.atlas-map-card .legend-box [hidden] { display: none; }
+.atlas-map-card .map-source-note { margin-top: 16px; }
+.readable-ui #map-inspector .inspector-kpis { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.readable-ui #map-inspector .inspector-kpis > .subcard { background: transparent; padding: 0 0 16px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
+.readable-ui #map-inspector .inspector-kpis > .subcard:last-child { padding-bottom: 0; border-bottom: 0; }
+.readable-ui #map-inspector .reading-details { margin-top: 16px; }
+.readable-ui #map-inspector h3 { font-size: 21px; }
+.readable-ui .market-context { margin: 0 0 24px; border: 0; }
+.readable-ui .market-context > summary { padding-top: 0; }
+@container (min-width: 980px) {
+  .readable-ui .atlas-panels .map-layout { grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr); }
+}
+@media (max-width: 900px) {
+  .atlas-workspace { display: block; }
+  .atlas-sidebar { position: static; max-height: none; overflow: visible; padding: 0; margin-bottom: 24px; }
+  .atlas-nav-heading { display: none; }
+  .topic-picker { border: 1px solid var(--border-strong); border-radius: 12px; background: var(--card); }
+  .topic-picker > summary { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 14px 18px; cursor: pointer; list-style: none; font-size: 16px; font-weight: 600; }
+  .topic-picker > summary::-webkit-details-marker { display: none; }
+  .topic-picker-label { grid-column: 1; font-size: 12px; color: var(--muted); font-weight: 400; }
+  #atlas-current-topic { grid-column: 1; }
+  .topic-picker > summary::after { content: '+'; grid-column: 2; grid-row: 1 / 3; font-size: 24px; font-weight: 400; }
+  .topic-picker[open] > summary::after { content: '−'; }
+  .readable-ui .atlas-sidebar .tablist { padding: 8px; border-top: 1px solid var(--border); max-height: 60vh; overflow-y: auto; }
+  .readable-ui .atlas-sidebar .tab-btn { font-size: 15px; }
+  .readable-ui .atlas-panels .card { padding: 24px 20px; }
+  .readable-ui #map-inspector .inspector-kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+  .readable-ui .atlas-masthead { padding-bottom: 20px; margin-bottom: 24px; }
+  .readable-ui .atlas-masthead .atlas-intro { font-size: 16px; }
+  .readable-ui .atlas-map-card .coord-hud { display: none; }
+  .readable-ui #map-inspector { scroll-margin-top: 16px; }
+}
+/* Consistent control geometry; status tags keep a separate visual role. */
+.readable-ui :is(.btn-chip, .hero-doc-pill, .ideas-chip) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; min-width: 44px; padding: 10px 14px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; line-height: 1.45; text-decoration: none;
+  flex-shrink: 0; overflow-wrap: normal; white-space: normal; text-align: center;
+}
+.readable-ui .ctrl-input { border-radius: 8px; min-height: 44px; }
+.table-toolbar { display: grid; grid-template-columns: minmax(220px, 1.2fr) minmax(180px, 1fr) minmax(260px, 1.4fr) auto; gap: 16px; width: 100%; margin-top: 16px; align-items: end; }
+.filter-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.filter-field > label { font-size: 13px; font-weight: 600; color: var(--fg-soft); }
+.filter-field .ctrl-input { width: 100%; }
+.readable-ui .copy-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 32px; min-width: 56px; padding: 6px 10px;
+  border-radius: 6px; font-size: 13px; line-height: 1.4; font-weight: 600;
+  background: var(--card); color: var(--fg-soft); border: 1px solid var(--border-strong);
+}
+.readable-ui .copy-chip:hover { background: var(--row-hover); color: var(--link); }
+.readable-ui .theme-split-group { gap: 0; }
+.readable-ui .theme-split-group > .btn-chip:first-child { border-radius: 8px 0 0 8px; }
+.readable-ui .theme-split-group > .btn-chip:last-child { border-radius: 0 8px 8px 0; }
+.readable-ui [data-flip-group]:not(.tablist) { gap: 8px; }
+.readable-ui :is(.btn-chip, .copy-chip, .ideas-chip, .table-scroll-button):focus-visible,
+.table-scroll:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.readable-ui :is(.badge, .phase-pill) { border-radius: 6px; padding: 4px 8px; line-height: 1.45; overflow-wrap: normal; }
+.readable-ui .badge { flex-shrink: 0; max-width: 100%; }
+.readable-ui .flex:not(.theme-split-group):has(> :is(.badge, .copy-chip, .btn-chip)) { flex-wrap: wrap; gap: 8px; }
+
+/* Tables retain column width and semantic markup, with explicit scroll controls. */
+.readable-ui .table-frame { max-width: 100%; min-width: 0; max-height: none !important; overflow: visible !important; }
+.table-scroll { width: 100%; overflow: auto; max-height: min(70vh, 680px); border: 1px solid var(--border); border-radius: 12px; background: var(--card); isolation: isolate; }
+.table-scroll-tools { display: none; align-items: center; justify-content: space-between; gap: 16px; margin-block: 12px; color: var(--fg-soft); font-size: 13px; }
+.table-frame[data-scrollable="true"] > .table-scroll-tools { display: flex; }
+.table-scroll-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.table-scroll-button { width: 36px; min-height: 36px; border: 1px solid var(--border-strong); border-radius: 8px; color: var(--fg); background: var(--card); cursor: pointer; font-size: 20px; }
+.table-scroll-button:hover:not(:disabled) { background: var(--row-hover); }
+.table-scroll-button:disabled { opacity: .35; cursor: default; }
+.readable-ui .readable-table { width: 100%; min-width: 780px; border-collapse: separate; border-spacing: 0; font-size: 14px; line-height: 1.6; overflow-wrap: normal; }
+.readable-ui .readable-table :is(th, td) { padding: 16px; font-size: 14px; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.readable-ui .readable-table th { position: sticky; top: 0; z-index: 2; text-transform: none; letter-spacing: 0; line-height: 1.45; font-weight: 600; color: var(--fg-soft); background: var(--subcard); box-shadow: 0 1px 0 var(--border-strong); }
+.readable-ui .readable-table td { border-bottom: 1px solid var(--border); }
+.readable-ui .readable-table tr:last-child td { border-bottom: 0; }
+.readable-ui .readable-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--subcard) 55%, var(--card)); }
+.readable-ui .readable-table tbody tr:hover { background: var(--row-hover); }
+.readable-ui .readable-table td.text-right { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.readable-ui .readable-table :is(code, a) { overflow-wrap: anywhere; }
+.readable-ui .readable-table .phase-pill { white-space: nowrap; }
+.readable-ui .readable-table .table-cell-note { display: block; margin-top: 4px; color: var(--fg-soft); font-size: 13px; font-weight: 400; }
+.readable-ui .readable-table :is([style*="font-size:10"], [style*="font-size:11"]) { font-size: 13px !important; }
+.readable-ui .readable-table .btn-chip { min-height: 32px; padding: 6px 10px !important; font-size: 13px !important; }
+.readable-ui .table-station { min-width: 1860px; }
+.table-station th:nth-child(1) { min-width: 220px; }
+.table-station th:nth-child(2) { min-width: 150px; }
+.table-station th:nth-child(3) { min-width: 110px; }
+.table-station th:nth-child(n+4):nth-child(-n+7) { min-width: 115px; }
+.table-station th:nth-child(8), .table-station th:nth-child(9) { min-width: 190px; }
+.table-station th:nth-child(10) { min-width: 240px; }
+.table-station th:nth-child(11) { min-width: 320px; }
+.readable-ui .table-cluster { min-width: 1630px; }
+.table-cluster th:nth-child(1) { min-width: 150px; }
+.table-cluster th:nth-child(2) { min-width: 280px; }
+.table-cluster th:nth-child(3) { min-width: 200px; }
+.table-cluster th:nth-child(n+4):nth-child(-n+6) { min-width: 130px; }
+.table-cluster th:nth-child(n+7) { min-width: 300px; }
+.readable-ui .table-schema { min-width: 1720px; }
+.table-schema th:nth-child(2) { min-width: 260px; }
+.table-schema th:nth-child(n+3):nth-child(-n+5) { min-width: 130px; }
+.table-schema th:nth-child(n+6) { min-width: 320px; }
+.table-schema td:nth-child(2) > .flex { flex-direction: column; align-items: flex-start; gap: 12px; }
+.readable-ui .table-glossary { min-width: 1400px; }
+.table-glossary th:nth-child(5) { min-width: 360px; }
+.readable-ui .table-market { min-width: 1560px; }
+.table-market th:nth-child(1) { min-width: 240px !important; }
+.table-market th:nth-child(2), .table-market th:nth-child(3) { min-width: 220px !important; }
+.table-market th:nth-child(4), .table-market th:nth-child(5) { min-width: 340px; }
+.table-market th:nth-child(6) { min-width: 160px !important; }
+.table-reference.table-cols-4 { min-width: 960px; }
+.table-reference.table-cols-4 th { min-width: 180px; }
+.table-reference.table-cols-4 th:nth-child(3) { min-width: 300px; }
+.table-reference.table-cols-4 th:nth-child(4) { min-width: 260px; }
+.map-regional-card { grid-column: 1 / -1; }
+.map-regional-card .table-scroll { max-height: none; }
+@media (min-width: 761px) {
+  .table-station :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--card); border-right: 1px solid var(--border-strong); }
+  .table-station th:first-child { z-index: 3; background: var(--subcard); }
+}
+@container (max-width: 1040px) {
+  .table-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 540px) {
+  .table-toolbar { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Cards use a single spacing scale, with quieter metadata and clear titles. */
+.readable-ui .subcard { border-radius: 12px; padding: 20px; }
+.readable-ui .solutions-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr)); gap: 24px; }
+.readable-ui .sol-card { padding: 24px; border-radius: 12px; }
+.solution-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 12px; color: var(--fg-soft); margin-bottom: 12px; }
+.readable-ui .sol-card .solution-title { font-size: 18px; line-height: 1.45; margin: 0 0 12px; }
+.solution-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.solution-source { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 16px; font-size: 13px; line-height: 1.6; }
+.readable-ui .impact-callout { padding: 16px; border-radius: 0 8px 8px 0; margin-block: 16px; }
+.readable-ui #pu-track-inspector > .subcard { padding: 4px 0 4px 16px; border: 0; border-left: 3px solid var(--blue); border-radius: 0; background: transparent; margin-block: 24px; }
+.readable-ui #pu-track-inspector > .grid-2 > .subcard { border: 0; border-radius: 0; padding: 12px 0; border-block: 1px solid var(--border); background: transparent; }
+.readable-ui #bento-unitledger .ellipsis-guard { display: block; }
+.readable-ui #bento-unitledger .bento-muted { margin-top: 4px; }
+.readable-ui .bento-ledger-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: start; gap: 12px; padding-block: 16px; }
+.readable-ui .bento-ledger-row > :last-child { white-space: normal !important; text-align: right; }
+.readable-ui .bento-kpi { height: auto; min-height: 220px; }
+.readable-ui .bento-kpi > .bento-in { position: relative; inset: auto; }
+
+/* Ideas reuses the suite's theme tokens rather than falling back to white cards. */
+.readable-ui .ideas-shell {
+  --bg-card: var(--card); --bg-surface: var(--subcard);
+  --text-primary: var(--fg); --text-secondary: var(--fg-soft);
+  --border-subtle: var(--border); --accent-primary: var(--blue);
+}
+.readable-ui :is(.ideas-section, .ideas-subbox, .ideas-rank-card) { border-radius: 12px; }
+.readable-ui .ideas-subbox { padding: 24px; }
+.readable-ui .ideas-chip-row { gap: 8px; }
+.readable-ui :is(#ideas-preset-chips, #ideas-skill-chips, #ideas-track-chips) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.readable-ui .ideas-chip { width: 100%; text-align: left; justify-content: flex-start; }
+.readable-ui .ideas-chip.active { background: var(--glider-bg); color: var(--blue-text); border-color: var(--blue); }
+.readable-ui .ideas-chip.skill-active { background: color-mix(in srgb, var(--emerald) 12%, var(--card)); color: var(--emerald-text); border-color: var(--emerald); }
+.readable-ui .ideas-slider-item label { font-size: 14px; gap: 12px; }
+.readable-ui .ideas-sec-head :is(p, .ideas-panel-list) { max-width: 78ch; font-size: 15px; line-height: 1.65; color: var(--fg-soft); }
+.readable-ui .ideas-sec-head p + p { margin-top: 10px; }
+.readable-ui .ideas-panel-list { margin: 10px 0; padding-left: 20px; list-style: disc; }
+.readable-ui .ideas-panel-list li + li { margin-top: 8px; }
+@media (max-width: 760px) {
+  .readable-ui .ctrl-input { font-size: 16px; }
+  .readable-ui .copy-chip, .readable-ui .readable-table .btn-chip { min-height: 44px; }
+  .table-scroll-button { width: 44px; min-height: 44px; }
+  .readable-ui .readable-table { font-size: 15px; }
+  .readable-ui .readable-table :is(th, td) { font-size: 15px; }
+  .readable-ui :is(#ideas-preset-chips, #ideas-skill-chips, #ideas-track-chips) { grid-template-columns: 1fr; }
+  .readable-ui .ideas-subbox { padding: 20px; }
+  .readable-ui .bento-ledger-row { grid-template-columns: 28px minmax(0, 1fr); }
+  .readable-ui .bento-ledger-row > :last-child { grid-column: 2; text-align: left; }
+}
+@media print {
+  .workspace-menu, .readable-ui .topbar-shell { display: none; }
+  .reading-details > * { display: block; }
+  .reading-details::details-content { display: contents; }
+  .atlas-sidebar { display: none; }
+  .atlas-workspace { display: block; }
+  .atlas-panels { container-type: normal; }
+  .table-scroll-tools { display: none !important; }
+  .table-scroll { max-height: none; overflow: visible; }
+  .readable-ui .readable-table { min-width: 0 !important; width: 100%; table-layout: fixed; }
+  .readable-ui .readable-table :is(th, td) { min-width: 0 !important; position: static !important; white-space: normal; overflow-wrap: anywhere; font-size: 9px; padding: 6px; }
+  .readable-ui .readable-table .phase-pill { white-space: normal; }
+}
+@media (pointer: coarse) {
+  .readable-ui .copy-chip, .readable-ui .readable-table .btn-chip, .table-scroll-button { min-height: 44px; min-width: 44px; }
+}
+.evidence-review-note {
+  grid-column: 1 / -1;
+  margin: 0 0 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--border, #cbd5e1);
+  border-left: 3px solid var(--accent, #2563eb);
+  border-radius: 8px;
+  background: var(--card, #f8fafc);
+  color: var(--fg, #1e293b);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.evidence-review-note p { display: inline; margin: 0 10px; max-width: 95ch; }
+.evidence-review-note a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Phones: the page toolbar and hero labels stay compact, so the title is in the first screen. */
+@media (max-width: 760px) {
+  .evidence-review-note { padding: 8px 12px; font-size: 13px; line-height: 1.5; }
+  .evidence-review-note p { margin: 0 6px 0 4px; }
+  .readable-ui main > div.flex.justify-between.mb-3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 16px; }
+  .readable-ui main > div.flex.justify-between.mb-3 > .hero-doc-strip {
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity; padding-bottom: 6px;
+  }
+  .readable-ui main > div.flex.justify-between.mb-3 > .hero-doc-strip > .hero-doc-pill { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
+  .readable-ui main > div.flex.justify-between.mb-3 .coord-telemetry-pill {
+    display: block; order: 3; flex: 1 1 100%; min-width: 0; min-height: 0; padding: 4px 10px;
+    font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .readable-ui :is(.ideas-hero, .pu-hero-card) { padding: 22px 18px; }
+  .readable-ui .ideas-kicker-row .ideas-pill { font-size: 11px; letter-spacing: .02em; padding: 3px 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Site navigation (src/site_nav_ui.py). Tokens live on :root (light); a host overrides them on any ancestor,
+   e.g. `.hud-topbar { --sitenav-fg: var(--fg); }`. sitenav-dark forces dark, sitenav-auto follows the OS. */
+:root {
+  --sitenav-bg: #fbfbf8; --sitenav-surface: #ffffff; --sitenav-fg: #16211f; --sitenav-muted: #56635f;
+  --sitenav-line: #dde3e0; --sitenav-hover: #eef3f0; --sitenav-accent: #12614c; --sitenav-on-accent: #ffffff;
+  --sitenav-soft: #e3f0ea; --sitenav-focus: #0a74b8; --sitenav-shadow: 0 18px 40px -22px rgba(14, 33, 28, .45);
+  --sitenav-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --sitenav-max: 1320px; --sitenav-gutter: 16px;
+}
+.sitenav-dark {
+  --sitenav-bg: #11171a; --sitenav-surface: #172024; --sitenav-fg: #e6ece9; --sitenav-muted: #9daaa5;
+  --sitenav-line: #29343a; --sitenav-hover: #1d282c; --sitenav-accent: #5cc4a4; --sitenav-on-accent: #07120e;
+  --sitenav-soft: #193a30; --sitenav-focus: #6cb6ff; --sitenav-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+}
+@media (prefers-color-scheme: dark) {
+  .sitenav-auto {
+    --sitenav-bg: #11171a; --sitenav-surface: #172024; --sitenav-fg: #e6ece9; --sitenav-muted: #9daaa5;
+    --sitenav-line: #29343a; --sitenav-hover: #1d282c; --sitenav-accent: #5cc4a4; --sitenav-on-accent: #07120e;
+    --sitenav-soft: #193a30; --sitenav-focus: #6cb6ff; --sitenav-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+  }
+}
+
+/* An explicit choice on <html> beats the OS: html.sitenav-light or html.sitenav-dark overrides sitenav-auto. */
+.sitenav-light .sitenav-auto {
+  --sitenav-bg: #fbfbf8; --sitenav-surface: #ffffff; --sitenav-fg: #16211f; --sitenav-muted: #56635f;
+  --sitenav-line: #dde3e0; --sitenav-hover: #eef3f0; --sitenav-accent: #12614c; --sitenav-on-accent: #ffffff;
+  --sitenav-soft: #e3f0ea; --sitenav-focus: #0a74b8; --sitenav-shadow: 0 18px 40px -22px rgba(14, 33, 28, .45);
+}
+.sitenav-dark .sitenav-auto {
+  --sitenav-bg: #11171a; --sitenav-surface: #172024; --sitenav-fg: #e6ece9; --sitenav-muted: #9daaa5;
+  --sitenav-line: #29343a; --sitenav-hover: #1d282c; --sitenav-accent: #5cc4a4; --sitenav-on-accent: #07120e;
+  --sitenav-soft: #193a30; --sitenav-focus: #6cb6ff; --sitenav-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+}
+
+/* Resets: page styles for links, lists and summaries must not leak into the navigation. */
+.sitenav, .sitenav-bar, .sitenav-next, .sitenav-back, .sitenav-skip { font-family: var(--sitenav-font); box-sizing: border-box; }
+.sitenav *, .sitenav-bar *, .sitenav-next * { box-sizing: border-box; }
+.sitenav ol, .sitenav-bar ol, .sitenav__menu ol { list-style: none; margin: 0; padding: 0; }
+.sitenav li, .sitenav-bar li, .sitenav__menu li { margin: 0; padding: 0; }
+.sitenav a, .sitenav-bar a, .sitenav-next a, .sitenav-back, .sitenav__menu a { text-decoration: none; }
+.sitenav__menu { font-family: var(--sitenav-font); font-size: 14px; line-height: 1.3; color: var(--sitenav-fg); }
+.sitenav__menu * { box-sizing: border-box; }
+.sitenav__menu a:focus-visible, .sitenav__menu summary:focus-visible { outline: 3px solid var(--sitenav-focus); outline-offset: 2px; border-radius: 8px; }
+.sitenav a:focus-visible, .sitenav summary:focus-visible, .sitenav-bar a:focus-visible, .sitenav-next a:focus-visible,
+.sitenav-back:focus-visible, .sitenav-skip:focus-visible { outline: 3px solid var(--sitenav-focus); outline-offset: 2px; border-radius: 8px; }
+.sitenav-arrow { display: inline-block; flex: none; vertical-align: -3px; }
+.sitenav-arrow--back .sitenav-arrow { transform: scaleX(-1); }
+[dir="rtl"] .sitenav-arrow { transform: scaleX(-1); }
+[dir="rtl"] .sitenav-arrow--back .sitenav-arrow { transform: none; }
+
+/* Skip link: first focusable element on every page. */
+.sitenav-skip { position: absolute; inset-inline-start: 12px; top: -80px; z-index: 1000; padding: 10px 16px; border-radius: 10px;
+  background: var(--sitenav-surface); color: var(--sitenav-fg); border: 1px solid var(--sitenav-line); font-size: 14px; font-weight: 600; }
+.sitenav-skip:focus { top: 12px; }
+
+/* Header */
+.sitenav { position: sticky; top: 0; z-index: 900; background: var(--sitenav-bg); color: var(--sitenav-fg);
+  border-bottom: 1px solid var(--sitenav-line); font-size: 14px; line-height: 1.3; }
+.sitenav__row { display: flex; align-items: center; gap: 14px; min-height: 56px;
+  padding: 6px max(var(--sitenav-gutter), calc((100% - var(--sitenav-max)) / 2 + var(--sitenav-gutter))); }
+.sitenav__brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--sitenav-fg); font-weight: 700;
+  font-size: 15px; letter-spacing: -.01em; white-space: nowrap; flex: none; }
+.sitenav-mark { color: var(--sitenav-accent); flex: none; }
+.sitenav__steps { flex: 1 1 auto; min-width: 0; }
+.sitenav__steps ol { display: flex; align-items: center; gap: 2px; }
+.sitenav__item + .sitenav__item:not(.sitenav__item--library)::before { content: "\203A"; direction: ltr; unicode-bidi: isolate;
+  color: var(--sitenav-muted); padding: 0 4px; font-size: 16px; }
+[dir="rtl"] .sitenav__item + .sitenav__item:not(.sitenav__item--library)::before { content: "\2039"; }
+.sitenav__item--library { margin-inline-start: 14px; padding-inline-start: 14px; border-inline-start: 1px solid var(--sitenav-line); }
+.sitenav__step { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border-radius: 10px;
+  color: var(--sitenav-muted); font-weight: 600; white-space: nowrap; }
+.sitenav__step:hover { background: var(--sitenav-hover); color: var(--sitenav-fg); }
+.sitenav__step.is-current { color: var(--sitenav-fg); background: var(--sitenav-soft); }
+.sitenav__num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none;
+  border: 1.5px solid currentColor; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sitenav__step.is-current .sitenav__num { background: var(--sitenav-accent); border-color: var(--sitenav-accent); color: var(--sitenav-on-accent); }
+.sitenav__num.sitenav__num--library { border: 0; border-radius: 0; background: none; color: inherit; }
+.sitenav__step.is-current .sitenav__num--library { background: none; color: var(--sitenav-accent); }
+.sitenav__here { display: none; min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--sitenav-fg); font-weight: 600; }
+.sitenav__end { display: flex; align-items: center; gap: 8px; flex: none; margin-inline-start: auto; }
+.sitenav__slot { display: flex; align-items: center; }
+/* A language select dropped into a slot (the drafts) gets a full-size target. */
+.sitenav__slot select { min-height: 44px; border-radius: 10px; }
+
+/* All pages menu */
+.sitenav__menu { position: relative; }
+.sitenav__toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 10px;
+  border: 1px solid var(--sitenav-line); background: var(--sitenav-surface); color: var(--sitenav-fg); font-weight: 600;
+  cursor: pointer; list-style: none; white-space: nowrap; user-select: none; }
+.sitenav__toggle::-webkit-details-marker { display: none; }
+.sitenav__toggle::marker { content: ""; }
+.sitenav__toggle:hover { background: var(--sitenav-hover); }
+.sitenav__menu[open] > .sitenav__toggle { border-color: var(--sitenav-accent); }
+.sitenav__menu[open] > .sitenav__toggle .sitenav-chevron { transform: rotate(180deg); }
+.sitenav-chevron { transition: transform .15s ease; }
+.sitenav__toggle-narrow { display: none; }
+.sitenav__panel { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); width: min(920px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px); overflow: auto; padding: 18px; border-radius: 14px; background: var(--sitenav-surface);
+  color: var(--sitenav-fg); border: 1px solid var(--sitenav-line); box-shadow: var(--sitenav-shadow); z-index: 950; }
+.sitenav__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.sitenav__colhead { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 0 8px 8px; border-bottom: 1px solid var(--sitenav-line);
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sitenav-muted); }
+.sitenav__colhead .sitenav__num { width: 20px; height: 20px; font-size: 11px; letter-spacing: 0; }
+.sitenav__page { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px; border-radius: 8px;
+  color: var(--sitenav-fg); font-weight: 500; }
+.sitenav__page:hover { background: var(--sitenav-hover); }
+.sitenav__page[aria-current="page"] { background: var(--sitenav-soft); color: var(--sitenav-fg); font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--sitenav-accent); }
+[dir="rtl"] .sitenav__page[aria-current="page"] { box-shadow: inset -3px 0 0 var(--sitenav-accent); }
+.sitenav__page--sub { color: var(--sitenav-muted); font-size: 13px; }
+.sitenav__pnum { min-width: 26px; color: var(--sitenav-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.sitenav__deck { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: 34px; padding: 0 8px; border-radius: 6px;
+  color: var(--sitenav-accent); font-size: 12px; font-weight: 600; }
+.sitenav__deck:hover { background: var(--sitenav-hover); }
+.sitenav__menu:not([open]) > .sitenav__panel { display: none; }
+.sitenav__menu--inline .sitenav__panel { position: static; width: auto; max-height: none; box-shadow: none; margin-top: 8px; }
+.sitenav__menu--inline .sitenav__cols { grid-template-columns: minmax(0, 1fr); }
+
+/* Compact variant: inside a host bar, so no background, border or stickiness of its own. */
+.sitenav--compact { position: static; display: flex; align-items: center; gap: 10px; min-width: 0; background: transparent; border: 0; }
+/* In a host bar the menu opens across the bar: the host (positioned) is the containing block. */
+.sitenav--compact .sitenav__menu { position: static; }
+.sitenav--compact .sitenav__panel { inset-inline: 0; width: auto; }
+
+/* Second bar: breadcrumb, then the page's own navigation, then an end slot. */
+.sitenav-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px;
+  padding: 8px max(var(--sitenav-gutter), calc((100% - var(--sitenav-max)) / 2 + var(--sitenav-gutter)));
+  border-bottom: 1px solid var(--sitenav-line); background: var(--sitenav-bg); color: var(--sitenav-muted); font-size: 13px; }
+.sitenav-bar__crumb ol { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.sitenav-bar__crumb li + li::before { content: "\203A"; direction: ltr; unicode-bidi: isolate; padding: 0 6px; color: var(--sitenav-muted); }
+[dir="rtl"] .sitenav-bar__crumb li + li::before { content: "\2039"; }
+.sitenav-bar__crumb a { color: var(--sitenav-muted); display: inline-flex; align-items: center; min-height: 32px; }
+.sitenav-bar__crumb a:hover { color: var(--sitenav-fg); text-decoration: underline; text-underline-offset: 3px; }
+.sitenav-bar__crumb [aria-current="page"] { color: var(--sitenav-fg); font-weight: 600; }
+.sitenav-bar__local { flex: 1 1 auto; min-width: 0; }
+.sitenav-bar__end { margin-inline-start: auto; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; }
+
+/* Next in the story */
+.sitenav-next { display: grid; gap: 10px; max-width: var(--sitenav-max); margin: 48px auto 32px; padding: 0 var(--sitenav-gutter);
+  box-sizing: border-box; color: var(--sitenav-fg); }
+.sitenav-next__main { display: grid; gap: 6px; padding: 22px 24px; border-radius: 16px; border: 1px solid var(--sitenav-line);
+  background: var(--sitenav-surface); color: var(--sitenav-fg); transition: border-color .15s ease, transform .15s ease; }
+.sitenav-next__main:hover { border-color: var(--sitenav-accent); transform: translateY(-2px); }
+.sitenav-next__kicker { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sitenav-accent); }
+.sitenav-next__title { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.sitenav-next__teaser { max-width: 70ch; color: var(--sitenav-muted); font-size: 15px; line-height: 1.5; }
+.sitenav-next__cross { justify-self: start; padding: 4px 10px; border-radius: 999px; background: var(--sitenav-soft); color: var(--sitenav-fg);
+  font-size: 12px; font-weight: 600; }
+.sitenav-next__go { display: inline-flex; align-items: center; gap: 8px; justify-self: start; margin-top: 6px; min-height: 44px; padding: 10px 18px;
+  border-radius: 10px; background: var(--sitenav-accent); color: var(--sitenav-on-accent); font-weight: 700; font-size: 15px; }
+.sitenav-next__prev { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 44px; padding: 8px 4px;
+  color: var(--sitenav-muted); font-size: 14px; }
+.sitenav-next__prev:hover { color: var(--sitenav-fg); text-decoration: underline; text-underline-offset: 3px; }
+
+/* One footer for every page */
+.sitenav-foot { margin-top: 24px; border-top: 1px solid var(--sitenav-line); background: var(--sitenav-bg); color: var(--sitenav-muted);
+  font-family: var(--sitenav-font); font-size: 14px; }
+.sitenav-foot__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; max-width: var(--sitenav-max); margin: 0 auto;
+  padding: 20px var(--sitenav-gutter) 28px; box-sizing: border-box; }
+.sitenav-foot__num { margin-inline-end: 6px; color: var(--sitenav-muted); font-variant-numeric: tabular-nums; }
+.sitenav-foot__brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--sitenav-fg); font-weight: 700; text-decoration: none; }
+.sitenav-foot__story ol { display: flex; flex-wrap: wrap; gap: 4px 6px; list-style: none; margin: 0; padding: 0; }
+.sitenav-foot__story li { margin: 0; padding: 0; }
+.sitenav-foot__story a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: var(--sitenav-fg);
+  font-weight: 600; text-decoration: none; }
+.sitenav-foot__story a:hover { background: var(--sitenav-hover); }
+.sitenav-foot__sources { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding-top: 12px;
+  border-top: 1px solid var(--sitenav-line); }
+.sitenav-foot__sources a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sitenav-accent); font-weight: 600; }
+.sitenav-foot a:focus-visible { outline: 3px solid var(--sitenav-focus); outline-offset: 2px; border-radius: 8px; }
+
+/* Small helpers shared by the integrations */
+.sitenav-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid var(--sitenav-line); background: var(--sitenav-surface); color: var(--sitenav-fg); font-size: 12px; font-weight: 600;
+  text-decoration: none; white-space: nowrap; }
+.sitenav-pill:hover { border-color: var(--sitenav-accent); }
+.sitenav-newhere { margin: 12px 0 0; padding: 0 max(var(--sitenav-gutter), calc((100% - var(--sitenav-max)) / 2 + var(--sitenav-gutter)));
+  font-family: var(--sitenav-font); font-size: 14px; }
+.sitenav-newhere a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 10px;
+  background: var(--sitenav-soft); color: var(--sitenav-fg); font-weight: 600; text-decoration: none; }
+.sitenav-newhere a:hover { box-shadow: inset 0 0 0 1px var(--sitenav-accent); }
+.sitenav-note { color: var(--sitenav-muted); font-family: var(--sitenav-font); font-size: 12px; white-space: nowrap; }
+.sitenav-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Back link for full-screen pages */
+.sitenav-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 10px;
+  border: 1px solid var(--sitenav-line); background: var(--sitenav-surface); color: var(--sitenav-fg); font-family: var(--sitenav-font);
+  font-size: 14px; font-weight: 600; }
+
+/* Narrower screens: the brand keeps its mark, then the chapters collapse into one Menu. */
+@media (max-width: 1180px) {
+  .sitenav__brand-name { display: none; }
+  .sitenav__item--library { margin-inline-start: 6px; padding-inline-start: 6px; }
+}
+@media (max-width: 900px) {
+  .sitenav-bar__end { flex: 1 1 100%; flex-wrap: wrap; margin-inline-start: 0; }
+  .sitenav-note { white-space: normal; }
+  .sitenav__slot select { max-width: 96px; text-overflow: ellipsis; }
+  .sitenav__row { min-height: 52px; gap: 10px; }
+  .sitenav__steps { display: none; }
+  .sitenav__here { display: block; }
+  .sitenav__toggle-wide { display: none; }
+  .sitenav__toggle-narrow { display: inline; }
+  .sitenav__toggle { padding-inline: 12px; }
+  .sitenav__panel { position: fixed; inset-inline: 8px; top: 60px; width: auto; max-height: calc(100vh - 72px); }
+  .sitenav__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .sitenav__cols { grid-template-columns: minmax(0, 1fr); }
+  .sitenav-next__main { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sitenav-chevron, .sitenav-next__main { transition: none; }
+  .sitenav-next__main:hover { transform: none; }
+}
+@media print {
+  .sitenav, .sitenav-bar, .sitenav-next, .sitenav-skip, .sitenav-back, .sitenav-newhere, .sitenav-foot__story { display: none !important; }
+  /* Paper is white: the drafts print light, so their footer does too, whatever the OS or a stored dark theme says. */
+  html .sitenav-auto, html.sitenav-dark .sitenav-auto {
+    --sitenav-bg: #ffffff; --sitenav-surface: #ffffff; --sitenav-fg: #16211f; --sitenav-muted: #56635f;
+    --sitenav-line: #dde3e0; --sitenav-hover: #eef3f0; --sitenav-accent: #12614c; --sitenav-on-accent: #ffffff;
+    --sitenav-soft: #e3f0ea; --sitenav-focus: #0a74b8; --sitenav-shadow: none;
+  }
+}
+
+.readable-ui { --sitenav-bg: var(--card); --sitenav-surface: var(--card-elev, var(--card)); --sitenav-fg: var(--fg);
+  --sitenav-muted: var(--muted); --sitenav-line: var(--border-strong); --sitenav-hover: var(--row-hover);
+  --sitenav-max: 1320px; --sitenav-gutter: 32px; }
+.readable-ui:has(.atlas-shell) { --sitenav-max: 1520px; }
+[data-studio-theme="control-dark"] .readable-ui, [data-studio-theme="midnight-oled"] .readable-ui,
+[data-studio-theme="nordic-slate"] .readable-ui {
+  --sitenav-accent: #5cc4a4; --sitenav-on-accent: #07120e; --sitenav-soft: rgba(92, 196, 164, .16);
+  --sitenav-focus: #6cb6ff; --sitenav-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+}
+.readable-ui .sitenav-bar .omnibox-wrap { flex: 0 1 300px; min-width: 160px; }
+.sitenav-lang { display: inline-flex; align-items: center; gap: 8px; }
+.sitenav-lang__label { flex: none; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--sitenav-muted); }
+.sitenav .workspace-menu > summary.sitenav__toggle { gap: 8px; padding: 6px 12px; border: 1px solid var(--sitenav-line);
+  border-radius: 10px; background: var(--sitenav-surface); color: var(--sitenav-fg); font-size: 14px; }
+.sitenav .workspace-menu > summary.sitenav__toggle::after { content: none; }
+.sitenav .workspace-menu-panel { top: calc(100% + 8px); }
+@media (max-width: 900px) {
+  .readable-ui { --sitenav-gutter: 16px; }
+  .readable-ui .sitenav-bar .sitenav-pill { display: none; }
+  .sitenav .sitenav-tools__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .readable-ui .sitenav-bar__end { flex: 1 1 100%; flex-wrap: wrap; margin-inline-start: 0; }
+  .readable-ui .sitenav-bar .omnibox-wrap { order: 3; flex: 1 0 100%; max-width: none !important; }
+  .sitenav .workspace-menu-panel { position: fixed; top: 60px; left: 8px; right: 8px; width: auto; }
+}
+</style>
+</head>
+<body class="readable-ui lib-page"><a class="sitenav-skip" href="#main" data-i18n="sitenav.ui.skip">Skip to content</a><div class="sitenav" data-sitenav="library"><div class="sitenav__row"><a class="sitenav__brand" href="../../pages/start.html"><svg class="sitenav-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="7" fill="currentColor"/><path d="M7 8.5h10M7 8.5l5 8M17 8.5l-5 8" fill="none" stroke="var(--sitenav-on-accent)" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="8.5" r="2.1" fill="var(--sitenav-on-accent)"/><circle cx="17" cy="8.5" r="2.1" fill="var(--sitenav-on-accent)"/><circle cx="12" cy="16.5" r="2.1" fill="var(--sitenav-on-accent)"/></svg><span class="sitenav__brand-name" data-i18n="sitenav.brand">Grid Congestion NL</span></a><nav class="sitenav__steps" aria-label="The story" data-i18n-attr="aria-label:sitenav.ui.story"><ol><li class="sitenav__item"><a class="sitenav__step" href="../../pages/start.html" title="Onderzoek"><span class="sitenav__num">1</span><span data-i18n="sitenav.chapter.research">Research</span></a></li><li class="sitenav__item"><a class="sitenav__step" href="../../pages/powerup_drenthe.html" title="Voorbereiding"><span class="sitenav__num">2</span><span data-i18n="sitenav.chapter.prep">Prep</span></a></li><li class="sitenav__item"><a class="sitenav__step" href="../../hackathon-solution-draft/index.html" title="Oplossingen"><span class="sitenav__num">3</span><span data-i18n="sitenav.chapter.solutions">Solutions</span></a></li><li class="sitenav__item sitenav__item--library"><a class="sitenav__step is-current" aria-current="true" href="../../pages/library.html" title="Bibliotheek"><span class="sitenav__num sitenav__num--library" aria-hidden="true"><svg class="sitenav-book" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span data-i18n="sitenav.chapter.library">Library</span></a></li></ol></nav><span class="sitenav__here">The Dutch Energy Industry: Market Architecture, EDSN, Grid Operators, Suppliers, Producers &amp; Market Shares</span><div class="sitenav__end"><details class="sitenav__menu"><summary class="sitenav__toggle"><span class="sitenav__toggle-wide" data-i18n="sitenav.ui.allPages">All pages</span><span class="sitenav__toggle-narrow" data-i18n="sitenav.ui.menu">Menu</span><svg class="sitenav-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="sitenav__panel"><nav aria-label="All pages" data-i18n-attr="aria-label:sitenav.ui.allPages"><div class="sitenav__cols"><div class="sitenav__col"><p class="sitenav__colhead"><span class="sitenav__num">1</span><span data-i18n="sitenav.chapter.research">Research</span></p><ol><li><a class="sitenav__page" href="../../pages/start.html" title="Begin hier"><span class=sitenav__pnum>1.1</span><span data-i18n="sitenav.research.start">Start here</span></a></li><li><a class="sitenav__page" href="../../pages/grid_congestion_3d.html" title="3D-netmodel"><span class=sitenav__pnum>1.2</span><span data-i18n="sitenav.research.3d">3D grid model</span></a></li><li><a class="sitenav__page" href="../../pages/congestion_scale_dashboard.html" title="Kosten &amp; schaal"><span class=sitenav__pnum>1.3</span><span data-i18n="sitenav.research.scale">Cost &amp; scale</span></a></li><li><a class="sitenav__page" href="../../index.html" title="Netatlas"><span class=sitenav__pnum>1.4</span><span data-i18n="sitenav.research.atlas">Grid atlas</span></a></li><li><a class="sitenav__page" href="../../pages/energy_market_nl.html" title="Energiemarkt"><span class=sitenav__pnum>1.5</span><span data-i18n="sitenav.research.market">Energy market</span></a></li><li><a class="sitenav__page" href="../../pages/grid_congestion_nl.html" title="Kosten &amp; top-5 oplossingen"><span class=sitenav__pnum>1.6</span><span data-i18n="sitenav.research.top5">Costs &amp; top-5 solutions</span></a></li></ol></div><div class="sitenav__col"><p class="sitenav__colhead"><span class="sitenav__num">2</span><span data-i18n="sitenav.chapter.prep">Prep</span></p><ol><li><a class="sitenav__page" href="../../pages/powerup_drenthe.html" title="PowerUp Drenthe 2026"><span class=sitenav__pnum>2.1</span><span data-i18n="sitenav.prep.powerup">PowerUp Drenthe 2026</span></a></li><li><a class="sitenav__page" href="../../pages/hackathon_winning_ideas.html" title="Ideeën vergeleken"><span class=sitenav__pnum>2.2</span><span data-i18n="sitenav.prep.ideas">Ideas compared</span></a></li><li><a class="sitenav__page" href="../../hackathon-idea-prep.html" title="Voorbereidingsgids"><span class=sitenav__pnum>2.3</span><span data-i18n="sitenav.prep.guide">Prep guide</span></a></li></ol></div><div class="sitenav__col"><p class="sitenav__colhead"><span class="sitenav__num">3</span><span data-i18n="sitenav.chapter.solutions">Solutions</span></p><ol><li><a class="sitenav__page" href="../../hackathon-solution-draft/index.html" title="Onze oplossingen"><span class=sitenav__pnum>3.1</span><span data-i18n="sitenav.solutions.overview">Our solutions</span></a></li><li><a class="sitenav__page" href="../../hackathon-solution-draft/buurtsynergie/index.html" title="BuurtSynergie"><span class=sitenav__pnum>3.2</span><span data-i18n="sitenav.solutions.buurtsynergie">BuurtSynergie</span></a><a class="sitenav__deck" href="../../hackathon-solution-draft/buurtsynergie/presentation.html" data-i18n="sitenav.ui.pitchDeck">Pitch deck</a></li><li><a class="sitenav__page" href="../../hackathon-solution-draft/don-kompas/index.html" title="DON-Kompas"><span class=sitenav__pnum>3.3</span><span data-i18n="sitenav.solutions.donkompas">DON-Kompas</span></a><a class="sitenav__deck" href="../../hackathon-solution-draft/don-kompas/presentation.html" data-i18n="sitenav.ui.pitchDeck">Pitch deck</a></li><li><a class="sitenav__page" href="../../hackathon-solution-draft/maatregelpaspoort/index.html" title="MaatregelPaspoort"><span class=sitenav__pnum>3.4</span><span data-i18n="sitenav.solutions.maatregelpaspoort">MaatregelPaspoort</span></a><a class="sitenav__deck" href="../../hackathon-solution-draft/maatregelpaspoort/presentation.html" data-i18n="sitenav.ui.pitchDeck">Pitch deck</a></li></ol></div><div class="sitenav__col"><p class="sitenav__colhead"><span class="sitenav__num sitenav__num--library" aria-hidden="true"><svg class="sitenav-book" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span data-i18n="sitenav.chapter.library">Library</span></p><ol><li><a class="sitenav__page" href="../../pages/library.html" title="Bibliotheek"><span data-i18n="sitenav.library">Library</span></a></li><li><a class="sitenav__page sitenav__page--sub" href="../../pages/library.html#series"><span data-i18n="sitenav.library.series">Reading series</span></a></li><li><a class="sitenav__page sitenav__page--sub" href="../../pages/library.html#reports"><span data-i18n="sitenav.library.reports">Reports</span></a></li><li><a class="sitenav__page sitenav__page--sub" href="../../pages/library.html#evidence"><span data-i18n="sitenav.library.evidence">Evidence &amp; fact check</span></a></li><li><a class="sitenav__page sitenav__page--sub" href="../../pages/library.html#panels"><span data-i18n="sitenav.library.panels">Hackathon review panels</span></a></li><li><a class="sitenav__page sitenav__page--sub" href="../../pages/library.html#data"><span data-i18n="sitenav.library.data">Data, schemas &amp; figures</span></a></li><li><a class="sitenav__page sitenav__page--sub" href="../../pages/library.html#about"><span data-i18n="sitenav.library.about">About the project</span></a></li></ol></div></div></nav></div></details></div></div></div><div class="sitenav-bar"><nav class="sitenav-bar__crumb" aria-label="You are here" data-i18n-attr="aria-label:sitenav.ui.youAreHere"><ol><li><a href="../../pages/library.html" data-i18n="sitenav.chapter.library">Library</a></li><li aria-current="page">The Dutch Energy Industry: Market Architecture, EDSN, Grid Operators, Suppliers, Producers &amp; Market Shares</li></ol></nav><div class="sitenav-bar__end"><span class="sitenav-note" data-i18n="sitenav.ui.englishOnly">English only</span><a class="sitenav-pill" href="../../pages/read/fact-check.html"><span class="ui-en">Evidence review · 30 Oct 2026</span><span class="ui-nl">Broncontrole · 30 okt 2026</span></a></div></div>
+<main id="main" class="lib-main">
+<article class="read-doc"><h1 id="the-dutch-energy-industry-market-architecture-edsn-grid-operators-suppliers-producers--market-shares">The Dutch Energy Industry: Market Architecture, EDSN, Grid Operators, Suppliers, Producers &amp; Market Shares</h1><p class="read-meta">Monograph on the Dutch energy industry and market structure; overlaps volume 02. <a href="../../docs/Dutch_Energy_Industry_and_Market_Structure.md">Raw Markdown</a></p><nav class="read-toc" aria-label="Contents"><h2>Contents</h2><ul><li><a href="#1-executive-summary--statutory-architecture-wet-vet--2026-energiewet">1. Executive Summary &amp; Statutory Architecture (<em>Wet VET</em> &amp; 2026 <em>Energiewet</em>)</a></li><li><a href="#2-deep-dive-edsn-energie-data-services-nederland--mffbas">2. Deep Dive: EDSN (<em>Energie Data Services Nederland</em>) &amp; MFFBAS</a></li><li><a href="#3-market-share-distributions-across-the-dutch-energy-value-chain">3. Market-Share Distributions Across the Dutch Energy Value Chain</a></li><li><a href="#4-complete-institutional--corporate-directory-24-verified-entities">4. Complete Institutional &amp; Corporate Directory (24 Verified Entities)</a></li></ul></nav>
+<blockquote><p><strong>Companion Reference Monograph (<code class='short-token'>v2.2.0</code>)</strong><br><strong>Interactive Views:</strong> <a href="../../pages/energy_market_nl.html">Standalone Market Guide (<code>pages/energy_market_nl.html</code>)</a> • <a href="../../pages/powerup_drenthe.html">PowerUp Drenthe &amp; RENDO/Enexis DON-Regio (<code>pages/powerup_drenthe.html</code>)</a> • <a href="../../index.html">Main 10-Tab Enexis Grid Congestion Atlas (<code class='short-token'>index.html</code>, Tab 09)</a><br><strong>Illustrated Print Edition &amp; JSON:</strong> <a href="../../docs/reading_series/02_Dutch_Energy_Market_EDSN_and_Sector_Architecture.pdf">Vol 02 PDF (<code>02_Dutch_Energy_Market_EDSN_and_Sector_Architecture.pdf</code>)</a> • <a href="../../data/nl_energy_market_and_edsn.json">Machine-Readable Dataset (<code>data/nl_energy_market_and_edsn.json</code>)</a></p></blockquote>
+<hr>
+<h2 id="1-executive-summary--statutory-architecture-wet-vet--2026-energiewet">1. Executive Summary &amp; Statutory Architecture (<em>Wet VET</em> &amp; 2026 <em>Energiewet</em>)</h2>
+<p>The Dutch electricity and gas sector is governed by strict statutory ownership unbundling (<em>Splitsingswet / Wet onafhankelijk netbeheer</em>, 2006) and, since <strong>1 January 2026</strong>, by the unified <strong>Dutch Energy Act (<em>Energiewet</em>)</strong>, which replaced the <em>Elektriciteitswet 1998</em> and <em>Gaswet 2000</em>.</p>
+<p>To understand how electricity moves, is priced, and encounters physical grid congestion in the Netherlands, three parallel but decoupled layers must be distinguished:</p>
+<ol><li><strong>Physical Electron &amp; Molecule Layer (100% Public Regulated Monopolies):</strong><ul><li><strong>National Transmission System Operators (TSOs):</strong> <strong>TenneT Holding B.V.</strong> (100% Dutch State) operates all high-voltage and extra-high-voltage electricity grids (<span class='math-inline'>&ge; 110<span style='font-style:normal;'> kV</span></span> onshore plus the 2 GW HVDC offshore <em>Net op Zee</em> grid) and maintains 50.00 Hz system balance. <strong>Gasunie Transport Services B.V. (GTS)</strong> (100% Dutch State) operates the national high-pressure gas transmission backbone.</li><li><strong>Regional Distribution System Operators (<em>Regionale Netbeheerders</em>, DSOs):</strong> Six geographically franchised public utilities owned 100% by Dutch provinces and municipalities (<strong>Liander</strong>, <strong>Enexis Netbeheer</strong>, <strong>Stedin</strong>, <strong>Westland Infra</strong>, <strong>Coteq Netbeheer</strong>, and <strong>N.V. RENDO</strong>) build and operate medium- and low-voltage grids (<span class='math-inline'>0.4<span style='font-style:normal;'> kV</span></span> to <span class='math-inline'>50<span style='font-style:normal;'> kV</span></span>) across ~8.95 million electricity connections. Under Dutch law, grid operators may <strong>never</strong> generate, trade, or supply energy.</li></ul></li><li><strong>Commercial Wholesale, Balancing &amp; Retail Layer (Liberalized Private &amp; Foreign-State Competition):</strong><ul><li><strong>Electricity Producers (<em>Producenten</em>):</strong> Merchant thermal operators (<strong>RWE</strong>, <strong>Vattenfall</strong>, <strong>EP NL</strong>, <strong>Uniper</strong>, <strong>ENGIE</strong>, <strong>EPZ</strong>), offshore wind consortia, industrial CHP (<em>WKK</em>), and &gt;2.8 million solar PV prosumers generate power (<strong>132.0 TWh</strong> national record in 2025 per CBS).</li><li><strong>Wholesale Exchanges &amp; BRPs (<em>Programmaverantwoordelijken</em>, PVs):</strong> Power is traded long-term on <strong>ICE Endex</strong> / bilateral PPAs and cleared Day-Ahead and Intraday (15-min) on <strong>EPEX SPOT</strong>. Every connection must be covered by an accredited <strong>BRP (<em>PV</em>)</strong> that submits daily <em>E-programma's</em> to TenneT and pays imbalance prices (<em>onbalansverrekening</em>) for deviations.</li><li><strong>Retail Energy Suppliers (<em>Energieleveranciers</em>):</strong> ~58 ACM-licensed retail suppliers (<strong>Essent</strong>, <strong>Eneco</strong>, <strong>Vattenfall</strong>, <strong>Budget Energie</strong>, <strong>Greenchoice</strong>, <strong>ANWB Energie</strong>, <strong>Zonneplan</strong>, <strong>Tibber</strong>, etc.) contract households and businesses.</li></ul></li><li><strong>Central Digital &amp; Settlement Spine (</strong>EDSN<strong> &amp; </strong>MFFBAS<strong>):</strong><ul><li><strong>EDSN (<em>Energie Data Services Nederland B.V.</em>)</strong>, 100% jointly owned by TenneT, GTS, and the regional DSOs, operates the national B2B clearinghouse connecting all market roles across <strong>&gt;16.4 million EAN-18</strong> electricity and gas points.</li></ul></li></ol>
+<pre><code>flowchart LR
+    subgraph GEN[&quot;1. Producers (132.0 TWh)&quot;]
+        G1[&quot;Thermal CCGT / Nuclear (RWE, EP NL, Vattenfall, Uniper, EPZ)&quot;]
+        G2[&quot;Offshore &amp; Onshore Wind (Vattenfall, Eneco, Orsted, Shell)&quot;]
+        G3[&quot;2.8M+ Rooftop PV &amp; Glastuinbouw WKK&quot;]
+    end
+
+    subgraph TSO[&quot;2. National TSO (100% State)&quot;]
+        T1[&quot;TenneT TSO (380/220/150/110 kV &amp; Offshore HVDC)&quot;]
+    end
+
+    subgraph DSO[&quot;3. Regional DSOs (100% Prov./Muni)&quot;]
+        D1[&quot;Liander (37.6%) • Enexis (33.6%) • Stedin (26.4%)&quot;]
+        D2[&quot;Westland • Coteq • RENDO (2.4%)&quot;]
+    end
+
+    subgraph COM[&quot;Commercial &amp; Data Spine&quot;]
+        E1[&quot;EPEX SPOT / ICE Endex &amp; BRPs (PVs)&quot;]
+        E2[&quot;EDSN &amp; MFFBAS (C-AR, Allocatie 2.0, P4/MV, GOPACS)&quot;]
+        E3[&quot;~58 ACM-Licensed Suppliers (Essent, Eneco, Vattenfall, Challengers)&quot;]
+    end
+
+    subgraph END[&quot;4. End-Users (~8.95M E-EANs)&quot;]
+        U1[&quot;Kleinverbruik &lt;= 3x80 A (~8.75M Homes/SMEs)&quot;]
+        U2[&quot;Grootverbruik &gt; 3x80 A (~180k Commercial/Industrial)&quot;]
+    end
+
+    GEN --&gt;|&quot;Physical 50 Hz&quot;| TSO --&gt;|&quot;HS/MS Substations&quot;| DSO --&gt;|&quot;MS/LS Cables&quot;| END
+    GEN -.-&gt;|&quot;Wholesale / PPA&quot;| E1 -.-&gt;|&quot;Imbalance &amp; Spot&quot;| E3 -.-&gt;|&quot;Leveranciersmodel Bill&quot;| END
+    TSO &lt;--&gt;|&quot;Metering &amp; Allocation&quot;| E2
+    DSO &lt;--&gt;|&quot;EAN-18 &amp; P4 Data&quot;| E2
+    E3 &lt;--&gt;|&quot;Switches &amp; cSMA&quot;| E2</code></pre>
+<h3 id="kleinverbruik--3-80-a-vs-grootverbruik-3-80-a"><em>Kleinverbruik</em> (<span class='math-inline'>&le; 3&times; 80<span style='font-style:normal;'> A</span></span>) vs. <em>Grootverbruik</em> (<span class='math-inline'>>3&times; 80<span style='font-style:normal;'> A</span></span>)</h3>
+<div class="table-frame table-scroll" tabindex="0" role="region" aria-label="Table"><div class="table-scroll-tools"><span><span class="ui-en">More columns · scroll or use the arrows</span><span class="ui-nl">Meer kolommen · scroll of gebruik de pijlen</span></span><div class="table-scroll-actions"><button type="button" class="table-scroll-button" data-table-pan="-1" aria-label="Previous columns / Vorige kolommen">&larr;</button><button type="button" class="table-scroll-button" data-table-pan="1" aria-label="Next columns / Volgende kolommen">&rarr;</button></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Data table · scroll for more columns / Gegevenstabel · scroll voor meer kolommen"><table class="readable-table table-reference table-cols-3"><thead><tr><th scope="col">Dimension</th><th scope="col"><em>Kleinverbruik</em> (KV, <span class='math-inline'>&le; 3&times; 80<span style='font-style:normal;'> A</span></span>)</th><th scope="col"><em>Grootverbruik</em> (GV, <span class='math-inline'>>3&times; 80<span style='font-style:normal;'> A</span></span>)</th></tr></thead><tbody><tr><td><strong>Population</strong></td><td>~8.75 million households &amp; small businesses</td><td>~180,000 commercial, utility, PV/wind &amp; industrial sites (~18,000 in Enexis MS/HS)</td></tr><tr><td><strong>Billing Model</strong></td><td><strong><em>Leveranciersmodel</em></strong>: single combined invoice from retail supplier (includes fixed capacitive DSO tariff)</td><td><strong>Split billing</strong>: separate direct transport contract (<em>GTV</em> in kW/MW) with DSO/TSO + wholesale/B2B supply contract</td></tr><tr><td><strong>Metering</strong></td><td>DSO-owned smart meter read via EDSN <strong>P4 port</strong> (or local <strong>P1 port</strong> dongle)</td><td>Mandatory ACM-certified <strong><em>Meetverantwoordelijke</em> (MV)</strong> (<em>Kenter, Fudura, TUMS</em>)</td></tr><tr><td><strong>Grid Congestion Regime</strong></td><td>Exempt from <em>Fase 2</em> connection queues; residential net-metering (<em>salderingsregeling</em>) ends <strong>1 Jan 2027</strong></td><td>Subject to <em>Fase 2</em> transport queues, <em>Blokstroom</em> / <em>TDTR</em> (85% hours), <em>GTO</em> group contracts, and <span class='math-inline'>>1<span style='font-style:normal;'> MW</span></span> GOPACS duty</td></tr></tbody></table></div></div>
+<hr>
+<h2 id="2-deep-dive-edsn-energie-data-services-nederland--mffbas">2. Deep Dive: EDSN (<em>Energie Data Services Nederland</em>) &amp; MFFBAS</h2>
+<p>Founded by the Dutch grid operators to eliminate bilateral IT fragmentation, <strong>EDSN B.V.</strong> (headquartered in Amersfoort) is the central digital nervous system of the Dutch energy market. Governance is anchored in <strong>MFFBAS</strong> (<em>Marktfaciliteringsforum &amp; Beheerder Afsprakenstelsel</em>), the statutory forum under the 2026 <em>Energiewet</em> where grid operators, suppliers, BRPs (<em>PVs</em>), and metering companies (<em>MVs</em>) agree on binding B2B message standards and release calendars.</p>
+<div class="table-frame table-scroll" tabindex="0" role="region" aria-label="Table"><div class="table-scroll-tools"><span><span class="ui-en">More columns · scroll or use the arrows</span><span class="ui-nl">Meer kolommen · scroll of gebruik de pijlen</span></span><div class="table-scroll-actions"><button type="button" class="table-scroll-button" data-table-pan="-1" aria-label="Previous columns / Vorige kolommen">&larr;</button><button type="button" class="table-scroll-button" data-table-pan="1" aria-label="Next columns / Volgende kolommen">&rarr;</button></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Data table · scroll for more columns / Gegevenstabel · scroll voor meer kolommen"><table class="readable-table table-reference table-cols-3"><thead><tr><th scope="col">Platform / Module</th><th scope="col">Scale / Milestone</th><th scope="col">Operational Role in the Dutch Energy Market</th></tr></thead><tbody><tr><td><strong><code class='short-token'>C-AR</code></strong></td><td>16.4M+ EAN-18</td><td><strong>C-AR — Centraal Aansluitingen Register</strong> — Authoritative national master register of all ~8.95M electricity and ~7.45M gas 18-digit EAN connection points, recording physical grid operator, contracted supplier, BRP (PV), metering company (MV), and allocation method.</td></tr><tr><td><strong><code>Allocatie 2.0</code></strong></td><td>1 May 2026 Tranche 4</td><td><strong>Allocatie 2.0 &amp; cSMA (15-Min Smart-Meter Settlement)</strong> — Multi-tranche market overhaul culminating in Tranche 4 (1 May 2026): migrates ~6.9M smart-metered Kleinverbruik connections from synthetic profile curves to actual 15-minute interval allocation, cutting financial reconciliation from 21 months to 4 months. Allocation supports settlement; access to household data or device control requires a separate lawful basis and authorisation.</td></tr><tr><td><strong><code class='short-token'>MFFBAS</code></strong></td><td>Energiewet Forum</td><td><strong>MFFBAS — Market Facilitation Forum &amp; Code Governance</strong> — Statutory governance body under the 2026 Energiewet uniting Netbeheerders, suppliers, BRPs, and metering firms to define B2B message standards and release calendars. Each use of personal data still needs an appropriate legal basis, purpose limitation and authorised access.</td></tr><tr><td><strong><code>P4 / MV Spine</code></strong></td><td>Authorised data access</td><td><strong>P4 Smart-Meter Gateway &amp; Grootverbruik MV Clearing</strong> — P4 supports authorised access to consumption readings; statutory DSO processing and consent-based third-party access have different legal bases. Technical voltage/asymmetry data for Slim Netbeheer require approved use cases, privacy assessment and controlled access. No public P4 voltage feed is established here; aggregation at k&gt;=10 alone does not establish anonymity or permission. Commercial metering follows its own authorised data processes.</td></tr><tr><td><strong><code>CER &amp; Switching</code></strong></td><td>2.7M+ Switches / Yr</td><td><strong>CER (Contract Einde Register) &amp; Automated Switching</strong> — Executes &gt;2.7M seamless supplier switches, move-ins, and move-outs per year under the 'leveranciersmodel' (single combined bill for retail energy + DSO transport tariffs), checking notice dates and early-termination fees via CER.</td></tr><tr><td><strong><code>GOPACS &amp; MLOEA</code></strong></td><td>EAN Flexibility</td><td><strong>GOPACS EAN Routing, MLOEA &amp; Cable-Pooling Administration</strong> — Links physical EAN-18 substation topology to commercial flexibility: enables MLOEA (multiple suppliers/BRPs on one connection for EV/BESS/solar), Energiewet Art. 3.109 Cable Pooling, and GOPACS intraday congestion redispatch.</td></tr></tbody></table></div></div>
+<pre><code>sequenceDiagram
+    participant SM as Smart Meter / MV (&gt;3x80A)
+    participant DSO as Regional DSO (Enexis / Liander / Stedin)
+    participant EDSN as EDSN Clearinghouse (C-AR &amp; cSMA)
+    participant SUP as Supplier &amp; BRP (PV)
+    participant TSO as TenneT TSO &amp; GOPACS
+
+    SM-&gt;&gt;DSO: 15-min interval kWh registers (P4 / MV telemetry)
+    DSO-&gt;&gt;EDSN: Validated EAN-18 interval data &amp; grid topology
+    EDSN-&gt;&gt;EDSN: C-AR lookup + Allocatie 2.0 (cSMA 15-min aggregation)
+    EDSN-&gt;&gt;SUP: 15-min BRP allocation &amp; customer billing volumes
+    EDSN-&gt;&gt;TSO: Aggregated BRP (PV) positions vs. E-programma
+    SUP-&gt;&gt;TSO: Intraday / GOPACS congestion spread (IDCONS) bids</code></pre>
+<h3 id="why-allocatie-20-tranche-4--1-may-2026-transforms-congestion--retail-competition">Why <em>Allocatie 2.0</em> (Tranche 4 — 1 May 2026) Transforms Congestion &amp; Retail Competition</h3>
+<p>Historically, small-consumer (<em>Kleinverbruik</em>) electricity settlement relied on synthetic national standard load profiles (<em>profielallocatie</em>), meaning a supplier whose customers shifted EV charging or home-battery imports away from the 17:00–20:00 evening peak was still settled on the average national profile until reconciliation 21 months later. With <strong>Allocatie 2.0 Tranche 4</strong> going live on <strong>1 May 2026</strong>, EDSN's central smart-meter allocation engine (<strong>cSMA</strong>) settles ~6.9 million smart-metered small-consumer connections on <strong>actual 15-minute readings</strong> and compresses financial reconciliation from <strong>21 months to 4 months</strong> — unlocking direct wholesale value for dynamic tariffs, home batteries, and <em>Netbewust Laden</em>.</p>
+<hr>
+<h2 id="3-market-share-distributions-across-the-dutch-energy-value-chain">3. Market-Share Distributions Across the Dutch Energy Value Chain</h2>
+<h3 id="31-regulated-regional-electricity-dsos-895-million-electricity-eans">3.1 Regulated Regional Electricity DSOs (~8.95 Million Electricity EANs)</h3>
+<div class="table-frame table-scroll" tabindex="0" role="region" aria-label="Table"><div class="table-scroll-tools"><span><span class="ui-en">More columns · scroll or use the arrows</span><span class="ui-nl">Meer kolommen · scroll of gebruik de pijlen</span></span><div class="table-scroll-actions"><button type="button" class="table-scroll-button" data-table-pan="-1" aria-label="Previous columns / Vorige kolommen">&larr;</button><button type="button" class="table-scroll-button" data-table-pan="1" aria-label="Next columns / Volgende kolommen">&rarr;</button></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Data table · scroll for more columns / Gegevenstabel · scroll voor meer kolommen"><table class="readable-table table-reference table-cols-4"><thead><tr><th scope="col">Regional DSO (<em>Netbeheerder</em>)</th><th scope="col">Electricity Connections</th><th scope="col">National Share</th><th scope="col">Primary Concession Territory</th></tr></thead><tbody><tr><td><strong>Liander N.V. (Alliander)</strong></td><td>3.36 M</td><td><strong>37.6%</strong></td><td>Noord-Holland, Gelderland, Flevoland, Friesland, parts of Zuid-Holland</td></tr><tr><td><strong>Enexis Netbeheer B.V.</strong></td><td>2.99 M</td><td><strong>33.6%</strong></td><td>Groningen, Drenthe, Overijssel, Noord-Brabant, Limburg</td></tr><tr><td><strong>Stedin Netbeheer B.V.</strong></td><td>2.36 M</td><td><strong>26.4%</strong></td><td>Zuid-Holland (Randstad), Utrecht, Zeeland, parts of Noord-Holland/Friesland</td></tr><tr><td><strong>Westland Infra, Coteq, N.V. RENDO &amp; Private GDS</strong></td><td>0.22 M</td><td><strong>2.4%</strong></td><td>Westland/Midden-Delfland (0.8%), Almelo/Oldenzaal (0.7%), S-Drenthe/N-Overijssel (0.5%), Industrial GDS (0.4%)</td></tr></tbody></table></div></div>
+<blockquote><p><strong>National TSOs:</strong> <strong>TenneT</strong> holds 100% of onshore <span class='math-inline'>&ge; 110<span style='font-style:normal;'> kV</span></span> and offshore HVDC transmission; <strong>Gasunie Transport Services (GTS)</strong> holds 100% of national gas transmission. Together, the "Big Three" regional DSOs (<strong>Liander</strong>, <strong>Enexis</strong>, <strong>Stedin</strong>) serve <strong>97.6%</strong> of all Dutch regional electricity connections.</p></blockquote>
+<h3 id="32-retail-energy-suppliers-energieleveranciers--parent-group-consolidation">3.2 Retail Energy Suppliers (<em>Energieleveranciers</em> — Parent-Group Consolidation)</h3>
+<p>Across ~58 ACM-licensed retail suppliers, three multi-brand parent groups (<strong><em>De Grote Drie</em></strong>) serve approximately <strong>72.0%</strong> of Dutch retail electricity and gas connections, followed by independent challengers and fast-growing dynamic EPEX spot suppliers:</p>
+<div class="table-frame table-scroll" tabindex="0" role="region" aria-label="Table"><div class="table-scroll-tools"><span><span class="ui-en">More columns · scroll or use the arrows</span><span class="ui-nl">Meer kolommen · scroll of gebruik de pijlen</span></span><div class="table-scroll-actions"><button type="button" class="table-scroll-button" data-table-pan="-1" aria-label="Previous columns / Vorige kolommen">&larr;</button><button type="button" class="table-scroll-button" data-table-pan="1" aria-label="Next columns / Volgende kolommen">&rarr;</button></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Data table · scroll for more columns / Gegevenstabel · scroll voor meer kolommen"><table class="readable-table table-reference table-cols-5"><thead><tr><th scope="col">Parent Supplier Group</th><th scope="col">Dutch Retail Brands</th><th scope="col">Est. NL Share</th><th scope="col">Customer Scale</th><th scope="col">Ultimate Shareholder(s)</th></tr></thead><tbody><tr><td><strong>Essent Group (E.ON SE)</strong></td><td>Essent, Energiedirect, Vandebron, Powerhouse</td><td><strong>29.0%</strong></td><td>~3.3M contracts (NL #1)</td><td>E.ON SE (Essen, DE)</td></tr><tr><td><strong>Eneco Group</strong></td><td>Eneco, Oxxio, AgroEnergy</td><td><strong>22.0%</strong></td><td>~2.1M customers</td><td>Mitsubishi Corp. 80% &amp; Chubu Electric 20% (JP)</td></tr><tr><td><strong>Vattenfall Nederland</strong></td><td>Vattenfall (ex-Nuon), DELTA Energie, Powerpeers</td><td><strong>21.0%</strong></td><td>~2.0M customers</td><td>Kingdom of Sweden 100% (SE)</td></tr><tr><td><strong>Budget Energie (Nuts Groep)</strong></td><td>Budget Energie</td><td><strong>8.5%</strong></td><td>~0.85M customers</td><td>Nuts Groep B.V. (Amsterdam, NL)</td></tr><tr><td><strong>Greenchoice</strong></td><td>Greenchoice, KiesZon</td><td><strong>7.5%</strong></td><td>~0.70M customers</td><td>Energie Concurrent B.V. 70% / Eneco Consumenten B.V. 30% (Rotterdam, NL)</td></tr><tr><td><strong>ENGIE NL &amp; UnitedConsumers</strong></td><td>ENGIE, UnitedConsumers</td><td><strong>4.0%</strong></td><td>~0.40M customers</td><td>ENGIE S.A. (Paris, FR) / UC (NL)</td></tr><tr><td><strong>Dynamic EPEX &amp; 45+ Challengers</strong></td><td>ANWB Energie, Zonneplan, Tibber, Frank Energie, NextEnergy, Coolblue, Pure Energie</td><td><strong>8.0%</strong></td><td>~0.80M+ (fastest-growing hourly/15-min segment)</td><td>55–60 ACM-licensed suppliers total</td></tr></tbody></table></div></div>
+<h4 id="retail-contract-modality-split-acm-retail-monitor-synthesis">Retail Contract Modality Split (ACM Retail Monitor Synthesis)</h4>
+<div class="table-frame table-scroll" tabindex="0" role="region" aria-label="Table"><div class="table-scroll-tools"><span><span class="ui-en">More columns · scroll or use the arrows</span><span class="ui-nl">Meer kolommen · scroll of gebruik de pijlen</span></span><div class="table-scroll-actions"><button type="button" class="table-scroll-button" data-table-pan="-1" aria-label="Previous columns / Vorige kolommen">&larr;</button><button type="button" class="table-scroll-button" data-table-pan="1" aria-label="Next columns / Volgende kolommen">&rarr;</button></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Data table · scroll for more columns / Gegevenstabel · scroll voor meer kolommen"><table class="readable-table table-reference table-cols-2"><thead><tr><th scope="col">Contract Type</th><th scope="col">Share of Small Consumers</th></tr></thead><tbody><tr><td><strong>Fixed Contracts (1–3 Yr)</strong></td><td><strong>49.0%</strong></td></tr><tr><td><strong>Variable Tariffs (Model/Periodic)</strong></td><td><strong>39.0%</strong></td></tr><tr><td><strong>Dynamic Spot (EPEX Hourly/15-min)</strong></td><td><strong>12.0%</strong></td></tr></tbody></table></div></div>
+<h3 id="33-national-electricity-generation-mix--cbs-2025-record-1320-twh-10-yoy">3.3 National Electricity Generation Mix — CBS 2025 Record (<strong>132.0 TWh</strong>, +10% YoY)</h3>
+<p>Per Statistics Netherlands (<strong>CBS StatLine</strong>, 2025 full-year balance published March 2026), Dutch net electricity production rose 10% in 2025 to an all-time record of <strong>132.0 billion kWh (132.0 TWh)</strong> (~49% renewable), driven by +17% solar PV growth, new offshore wind capacity, and strong flexible thermal export dispatch to Germany and Belgium:</p>
+<div class="table-frame table-scroll" tabindex="0" role="region" aria-label="Table"><div class="table-scroll-tools"><span><span class="ui-en">More columns · scroll or use the arrows</span><span class="ui-nl">Meer kolommen · scroll of gebruik de pijlen</span></span><div class="table-scroll-actions"><button type="button" class="table-scroll-button" data-table-pan="-1" aria-label="Previous columns / Vorige kolommen">&larr;</button><button type="button" class="table-scroll-button" data-table-pan="1" aria-label="Next columns / Volgende kolommen">&rarr;</button></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Data table · scroll for more columns / Gegevenstabel · scroll voor meer kolommen"><table class="readable-table table-reference table-cols-3"><thead><tr><th scope="col">Generation Source</th><th scope="col">Share of 2025 Output</th><th scope="col">2025 Volume (TWh)</th></tr></thead><tbody><tr><td><strong>Natural Gas (CCGT &amp; WKK CHP)</strong></td><td><strong>36.5%</strong></td><td>48.2 TWh</td></tr><tr><td><strong>Wind Power (Offshore 4.7+ GW &amp; Onshore)</strong></td><td><strong>26.5%</strong></td><td>35.0 TWh</td></tr><tr><td><strong>Solar PV (2.8M+ Rooftops &amp; Solar Parks)</strong></td><td><strong>18.5%</strong></td><td>24.4 TWh</td></tr><tr><td><strong>Hard Coal Dispatch (Export &amp; Wind-Dip Backup)</strong></td><td><strong>6.5%</strong></td><td>8.6 TWh</td></tr><tr><td><strong>Biomass &amp; Waste-to-Energy (AVI)</strong></td><td><strong>5.5%</strong></td><td>7.3 TWh</td></tr><tr><td><strong>Nuclear Power (Borssele 485 MW)</strong></td><td><strong>3.4%</strong></td><td>4.5 TWh</td></tr><tr><td><strong>Industrial Gas, Hydro &amp; Other</strong></td><td><strong>3.1%</strong></td><td>4.0 TWh</td></tr></tbody></table></div></div>
+<h3 id="34-major-electricity-producers-producenten--fleet-ownership-share">3.4 Major Electricity Producers (<em>Producenten</em>) &amp; Fleet Ownership Share</h3>
+<div class="table-frame table-scroll" tabindex="0" role="region" aria-label="Table"><div class="table-scroll-tools"><span><span class="ui-en">More columns · scroll or use the arrows</span><span class="ui-nl">Meer kolommen · scroll of gebruik de pijlen</span></span><div class="table-scroll-actions"><button type="button" class="table-scroll-button" data-table-pan="-1" aria-label="Previous columns / Vorige kolommen">&larr;</button><button type="button" class="table-scroll-button" data-table-pan="1" aria-label="Next columns / Volgende kolommen">&rarr;</button></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Data table · scroll for more columns / Gegevenstabel · scroll voor meer kolommen"><table class="readable-table table-reference table-cols-3"><thead><tr><th scope="col">Producer / Fleet Segment</th><th scope="col">Est. NL Fleet Share</th><th scope="col">Key Dutch Power Plants, Wind Farms &amp; Decentralized Assets</th></tr></thead><tbody><tr><td><strong>RWE Generation NL</strong></td><td><strong>18.0%</strong></td><td>Eemshaven (1.56 GW), Magnum CCGT (1.4 GW, ex-Vattenfall), Claus C Maasbracht (1.3 GW), Amer 9, Offshore/Onshore Wind</td></tr><tr><td><strong>Decentralized Prosumers, Glastuinbouw WKK &amp; Co-ops</strong></td><td><strong>18.0%</strong></td><td>2.8M+ residential/SME solar rooftops (&gt;25 GWp PV) + ~3.5 GW horticultural CHP (WKK) &amp; wind cooperatives</td></tr><tr><td><strong>Vattenfall Nederland</strong></td><td><strong>15.0%</strong></td><td>Hollandse Kust Zuid (1.5 GW offshore wind), Diemen, Velsen &amp; IJmond CCGTs, Prinses Alexia &amp; onshore wind</td></tr><tr><td><strong>Eneco (incl. CrossWind / Ecowende JVs)</strong></td><td><strong>12.0%</strong></td><td>Enecogen 50% (870 MW CCGT), Borssele III/IV, Hollandse Kust Noord (759 MW w/ Shell), Luchterduinen</td></tr><tr><td><strong>Offshore Wind Consortia (Ørsted, Shell, Northland)</strong></td><td><strong>10.0%</strong></td><td>Borssele I &amp; II (752 MW Ørsted), Gemini (600 MW Northland), Blauwwind, Hollandse Kust West</td></tr><tr><td><strong>TTEP Netherlands (formerly EP NL; TotalEnergies / EPH)</strong></td><td><strong>9.0%</strong></td><td>Sloecentrale (870 MW), Rijnmond (800 MW), MaasStroom (426 MW), Enecogen 50% (~2.6 GW flexible gas fleet)</td></tr><tr><td><strong>Uniper Benelux</strong></td><td><strong>8.0%</strong></td><td>Maasvlakte MPP3 (1,070 MW coal/biomass), Leiden, Den Haag &amp; Roosendaal CCGT/district-heat units</td></tr><tr><td><strong>ENGIE Energie Nederland</strong></td><td><strong>6.0%</strong></td><td>Maxima Centrale Lelystad (880 MW CCGT), Eemscentrale units, industrial CHP &amp; solar parks</td></tr><tr><td><strong>N.V. EPZ (Kerncentrale Borssele)</strong></td><td><strong>4.0%</strong></td><td>Borssele PWR nuclear station (485 MW net; ZEH Energy B.V. 70% / Energy Resources Holding B.V. [RWE] 30%; proposed state acquisition of ZEH Energy still conditional at 30 Oct 2026)</td></tr></tbody></table></div></div>
+<hr>
+<h2 id="4-complete-institutional--corporate-directory-24-verified-entities">4. Complete Institutional &amp; Corporate Directory (24 Verified Entities)</h2>
+<div class="table-frame table-scroll" tabindex="0" role="region" aria-label="Table"><div class="table-scroll-tools"><span><span class="ui-en">More columns · scroll or use the arrows</span><span class="ui-nl">Meer kolommen · scroll of gebruik de pijlen</span></span><div class="table-scroll-actions"><button type="button" class="table-scroll-button" data-table-pan="-1" aria-label="Previous columns / Vorige kolommen">&larr;</button><button type="button" class="table-scroll-button" data-table-pan="1" aria-label="Next columns / Volgende kolommen">&rarr;</button></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Data table · scroll for more columns / Gegevenstabel · scroll voor meer kolommen"><table class="readable-table table-reference table-cols-7"><thead><tr><th scope="col">ID</th><th scope="col">Organization</th><th scope="col">Market Layer</th><th scope="col">Shareholders / Ownership</th><th scope="col">NL Share / Scale</th><th scope="col">Congestion &amp; Settlement Role</th><th scope="col">Primary Source</th></tr></thead><tbody><tr><td><code class='short-token'>MKT-01</code></td><td><strong>TenneT Holding B.V. (TenneT TSO)</strong></td><td>TSO &amp; DSO</td><td>100% Dutch State (Ministry of Finance)</td><td><strong>100% National EHV/HV TSO (110–380 kV + Offshore)</strong></td><td>System balance (50 Hz) &amp; upstream bottleneck on 115 of 119 Enexis HS/MS station records (Fase 2 met CM).</td><td><span class="source-named" title="Named, not linked: the data terms do not allow links to grid operators or the data portal.">Official Portal (Netbeheer Nederland)</span></td></tr><tr><td><code class='short-token'>MKT-02</code></td><td><strong>N.V. Nederlandse Gasunie / GTS</strong></td><td>TSO &amp; DSO</td><td>100% Dutch State (Ministry of Finance)</td><td><strong>100% National Gas TSO (&gt;12,000 km) &amp; <span class='math-inline'><span style='font-style:normal;'>H</span><sub>2</sub></span> Backbone</strong></td><td>Co-owner of EDSN; Hynetwork hydrogen conversion relieves GW-scale industrial electric-heating peaks in coastal &amp; CES 3.0 clusters.</td><td><span class="source-named" title="Named, not linked: the data terms do not allow links to grid operators or the data portal.">Official Portal (Gasunie Transport Services)</span></td></tr><tr><td><code class='short-token'>MKT-03</code></td><td><strong>Liander N.V. (Alliander N.V.)</strong></td><td>TSO &amp; DSO</td><td>100% Public (75+ Provinces &amp; Municipalities: Gelderland 44.7%, Friesland, Noord-Holland, Amsterdam)</td><td><strong>37.6% NL Electricity DSO (#1 — ~3.36M E-connections)</strong></td><td>Co-founder of GOPACS &amp; EDSN; pioneered time-bound transport rights and smart-meter LV load monitoring across Amsterdam &amp; Flevopolder.</td><td><span class="source-named" title="Named, not linked: the data terms do not allow links to grid operators or the data portal.">Official Portal (Alliander)</span></td></tr><tr><td><code class='short-token'>MKT-04</code></td><td><strong>Enexis Netbeheer B.V. (Enexis Groep)</strong></td><td>TSO &amp; DSO</td><td>100% Public (Provinces of NB 30.8%, OV 19.7%, LB 16.1%, GR 6.6%, DR 2.4% + 85+ Municipalities)</td><td><strong>33.6% NL Electricity DSO (#2 — 2.99M E-connections)</strong></td><td>Subject of this Atlas: 1,252.6 MW '26 Afname deficit, 596.4 GWh flex need, €6.91B '26–'28 CAPEX, Blokstroom, FUN (542 MW) &amp; Enexis first GTO.</td><td><span class="source-named" title="Named, not linked: the data terms do not allow links to grid operators or the data portal.">Official Portal (Enexis)</span></td></tr><tr><td><code class='short-token'>MKT-05</code></td><td><strong>Stedin Netbeheer B.V. (Stedin Groep)</strong></td><td>TSO &amp; DSO</td><td>100% Public (42 Municipalities incl. Rotterdam, Den Haag, Utrecht + Dutch State 11.9% stake)</td><td><strong>26.4% NL Electricity DSO (#3 — ~2.36M E-connections)</strong></td><td>Severe structural TenneT/Stedin scarcity in Utrecht and Zeeland; co-leads EV smart-charging ('Netbewust Laden') with Enexis &amp; Liander.</td><td><span class="source-named" title="Named, not linked: the data terms do not allow links to grid operators or the data portal.">Official Portal (Stedin)</span></td></tr><tr><td><code class='short-token'>MKT-06</code></td><td><strong>Westland Infra Netbeheer B.V.</strong></td><td>TSO &amp; DSO</td><td>100% Public (Municipalities of Westland &amp; Midden-Delfland via Juva)</td><td><strong>0.8% NL Connections (~68k E-EANs; High MW Density)</strong></td><td>Extreme bidirectional power density from horticultural CHP (WKK), LED assimilation lighting, e-boilers, and geothermal heat pumps.</td><td><span class="source-named" title="Named, not linked: the data terms do not allow links to grid operators or the data portal.">Official Portal (Westland Infra)</span></td></tr><tr><td><code class='short-token'>MKT-07</code></td><td><strong>Coteq Netbeheer B.V.</strong></td><td>TSO &amp; DSO</td><td>100% Public (Twente Municipalities via Cogas Holding)</td><td><strong>0.7% NL Electricity (~60k E-EANs + ~145k Gas)</strong></td><td>Directly interfaces with TenneT/Enexis Twente 110 kV pocket (Almelo Mosterdpot / Tusveld &amp; Hengelo substations).</td><td><span class="source-named" title="Named, not linked: the data terms do not allow links to grid operators or the data portal.">Official Portal (Coteq)</span></td></tr><tr><td><code class='short-token'>MKT-08</code></td><td><strong>N.V. RENDO</strong></td><td>TSO &amp; DSO</td><td>100% Public (9 Municipalities in South Drenthe &amp; North Overijssel)</td><td><strong>0.5% NL Electricity (~36k E-EANs + ~105k Gas)</strong></td><td>Coupled upstream to TenneT 110 kV Regio Noord (Hoogeveen &amp; Meppel corridors) alongside Enexis Drenthe/Overijssel.</td><td><span class="source-named" title="Named, not linked: the data terms do not allow links to grid operators or the data portal.">Official Portal (Rendo)</span></td></tr><tr><td><code class='short-token'>MKT-09</code></td><td><strong>EDSN B.V. (Energie Data Services Nederland)</strong></td><td>Data &amp; Market Hub</td><td>100% Jointly Owned by TenneT, GTS &amp; the Regional DSOs</td><td><strong>100% National Clearinghouse (16.4M+ EANs • 9.3B+ msgs/yr)</strong></td><td>Supports 15-min smart-meter allocation (Tranche 4 live 1 May 2026), MLOEA and EAN validation. Settlement data do not confer public access to household voltage telemetry or device control; each use requires appropriate authorisation and privacy assessment.</td><td><span class="source-named" title="Named, not linked: the data terms do not allow links to grid operators or the data portal.">Official Portal (EDSN)</span></td></tr><tr><td><code class='short-token'>MKT-10</code></td><td><strong>MFFBAS &amp; Netbeheer Nederland</strong></td><td>Data &amp; Market Hub</td><td>Statutory Sector Governance (MFFBAS) &amp; Association of All 8 Grid Operators (NBNL)</td><td><strong>Statutory Market Rulebook &amp; Landelijke Capaciteitskaart</strong></td><td>Standardizes GTO contracts, TDTR/TBTR tariffs, Netbewust Laden, and uniform national scarcity phase definitions (Fase 0 / 1 / 2 / 3).</td><td><span class="source-named" title="Named, not linked: the data terms do not allow links to grid operators or the data portal.">Official Portal (MFFBAS)</span></td></tr><tr><td><code class='short-token'>MKT-11</code></td><td><strong>ACM (Autoriteit Consument &amp; Markt)</strong></td><td>Data &amp; Market Hub</td><td>Independent Crown Regulator (Ministry of Economic Affairs &amp; Climate)</td><td><strong>National Energy Regulator (x-factor WACC, Netcode &amp; ~58 Licenses)</strong></td><td>Enacted <span class='math-inline'>> 1<span style='font-style:normal;'> MW</span></span> CM participation duty (ACM/UIT/626951), Blokstroom/TDTR (619367), GTOs (636594), and societal prioritization (652233).</td><td><a href="https://www.acm.nl/nl/energie" rel="noopener" target="_blank">Official Portal</a></td></tr><tr><td><code class='short-token'>MKT-12</code></td><td><strong>EPEX SPOT, ICE Endex &amp; GOPACS</strong></td><td>Data &amp; Market Hub</td><td>EPEX SPOT: EEX Group 51% / HGRT (TSOs) 49%; ICE Endex: Intercontinental Exchange 100%; GOPACS: Dutch grid operators</td><td><strong>Day-Ahead / 15-min Intraday Spot, TTF/Power Futures &amp; IDCONS</strong></td><td>EPEX hourly/15-min prices drive ~12% dynamic retail contracts; GOPACS settles locational Intraday Congestion Spreads (IDCONS) without national imbalance.</td><td><span class="source-named" title="Named, not linked: the data terms do not allow links to grid operators or the data portal.">Official Portal (GOPACS)</span></td></tr><tr><td><code class='short-token'>MKT-13</code></td><td><strong>Essent N.V. (incl. Energiedirect, Vandebron &amp; Powerhouse)</strong></td><td>Supplier</td><td>100% E.ON SE (Essen, Germany; HQ 's-Hertogenbosch)</td><td><strong>~29.0% NL Retail Share (#1 — ~3.3M Customer Contracts)</strong></td><td>Major BRP (PV) &amp; CSP; Vandebron and Powerhouse actively curtail wind/solar and steer EV/BESS fleets during negative EPEX &amp; GOPACS congestion hours.</td><td><a href="https://www.essent.nl/" rel="noopener" target="_blank">Official Portal</a></td></tr><tr><td><code class='short-token'>MKT-14</code></td><td><strong>Eneco Groep (incl. Oxxio &amp; AgroEnergy)</strong></td><td>Supplier</td><td>Mitsubishi Corporation (80%) &amp; Chubu Electric Power (20%) (HQ Rotterdam)</td><td><strong>~22.0% NL Retail Share (#2) + ~12% NL Generation Fleet</strong></td><td>Operates giant virtual power plant (CrowdNett / e-boilers / industrial BESS / offshore wind curtailment) and accredits CSPs across Enexis &amp; Stedin.</td><td><a href="https://www.eneco.nl/" rel="noopener" target="_blank">Official Portal</a></td></tr><tr><td><code class='short-token'>MKT-15</code></td><td><strong>Vattenfall N.V. (ex-Nuon; incl. DELTA Energie &amp; Powerpeers)</strong></td><td>Supplier</td><td>100% Kingdom of Sweden (HQ Amsterdam)</td><td><strong>~21.0% NL Retail Share (#3) + ~15% NL Generation Fleet</strong></td><td>Pioneered subsidy-free 1.5 GW Hollandse Kust Zuid offshore wind (coupled to industrial off-take) and smart public EV peak-shaving.</td><td><a href="https://www.vattenfall.nl/" rel="noopener" target="_blank">Official Portal</a></td></tr><tr><td><code class='short-token'>MKT-16</code></td><td><strong>Budget Energie (Nuts Groep B.V.)</strong></td><td>Supplier</td><td>Independent Dutch Private Group (Nuts Groep, Amsterdam)</td><td><strong>~8.5% NL Retail Share (#4 — Largest Non-Big-3 Challenger)</strong></td><td>Introduced off-peak/free-weekend solar hours encouraging residential load shifting into midday PV surplus windows.</td><td><a href="https://www.budgetthuis.nl/energie/" rel="noopener" target="_blank">Official Portal</a></td></tr><tr><td><code class='short-token'>MKT-17</code></td><td><strong>Greenchoice</strong></td><td>Supplier</td><td>Energie Concurrent B.V. 70% / Eneco Consumenten B.V. 30% (2025 annual accounts)</td><td><strong>~7.5% NL Retail Share (#5 — ~700k Green Customers)</strong></td><td>Active partner in Enexis residential flexibility &amp; home-battery/inverter curtailment pilots to relieve 0.4 kV LS voltage rise.</td><td><a href="https://jaarverslag.greenchoice.nl/jaarverslag-2025/onze-jaarcijfers/toelichting-op-de-enkelvoudige-balans-per-31-december-2025/eigen-vermogen" rel="noopener" target="_blank">Official Portal</a></td></tr><tr><td><code class='short-token'>MKT-18</code></td><td><strong>Dynamic EPEX Suppliers (ANWB Energie, Zonneplan, Tibber, Frank, NextEnergy)</strong></td><td>Supplier</td><td>Dutch Mobility Association (ANWB), Solar/Tech Specialists &amp; European Scale-ups</td><td><strong>~8.0% Combined Retail Share (~12% of KV on Dynamic Tariffs)</strong></td><td>Allocatie 2.0 (1 May 2026) supports settlement using measured electricity flows. Access to household readings and EV/battery control requires its own lawful basis and authorisation; settlement is not a public control feed.</td><td><a href="https://www.epexspot.com/en" rel="noopener" target="_blank">Official Portal</a></td></tr><tr><td><code class='short-token'>MKT-19</code></td><td><strong>RWE Generation NL B.V.</strong></td><td>Producer</td><td>100% RWE AG (Essen, Germany; NL Hub Geertruidenberg)</td><td><strong>~18.0% NL Generation Share (#1 Dispatchable + Wind Fleet)</strong></td><td>Anchors 380 kV voltage/inertia at Enexis's core EHV nodes (Eemshaven, Maasbracht, Geertruidenberg, Moerdijk) and develops <span class='math-inline'><span style='font-style:normal;'>H</span><sub>2</sub></span> electrolyzers.</td><td><a href="https://www.rwe.com/en/" rel="noopener" target="_blank">Official Portal</a></td></tr><tr><td><code class='short-token'>MKT-20</code></td><td><strong>TTEP Netherlands B.V. (formerly EP NL)</strong></td><td>Producer</td><td>TTEP: TotalEnergies 50% / EPH 50%; transaction completed 29 April 2026</td><td><strong>~9.0% NL Generation Share (~2.6 GW Flexible Gas CCGTs)</strong></td><td>Provides rapid ramp-up dispatch during Dunkelflaute wind dips and 2025 exports (30.355 TWh gross nationally; CBS preliminary), including Germany and Belgium.</td><td><a href="https://ttep.nl/ep-nl-wordt-ttep/" rel="noopener" target="_blank">Official Portal</a></td></tr><tr><td><code class='short-token'>MKT-21</code></td><td><strong>Uniper Benelux N.V.</strong></td><td>Producer</td><td>Federal Republic of Germany (~99% state-stabilized parent Uniper SE; HQ Rotterdam)</td><td><strong>~8.0% NL Generation Share (~1.6 GW Thermal &amp; District CHP)</strong></td><td>Supplies Maasvlakte 380 kV backbone and local MS/HS industrial steam-electricity nodes (including Roosendaal in Noord-Brabant).</td><td><a href="https://www.emissieautoriteit.nl/" rel="noopener" target="_blank">Official Portal</a></td></tr><tr><td><code class='short-token'>MKT-22</code></td><td><strong>ENGIE Energie Nederland N.V.</strong></td><td>Producer</td><td>100% ENGIE S.A. (Paris, France; NL Hub Zwolle / Rotterdam)</td><td><strong>~6.0% NL Generation Share + ~4% B2C/B2B Supply</strong></td><td>Major B2B congestion-service provider (CSP) and co-located battery developer at Eemshaven and Flevoland/Overijssel corridors.</td><td><a href="https://www.engie.nl/" rel="noopener" target="_blank">Official Portal</a></td></tr><tr><td><code class='short-token'>MKT-23</code></td><td><strong>N.V. EPZ (Kerncentrale Borssele)</strong></td><td>Producer</td><td>ZEH Energy B.V. 70% / Energy Resources Holding B.V. (RWE) 30%; proposed state acquisition of ZEH Energy remained conditional at 30 October 2026</td><td><strong>~3.4%–4.0% NL Electricity (~4.0–4.5 TWh <span class='math-inline'><span style='font-style:normal;'>CO</span><sub>2</sub></span>-Free Baseload)</strong></td><td>Shares the Borssele 380 kV TenneT hub with &gt;1.5 GW offshore wind farms, requiring tight TenneT/Stedin Zeeland export corridor management.</td><td><a href="https://www.epz.nl/wie-wij-zijn/over-ons/bestuur/" rel="noopener" target="_blank">Official Portal</a></td></tr><tr><td><code class='short-token'>MKT-24</code></td><td><strong>Offshore Wind Consortia &amp; 2.8M+ Decentralized Prosumers</strong></td><td>Producer</td><td>Ørsted, Shell, Northland Power, TotalEnergies + &gt;2.8M Dutch Households, Farmers &amp; Horticulturists</td><td><strong>~28.0% Combined Generation (~10% Offshore Consortia + ~18% Prosumers/WKK)</strong></td><td>Primary driver of reverse-power Opwek congestion (2,228.3 MW Enexis '35 Opwek deficit) and midday negative EPEX prices.</td><td><a href="https://www.cbs.nl/nl-nl" rel="noopener" target="_blank">Official Portal</a></td></tr></tbody></table></div></div></article><nav class="read-nav" aria-label="Continue reading"><a class="read-nav-back" href="../library.html">Back to the Library</a><a rel="prev" href="economics-and-top5.html">Previous: Dutch Network Congestion (Netcongestie): Physics, €10B–€40B Macro Damage, Global Benchmarks, Dutch Scorecard, Innovations &amp; Top-5 Ranked Solutions</a><a rel="next" href="data-schema-and-lineage.html">Next: Enexis &amp; Dutch Grid Congestion (v2.2.0): Formal Data Schema, Source Lineage &amp; Solutions/Trials/R&amp;D Dossier</a></nav>
+</main><footer class="sitenav-foot" data-sitenav-foot="library"><div class="sitenav-foot__inner"><a class="sitenav-foot__brand" href="../../pages/start.html"><svg class="sitenav-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="7" fill="currentColor"/><path d="M7 8.5h10M7 8.5l5 8M17 8.5l-5 8" fill="none" stroke="var(--sitenav-on-accent)" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="8.5" r="2.1" fill="var(--sitenav-on-accent)"/><circle cx="17" cy="8.5" r="2.1" fill="var(--sitenav-on-accent)"/><circle cx="12" cy="16.5" r="2.1" fill="var(--sitenav-on-accent)"/></svg><span class="sitenav__brand-name" data-i18n="sitenav.brand">Grid Congestion NL</span></a><nav class="sitenav-foot__story" aria-label="The story" data-i18n-attr="aria-label:sitenav.ui.story"><ol><li><a href="../../pages/start.html"><span class="sitenav-foot__num">1</span><span data-i18n="sitenav.chapter.research">Research</span></a></li><li><a href="../../pages/powerup_drenthe.html"><span class="sitenav-foot__num">2</span><span data-i18n="sitenav.chapter.prep">Prep</span></a></li><li><a href="../../hackathon-solution-draft/index.html"><span class="sitenav-foot__num">3</span><span data-i18n="sitenav.chapter.solutions">Solutions</span></a></li><li><a href="../../pages/library.html"><span data-i18n="sitenav.chapter.library">Library</span></a></li></ol></nav><div class="sitenav-foot__sources"><a href="../../pages/read/fact-check.html"><span class="ui-en">Evidence review and limitations</span><span class="ui-nl">Broncontrole en beperkingen</span></a></div></div></footer>
+<script>(function () {
+  var T = {"en": {"sitenav.brand": "Grid Congestion NL", "sitenav.chapter.research": "Research", "sitenav.chapter.prep": "Prep", "sitenav.chapter.solutions": "Solutions", "sitenav.chapter.library": "Library", "sitenav.research.start": "Start here", "sitenav.teaser.research.start": "The Dutch grid in three minutes: why it is full and what this site covers.", "sitenav.research.3d": "3D grid model", "sitenav.teaser.research.3d": "See how congestion happens, step by step, in an illustrative 3D model.", "sitenav.research.scale": "Cost & scale", "sitenav.teaser.research.scale": "How big is the problem? Costs, queues and capacity, each with its source.", "sitenav.research.atlas": "Grid atlas", "sitenav.teaser.research.atlas": "The evidence, station by station: 119 Enexis substations on the map.", "sitenav.research.market": "Energy market", "sitenav.teaser.research.market": "Who runs the system: grid operators, suppliers, EDSN and how market data flows.", "sitenav.research.top5": "Costs & top-5 solutions", "sitenav.short.research.top5": "Top-5 solutions", "sitenav.teaser.research.top5": "What can be done: what congestion costs, and five directions that ease it.", "sitenav.prep.powerup": "PowerUp Drenthe 2026", "sitenav.teaser.prep.powerup": "The challenge: the PowerUp Drenthe hackathon, its five tracks and the regional context.", "sitenav.prep.ideas": "Ideas compared", "sitenav.teaser.prep.ideas": "Ten ideas, weighed by three separate review panels whose votes are never pooled.", "sitenav.prep.guide": "Prep guide", "sitenav.teaser.prep.guide": "The shortlisted three in depth: data, demo plan, pitch and open questions.", "sitenav.solutions.overview": "Our solutions", "sitenav.teaser.solutions.overview": "Three working demos, each with its own pitch deck.", "sitenav.solutions.buurtsynergie": "BuurtSynergie", "sitenav.teaser.solutions.buurtsynergie": "Share one grid limit as a business park, and see who pays the shared peak.", "sitenav.solutions.donkompas": "DON-Kompas", "sitenav.teaser.solutions.donkompas": "Choose which work packages to investigate first, and see exactly what would change the answer.", "sitenav.solutions.maatregelpaspoort": "MaatregelPaspoort", "sitenav.teaser.solutions.maatregelpaspoort": "Turn a station's planning record into the next good question for the grid operator.", "sitenav.library": "Library", "sitenav.teaser.library": "Every document, dataset and figure behind the numbers.", "sitenav.ui.skip": "Skip to content", "sitenav.ui.allPages": "All pages", "sitenav.ui.menu": "Menu", "sitenav.ui.story": "The story", "sitenav.ui.youAreHere": "You are here", "sitenav.ui.next": "Next in the story", "sitenav.ui.continue": "Continue", "sitenav.ui.previous": "Previous", "sitenav.ui.startsChapter": "Starts chapter {n}: {chapter}", "sitenav.ui.backToStart": "Back to the start", "sitenav.ui.backToSite": "Back to the site", "sitenav.ui.englishOnly": "English only", "sitenav.ui.demo": "Demo", "sitenav.ui.pitchDeck": "Pitch deck", "sitenav.ui.nextIdea": "Next: {name}", "sitenav.ui.tools": "Tools", "sitenav.ui.language": "Language", "sitenav.ui.chapterOf": "Chapter {n} of 3", "sitenav.ui.newHere": "New here? Start with the story (3 min)", "sitenav.library.series": "Reading series", "sitenav.library.reports": "Reports", "sitenav.library.evidence": "Evidence & fact check", "sitenav.library.panels": "Hackathon review panels", "sitenav.library.data": "Data, schemas & figures", "sitenav.library.about": "About the project"}, "nl": {"sitenav.brand": "Netcongestie NL", "sitenav.chapter.research": "Onderzoek", "sitenav.chapter.prep": "Voorbereiding", "sitenav.chapter.solutions": "Oplossingen", "sitenav.chapter.library": "Bibliotheek", "sitenav.research.start": "Begin hier", "sitenav.teaser.research.start": "Het Nederlandse net in drie minuten: waarom het vol is en wat deze site behandelt.", "sitenav.research.3d": "3D-netmodel", "sitenav.teaser.research.3d": "Zie stap voor stap hoe congestie ontstaat, in een illustratief 3D-model.", "sitenav.research.scale": "Kosten & schaal", "sitenav.teaser.research.scale": "Hoe groot is het probleem? Kosten, wachtrijen en capaciteit, elk met bron.", "sitenav.research.atlas": "Netatlas", "sitenav.teaser.research.atlas": "Het bewijs, station voor station: 119 Enexis-stations op de kaart.", "sitenav.research.market": "Energiemarkt", "sitenav.teaser.research.market": "Wie het systeem draait: netbeheerders, leveranciers, EDSN en hoe marktdata stroomt.", "sitenav.research.top5": "Kosten & top-5 oplossingen", "sitenav.short.research.top5": "Top-5 oplossingen", "sitenav.teaser.research.top5": "Wat er kan: wat congestie kost, en vijf richtingen die haar verlichten.", "sitenav.prep.powerup": "PowerUp Drenthe 2026", "sitenav.teaser.prep.powerup": "De uitdaging: de PowerUp Drenthe-hackathon, de vijf tracks en de regionale context.", "sitenav.prep.ideas": "Ideeën vergeleken", "sitenav.teaser.prep.ideas": "Tien ideeën, gewogen door drie afzonderlijke reviewpanels waarvan de stemmen nooit worden samengevoegd.", "sitenav.prep.guide": "Voorbereidingsgids", "sitenav.teaser.prep.guide": "De drie ideeën van de shortlist in detail: data, demoplan, pitch en open vragen.", "sitenav.solutions.overview": "Onze oplossingen", "sitenav.teaser.solutions.overview": "Drie werkende demo's, elk met een eigen pitchdeck.", "sitenav.solutions.buurtsynergie": "BuurtSynergie", "sitenav.teaser.solutions.buurtsynergie": "Deel als bedrijventerrein één netgrens en zie wie de gedeelde piek betaalt.", "sitenav.solutions.donkompas": "DON-Kompas", "sitenav.teaser.solutions.donkompas": "Kies welke werkpakketten je eerst onderzoekt, en zie precies wat het antwoord zou veranderen.", "sitenav.solutions.maatregelpaspoort": "MaatregelPaspoort", "sitenav.teaser.solutions.maatregelpaspoort": "Maak van het planningsrecord van een station de volgende goede vraag aan de netbeheerder.", "sitenav.library": "Bibliotheek", "sitenav.teaser.library": "Elk document, elke dataset en elke figuur achter de cijfers.", "sitenav.ui.skip": "Naar de inhoud", "sitenav.ui.allPages": "Alle pagina's", "sitenav.ui.menu": "Menu", "sitenav.ui.story": "Het verhaal", "sitenav.ui.youAreHere": "Je bent hier", "sitenav.ui.next": "Volgende in het verhaal", "sitenav.ui.continue": "Verder", "sitenav.ui.previous": "Vorige", "sitenav.ui.startsChapter": "Begint hoofdstuk {n}: {chapter}", "sitenav.ui.backToStart": "Terug naar het begin", "sitenav.ui.backToSite": "Terug naar de site", "sitenav.ui.englishOnly": "Alleen Engels", "sitenav.ui.demo": "Demo", "sitenav.ui.pitchDeck": "Pitchdeck", "sitenav.ui.nextIdea": "Volgende: {name}", "sitenav.ui.tools": "Tools", "sitenav.ui.language": "Taal", "sitenav.ui.chapterOf": "Hoofdstuk {n} van 3", "sitenav.ui.newHere": "Nieuw hier? Begin bij het verhaal (3 min)", "sitenav.library.series": "Leesreeks", "sitenav.library.reports": "Rapporten", "sitenav.library.evidence": "Bewijs & factcheck", "sitenav.library.panels": "Reviewpanels hackathon", "sitenav.library.data": "Data, schema's & figuren", "sitenav.library.about": "Over het project"}};
+  function apply() {
+    var t = T[document.documentElement.getAttribute('data-lang-mode') === 'nl' ? 'nl' : 'en'];
+    document.querySelectorAll('[data-i18n^="sitenav."]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n'); if (t[k] !== undefined) el.textContent = t[k]; });
+    document.querySelectorAll('[data-i18n-attr*="sitenav."]').forEach(function (el) {
+      el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+        var p = pair.split(':'), k = (p[1] || '').trim(); if (t[k] !== undefined) el.setAttribute(p[0].trim(), t[k]); }); });
+  }
+  try {
+    if (typeof MutationObserver === 'function') new MutationObserver(apply).observe(document.documentElement,
+      { attributes: true, attributeFilter: ['data-lang-mode'] });
+    apply();
+  } catch (error) { /* labels stay in the language they were built in */ }
+})();</script>
+<script>
+document.querySelectorAll('.table-frame').forEach(function (frame) {
+  const viewport = frame.querySelector('.table-scroll');
+  const table = viewport.querySelector('table');
+  const previous = frame.querySelector('[data-table-pan="-1"]');
+  const next = frame.querySelector('[data-table-pan="1"]');
+  function syncTableScroll() {
+    const remaining = viewport.scrollWidth - viewport.clientWidth;
+    frame.dataset.scrollable = remaining > 2 ? 'true' : 'false';
+    previous.disabled = viewport.scrollLeft <= 1;
+    next.disabled = viewport.scrollLeft >= remaining - 1;
+  }
+  frame.querySelectorAll('[data-table-pan]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      viewport.scrollBy({ left: Number(button.dataset.tablePan) * viewport.clientWidth * .75,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+  viewport.addEventListener('scroll', syncTableScroll, { passive: true });
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(syncTableScroll);
+    observer.observe(viewport);
+    observer.observe(table);
+  }
+  window.addEventListener('resize', syncTableScroll);
+  syncTableScroll();
+});
+const topicPicker = document.getElementById('atlas-topic-picker');
+if (topicPicker) {
+  const compactTopics = window.matchMedia('(max-width: 900px)');
+  const syncTopicLayout = function () {
+    const summary = topicPicker.querySelector('summary');
+    const summaryFocused = document.activeElement === summary;
+    if (compactTopics.matches && topicPicker.contains(document.activeElement)) topicPicker.querySelector('summary').focus();
+    topicPicker.open = !compactTopics.matches;
+    if (!compactTopics.matches && summaryFocused) topicPicker.querySelector('.tab-btn[aria-selected="true"]').focus();
+  };
+  syncTopicLayout();
+  compactTopics.addEventListener('change', syncTopicLayout);
+  if (typeof syncTopicNavigation === 'function') syncTopicNavigation();
+}
+document.addEventListener('keydown', function (event) {
+  if (event.key !== 'Escape' || event.defaultPrevented ||
+      document.querySelector('.modal-backdrop:not(.hidden), .omnibox-popover:not(.hidden)')) return;
+  const openMenus = Array.from(document.querySelectorAll('.workspace-menu[open], .sitenav__menu[open], .topic-picker[open]'))
+    .filter(function (menu) { return menu !== topicPicker || window.matchMedia('(max-width: 900px)').matches; });
+  const menu = openMenus.find(function (item) { return item.contains(document.activeElement); }) || openMenus[0];
+  if (menu) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+}, true);
+document.addEventListener('click', function (event) {
+  if (event.target.closest('.modal-backdrop')) return;
+  document.querySelectorAll('.workspace-menu[open], .sitenav__menu[open]').forEach(function (menu) {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+});
+</script>
+</body>
+</html>

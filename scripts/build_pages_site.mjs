@@ -10,13 +10,15 @@ import { ALLOWED_PUBLIC_DIRS, FORBIDDEN_EXACT } from './dev_server.mjs';
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const OUT = path.resolve(ROOT, process.argv[2] || '_site');
 // Served locally, but not pages: the lockfile, and the template the build renders hackathon-idea-prep.html from.
-const SKIP_FILES = new Set(['package-lock.json', 'hackathon-idea-prep/template.html']);
+const SKIP_FILES = new Set(['package-lock.json', 'hackathon-idea-prep/template.html', 'AGENTS.md']);
+// Internal QA screenshots: useful in the repository, of no use to a reader of the site.
+const SKIP_DIRS = ['docs/ui-review/', 'docs/fact-check/rendered/', 'hackathon-idea-prep/qa/'];
 const SKIP_SEGMENTS = new Set(['tests', 'node_modules', '__pycache__']);
 
 function isPublic(rel) {
   const parts = rel.split('/');
   if (parts.some(part => part.startsWith('.') || SKIP_SEGMENTS.has(part))) return false;
-  if (/\.(py|mjs)$/.test(rel) || SKIP_FILES.has(rel)) return false;
+  if (/\.(py|mjs)$/.test(rel) || SKIP_FILES.has(rel) || SKIP_DIRS.some(dir => rel.startsWith(dir))) return false;
   if (parts.length === 1) return !FORBIDDEN_EXACT.has(`/${rel}`);
   return ALLOWED_PUBLIC_DIRS.has(parts[0]);
 }

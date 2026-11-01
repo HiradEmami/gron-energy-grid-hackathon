@@ -13,8 +13,9 @@
   --dk-chip-neutral: rgba(90, 101, 96, .16);
   --dk-toast-tick: #86e3ad;
 }
+/* html.sitenav-light / html.sitenav-dark: the theme chosen on the research pages (shared/theme.js) wins over the OS. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(.sitenav-light) {
     --dk-ring: rgba(108, 196, 168, .35);
     --dk-ring-strong: rgba(108, 196, 168, .6);
     --dk-hover: rgba(108, 196, 168, .07);
@@ -23,6 +24,15 @@
     --dk-chip-neutral: rgba(155, 167, 161, .18);
     --dk-toast-tick: #1d6b3a;
   }
+}
+html.sitenav-dark {
+  --dk-ring: rgba(108, 196, 168, .35);
+  --dk-ring-strong: rgba(108, 196, 168, .6);
+  --dk-hover: rgba(108, 196, 168, .07);
+  --dk-select: rgba(108, 196, 168, .32);
+  --dk-thumb: rgba(155, 167, 161, .4);
+  --dk-chip-neutral: rgba(155, 167, 161, .18);
+  --dk-toast-tick: #1d6b3a;
 }
 
 /* The file path in the sources line has no break points; let it wrap so a 320 px screen never scrolls sideways. */

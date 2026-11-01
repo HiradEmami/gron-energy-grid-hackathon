@@ -2325,7 +2325,7 @@ def build_scale_dashboard_page() -> None:
 
     html_out = base_dir / "pages" / "congestion_scale_dashboard.html"
     html_out.parent.mkdir(parents=True, exist_ok=True)
-    html_out.write_text(readable_page(html_content), encoding="utf-8", newline="\n")
+    html_out.write_text(readable_page(html_content, page_id="research.scale"), encoding="utf-8", newline="\n")
     print(f"Successfully generated {html_out} ({html_out.stat().st_size:,} bytes)")
 
 

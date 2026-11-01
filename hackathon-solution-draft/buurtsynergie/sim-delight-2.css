@@ -150,14 +150,22 @@ thead th.bs2-col { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); 
     radial-gradient(farthest-side at 0 50%, rgba(20, 30, 25, .24), transparent) left center / 12px 100% no-repeat scroll,
     radial-gradient(farthest-side at 100% 50%, rgba(20, 30, 25, .24), transparent) right center / 12px 100% no-repeat scroll;
 }
+/* html.sitenav-light / html.sitenav-dark: the theme chosen on the research pages (shared/theme.js) wins over the OS. */
 @media (prefers-color-scheme: dark) {
-  .table-scroll {
+  :root:not(.sitenav-light) .table-scroll {
     background:
       linear-gradient(to right, var(--surface) 30%, transparent) left center / 36px 100% no-repeat local,
       linear-gradient(to left, var(--surface) 30%, transparent) right center / 36px 100% no-repeat local,
       radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .6), transparent) left center / 12px 100% no-repeat scroll,
       radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .6), transparent) right center / 12px 100% no-repeat scroll;
   }
+}
+html.sitenav-dark .table-scroll {
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent) left center / 36px 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 30%, transparent) right center / 36px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .6), transparent) left center / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .6), transparent) right center / 12px 100% no-repeat scroll;
 }
 
 /* ---- Edge states: no rate yet, nothing moving ---- */
