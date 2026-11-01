@@ -15,6 +15,7 @@ from html_schema_and_solutions_assets import (
     GLOSSARY_TERMS,
     SOLUTIONS_CATALOG,
 )
+from markdown_katex_utils import BACKTICK_TO_KATEX, katexify_md
 
 
 def export_markdown() -> None:
@@ -30,13 +31,13 @@ def export_markdown() -> None:
         "**Machine-Readable Schemas & Payloads:** [`data/enexis_v2_data_schema_and_lineage.json`](../data/enexis_v2_data_schema_and_lineage.json) • [`data/nl_grid_congestion_economics_and_solutions.json`](../data/nl_grid_congestion_economics_and_solutions.json) • [`data/powerup_drenthe_hackathon_tracks.json`](../data/powerup_drenthe_hackathon_tracks.json) • [`data/powerup_winning_ideas.json`](../data/powerup_winning_ideas.json) • [`data/nl_energy_market_and_edsn.json`](../data/nl_energy_market_and_edsn.json) (`8` Draft 2020-12 contracts in [`schemas/`](../schemas))  ",
         "**Illustrated Print & Markdown Editions:** [`docs/reading_series/06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.pdf`](./reading_series/06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.pdf) • [`docs/reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.pdf`](./reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.pdf)  ",
         "**Automated Verification Gate:** `npm run quality:gate` ([`scripts/quality_gate.mjs`](../scripts/quality_gate.mjs) + [`tests/test_adversarial_quality_gate.py`](../tests/test_adversarial_quality_gate.py) — `12 / 12 GATES PASSED`)  ",
-        "**Verification Date:** October 28, 2026",
+        "**Evidence review:** [30 October 2026 findings and limits](./fact-check/FINAL_REPORT.md). Software gates and HTTP availability do not establish factual support.",
         "",
         "---",
         "",
         "## Part 1: End-to-End Data Architecture & Source Traceability",
         "",
-        "Every chart, map polygon, substation marker, AC DistFlow simulation parameter, industrial cluster estimate, and regulatory figure rendered across `index.html` and `pages/*.html` is compiled deterministically via `npm run build` ([`scripts/build.py`](../scripts/build.py)) from four core Enexis primary-source datasets (`65` columns/fields) plus three companion national/regional JSON datasets (`7` total JSON Schema Draft 2020-12 contracts):",
+        "Charts, map polygons, station markers, model parameters and reviewed claims are compiled via `npm run build` ([`scripts/build.py`](../scripts/build.py)). Inputs combine reconciled planning records, public boundaries, authored industrial estimates and illustrative scenarios; deterministic compilation does not validate the assumptions (`8` JSON Schema contracts and `65` core fields).",
         "",
         "| Dataset ID | File / Module | Rows × Cols | CRS / Units | Primary Source & Reference Date |",
         "| :--- | :--- | :---: | :--- | :--- |",
@@ -44,7 +45,7 @@ def export_markdown() -> None:
 
     for ds in DATASET_SCHEMAS.values():
         lines.append(
-            f"| **{ds['dataset_id']}** | `{ds['file_path']}` | `{ds['row_count']} × {ds['column_count']}` | `{ds['crs']}` | [{ds['primary_source']}]({ds['source_url']}) ({ds['reference_date']}) |"
+            f"| **{ds['dataset_id']}** | `{ds['file_path']}` | ${ds['row_count']} \\times {ds['column_count']}$ | `{ds['crs']}` | [{ds['primary_source']}]({ds['source_url']}) ({ds['reference_date']}) |"
         )
 
     lines.extend(["", "---", "", "## Part 2: Complete Column-by-Column Data Schemas & Validation Rules", ""])
@@ -52,9 +53,9 @@ def export_markdown() -> None:
     for ds in DATASET_SCHEMAS.values():
         lines.extend(
             [
-                f"### {ds['dataset_id']}: {ds['title']}",
-                f"- **File:** `{ds['file_path']}` (`{ds['row_count']}` rows × `{ds['column_count']}` columns)",
-                f"- **Granularity:** {ds['record_granularity']}",
+                f"### `{ds['dataset_id']}`: {katexify_md(ds['title'])}",
+                f"- **File:** `{ds['file_path']}` (${ds['row_count']} \\times {ds['column_count']}$ matrix)",
+                f"- **Granularity:** {katexify_md(ds['record_granularity'])}",
                 f"- **Reference Date:** {ds['reference_date']}",
                 f"- **Primary Source:** [{ds['primary_source']}]({ds['source_url']})",
                 "",
@@ -63,8 +64,13 @@ def export_markdown() -> None:
             ]
         )
         for col in ds["columns"]:
+            unit_cell = katexify_md(col["unit"], escape_pipes_for_table=True)
+            null_cell = katexify_md(col["nullable"], escape_pipes_for_table=True)
+            desc_cell = katexify_md(col["description"], escape_pipes_for_table=True)
+            lin_cell = katexify_md(col["lineage"], escape_pipes_for_table=True)
+            val_cell = katexify_md(col["validation"], escape_pipes_for_table=True)
             lines.append(
-                f"| {col['pos']} | `{col['name']}` | `{col['type']}` | {col['unit']} | {col['nullable']} | {col['description']} | {col['lineage']} | {col['validation']} |"
+                f"| {col['pos']} | `{col['name']}` | `{col['type']}` | {unit_cell} | {null_cell} | {desc_cell} | {lin_cell} | {val_cell} |"
             )
         lines.append("")
 
@@ -74,7 +80,7 @@ def export_markdown() -> None:
             "",
             "## Part 3: Solutions Catalog — Deployed at Scale (12), Active Enexis Trials (12) & High-Potential R&D Leads (9)",
             "",
-            "All **33 solutions, field trials, and quantitative research leads** below are stratified into three strict maturity tiers so operational facts, ongoing pilots, and physics-based R&D proposals are never conflated. Every entry links to a live-verified `HTTP 200` institutional source.",
+            "The **33 solutions, pilots and research leads** retain editorial maturity categories. Read each entry's scope: a deployed product does not validate every proposed use, a completed trial is not an ongoing deployment, and quantitative targets are not measured outcomes. Source links are provided for checking the stated evidence.",
             "",
         ]
     )
@@ -91,12 +97,12 @@ def export_markdown() -> None:
         for s in sub:
             lines.extend(
                 [
-                    f"#### `{s['id']}` — {s['title']} (*{s['domain']}*)",
-                    f"- **Engineering / Market Mechanism:** {s['mechanism']}",
-                    f"- **Quantified Impact:** {s['quantified_impact']}",
-                    f"- **Target Enexis Bottleneck:** {s['target_bottleneck']}",
+                    f"#### `{s['id']}` — {katexify_md(s['title'])} (*{katexify_md(s['domain'])}*)",
+                    f"- **Engineering / Market Mechanism:** {katexify_md(s['mechanism'])}",
+                    f"- **Quantified Impact:** {katexify_md(s['quantified_impact'])}",
+                    f"- **Target Enexis Bottleneck:** {katexify_md(s['target_bottleneck'])}",
                     f"- **Date / Active Window:** {s['date']}",
-                    f"- **Verified Primary Source:** [{s['source_title']}]({s['url']})",
+                    f"- **Verified Primary Source:** [{katexify_md(s['source_title'])}]({s['url']})",
                     "",
                 ]
             )
@@ -105,16 +111,18 @@ def export_markdown() -> None:
         [
             "---",
             "",
-            f"## Part 4: Master Primary-Source Audit Ledger ({len(full_ledger)} HTTP-200 Verified Sources)",
+            f"## Part 4: Master Primary-Source Audit Ledger ({len(full_ledger)} Source linked Sources)",
             "",
             "| Audit ID | Category | Audited Quantitative Claim | Reference / Pub. Date | Validity | Primary Source Link |",
             "| :--- | :--- | :--- | :--- | :--- | :--- |",
         ]
     )
     for a in full_ledger:
-        claim_clean = a["claim"].replace("|", "\\|")
+        cat_clean = katexify_md(a["category"], escape_pipes_for_table=True)
+        claim_clean = katexify_md(a["claim"] + " Scope: " + a["evidence_note"], escape_pipes_for_table=True)
+        src_clean = katexify_md(a["source_title"], escape_pipes_for_table=True)
         lines.append(
-            f"| `{a['id']}` | **{a['category']}** | {claim_clean} | `{a['date']}` | {a['validity']} | [{a['source_title']}]({a['url']}) |"
+            f"| `{a['id']}` | **{cat_clean}** | {claim_clean} | `{a['date']}` | {a['validity']} | [{src_clean}]({a['url']}) |"
         )
     lines.append("")
 
@@ -134,15 +142,16 @@ def export_markdown() -> None:
         ]
     )
     for g in GLOSSARY_TERMS:
-        abbr_esc = g["abbr"].replace("|", "\\|")
-        cat_esc = g["cat"].replace("|", "\\|")
-        nl_cell = f"*{g['nl']}* — {g.get('def_nl', g['def'])}".replace("|", "\\|")
-        en_cell = f"**{g['en']}** — {g.get('def_en', g['def'])}".replace("|", "\\|")
+        raw_abbr = g["abbr"]
+        abbr_cell = BACKTICK_TO_KATEX[raw_abbr] if raw_abbr in BACKTICK_TO_KATEX else f"`{raw_abbr.replace('|', '\\|')}`"
+        cat_esc = katexify_md(g["cat"], escape_pipes_for_table=True)
+        nl_cell = katexify_md(f"*{g['nl']}* — {g.get('def_nl', g['def'])}", escape_pipes_for_table=True)
+        en_cell = katexify_md(f"**{g['en']}** — {g.get('def_en', g['def'])}", escape_pipes_for_table=True)
         ennl_term = g.get("ennl") or f"{g['nl']} — {g['en']}"
-        ennl_cell = f"**{ennl_term}** — {g.get('def_ennl', g['def'])}".replace("|", "\\|")
-        where_esc = g["where"].replace("|", "\\|")
+        ennl_cell = katexify_md(f"**{ennl_term}** — {g.get('def_ennl', g['def'])}", escape_pipes_for_table=True)
+        where_esc = katexify_md(g["where"], escape_pipes_for_table=True)
         lines.append(
-            f"| `{abbr_esc}` | {cat_esc} | {nl_cell} | {en_cell} | {ennl_cell} | {where_esc} |"
+            f"| {abbr_cell} | {cat_esc} | {nl_cell} | {en_cell} | {ennl_cell} | {where_esc} |"
         )
     lines.append("")
 

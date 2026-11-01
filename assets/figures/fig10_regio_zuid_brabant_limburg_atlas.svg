@@ -57,7 +57,7 @@
   <g class="f-sans">
     <text x="24" y="27" class="t-kicker">Figure 10 • Regional GIS Zoom: Regio Zuid</text>
     <text x="24" y="49" class="t-title">Noord-Brabant &amp; Limburg Scarcity Epicenter: 61 Substations &amp; Southern Industrial Corridors</text>
-    <text x="24" y="68" class="t-sub">Detailed Kadaster/OSM view of TenneT 150/380 kV southern pockets, Brainport, Moerdijk, Kempen GTO hubs, Buggenum* &amp; Chemelot</text>
+    <text x="24" y="68" class="t-sub">Mapped anchors and schematic corridors; industrial MW are author estimates and station values are planning forecasts</text>
     <line x1="24" y1="80" x2="1136" y2="80" stroke="#e2e8f0" stroke-width="1"/>
     <clipPath id="clip-zuid"><rect x="24.0" y="94.0" width="680.0" height="540.0" rx="10"/></clipPath>
     <rect x="24.0" y="94.0" width="680.0" height="540.0" rx="10" fill="#eef4f9" stroke="#cbd5e1"/>
@@ -128,96 +128,67 @@
     <line x1="798.6" y1="-58.2" x2="631.6" y2="-181.1" stroke="#991b1b" stroke-width="2.3" stroke-opacity="0.65" stroke-dasharray="6,3"/>
     <line x1="309.3" y1="-100.2" x2="490.6" y2="89.0" stroke="#991b1b" stroke-width="2.3" stroke-opacity="0.65" stroke-dasharray="6,3"/>
     <rect x="183.9" y="189.0" width="9" height="9" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="188.4" y="185.5" text-anchor="middle" class="t-xs halo" fill="#334155">▪ Port of Moerdijk &amp; Che (+950MW)</text>
     <rect x="416.9" y="307.4" width="9" height="9" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="421.4" y="303.9" text-anchor="middle" class="t-xs halo" fill="#334155">▪ Brainport Eindhoven Hi (+650MW)</text>
     <rect x="464.6" y="383.1" width="9" height="9" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="469.1" y="379.6" text-anchor="middle" class="t-xs halo" fill="#334155">▪ Kempen Industrial Hubs (+180MW)</text>
     <rect x="448.6" y="222.1" width="9" height="9" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="453.1" y="218.6" text-anchor="middle" class="t-xs halo" fill="#334155">▪ Noordoost-Brabant Agro (+280MW)</text>
     <rect x="95.8" y="263.7" width="9" height="9" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="100.3" y="260.2" text-anchor="middle" class="t-xs halo" fill="#334155">▪ West- &amp; Midden-Brabant (+390MW)</text>
     <rect x="519.3" y="507.0" width="9" height="9" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="523.8" y="503.5" text-anchor="middle" class="t-xs halo" fill="#334155">▪ Chemelot Industrial Pa (+1000MW)</text>
     <rect x="588.8" y="411.9" width="9" height="9" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="593.3" y="408.4" text-anchor="middle" class="t-xs halo" fill="#334155">▪ Central Limburg Minera (+210MW)</text>
     <rect x="605.2" y="312.6" width="9" height="9" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="609.7" y="309.1" text-anchor="middle" class="t-xs halo" fill="#334155">▪ Noord-Limburg Greenpor (+240MW)</text>
     <rect x="493.9" y="550.3" width="9" height="9" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="498.4" y="546.8" text-anchor="middle" class="t-xs halo" fill="#334155">▪ Zuid-Limburg Paper, Gl (+145MW)</text>
     <circle cx="491.4" cy="266.5" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="248.4" cy="152.8" r="4.1" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="243.5" cy="223.4" r="11.3" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="243.5" cy="223.4" r="5.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="252.3" y="226.4" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">BD 29.5MW</text>
     <circle cx="104.4" cy="269.0" r="12.7" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="104.4" cy="269.0" r="6.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="113.4" y="272.0" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">BOZ 35.0MW</text>
     <circle cx="420.0" cy="276.4" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="394.8" cy="237.6" r="8.5" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="394.8" cy="237.6" r="5.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="402.8" y="240.6" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">BXT 14.0MW</text>
     <circle cx="539.3" cy="164.9" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <polygon points="539.3,158.5 545.7,164.9 539.3,171.3 532.9,164.9" fill="none" stroke="#f59e0b" stroke-width="1.6"/>
     <circle cx="138.8" cy="217.5" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <polygon points="138.8,211.3 145.0,217.5 138.8,223.7 132.6,217.5" fill="none" stroke="#f59e0b" stroke-width="1.6"/>
     <circle cx="428.8" cy="288.1" r="13.3" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="428.8" cy="288.1" r="6.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="438.0" y="291.1" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">EHVN 38.4MW</text>
     <circle cx="452.6" cy="295.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="425.6" cy="303.4" r="10.2" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="425.6" cy="303.4" r="6.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="435.1" y="306.4" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">EHVW 46.9MW</text>
     <circle cx="434.7" cy="311.3" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="441.3" cy="224.2" r="9.4" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="441.3" cy="224.2" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="449.5" y="227.2" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">ERD 17.6MW</text>
     <circle cx="197.5" cy="239.0" r="8.8" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="197.5" cy="239.0" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="205.7" y="242.0" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">ETN 18.0MW</text>
     <circle cx="259.9" cy="182.3" r="19.5" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="259.9" cy="182.3" r="7.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="270.1" y="185.3" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">GT 68.3MW</text>
     <circle cx="496.1" cy="286.9" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="490.3" cy="289.2" r="10.7" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="490.3" cy="289.2" r="5.9" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="499.2" y="292.2" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">HMZ 32.1MW</text>
     <circle cx="550.6" cy="191.4" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="380.8" cy="327.1" r="8.8" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="380.8" cy="327.1" r="6.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="389.8" y="330.1" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">HPT 34.7MW</text>
     <circle cx="388.4" cy="178.7" r="8.7" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="388.4" cy="178.7" r="5.3" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="396.7" y="181.7" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">HTN 19.2MW</text>
     <circle cx="381.8" cy="177.2" r="4.7" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="190.4" cy="189.2" r="24.3" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="190.4" cy="189.2" r="7.1" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="200.5" y="192.2" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">MDK 66.1MW</text>
     <circle cx="480.4" cy="351.8" r="13.9" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="480.4" cy="351.8" r="6.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="489.6" y="354.8" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">MZ 39.6MW</text>
     <circle cx="458.3" cy="154.2" r="8.9" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="458.3" cy="154.2" r="5.1" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <polygon points="458.3,146.1 466.4,154.2 458.3,162.3 450.2,154.2" fill="none" stroke="#f59e0b" stroke-width="1.6"/>
-    <text x="466.4" y="157.2" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">OS 15.4MW</text>
     <circle cx="285.6" cy="206.4" r="18.9" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="285.6" cy="206.4" r="6.7" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="295.3" y="209.4" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">OTD 54.0MW</text>
     <circle cx="230.7" cy="235.0" r="5.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="238.9" y="238.0" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">PCH 16.8MW</text>
     <circle cx="163.6" cy="250.4" r="18.9" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="163.6" cy="250.4" r="6.6" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="173.2" y="253.4" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">RSD 50.0MW</text>
     <circle cx="329.5" cy="243.5" r="3.9" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="329.3" cy="229.6" r="5.4" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="337.7" y="232.6" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">TBN 20.2MW</text>
     <circle cx="313.1" cy="227.3" r="4.9" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="321.0" y="230.3" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">TBW 12.6MW</text>
     <circle cx="320.3" cy="254.6" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="485.2" cy="192.2" r="10.2" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="485.2" cy="192.2" r="5.4" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>
     <polygon points="485.2,183.8 493.6,192.2 485.2,200.6 476.8,192.2" fill="none" stroke="#f59e0b" stroke-width="1.6"/>
-    <text x="493.6" y="195.2" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">UD 20.1MW</text>
     <circle cx="113.9" cy="285.7" r="3.9" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <polygon points="113.9,278.8 120.8,285.7 113.9,292.6 107.0,285.7" fill="none" stroke="#f59e0b" stroke-width="1.6"/>
     <circle cx="330.4" cy="180.4" r="8.4" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
@@ -230,16 +201,13 @@
     <circle cx="498.1" cy="553.3" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="573.8" cy="393.1" r="15.9" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="573.8" cy="393.1" r="8.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="585.2" y="396.1" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">BUGG 119.2MW</text>
     <circle cx="610.8" cy="305.5" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <polygon points="610.8,299.3 617.0,305.5 610.8,311.7 604.6,305.5" fill="none" stroke="#f59e0b" stroke-width="1.6"/>
     <circle cx="573.4" cy="185.7" r="3.7" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="505.0" cy="566.5" r="5.1" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="513.1" y="569.5" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">HEER 15.6MW</text>
     <circle cx="577.6" cy="356.6" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="605.8" cy="292.3" r="11.6" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="605.8" cy="292.3" r="5.7" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="614.5" y="295.3" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">HRST 26.8MW</text>
     <circle cx="573.7" cy="537.6" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="531.3" cy="387.7" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="501.8" cy="552.7" r="4.7" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
@@ -252,12 +220,44 @@
     <circle cx="550.7" cy="556.6" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="587.5" cy="550.3" r="8.6" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="587.5" cy="550.3" r="4.9" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
-    <text x="595.4" y="553.3" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">TERW 12.8MW</text>
     <circle cx="566.4" cy="520.9" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="580.0" cy="252.7" r="9.4" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="0.9"/>
     <circle cx="580.0" cy="252.7" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="487.4" cy="382.9" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
     <circle cx="502.7" cy="558.1" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.1"/>
+    <text x="585.2" y="396.1" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">BUGG 119.2MW</text>
+    <text x="270.1" y="185.3" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">GT 68.3MW</text>
+    <text x="200.5" y="192.2" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">MDK 66.1MW</text>
+    <text x="295.3" y="209.4" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">OTD 54.0MW</text>
+    <text x="173.2" y="253.4" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">RSD 50.0MW</text>
+    <text x="435.1" y="306.4" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">EHVW 46.9MW</text>
+    <text x="489.6" y="354.8" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">MZ 39.6MW</text>
+    <text x="438.0" y="291.1" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">EHVN 38.4MW</text>
+    <text x="113.4" y="272.0" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">BOZ 35.0MW</text>
+    <text x="389.8" y="330.1" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">HPT 34.7MW</text>
+    <text x="499.2" y="292.2" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">HMZ 32.1MW</text>
+    <text x="252.3" y="226.4" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">BD 29.5MW</text>
+    <text x="614.5" y="295.3" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">HRST 26.8MW</text>
+    <text x="337.7" y="232.6" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">TBN 20.2MW</text>
+    <text x="493.6" y="195.2" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">UD 20.1MW</text>
+    <text x="396.7" y="181.7" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">HTN 19.2MW</text>
+    <text x="191.3" y="231.8" text-anchor="end" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">ETN 18.0MW</text>
+    <text x="449.5" y="227.2" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">ERD 17.6MW</text>
+    <text x="236.9" y="250.2" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">PCH 16.8MW</text>
+    <text x="513.1" y="569.5" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">HEER 15.6MW</text>
+    <text x="466.4" y="157.2" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">OS 15.4MW</text>
+    <text x="402.8" y="240.6" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">BXT 14.0MW</text>
+    <text x="595.4" y="553.3" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">TERW 12.8MW</text>
+    <text x="319.0" y="220.4" text-anchor="start" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">TBW 12.6MW</text>
+    <text x="188.4" y="209.5" text-anchor="middle" class="t-xs halo" fill="#334155">▪ Port of Moerdijk… (+950MW)</text>
+    <text x="413.4" y="314.9" text-anchor="end" class="t-xs halo" fill="#334155">▪ Brainport Eindhoven… (+650MW)</text>
+    <text x="469.1" y="379.6" text-anchor="middle" class="t-xs halo" fill="#334155">▪ Kempen Industrial Hubs… (+180MW)</text>
+    <text x="459.1" y="242.6" text-anchor="start" class="t-xs halo" fill="#334155">▪ Noordoost-Brabant… (+280MW)</text>
+    <text x="106.3" y="284.2" text-anchor="start" class="t-xs halo" fill="#334155">▪ West- &amp; Midden-Brabant… (+390MW)</text>
+    <text x="523.8" y="503.5" text-anchor="middle" class="t-xs halo" fill="#334155">▪ Chemelot Industrial Park (+1000MW)</text>
+    <text x="593.3" y="408.4" text-anchor="middle" class="t-xs halo" fill="#334155">▪ Central Limburg Mineral… (+210MW)</text>
+    <text x="601.7" y="320.1" text-anchor="end" class="t-xs halo" fill="#334155">▪ Noord-Limburg Greenport… (+240MW)</text>
+    <text x="498.4" y="546.8" text-anchor="middle" class="t-xs halo" fill="#334155">▪ Zuid-Limburg Paper, Glass… (+145MW)</text>
     </g>
     <rect x="720.0" y="94.0" width="416.0" height="540.0" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
     <text x="736.0" y="117.0" class="t-kicker">REGIO ZUID EPICENTER (61 STATIONS • 947.7 MW DEFICIT)</text>
@@ -318,13 +318,13 @@
     <text x="1026.0" y="460.0" text-anchor="end" class="t-xs f-mono">94.7 MW</text>
     <text x="1118.0" y="460.0" text-anchor="end" class="t-xs f-mono" fill="#0284c7">8,291 MWh</text>
     <rect x="732.0" y="484.0" width="392.0" height="136" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>
-    <text x="742.0" y="503.0" class="t-xs" fill="#1d4ed8">KEY SOUTHERN OPERATIONAL DYNAMICS (2024–2026)</text>
+    <text x="742.0" y="503.0" class="t-xs" fill="#1d4ed8">PLANNING STATISTICS AND QUALIFIED PROJECT CONTEXT</text>
     <text x="742.0" y="521.0" class="t-xs" fill="#1e293b">• Buggenum* (BGN, LI): #1 Enexis MW deficit (119.2 -&gt; 151.9 MW).</text>
     <text x="742.0" y="537.0" class="t-xs" fill="#1e293b">• Moerdijk (MRD, NB): #1 Enexis flex volume (124,516 MWh/yr in 2026).</text>
     <text x="742.0" y="553.0" class="t-xs" fill="#1e293b">• Smart Energy Hubs: Pannenweg II (Weert, 1st Enexis GTO) &amp; Hapert (18 firms).</text>
-    <text x="742.0" y="569.0" class="t-xs" fill="#1e293b">• Chemelot GDS: Fuenix bankrupt Jul &#x27;25 &amp; 3 Fibrant plants closed Oct &#x27;25;</text>
-    <text x="742.0" y="585.0" class="t-xs" fill="#1e293b">  long-term +1,000 MW coupled to new TenneT 380/150 kV Graetheide.</text>
-    <text x="742.0" y="601.0" class="t-xs" fill="#1e293b">• Brainport Eindhoven: Project Beethoven + EHVW local upgrade completed.</text>
+    <text x="742.0" y="569.0" class="t-xs" fill="#1e293b">• Chemelot industrial-cluster totals are author estimates requiring verification;</text>
+    <text x="742.0" y="585.0" class="t-xs" fill="#1e293b">  +1,000 MW is an assumed pipeline value, not committed coincident grid demand.</text>
+    <text x="742.0" y="601.0" class="t-xs" fill="#1e293b">• Brainport project status and local connection capacity need dated operator evidence.</text>
     <line x1="24" y1="648" x2="1136" y2="648" stroke="#e2e8f0" stroke-width="1"/>
     <text x="24" y="668" class="t-foot">Sources: Enexis IP 2026-2035 (Bijlage 10.2-10.6), Kadaster/CBS 2024 WFS, OpenStreetMap Switchyards &amp; Provincial pMIEK / CES 3.0.</text>
     <text x="1136" y="668" text-anchor="end" class="t-foot f-mono">Enexis Grid Congestion Research • v2.2</text>

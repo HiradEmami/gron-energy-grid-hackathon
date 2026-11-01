@@ -41,9 +41,9 @@ const MIME_TYPES = Object.freeze({
   '.png': 'image/png'
 });
 
-const ALLOWED_PUBLIC_DIRS = new Set(['assets', 'data', 'docs', 'pages', 'schemas']);
+export const ALLOWED_PUBLIC_DIRS = new Set(['assets', 'data', 'docs', 'pages', 'schemas', 'hackathon-idea-prep', 'hackathon-solution-draft']);
 const FORBIDDEN_PREFIXES = ['/src/', '/scripts/', '/tests/', '/.git/', '/.github/'];
-const FORBIDDEN_EXACT = new Set([
+export const FORBIDDEN_EXACT = new Set([
   '/server.py',
   '/package.json',
   '/pyproject.toml',

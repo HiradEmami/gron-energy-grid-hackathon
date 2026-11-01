@@ -12,6 +12,8 @@ with zero external CDNs and zero inline event handlers.
 
 from __future__ import annotations
 
+from html_readability import readable_page
+
 import json
 from pathlib import Path
 
@@ -45,6 +47,7 @@ from html_standalone_delight_runtime import (
     STANDALONE_EXTRA_DELIGHT_CSS,
     build_standalone_modals_html,
 )
+from markdown_katex_utils import katexify_md
 
 CONGESTION_EXTRA_I18N = {
     "en-nl": {
@@ -100,54 +103,61 @@ CONGESTION_SHORTCUT_CARDS_HTML = r"""
 
 def build_congestion_monograph() -> str:
     """Compile portable companion Markdown monograph for `docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md`."""
+    kt = lambda s: katexify_md(s, escape_pipes_for_table=True)
     dmg_rows = "\n".join(
-        f"| `{d['id']}` | **{d['label_ennl']}** | **{d['share_pct']:.1f}%** | {d['eur_bn_range']} | {d['detail_ennl']} |"
+        f"| `{d['id']}` | **{kt(d['label_ennl'])}** | **{d['share_pct']:.1f}%** | {kt(d['eur_bn_range'])} | {kt(d['detail_ennl'])} |"
         for d in ECONOMIC_DAMAGE_CHANNELS
     )
     sec_rows = "\n".join(
-        f"| `{s['id']}` | **{s['title_ennl']}** | **{s['severity']}** | {s['kpi']} | {s['body_ennl']} |"
+        f"| `{s['id']}` | **{kt(s['title_ennl'])}** | **{s['severity']}** | {kt(s['kpi'])} | {kt(s['body_ennl'])} |"
         for s in AFFECTED_SECTORS
     )
     reg_rows = "\n".join(
-        f"| `{r['id']}` | **{r['region']}** | {r['operators']} | **{r['pc6_lock_summary']}** | {r['headline_metric']} | {r['damage_drivers_ennl']} |"
+        f"| `{r['id']}` | **{kt(r['region'])}** | {kt(r['operators'])} | **{kt(r['pc6_lock_summary'])}** | {kt(r['headline_metric'])} | {kt(r['damage_drivers_ennl'])} |"
         for r in REGIONAL_DAMAGE_PROFILES
     )
     act_rows = "\n".join(
-        f"| `{a['id']}` | **{a['actor_ennl']}** | `{a['horizon']}` | {a['primary_levers_ennl']} | {a['structural_limit_ennl']} |"
+        f"| `{a['id']}` | **{kt(a['actor_ennl'])}** | `{a['horizon']}` | {kt(a['primary_levers_ennl'])} | {kt(a['structural_limit_ennl'])} |"
         for a in ACTOR_LEVERS
     )
     intl_rows = "\n".join(
-        f"| **{b['country']}** | **{b['model_ennl']}** (`{b['fit_tier']}`) | {b['pro_nl_ennl']} | {b['con_nl_ennl']} | {b['verdict_ennl']} ([Source]({b['url']})) |"
+        f"| **{b['country']}** | **{kt(b['model_ennl'])}** (`{b['fit_tier']}`) | {kt(b['pro_nl_ennl'])} | {kt(b['con_nl_ennl'])} | {kt(b['verdict_ennl'])} ([Source]({b['url']})) |"
         for b in INTERNATIONAL_BENCHMARKS
     )
     nl_rows = "\n".join(
-        f"| `{n['id']}` | **{n['title_ennl']}** | **{n['verdict']}** | {n['scale_kpi']} | {n['what_happened_ennl']} **Lesson:** {n['lesson_ennl']} ([Source]({n['url']})) |"
+        f"| `{n['id']}` | **{kt(n['title_ennl'])}** | **{n['verdict']}** | {kt(n['scale_kpi'])} | {kt(n['what_happened_ennl'])} **Lesson:** {kt(n['lesson_ennl'])} ([Source]({n['url']})) |"
         for n in NL_TRIED_SCORECARD
     )
     inn_rows = "\n".join(
-        f"| `{i['id']}` | **{i['title_ennl']}** (`{i['badge']}`) | **{i['impact_kpi']}** | {i['mechanism_ennl']} | {i['risk_mitigation_ennl']} |"
+        f"| `{i['id']}` | **{kt(i['title_ennl'])}** (`{i['badge']}`) | **{kt(i['impact_kpi'])}** | {kt(i['mechanism_ennl'])} | {kt(i['risk_mitigation_ennl'])} |"
         for i in INNOVATIVE_SOLUTIONS
     )
     top5_rows = "\n".join(
-        f"| **#{t['rank']}** (`{t['id']}`) | **{t['title_ennl']}** | **{t['total_score']}/100** ({t['scores']['capacity_30']}/{t['scores']['speed_25']}/{t['scores']['cost_20']}/{t['scores']['nl_fit_15']}/{t['scores']['equity_10']}) | {t['origin_pool']} | {t['why_ranked_ennl']} **Rollout:** {t['nl_rollout_path_ennl']} |"
+        f"| **#{t['rank']}** (`{t['id']}`) | **{kt(t['title_ennl'])}** | **{t['total_score']}/100** ({t['scores']['capacity_30']}/{t['scores']['speed_25']}/{t['scores']['cost_20']}/{t['scores']['nl_fit_15']}/{t['scores']['equity_10']}) | {kt(t['origin_pool'])} | {kt(t['why_ranked_ennl'])} **Rollout:** {kt(t['nl_rollout_path_ennl'])} |"
         for t in TOP_5_RANKED_SOLUTIONS
     )
     ev_rows = "\n".join(
-        f"| `{e['id']}` | {e['category']} | **{e['metric']}** | {e['claim']} | [{e['source_title']}]({e['url']}) ({e['date']}) |"
+        f"| `{e['id']}` | {kt(e['category'])} | **{kt(e['metric'])}** | {kt(e['claim'])} | [{kt(e['source_title'])}]({e['url']}) ({e['date']}) |"
         for e in CONGESTION_EVIDENCE_LEDGER
     )
 
     return f"""# Dutch Network Congestion (*Netcongestie*): Physics, €10B–€40B Macro Damage, Global Benchmarks, Dutch Scorecard, Innovations & Top-5 Ranked Solutions
 
 > **Companion Technical Monograph (`v2.2.0`)**  
-> **Interactive Surfaces:** [Congestion & Top-5 Simulators (`pages/grid_congestion_nl.html`)](../pages/grid_congestion_nl.html) • [Cost & Scale Bento (`pages/congestion_scale_dashboard.html`)](../pages/congestion_scale_dashboard.html) • [PowerUp Drenthe & DON-Regio (`pages/powerup_drenthe.html`)](../pages/powerup_drenthe.html) • [Main 10-Tab Atlas (`index.html`, Tab 10)](../index.html) • [3D Substation Twin (`pages/grid_congestion_3d.html`)](../pages/grid_congestion_3d.html)  
+> **Interactive Surfaces:** [Congestion & Top-5 Simulators (`pages/grid_congestion_nl.html`)](../pages/grid_congestion_nl.html) • [Cost & Scale Bento (`pages/congestion_scale_dashboard.html`)](../pages/congestion_scale_dashboard.html) • [PowerUp Drenthe & DON-Regio (`pages/powerup_drenthe.html`)](../pages/powerup_drenthe.html) • [Winning Ideas Lab (`pages/hackathon_winning_ideas.html`)](../pages/hackathon_winning_ideas.html) • [Main 10-Tab Atlas (`index.html`, Tab 10)](../index.html) • [3D Substation Twin (`pages/grid_congestion_3d.html`)](../pages/grid_congestion_3d.html)  
 > **Illustrated Print Editions & JSON:** [Vol 01 PDF (`01_Problem_Description_and_National_Grid_Scarcity.pdf`)](./reading_series/01_Problem_Description_and_National_Grid_Scarcity.pdf) • [Vol 06 PDF (`06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.pdf`)](./reading_series/06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.pdf) • [Audited Dataset (`data/nl_grid_congestion_economics_and_solutions.json`)](../data/nl_grid_congestion_economics_and_solutions.json)
 
 ---
 
 ## 1. What Network Congestion Is & Who It Affects
 
-In Dutch regulatory law (*Netcode elektriciteit*), grid congestion occurs whenever contracted transport capacity (***Gecontracteerd Transportvermogen*, GTV**) plus autonomous small-consumer (*kleinverbruik* $\\le 3\\times 80\\text{{ A}}$) growth exceeds firm **N-1** thermal, voltage, or short-circuit capacity—even when annual average transformer utilization is **25%–45%**. Curing paper GTV hoarding (**2,986 MW GOTORK**) resolves ~25%–40% of scarcity; the remaining ~60%–75% spans thermal MVA, steady-state $\\Delta V$ ($207\\text{{ V}}–253\\text{{ V}}$), dynamic FIDVR/MVAr (FGU), and switchgear $I_k''$ limits.
+In Dutch regulatory law (*Netcode elektriciteit*), grid congestion occurs whenever contracted transport capacity (***Gecontracteerd Transportvermogen*, GTV**) plus autonomous small-consumer (*kleinverbruik* $\\le 3\\times 80\\text{{ A}}$) growth exceeds firm **$N-1$** thermal, voltage, or short-circuit capacity—even when annual average transformer utilization is **25%–45%**:
+
+$$
+\\sum_{{i=1}}^{{N}} \\text{{GTV}}_i + P_{{\\text{{KV,auton}}}} > C_{{\\text{{firm}}}}^{{(N-1)}}
+$$
+
+Curing paper GTV hoarding (**2,986 MW GOTORK**) resolves ~25%–40% of scarcity; the remaining ~60%–75% spans thermal MVA, steady-state $\\Delta V$ ($207\\text{{--}}253\\text{{ V}}$), dynamic FIDVR/MVAr (FGU), and switchgear $I_k''$ limits.
 
 | ID | Affected Sector | Severity | Key Metric | Empirical Mechanism |
 | :--- | :--- | :---: | :--- | :--- |
@@ -202,6 +212,12 @@ In Dutch regulatory law (*Netcode elektriciteit*), grid congestion occurs whenev
 ---
 
 ## 7. Top-5 Ranked Solutions Portfolio (MCDA Rubric: Cap 30 / Speed 25 / Cost 20 / NL Fit 15 / Equity 10)
+
+Each candidate action package $i$ is evaluated across five weighted criteria summing to $100$ points, using an authored illustrative non-copper model cap, not a physical ceiling ($\\Delta P_{{\\text{{flex,max}}}} \\le 0.52\\,\\Delta P_{{\\text{{peak}}}}$):
+
+$$
+S_{{\\text{{MCDA}},i}} = s_{{i,\\text{{cap}}}}^{{(30)}} + s_{{i,\\text{{spd}}}}^{{(25)}} + s_{{i,\\text{{cost}}}}^{{(20)}} + s_{{i,\\text{{fit}}}}^{{(15)}} + s_{{i,\\text{{eq}}}}^{{(10)}} \\in [0, 100]
+$$
 
 | Rank | Synthesized Solution | Score (/100) | Synthesis Pool | Justification & NL Rollout Path |
 | :---: | :--- | :---: | :--- | :--- |
@@ -315,17 +331,11 @@ def build_congestion_page() -> None:
 </div>
 
 <main class="container" style="padding-top:18px; padding-bottom:42px;">
+  <div id="congestion-standalone-root">
+{body_html}
+  </div>
+  <details class="reading-details"><summary><span class="ui-en">Sources &amp; downloads</span><span class="ui-nl">Bronnen &amp; downloads</span></summary>
   <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-    <div class="hero-doc-strip" data-roving-group="cng-jumps" style="margin:0;">
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="0" data-action="scroll-sec" data-target="cng-sec-what">1. Anatomy</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-sec" data-target="cng-sec-damage">2. €10B–€40B Damage</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-sec" data-target="cng-sec-actors">3. 8 Actors</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-sec" data-target="cng-sec-intl">4. 6 Countries</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-sec" data-target="cng-sec-nltried">5. NL Scorecard (12)</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-sec" data-target="cng-sec-innov">6. 5 Innovations</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-sec" data-target="cng-sec-top5">7. Top-5 &amp; Simulators</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-sec" data-target="cng-sec-ledger">8. 28 Claims</button>
-    </div>
     <div class="flex flex-wrap items-center gap-2">
       <span id="cng-hover-telemetry" class="coord-telemetry-pill" title="Live Map Coordinates &amp; Active Claim Telemetry">CNG-01 &bull; 93.96% PC6 Afname Lock &bull; 462,940 PC6</span>
       <a href="../docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md" target="_blank" rel="noopener noreferrer" class="btn-chip">Monograph &nearr;</a>
@@ -333,9 +343,7 @@ def build_congestion_page() -> None:
     </div>
   </div>
 
-  <div id="congestion-standalone-root">
-{body_html}
-  </div>
+  </details>
 
   <footer class="card mt-4 text-xs text-muted text-center" style="padding:16px 20px;" data-i18n-html="cngFootHtml">
     Part of the <strong>Netherlands &amp; Enexis Grid Congestion Atlas (v2.2)</strong> &bull;
@@ -364,7 +372,7 @@ def build_congestion_page() -> None:
 
     html_out = base_dir / "pages" / "grid_congestion_nl.html"
     html_out.parent.mkdir(parents=True, exist_ok=True)
-    html_out.write_text(html_content, encoding="utf-8", newline="\n")
+    html_out.write_text(readable_page(html_content), encoding="utf-8", newline="\n")
 
     md_out = base_dir / "docs" / "Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md"
     md_out.write_text(build_congestion_monograph(), encoding="utf-8", newline="\n")

@@ -19,39 +19,39 @@ from congestion_svg_charts import (
 CONGESTION_UI_STRINGS: Dict[str, Dict[str, str]] = {
     "en-nl": {
         "cngHeroTitle": "Dutch Network Congestion: Physics, €10B–€40B Macro Damage, Global Benchmarks & Top-5 Ranked Solutions",
-        "cngHeroLead": "Rigorous all-Netherlands synthesis (462,940 PC6 postcodes, 7 operators, 28 primary sources): what netcongestie physically and contractually is, who it hurts, national & regional economic costs, international lessons (DE, AU, UK, BE, SE, US), what NL tried (worked vs. failed), frontier innovations, and our MCDA-ranked Top 5.",
-        "cngSec1Title": "1. What Network Congestion Is — Contractual GTV vs. Five Physical Regimes & Affected Sectors",
-        "cngSec2Title": "2. Economic Damage: €10B–€40B/yr National Cost & 6-Region / 12-Province Impact",
-        "cngSec3Title": "3. Who Can Address Congestion — 8 Institutional & Technical Actors",
-        "cngSec4Title": "4. International Solution Directions — Why They Could Work vs. Struggle in NL",
-        "cngSec5Title": "5. What the Netherlands Has Tried — Empirical Scorecard (Worked, Mixed & Failed)",
-        "cngSec6Title": "6. Five Frontier Innovative Solutions (Hardware + EDSN + Market Design)",
-        "cngSec7Title": "7. Top-5 Ranked Solutions (1–5) + Live Multi-Criteria & Relief Simulators",
-        "cngSec8Title": "8. Primary-Source Evidence & Adversarial Verification Ledger (28 Claims)",
+        "cngHeroLead": "Rigorous all-Netherlands synthesis (462,940 PC6 postcodes, 7 operators, 28 primary sources): what netcongestie physically and contractually is, who it hurts, national & regional economic costs, international lessons (DE, AU, UK, BE, SE, US), what NL tried (editorial promise, conditions and concerns), frontier innovations, and our MCDA-ranked Top 5.",
+        "cngSec1Title": "1. What grid congestion means",
+        "cngSec2Title": "2. Economic costs and regional impact",
+        "cngSec3Title": "3. Who can help",
+        "cngSec4Title": "4. Lessons from other countries",
+        "cngSec5Title": "5. What the Netherlands has tried",
+        "cngSec6Title": "6. Five emerging solutions",
+        "cngSec7Title": "7. Compare the top five solutions",
+        "cngSec8Title": "8. Sources and evidence",
     },
     "en": {
         "cngHeroTitle": "Dutch Grid Congestion: Physics, €10B–€40B Economic Cost, Global Benchmarks & Top-5 Solutions",
         "cngHeroLead": "All-Netherlands synthesis (462,940 postcodes, 7 grid operators, 28 primary sources): physical vs. contractual scarcity, affected sectors, national & regional economic damage, international benchmarks (DE, AU, UK, BE, SE, US), Dutch policy scorecard, innovations, and our Top-5 ranked portfolio.",
-        "cngSec1Title": "1. What Grid Congestion Is — Contractual Caps vs. Five Physical Regimes & Affected Sectors",
-        "cngSec2Title": "2. Economic Damage: €10B–€40B/yr National Cost & 6-Region / 12-Province Impact",
-        "cngSec3Title": "3. Who Can Address Congestion — 8 Institutional & Technical Parties",
-        "cngSec4Title": "4. International Benchmarks — Arguments For & Against Transfer to the Netherlands",
-        "cngSec5Title": "5. What the Netherlands Has Tried — Empirical Scorecard (Worked, Mixed & Failed)",
-        "cngSec6Title": "6. Five Frontier Innovative Solutions (Power Electronics, Edge Droop & Auctions)",
-        "cngSec7Title": "7. Top-5 Ranked Solutions (1–5) + Live Multi-Criteria & Relief Simulators",
-        "cngSec8Title": "8. Primary-Source Evidence & Adversarial Verification Ledger (28 Claims)",
+        "cngSec1Title": "1. What grid congestion means",
+        "cngSec2Title": "2. Economic costs and regional impact",
+        "cngSec3Title": "3. Who can help",
+        "cngSec4Title": "4. Lessons from other countries",
+        "cngSec5Title": "5. What the Netherlands has tried",
+        "cngSec6Title": "6. Five emerging solutions",
+        "cngSec7Title": "7. Compare the top five solutions",
+        "cngSec8Title": "8. Sources and evidence",
     },
     "nl": {
         "cngHeroTitle": "Netcongestie in Nederland: Fysica, €10–€40 mrd Schade, Internationale Lessen & Top-5 Oplossingen",
         "cngHeroLead": "Landelijke synthese (462.940 PC6-postcodes, 7 netbeheerders, 28 primaire bronnen): wat netcongestie fysiek en contractueel is, wie geraakt wordt, nationale en regionale schade, internationale voorbeelden (DE, AU, VK, BE, SE, VS), wat NL probeerde (succes én falen), innovaties en onze Top-5 ranglijst.",
-        "cngSec1Title": "1. Wat Netcongestie Is — Contractueel GTV vs. Vijf Fysieke Regimes & Geraakte Sectoren",
-        "cngSec2Title": "2. Economische Schade: €10–€40 mrd/jr Landelijk & Regionale Impact (6 Regio's / 12 Provincies)",
-        "cngSec3Title": "3. Welke Partijen Dit Kunnen Oplossen — 8 Institutionele & Technische Actoren",
-        "cngSec4Title": "4. Internationale Oplossingsrichtingen — Waarom Het Wel of Niet Werkt in Nederland",
-        "cngSec5Title": "5. Wat Nederland Heeft Geprobeerd — Praktijkbalans (Geslaagd, Gemengd & Gefaald)",
-        "cngSec6Title": "6. Vijf Vernieuwende Oplossingen (Hardware, EDSN-Grenzen & GTV-Veiling)",
-        "cngSec7Title": "7. Top-5 Beste Oplossingen (Rang 1–5) + Interactieve Wegings- & Impactsimulator",
-        "cngSec8Title": "8. Bronverificatie- & Bewijsregister (28 Geverifieerde Claims)",
+        "cngSec1Title": "1. Wat netcongestie betekent",
+        "cngSec2Title": "2. Economische kosten en regionale impact",
+        "cngSec3Title": "3. Welke partijen kunnen helpen",
+        "cngSec4Title": "4. Lessen uit andere landen",
+        "cngSec5Title": "5. Wat Nederland heeft geprobeerd",
+        "cngSec6Title": "6. Vijf vernieuwende oplossingen",
+        "cngSec7Title": "7. Vergelijk de vijf beste oplossingen",
+        "cngSec8Title": "8. Bronnen en onderbouwing",
     },
 }
 
@@ -68,6 +68,9 @@ def build_congestion_section_html(prov_geo: Dict[str, Any], standalone: bool = F
 
     return f"""
     <{hero_tag} {hero_id} class="card mb-4" data-spotlight>
+      <{h_main}><span class="ui-en">Grid congestion: costs and solutions</span><span class="ui-nl">Netcongestie: kosten en oplossingen</span></{h_main}>
+      <p class="lead-copy"><span class="ui-en">Understand why the grid fills up, who is affected, and what can help. Compare costs, real-world approaches, and five proposed solutions.</span><span class="ui-nl">Begrijp waarom het net vol raakt, wie daar last van heeft en wat kan helpen. Vergelijk kosten, praktijkvoorbeelden en vijf voorgestelde oplossingen.</span></p>
+      <details class="reading-details"><summary><span class="ui-en">Evidence &amp; key figures</span><span class="ui-nl">Onderbouwing &amp; kerncijfers</span></summary>
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <div class="flex flex-wrap items-center gap-1">
           <span class="badge badge-red">93.96% PC6 Afname Lock</span>
@@ -80,7 +83,7 @@ def build_congestion_section_html(prov_geo: Dict[str, Any], standalone: bool = F
           <a href="{'congestion_scale_dashboard.html' if standalone else 'pages/congestion_scale_dashboard.html'}" class="btn-chip active" style="font-size:11.5px; text-decoration:none;">Cost &amp; Scale Bento Dashboard &nearr;</a>
         </div>
       </div>
-      <{h_main} data-i18n="cngHeroTitle">{html.escape(CONGESTION_UI_STRINGS["en-nl"]["cngHeroTitle"])}</{h_main}>
+      <p class="font-semibold" data-i18n="cngHeroTitle">{html.escape(CONGESTION_UI_STRINGS["en-nl"]["cngHeroTitle"])}</p>
       <p class="text-sm text-muted mt-1" data-i18n="cngHeroLead">{html.escape(CONGESTION_UI_STRINGS["en-nl"]["cngHeroLead"])}</p>
 
       <div class="grid-4 mt-3">
@@ -105,6 +108,7 @@ def build_congestion_section_html(prov_geo: Dict[str, Any], standalone: bool = F
           <div class="text-xs text-muted">Hold 78.79% of 586.2 GWh Afname flex (&gt;400 h)</div>
         </div>
       </div>
+      </details>
     </{hero_tag}>
 
     <!-- SECTION JUMP STRIP WITH SHARED-LAYOUT FRAMER MOTION GLIDER -->
@@ -176,7 +180,7 @@ def build_congestion_section_html(prov_geo: Dict[str, Any], standalone: bool = F
       <div id="cng-intl-grid" class="grid-2"></div>
     </section>
 
-    <!-- SECTION 5: NL 12-ITEM SCORECARD (WORKED / MIXED / FAILED) -->
+    <!-- SECTION 5: NL 12-ITEM SCORECARD (PROMISING / CONDITIONAL / CONCERNS) -->
     <section id="cng-sec-nltried" class="card mb-4" data-scroll-reveal>
       <div class="filter-toolbar">
         <div>
@@ -185,9 +189,9 @@ def build_congestion_section_html(prov_geo: Dict[str, Any], standalone: bool = F
         </div>
         <div class="pill-group-flip" data-flip-group="cng-verdict" role="group" aria-label="Filter Dutch Interventions by Verdict">
           <button type="button" class="btn-chip active" tabindex="0" id="cverd-ALL" data-action="set-cng-verdict" data-verdict="ALL">All (12)</button>
-          <button type="button" class="btn-chip" tabindex="-1" id="cverd-WORKED" data-action="set-cng-verdict" data-verdict="WORKED">Worked &amp; Scaling (4)</button>
-          <button type="button" class="btn-chip" tabindex="-1" id="cverd-MIXED" data-action="set-cng-verdict" data-verdict="MIXED">Mixed / Partial (4)</button>
-          <button type="button" class="btn-chip" tabindex="-1" id="cverd-FAILED" data-action="set-cng-verdict" data-verdict="FAILED">Failed / Annulled (4)</button>
+          <button type="button" class="btn-chip" tabindex="-1" id="cverd-PROMISING" data-action="set-cng-verdict" data-verdict="PROMISING">Promising · editorial (4)</button>
+          <button type="button" class="btn-chip" tabindex="-1" id="cverd-CONDITIONAL" data-action="set-cng-verdict" data-verdict="CONDITIONAL">Conditional · editorial (4)</button>
+          <button type="button" class="btn-chip" tabindex="-1" id="cverd-CONCERNS" data-action="set-cng-verdict" data-verdict="CONCERNS">Concerns · editorial (4)</button>
         </div>
       </div>
       <div id="cng-nltried-grid" class="grid-3"></div>

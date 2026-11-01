@@ -1,0 +1,2530 @@
+{
+  "panel": "argon",
+  "label": "Argon panel",
+  "reviewer_count": 4,
+  "review_date": "2026-10-30",
+  "reviewers": [
+    {
+      "reviewer": "coordinator",
+      "panel": "argon",
+      "model": "argon",
+      "effort": "high",
+      "model_configuration": "Antigravity Argon (EFFORT LEVEL: 1.00 / High reasoning)",
+      "review_date": "2026-10-30",
+      "ballot_stage": "final_after_cross_review",
+      "assumptions": [
+        "Assumed 3–4 experts combining energy/grid and web/data skills.",
+        "30-hour hackathon.",
+        "Public or explicitly synthetic data.",
+        "Possible hackathon-specific data is a bonus, not a prerequisite.",
+        "No privileged telemetry, hardware deployment or guaranteed pilot.",
+        "Existing-work eligibility and detailed submission requirements remain unverified.",
+        "coordinator-initial.json was recorded blind and frozen prior to inspecting any Astra ballot/report, score field or peer Argon ballot.",
+        "This final ballot follows adversarial cross-review of the Astra final report and ballots, all four Argon initial ballots, and primary-source verification of disputed claims. Model instances are not independent human experts, and majority agreement does not establish an external fact."
+      ],
+      "top_pick": "WIN-03",
+      "runner_up": "WIN-01",
+      "cross_challenge_summary": "WIN-03 remains #1 (support, confidence 4) and WIN-01 remains #2 (support, confidence 4) after enforcing adversarial anti-circularity tests (synchronized winter peaks and baseline-loser allocation checks in WIN-03; exhaustive 32-subset rank-reversal mapping and strict separation of TenneT/Enexis Wijster from RENDO Riegmeer per IP2026 p.213 in WIN-01). Cross-review triggered three substantive revisions: WIN-04 upgrades from conditional (#6) to support (#3) when framed as a source-linked missing-evidence investigation brief plus an (MW, MWh) chronological envelope counterexample; WIN-07 upgrades from conditional (#5) to support (#4) under equal-hours/contrasting-chronology dispatch with terminal storage conservation (SOC_end >= SOC_start) and without TenneT HV TDTR conflation; and WIN-02 moves from support (#3) to conditional (#6) after Provinciaal Blad 2026, 15950 confirmed Drenthe's 2026 NNN map update remains un-adopted draft policy until December 2026. Disagreement with Astra is preserved on WIN-06 (kept conditional at #7) and WIN-09 (kept oppose at #8 despite IPLO consultation context because unvalidated visual berms/enclosures risk misleading siting tradeoffs and poor 30-hour leverage for a grid-and-web expert team).",
+      "ballots": [
+        {
+          "id": "WIN-01",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 5,
+          "rank": 2,
+          "reason": "Directly answers Track 5's confirmed public prioritization question across all five organizers while grounding upstream gates in reconciled Enexis IP2026 Drenthe/DON records (including local Fase 0 stations locked upstream by TenneT Fase 2). Exhaustively enumerating 3–5 illustrative work packages (at most 32 subsets) and mapping exact weight- and crew-hour rank-reversal boundaries turns parameter uncertainty into an auditable analytical feature rather than black-box optimization.",
+          "blocker": "Public IP2026 tables omit technician-hour budgets and incremental project yields, so point rankings over fixed weights are illustrative; context examples must also keep TenneT/Enexis Wijster separate from RENDO Riegmeer (IP2026 p.213, response 111) and separate statutory ACM connection priority from DSO construction sequencing.",
+          "vote_change_test": "Enumerate all feasible subsets of five illustrative packages, verify upstream dependency gating and rank-reversal thresholds under crew-hour intervals, and downgrade if the interface conflates discretionary weights with statutory priority or merges Wijster and Riegmeer ownership.",
+          "assessments": {
+            "problem_fit": 5,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 4,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 2,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support, confidence 4 and rank 2 after weighing Argon Critic and Skeptic circularity challenges against Judge and Astra subset-enumeration defenses; raised build_feasibility from 4 to 5 because exhaustive 32-subset sensitivity requires no fragile solver, and added the verified IP2026 p.213 Wijster/Riegmeer boundary."
+        },
+        {
+          "id": "WIN-02",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 4,
+          "build_feasibility": 4,
+          "rank": 6,
+          "reason": "Uses genuine public spatial evidence in Drenthe (PDOK Natura 2000, adopted NNN 2024 vs draft NNN 2026, water/landscape layers, and IP2026 substation anchors) to pair corridor overlap screening with an engineering and permitting missing-evidence checklist for Track 4. Moved to conditional because primary-source verification confirmed layer-adoption ambiguity and because static polygon overlap under-utilizes power-systems modeling compared with WIN-03, WIN-01, WIN-04 and WIN-07.",
+          "blocker": "Provinciaal Blad 2026, 15950 confirms consultation on Drenthe's NNN 2026 draft map closed 28 October 2026 (conflicting with a provincial webpage stating 29 October) with decisions expected in December 2026, so 2026 polygons are un-adopted draft policy; PDOK Natura 2000 also carries WFS geometry caveats and omits KLIC underground utilities, parcel rights, soil resistivity and off-site AERIUS transport dispersion.",
+          "vote_change_test": "Upgrade to support once versioned local extracts explicitly contrasting adopted NNN 2024 and draft NNN 2026 boundaries are bundled with manual intersection checks and off-map survey flags; downgrade to oppose if low polygon overlap is framed as permit or nitrogen clearance.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 3,
+          "change_status": "vote_and_rank_changed",
+          "change_rationale": "Revised from support (#3) to conditional (#6) after verifying Provinciaal Blad 2026, 15950 (un-adopted NNN 2026 draft status through December 2026) and accepting Argon Critic's challenge that surface-polygon screening under-uses grid-engineering skills relative to WIN-04 and WIN-07."
+        },
+        {
+          "id": "WIN-03",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 5,
+          "rank": 1,
+          "reason": "Strongest 30-hour vehicle for an expert energy/grid and web/data team: combines quarter-hour 4-firm coincidence, strictly conserved load shifting, collective-cap breach accounting, and auditable cooperative cost/curtailment allocation (e.g., pro-rata vs peak-contribution vs 4-player Shapley) grounded in Enexis's documented Groepstransportovereenkomst (GTO) structure and the 26 November 2025 Pannenweg 14-company pilot precedent.",
+          "blocker": "All four 15-minute company profiles are synthetic—risking manufactured complementarity unless adversarial weather-synchronized winter peaks are included—and Enexis's GTO rollout (broader obligation from 2027) adds zero physical grid capacity and requires shared-node topology verification.",
+          "vote_change_test": "Retain #1 support only if the demo includes a synchronized-peak stress case with zero diversity gain, conserves shifted energy including rebound, reconciles allocated bills to 100% of total cost, and shows a participant worse off under at least one allocation rule.",
+          "assessments": {
+            "problem_fit": 5,
+            "technical_clarity": 5,
+            "demo_value": 5,
+            "distinctiveness": 4,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 1,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support, confidence 4 and rank 1. Addressed Argon Skeptic's synthetic-profile circularity challenge by making synchronized diversity-collapse and participant-loser allocation counterexamples mandatory acceptance tests, reinforced by Enexis's verified Pannenweg 14-firm GTO boundary."
+        },
+        {
+          "id": "WIN-04",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 5,
+          "build_feasibility": 5,
+          "rank": 3,
+          "reason": "Anchored in the repository's strongest verified primary dataset (1,900 reconciled Enexis IP2026 fields across 119 assessment records, including all 12 Drenthe stations: HGV 4.8/34.3 MW + RENDO enclave, ZLH 17.5/31.3 MW transformer deficit, MSKZ switchgear-bay shortage with 0 MWh flex need, and local Fase 0 stations blocked by TenneT Fase 2). Pairing source-traced cards with a structured next-evidence investigation brief and an interactive (MW, MWh) chronological counterexample converts static planning records into an honest Track 2 scoping tool.",
+          "blocker": "Public annual MW and MWh planning figures cannot identify hourly congestion duration or network PTDFs, RENDO's internal MV grid lacks a matching public table, and heavy reliance on already-reconciled repository tables creates pre-existing-work eligibility exposure.",
+          "vote_change_test": "Retain support if each station card outputs a concrete next-measurement investigation brief plus an interactive peaky-vs-blocky hourly counterexample matching the station's (MW, MWh) pair; downgrade to conditional if reduced to a passive table viewer or restricted by existing-work rules.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 5,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 5
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 6,
+          "change_status": "vote_and_rank_changed",
+          "change_rationale": "Upgraded from conditional (#6) to support (#3) and raised evidence_readiness from 4 to 5 after Argon Skeptic, Argon Judge and Astra Critic demonstrated that a structured missing-evidence investigation brief plus an (MW, MWh) chronological envelope counterexample delivers genuine Track 2 decision value with zero synthetic station circularity."
+        },
+        {
+          "id": "WIN-05",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 9,
+          "reason": "Once unsupported MVDC cable retrofits, sub-2 ms fault clearing and transient-stability claims are stripped, a steady-state algebraic simulation of two or three fictional cells with a communication-loss toggle abstracts away short-circuit currents, protection selectivity and converter saturation—leaving an educational toy with poor 30-hour opportunity cost for Drenthe's grid bottlenecks.",
+          "blocker": "Steady-state power-sharing algebra without public MV protection, impedance or dynamic converter parameters cannot test whether autonomous cellular operation survives real faults or stale/lost messages.",
+          "vote_change_test": "Upgrade to conditional only if Track 1 kickoff explicitly requests a conceptual control-policy comparison and the model contrasts a genuinely message-dependent controller against local droop under saturation and stale-telemetry failure.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 3,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 8,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained oppose (confidence 4); rank moved from 8 to 9 behind WIN-09 after cross-review confirmed WIN-09 has a clearer public-process consultation record export under IPLO whereas WIN-05 lacks any Drenthe asset or procedural anchor."
+        },
+        {
+          "id": "WIN-06",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 7,
+          "reason": "Accurately distinguishes four-wire LV feeder voltage drop, neutral-shift phase unbalance and symmetric thermal overload—including mixed constraints and an honest undetermined outcome from aggregate transformer kVA alone—making it a sound measurement-triage worksheet. Kept conditional rather than Astra's support because GDPR and Netcode/Informatiecode walls leave zero public LV telemetry, making three team-authored streets diagnostically circular and weaker in Track 5 than WIN-01.",
+          "blocker": "Per-phase residential smart-meter P4 voltages/currents, customer phase assignments and LV cable impedances are non-public (k>=10 aggregation grants neither open access nor automatic GDPR immunity), preventing empirical triage of any real Drenthe street.",
+          "vote_change_test": "Upgrade to support if Enexis or RENDO supplies anonymized per-phase LV transformer/feeder measurements at kickoff, or downgrade to oppose if three synthetic cases omit overlapping constraints and indeterminate outcomes.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 4,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 7,
+          "change_status": "unchanged",
+          "change_rationale": "Retained conditional, confidence 4 and rank 7. Weighed Astra's support (mixed-constraint worksheet literacy) against Argon Critic/Skeptic/Judge opposition (diagnostic circularity and DSO audience familiarity); conditional accurately reflects sound physics blocked by missing authorized LV telemetry."
+        },
+        {
+          "id": "WIN-07",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 4,
+          "reason": "Provides a clean 8,760-hour chronological heat, thermal-storage and backup-fuel dispatch model for Track 3 that proves why equal annual grid-available hours (e.g., 85% hours or nightly Blokstroom windows) yield sharply different electric heat shares and EUR/MWh_th costs when multi-day winter congestion blocks, charger MW caps, standing losses and terminal storage balance (SOC_end >= SOC_start) bind.",
+          "blocker": "Factory steam curves and local MV curtailment chronologies remain synthetic, ACM's 85% TDTR contract applies to TenneT HV rather than regional Enexis/RENDO MV grids, and RVO's 2026 Flex-e round closed oversubscribed on 15 October 2026.",
+          "vote_change_test": "Retain support if equal-availability scenarios with clustered vs nightly interruptions enforce power limits, standing losses, unmet heat reporting and terminal storage state reconciliation without claiming TenneT TDTR or live Flex-e grants.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 5,
+            "demo_value": 4,
+            "distinctiveness": 4,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 5,
+          "change_status": "vote_and_rank_changed",
+          "change_rationale": "Upgraded from conditional (#5, confidence 3) to support (#4, confidence 4) after Argon Critic and Astra demonstrated that contrasting interruption chronologies at equal total available hours—with strict terminal storage conservation and explicit regional MV framing—yields a rigorous, non-circular Track 3 engineering demonstration."
+        },
+        {
+          "id": "WIN-08",
+          "vote": "oppose",
+          "confidence": 5,
+          "evidence_readiness": 2,
+          "build_feasibility": 5,
+          "rank": 10,
+          "reason": "Lowest analytical leverage and highest synthetic circularity for an expert energy/grid and web/data team: without confidential DSO connection queues, computing completeness and duplicate flags on synthetic dossiers authored by the team itself merely recovers planted patterns while adding zero physical grid or power-flow insight for Track 2.",
+          "blocker": "Applicant-level queue records and utilization histories are confidential, legitimate phased or multi-parcel projects resemble duplicates, and administrative request flags neither revoke GOTORK rights (Stcrt. 2024-13531 art. 7.13) nor establish simultaneous physical MW headroom.",
+          "vote_change_test": "Upgrade toward conditional only if kickoff frames an explicit intake-quality challenge anchored in published operator form schemas and de-identified benchmark cases with documented human-review handoffs.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 3,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 9,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained oppose, raised confidence from 4 to 5, and moved rank from 9 to 10. All four Argon evaluators and Astra Judge converge on severe Track 2 opportunity cost against WIN-04's verified station evidence."
+        },
+        {
+          "id": "WIN-09",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 8,
+          "reason": "While IPLO Omgevingswet guidance supports documenting how participation occurred and preserving dissent (including a reject-all option) without needing bespoke 3D, comparing visual substation berms and enclosures with unverified illustrative dimensions invites resident tradeoffs over layouts that may violate 100 Hz acoustic diffraction, radiator cooling or NEN 3840 safety envelopes while sidelining the team's grid-engineering specialists.",
+          "blocker": "Visual siting alternatives lack validated acoustic, thermal-derating, heavy-access and electrical safety clearance checks, and an exported comment log establishes neither permit consent nor fewer appeals.",
+          "vote_change_test": "Upgrade to conditional if DSO mentors provide pre-vetted standard substation footprint and landscaping exclusion envelopes at kickoff and Track 4 centers on consultation reporting rather than spatial/engineering screening.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 2,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 10,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained oppose (confidence 4) while moving rank from 10 to 8 and raising evidence_readiness (2 to 3) and build_feasibility (3 to 4) after verifying IPLO BOPA participation rules and Astra's 2D dissent-log point; kept oppose because unvetted physical enclosure sketches carry misleading-tradeoff risk and high opportunity cost for an expert grid+web team."
+        },
+        {
+          "id": "WIN-10",
+          "vote": "support",
+          "confidence": 3,
+          "evidence_readiness": 4,
+          "build_feasibility": 4,
+          "rank": 5,
+          "reason": "Pairs verifiable multi-year hourly KNMI Drenthe cold-spell series (Eelde/Hoogeveen) with bounded regional context from Enexis's Dalen (Coevorden) DACS-HW hybrid heat-pump pilot (10–25% evening-peak reduction across ~100 homes) to expose equal-comfort crossover boundaries between electric peak kW, temperature-dependent COP, limited backup fuel and dual-grid costs relevant to Enexis and RENDO in Track 1.",
+          "blocker": "Single-archetype RC/COP balances are a familiar calculator genre and cannot establish neighborhood LV transformer hot-spot safety, multi-home coincidence diversity or residential hydrogen availability.",
+          "vote_change_test": "Retain support if equal-comfort hourly balances over real KNMI Drenthe frost spells demonstrate both favorable and unfavorable hybrid cost/fuel crossover regimes; downgrade to conditional if it merely shows fuel substitution lowers electric demand.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 4,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained lower-confidence support (confidence 3) and moved rank from 4 to 5 behind upgraded WIN-04 and WIN-07. Real KNMI Drenthe weather and Dalen pilot context sustain Track 1 value, tempered by Astra Judge/Skeptic and Argon Judge genre-familiarity critiques."
+        }
+      ],
+      "source": "docs/fact-check/hackathon/argon/coordinator-final.json",
+      "sha256": "686a0f01ea73c4b5cb45273ca313ebfaae8b3bb71dd74b8339429b7547aff759"
+    },
+    {
+      "reviewer": "critic",
+      "panel": "argon",
+      "model": "argon",
+      "effort": "high",
+      "model_configuration": "Antigravity Argon (EFFORT LEVEL: 1.00 / High reasoning; Model='inherit')",
+      "review_date": "2026-10-30",
+      "ballot_stage": "final_after_cross_review",
+      "assumptions": [
+        "Assumed 3–4 experts combining energy/grid and web/data skills.",
+        "30-hour hackathon.",
+        "Public or explicitly synthetic data.",
+        "Possible hackathon-specific data is a bonus, not a prerequisite.",
+        "No privileged telemetry, hardware deployment or guaranteed pilot.",
+        "Existing-work eligibility and detailed submission requirements remain unverified.",
+        "Two-stage evaluation: critic-initial.json was frozen blindly under strict Stage 1 isolation before inspecting Astra ballots/reports or sibling Argon initial ballots (coordinator, skeptic, judge).",
+        "Cross-review incorporated primary-source checks on Enexis IP2026 p. 213 (Zienswijze 111), Provinciaal blad 2026 nr. 15950, PDOK Natura 2000 WFS documentation, IPLO Omgevingswet participation rules (Art. 7.4 Omgevingsregeling), ACM Codebesluit TDTR (Stcrt. 2026 nr. 17010), and Netbeheer Nederland P4 smart-meter privacy rules. Peer agreement is never treated as factual proof."
+      ],
+      "top_pick": "WIN-03",
+      "runner_up": "WIN-07",
+      "cross_challenge_summary": "After adversarial cross-review against the Astra panel and Argon Coordinator, Skeptic, and Judge—plus primary-source verification—WIN-03 (rank 1, support), WIN-07 (rank 2, support), and WIN-10 (rank 3, support) remain the only three bounded MVPs where stripping invalid physical and legal claims leaves a conservation-constrained chronological or game-theoretic model. Argon Skeptic's synthetic-circularity objection to WIN-03 conflates empirical parameter estimation with structural mechanism testing: under synchronized-peak stress tests, quarter-hour energy conservation and 4-player cooperative cost-allocation rules (Shapley/core vs pro-rata/peak billing) expose non-tautological coalition breakdowns directly relevant to Enexis GTO preparation. Conversely, I maintain conditional votes on WIN-01 (rank 4), WIN-04 (rank 5), and WIN-02 (rank 6) despite peer support majorities: WIN-01 lacks physical conservation constraints across simultaneously authored crew hours and benefit weights (though exhaustive 32-subset rank-reversal mapping and verified IP2026 p. 213 Wijster vs Riegmeer separation raise its technical clarity); WIN-04's 1,900 reconciled IP2026 fields still yield a descriptive card/checklist workflow that underuses a 30-hour grid-modeling team and faces repo-reuse uncertainty; and WIN-02's evidence readiness drops from 4 to 3 after confirming Provinciaal blad 2026 nr. 15950 (NNN 2026 remained an unadopted draft on 30 October) and PDOK Natura 2000 WFS ring-orientation defects. In the oppose tier, WIN-06 stays at rank 7 on DSO opportunity cost despite Astra's valid mixed-constraint observability refinement, while WIN-09 rises from rank 9 to 8 ahead of WIN-05 (rank 8 to 9) after verifying IPLO Art. 7.4 Omgevingsregeling participation reporting and non-3D dissent-preserving scoping, with WIN-08 remaining rank 10.",
+      "ballots": [
+        {
+          "id": "WIN-01",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 5,
+          "rank": 4,
+          "reason": "Best match to Track 5's verbatim public question ('Hoe bepaal je welke maatregelen als eerste aandacht verdienen?'), strengthened by exhaustive 32-subset enumeration, rank-reversal hyperplane explanations, and verified institutional gating in Enexis IP2026 (including p. 213 Zienswijze 111 separating TenneT/Enexis Wijster NB-WT-i1 from RENDO Riegmeer). Kept conditional rather than support because, unlike thermodynamic or energy-balance models, both technician-hour budgets and work-package payoff vectors are simultaneously unverified authored scalars with no conservation law constraining their switching boundaries.",
+          "blocker": "Absence of public DSO/TSO technician-hour requirements, crew-skill fungibility, and incremental package benefits means rank-reversal boundaries sit at authored parameter locations and risk conflation with statutory ACM societal connection priority.",
+          "vote_change_test": "Upgrade to support if Track 5 kickoff materials or DSO mentors supply bounded crew-effort archetypes or official scoring dimensions; downgrade to oppose if presented as an operational multi-operator schedule or merged Wijster/Riegmeer asset.",
+          "assessments": {
+            "problem_fit": 5,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 4,
+          "change_status": "unchanged",
+          "change_rationale": "Retained conditional vote and rank 4 despite Astra (3/3 support) and Argon Coordinator/Judge support. Accepted the cross-review point that 32-subset exhaustive rank-reversal mapping plus the verified IP2026 p. 213 Wijster/Riegmeer distinction improves problem_fit (4 to 5) and technical_clarity (3 to 4), but shared Argon Skeptic's objection that unverified effort and benefit scalars remain unconstrained without kickoff parameters."
+        },
+        {
+          "id": "WIN-02",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 6,
+          "reason": "Provides an honest Track 4 early-stage spatial screening workflow over Drenthe substation corridors without fabricating AERIUS 0.00 nitrogen outcomes or misapplying NEN 3650 pipeline rules. Cross-review and primary-source verification reinforce keeping it conditional behind WIN-01 and WIN-04: Drenthe's NNN 2026 update was still an unadopted draft on 30 October 2026, PDOK's Natura 2000 WFS documents ring-orientation defects, and 2–3 surface polyline intersections plus a static survey checklist leave minimal power-systems engineering substance.",
+          "blocker": "Unadopted draft-versus-final legal layer versioning (Provinciaal blad 2026 nr. 15950 consultation ended 28 October vs provincial webpage 29 October; decisions expected December), PDOK WFS geometry caveats, absent KLIC/easement/hydrology data, and lack of electrical cable-routing trade-offs.",
+          "vote_change_test": "Upgrade to support if a versioned, CRS-verified local ATOM/GeoJSON extract is locked in the first two hours AND kickoff Track 4 supplies corridor constraints paired with MV/HV cable length electrical limits (charging current, voltage drop, I2R losses).",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 3,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 6,
+          "change_status": "unchanged",
+          "change_rationale": "Retained conditional vote and rank 6 against Argon Coordinator/Skeptic/Judge support votes, and lowered evidence_readiness from 4 to 3 after independently confirming Provinciaal blad 2026 nr. 15950 (unadopted NNN 2026 draft and 28 vs 29 October publication discrepancy) and PDOK's Natura 2000 WFS ring-orientation warning."
+        },
+        {
+          "id": "WIN-03",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 1,
+          "reason": "Strongest end-to-end engineering, economic, and interactive software proposition for a 3–4 person energy/grid and web/data team. Modeling four quarter-hour enterprise profiles under a shared collective limit with energy-conserving load shifting, explicit cap breaches, synchronized-peak failure cases, and auditable cost/curtailment allocation (comparing pro-rata, coincident-peak, and exact 4-player Shapley/core stability) directly addresses commercial GTO governance on Drenthe business parks for Track 3.",
+          "blocker": "Absence of public 15-minute enterprise meter curves and private MV feeder topology means diversity benefits can be overstated unless adversarial synchronized-peak and coalition-instability counterexamples are mandatory views.",
+          "vote_change_test": "Retain rank 1 support only if fully synchronized profiles show zero diversity gain, shifted demand strictly conserves energy, cap breaches remain visible, and at least one naive allocation rule violates participant standalone rationality; downgrade to conditional if every preset guarantees mutual savings.",
+          "assessments": {
+            "problem_fit": 5,
+            "technical_clarity": 4,
+            "demo_value": 5,
+            "distinctiveness": 4,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 1,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support and rank 1 (aligned with Astra group rank 1 and Argon Coordinator). Rejected Argon Skeptic's downgrade to rank 6 conditional because mandatory synchronized-peak and participant-loss counterexamples prevent manufactured complementarity while testing non-obvious physical-rebound and cooperative-allocation mechanics."
+        },
+        {
+          "id": "WIN-04",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 5,
+          "build_feasibility": 5,
+          "rank": 5,
+          "reason": "Anchored in the repository's highest-integrity verified dataset (1,900 reconciled Enexis IP2026 fields across 119 records, exposing that 7 of 12 Drenthe stations are locally Fase 0 yet blocked upstream by TenneT Fase 2, Musselkanaal Zandberg has bay scarcity, and ZLH-a has 17.5/31.3 MW demand deficits). Even upgraded to an exportable missing-evidence investigation brief with an annual MWh/MW chronological counterexample, however, descriptive cards over Enexis's own published appendix underutilize a 30-hour expert modeling team for Track 2 and carry acute pre-existing-code eligibility risk.",
+          "blocker": "Lack of chronological station loading series or electrical impedances prevents comparative measure evaluation for Track 2, while heavy reliance on already-reconciled repository tables creates unresolved competition-reuse exposure.",
+          "vote_change_test": "Upgrade to support if organizer rules clear pre-existing IP2026 reconciliations AND either kickoff provides hourly station profiles or the tool computes formal hourly envelope bounds (peaky vs blocky) for each station's published (MW, MWh) pair.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 5,
+            "demo_value": 3,
+            "distinctiveness": 2,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 5,
+          "change_status": "unchanged",
+          "change_rationale": "Retained conditional vote and rank 5 despite Astra Critic and Argon Skeptic ranking WIN-04 first. Raised technical_clarity from 4 to 5 to recognize the value of structured missing-evidence briefs and n.v.t.-versus-zero provenance hygiene, but maintained that repackaging Enexis's published planning tables without chronological modeling is an inferior 30-hour allocation for grid specialists."
+        },
+        {
+          "id": "WIN-05",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 9,
+          "reason": "Stripped of unsubstantiated MVDC XLPE cable conversion, sub-2 ms fault clearing, and blackout-immunity claims, a 2–3 cell steady-state power-flow comparison with a communication-loss toggle lacks an anchored Drenthe user decision and omits the binding physics of cellular MV operation (short-circuit MVA, protection relay selectivity/blinding, circulating reactive currents, and converter fault ride-through).",
+          "blocker": "Underspecified controller information structure—where communication loss risks merely toggling a hard-coded droop rule—combined with complete absence of public Drenthe feeder protection and dynamic parameters.",
+          "vote_change_test": "Move to conditional only if Track 1 kickoff explicitly requests a conceptual multi-cell control educator AND the model implements explicit stale-message delay states, converter saturation, and short-circuit/angle guardrails on a published benchmark.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 2,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 8,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained oppose (agreeing with Astra Judge and all three Argon peers against Astra Critic/Skeptic's conditional upgrade) and moved rank from 8 to 9 behind WIN-09, because WIN-09 has a verified statutory procedural task under Art. 7.4 Omgevingsregeling whereas WIN-05 lacks both Drenthe asset grounding and a non-tautological steady-state control question."
+        },
+        {
+          "id": "WIN-06",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 7,
+          "reason": "Grid experts can formulate physically rigorous four-wire unbalanced LV circuit cases—including simultaneous voltage/imbalance/thermal constraints and observationally aliased states where aggregate kVA is indeterminate—making it far sounder than a hardware retrofit pitch. Nevertheless, strict statutory privacy rules (Gedragscode Slim Netbeheer and Systeemcode Art. 8.3, Stcrt. 2026 nr. 4089) block public P4 smart-meter access, so a synthetic street worksheet cannot triage any real Drenthe neighborhood in the 2026–2028 planning gap and teaches circuit basics DSO engineers already know.",
+          "blocker": "Total unavailability of public per-phase LV measurements, customer phase wiring, and street cable impedances, creating high 30-hour opportunity cost relative to data-grounded or optimization-driven MVPs.",
+          "vote_change_test": "Upgrade to support or conditional if Enexis or RENDO provides anonymized per-phase LV transformer/feeder measurements and street cable topologies at kickoff.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 4,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 7,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose and rank 7 (with Argon Skeptic and Argon Judge) despite Astra's 3/3 support upgrade. Accepted Astra's methodological point that mixed-constraint and indeterminate observability cases avoid naive 3-way label circularity—raising technical_clarity from 3 to 4—but maintained oppose on comparative opportunity cost before Enexis/RENDO jurors without real LV data."
+        },
+        {
+          "id": "WIN-07",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 2,
+          "reason": "Sharpest chronological storage-and-dispatch model in the set: solving an 8,760-hour industrial heat, thermal-storage, and backup-fuel balance under equal annual available hours arranged as dispersed daily blocks (e.g., Enexis Blokstroom 00:00–06:00) versus multi-day winter curtailment clusters proves non-tautologically why transport-hour availability diverges from electrified steam share and EUR/MWh_th cost.",
+          "blocker": "Tennet TDTR (>=85% hours, Stcrt. 2026 nr. 17010 of 7 May 2026) is legally restricted to HV connections rather than regional Enexis/RENDO MS factories, RVO Flex-e 2026 closed 15 October, and unpriced initial storage inventory can fake cheap reliability unless SOC_end >= SOC_start is enforced.",
+          "vote_change_test": "Downgrade to conditional if periodic storage accounting (SOC_end >= SOC_start) or charger MW caps are omitted, or if TenneT HV TDTR is conflated with regional MS access; can challenge WIN-03 for rank 1 if Track 3 kickoff focuses on industrial process heat.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 5,
+            "demo_value": 4,
+            "distinctiveness": 4,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 2,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support and rank 2 (aligned with Astra's 3/3 support against Argon Coordinator/Skeptic/Judge conditional votes). Incorporated two decisive cross-review guardrails into the blocker and acceptance test: strict HV-vs-MS contract separation per Staatscourant 2026 nr. 17010 and terminal storage state-of-charge conservation (SOC_end >= SOC_start)."
+        },
+        {
+          "id": "WIN-08",
+          "vote": "oppose",
+          "confidence": 5,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 10,
+          "reason": "Lowest analytical leverage for an expert energy/grid and web/data team. Even if intake fields mirror public connection-request forms, running missing-evidence and duplicate flags on synthetic dossiers authored by the team itself produces circular false-positive statistics, utilizes zero power-systems modeling, and cannot link administrative request readiness to Netcode Art. 7.13 unused-right rules or simultaneous physical MW headroom.",
+          "blocker": "Confidentiality of applicant-level queues, lack of validated DSO reviewer handoff bottlenecks, and complete separation between queue deduplication and physical grid capacity.",
+          "vote_change_test": "Reconsider toward conditional only if kickoff explicitly poses a queue-intake workflow challenge backed by an organizer-supplied de-identified dossier benchmark and formal adjudication rules.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 2,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 2,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 10,
+          "change_status": "unchanged",
+          "change_rationale": "Retained confident oppose (5/5) and rank 10, aligned with Astra Judge and all three Argon peers. Anchoring form fields in public application pages (Astra Critic/Skeptic's conditional path) does not overcome synthetic duplicate-flag circularity or opportunity cost for grid experts."
+        },
+        {
+          "id": "WIN-09",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 8,
+          "reason": "Primary-source verification of IPLO guidance (Art. 7.4 Omgevingsregeling and Art. 16.55 lid 7 Omgevingswet) confirms a real procedural reporting use for logging participation methods, conflicting concerns, and preserved dissent (including a reject-all option) using simple 2D browser visuals rather than risky 3D builds. I nevertheless maintain oppose for an expert grid-and-web team: rendering illustrative berms and setbacks decoupled from 100 Hz acoustic diffraction, transformer radiator airflow derating, and NEN 3840 clearances sidelines engineering talent and risks soliciting resident preferences over physically unbuildable enclosures.",
+          "blocker": "Visual landscaping variants remain unvalidated against low-frequency acoustics, thermal dissipation, heavy-transport access, and safety clearances, while voluntary Art. 7.4 reporting neither establishes consent nor reduces appeals.",
+          "vote_change_test": "Upgrade to conditional only if Track 4 kickoff focuses on citizen-participation tooling AND DSO mentors supply pre-vetted standard substation footprints, cooling/clearance exclusion zones, and non-negotiable engineering boundaries.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 2,
+            "demo_value": 3,
+            "distinctiveness": 2,
+            "design_value": 4,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 9,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained oppose against Astra's 3/3 support on grid-expert opportunity cost and uncoupled physical-clearance risk, but moved rank from 9 to 8 ahead of WIN-05 and raised build_feasibility (3 to 4) and technical_clarity (1 to 2) after verifying IPLO Art. 7.4 Omgevingsregeling reporting duties and Astra's non-3D reject-all/dissent-preserving design."
+        },
+        {
+          "id": "WIN-10",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 4,
+          "build_feasibility": 5,
+          "rank": 3,
+          "reason": "Strongest Track 1 option and best empirically grounded meteorological time-series demo: combines multi-year open KNMI Drenthe hourly temperatures (e.g., Hoogeveen/Eelde frost spells), Carnot/empirical COP degradation, comfort-preserving heat balances, and bounded contextual benchmarks from Enexis's Dalen (Drenthe) DACS-HW hybrid pilot relevant to co-organizers Enexis and RENDO. Must expose an explicit equal-comfort crossover boundary—including regimes where fixed gas charges, fuel caps, or emissions make hybrid unfavorable—rather than merely showing that burning fuel cuts electricity.",
+          "blocker": "Genre familiarity of residential heating calculators unless anchored in an equal-comfort switching/rebound boundary, plus complete inability to certify LV transformer hot-spot safety or regional hydrogen-network availability.",
+          "vote_change_test": "Downgrade to conditional if the tool merely plots lower kW from unconstrained fuel substitution or hides comfort deficits; rises to rank 1–2 if Track 1 kickoff targets Drenthe winter neighborhood peaks or dual-grid Enexis/RENDO transition choices.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 5
+          },
+          "initial_vote": "support",
+          "initial_rank": 3,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support and rank 3 (aligned with Argon Skeptic and Argon Coordinator against Astra Judge/Skeptic and Argon Judge conditional votes), while adopting Astra's decisive acceptance requirement: demonstrating an equal-delivered-comfort crossover boundary including cases where hybrid heating is not preferred."
+        }
+      ],
+      "source": "docs/fact-check/hackathon/argon/critic-final.json",
+      "sha256": "53fe500d7d67400d57d6489b007bf874a7e27d76f88eb68ecb647e0e4c40d4fe"
+    },
+    {
+      "reviewer": "skeptic",
+      "panel": "argon",
+      "model": "argon",
+      "effort": "high",
+      "model_configuration": "Antigravity Argon (EFFORT LEVEL: 1.00 / High reasoning; Model='inherit')",
+      "review_date": "2026-10-30",
+      "ballot_stage": "final_after_cross_review",
+      "assumptions": [
+        "Assumed 3–4 experts combining energy/grid and web/data skills.",
+        "30-hour hackathon.",
+        "Public or explicitly synthetic data.",
+        "Possible hackathon-specific data is a bonus, not a prerequisite.",
+        "No privileged telemetry, hardware deployment or guaranteed pilot.",
+        "Existing-work eligibility and detailed submission requirements remain unverified.",
+        "Two-stage review provenance: skeptic-initial.json was frozen under strict blind isolation before inspecting Astra ballots/reports and the other three Argon initial ballots; this final ballot reflects adversarial cross-review and independent primary-source verification without majority-vote coercion."
+      ],
+      "top_pick": "WIN-04",
+      "runner_up": "WIN-10",
+      "cross_challenge_summary": "After cross-examining Astra's final panel report and all three Argon peer initial ballots against primary sources, two votes and four ranks changed while six votes and core skeptical dissent held firm. WIN-02 (NatuurSpoor) moves from support (#2) to conditional (#5): primary verification of Provinciaal Blad 2026, 15950 confirms Drenthe's NNN 2026 and Beilen groundwater amendments closed consultation on 28 October 2026 (conflicting with a 29 October provincial webpage) with adoption deferred to December 2026, Enexis IP2026 p.213 response 111 confirms new-station parcel locations are withheld due to resident unrest (and separates TenneT/Enexis Wijster from RENDO Riegmeer), and Argon Critic rightly exposed thin electrical-engineering depth once false nitrogen/ampacity claims are stripped. Conversely, WIN-03 (BuurtSynergie) upgrades from conditional (#6) to support (#3), satisfying my Stage 1 vote-change test when bounded by Astra and Argon Critic's adversarial acceptance gates—synchronized winter-peak zero-diversity breaches, strict shifted-energy conservation, and baseline-loser visibility across allocation rules—grounded in Enexis's GTO framework and 26 November 2025 Pannenweg 14-firm precedent. I maintain principled dissent against ranking synthetic-profile WIN-03 #1 ahead of primary-evidence-backed WIN-04 (#1, paired with an exportable missing-evidence investigation brief and chronological feasibility envelopes) and KNMI/Dalen-anchored WIN-10 (#2, tightened around equal-comfort switching thresholds), hold WIN-07 (#4) and WIN-01 (#6) conditional due to regional MV contract/exergy gaps and non-identifiable multi-operator crew-hour budgets, and reject Astra's support upgrades on WIN-06 (#7 oppose) and WIN-09 (#8 oppose) as well as conditional votes on WIN-05 (#9 oppose) and WIN-08 (#10 oppose).",
+      "ballots": [
+        {
+          "id": "WIN-01",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 6,
+          "reason": "Fits Track 5's public prioritization question directly and anchors upstream gating in reconciled Enexis IP2026 Drenthe/DON records. However, cross-review confirms Argon Critic's identifiability objection: exhaustively enumerating 32 subsets of five packages solves solver opacity but does not cure double synthetic circularity when both technician hours and benefit scores are authored, and Enexis IP2026 p.213 response 111 proves Wijster (TenneT/Enexis) and Riegmeer (RENDO without Enexis) cannot be pooled under one cross-operator technician budget.",
+          "blocker": "Absence of public DSO/TSO technician-hour budgets, crew-skill fungibility (HV commissioning vs MS cable jointers), and verified incremental package payoffs, compounded by strict operator budget separation (Wijster vs Riegmeer) and statutory ACM connection-priority boundaries.",
+          "vote_change_test": "Upgrade to support if kickoff mentors supply bounded operator-specific crew-hour archetypes or if the tool maps polyhedral weight- and hour-interval rank-reversal regions across partitioned TenneT, Enexis and RENDO gates; downgrade to oppose if presented as a deterministic single-budget ranking.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 3,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 5,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained conditional vote (confidence 4, evidence 3, feasibility 4); rank moved from 5 to 6 behind WIN-02 after WIN-03 rose to #3 and primary inspection of IP2026 p.213 response 111 reinforced that TenneT/Enexis Wijster and RENDO Riegmeer lack a shared crew pool, leaving 32-subset enumeration still wholly dependent on invented effort and payoff ratios."
+        },
+        {
+          "id": "WIN-02",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 5,
+          "reason": "Public Drenthe spatial layers exist via PDOK and provincial portals, keeping surface corridor overlap non-circular relative to pure profile toys. However, primary verification of Provinciaal Blad 2026, 15950 confirms Drenthe's NNN 2026 map and Beilen groundwater updates remain un-adopted drafts until December 2026 (with a 28 vs 29 October date discrepancy on provincial pages), IP2026 p.213 confirms new-station parcel locations are withheld to avoid resident unrest, and Argon Critic rightly notes minimal electrical-engineering substance once invalid nitrogen and ampacity claims are removed.",
+          "blocker": "Co-existence of adopted NNN 2024 and un-adopted draft NNN 2026 boundaries, withheld new-substation endpoint parcels, PDOK WFS geometry caveats, total blindness to WIBON/KLIC underground verge congestion and private easements (zakelijk recht), and thin grid-physics depth.",
+          "vote_change_test": "Upgrade to support if within the first four hours the team locks a provenance-tagged Drenthe GeoJSON extract separating adopted 2024 vs draft 2026 NNN layers and couples spatial crossings with MV/HV cable-length electrical penalties (impedance, charging current, losses) plus explicit KLIC/AERIUS/parcel caveats.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 3,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 2,
+          "change_status": "vote_and_rank_changed",
+          "change_rationale": "Downgraded from support (rank 2, evidence 4, technical_clarity 4) to conditional (rank 5, evidence 3, technical_clarity 3) after verifying Provinciaal Blad 2026, 15950 (un-adopted NNN 2026 draft) and Enexis IP2026 p.213 response 111 (withheld new-station coordinates) and accepting Argon Critic's challenge that 2–3 surface polylines plus a static checklist under-utilize grid-engineering expertise without cable electrical modeling."
+        },
+        {
+          "id": "WIN-03",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 5,
+          "rank": 3,
+          "reason": "Upgraded to support under strict anti-circularity acceptance gates established in cross-review: pairing complementary quarter-hour profiles with synchronized winter-peak failure regimes (zero diversity gain), enforcing shifted-energy conservation (including rebound peaks and unserved demand), and exposing individual coalition losers across allocation rules (e.g., Shapley vs peak-share vs standalone baseline) turns synthetic inputs into an honest contract stress-tester anchored in Enexis's GTO rules and 26 November 2025 Pannenweg 14-firm precedent. Kept #3 behind WIN-04 and WIN-10 because all four 15-minute load profiles remain synthetic and cannot verify internal MV feeder suitability.",
+          "blocker": "Absence of public enterprise 15-minute AMR curves for Drenthe business parks and non-public Enexis/RENDO MV feeder topology needed to confirm whether four participants sit behind an unconstrained common distribution node eligible for Enexis's post-2027 GTO rollout.",
+          "vote_change_test": "Downgrade back to conditional if the implementation omits synchronized zero-diversity breach scenarios, silently drops curtailed kWh, or fails to show a valid cost allocation that still leaves at least one participant worse off than standalone contracting.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 6,
+          "change_status": "vote_and_rank_changed",
+          "change_rationale": "Upgraded from conditional (rank 6, evidence 2, feasibility 4, demo_value 3) to support (rank 3, evidence 3, feasibility 5, demo_value 4): Astra's and Argon Critic's mandatory synchronized-peak, energy-conservation and coalition-loser stress tests directly satisfy my Stage 1 vote-change test, and Enexis's documented Pannenweg GTO structure plus B2B AMR data portability raise contractual readiness to 3, though synthetic load shapes prevent ranking it above empirically Drenthe-grounded WIN-04 and WIN-10."
+        },
+        {
+          "id": "WIN-04",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 5,
+          "build_feasibility": 5,
+          "rank": 1,
+          "reason": "Retains first place as the sole option whose primary regional metrics are 100% empirically verified (1,900 reconciled Enexis IP2026 fields across 119 records, including all 12 Drenthe stations and IP2026 p.213 operator boundaries). Accepting Argon Critic's and Astra's challenge that passive cards would under-deliver, an expert team should pair reconciled station diagnostics (7/12 Drenthe stations locally Enexis Fase 0 yet TenneT Fase 2 demand-locked, MSKZ bay scarcity, HGV/SW RENDO enclaves) with mathematical (MW, MWh) chronological feasibility envelopes and an exportable operator investigation brief.",
+          "blocker": "Covers Enexis HS/MS planning disclosures only (missing an equivalent public station matrix for co-organizer RENDO's internal MV grid and TenneT's 110 kV line impedances) and requires confirming organizer rules on reusing or freshly re-extracting repository-reconciled IP2026 subsets.",
+          "vote_change_test": "Downgrade to conditional if built merely as a read-only table of existing repository columns without an exportable next-evidence investigation workflow and chronological (MW, MWh) counterexample envelope, or if organizer rules disallow pre-reconciled IP2026 extracts without time to re-ingest the 12 Drenthe rows from the PDF.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 5,
+            "demo_value": 3,
+            "distinctiveness": 4,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 1,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support and rank 1 (all scores unchanged) after weighing Argon Coordinator/Critic's repackaging critique against Astra Critic (#1) and Argon Judge (#2): requiring mathematical (MW, MWh) hourly envelope counterexamples and an actionable missing-evidence investigation brief gives the expert team real analytical work while preserving unmatched factual non-circularity."
+        },
+        {
+          "id": "WIN-05",
+          "vote": "oppose",
+          "confidence": 5,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 9,
+          "reason": "Dissenting from Astra Critic and Astra Skeptic's upgrade to conditional—and aligned with Astra Judge and all three Argon peers—domain expertise to write a discrete stale-message centralized policy versus local droop still leaves a 2–3 synthetic-cell steady-state widget detached from Drenthe's grid and blind to short-circuit MVA, protection blinding, sub-cycle converter current saturation and earthing safety.",
+          "blocker": "Total absence of public MV/LV protection settings, converter fault-ride-through dynamics and AC-to-DC cable qualification data means steady-state algebraic balances omit the decisive physical failure modes of cellular distribution grids.",
+          "vote_change_test": "Reconsider toward conditional only if Track 1 kickoff explicitly requests a conceptual control-policy teaching sandbox and supplies benchmark MV feeder impedances, converter current limits and explicit stale-message delay scenarios.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 3,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 9,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose and rank 9 (confidence 5): Astra's stale-message control formulation reduces pure tautology compared with an offline browser toggle, but still cannot evaluate protection selectivity, fault currents or dynamic saturation and carries severe opportunity cost against Drenthe-grounded alternatives."
+        },
+        {
+          "id": "WIN-06",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 7,
+          "reason": "Principled dissent from Astra's 3/3 support upgrade: expert competence to verify synthetic four-wire three-phase algebra (including mixed-constraint and indeterminate cases) improves pedagogical accuracy, not empirical leverage. Primary review of Staatscourant 2026, 4089 (Systeemcode elektriciteit 2026 art. 8.3 weekly 95% Un +/- 10% criteria), GDPR and the Netbeheer Nederland data code confirms per-phase LV voltages and street topology are non-public, so the tool cannot triage any of Enexis's 430 gap neighborhoods or RENDO streets in Track 5.",
+          "blocker": "Statutory privacy and DSO operational walls blocking public access to residential P4 per-phase voltages/currents, customer-to-phase assignments and LV cable cross-sections (with k>=10 conferring neither open data access nor GDPR safe harbor).",
+          "vote_change_test": "Upgrade to conditional or support only if Enexis or RENDO releases an anonymized per-phase LV feeder/transformer dataset at kickoff enabling non-circular street triage or sensor-placement valuation.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 4,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 7,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose and rank 7 (all scores unchanged), aligning with Argon Critic (#7 oppose) and Argon Judge (#7 oppose) against Astra's 3/3 support: engineering skill to hand-check textbook 3-phase examples does not overcome zero local LV data availability or the opportunity cost of presenting basic circuit triage to DSO asset engineers."
+        },
+        {
+          "id": "WIN-07",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 4,
+          "reason": "Testing equal annual transport-available hours under clustered multi-day winter curtailment versus nightly Enexis Blokstroom (00:00–06:00) windows—with strict charger MW caps, standing losses and terminal inventory parity (SOC_end >= SOC_start)—yields a sharp, non-circular chronological insight for Track 3. Kept conditional despite Astra's and Argon Critic's support votes because Drenthe industrial steam curves and regional MV curtailment calendars remain synthetic, TenneT HV TDTR (>=85% hours) does not apply to regional MV factories, and single-bucket kWh_th balances omit steam temperature/pressure pinch limits.",
+          "blocker": "Non-public industrial process-steam chronologies and local MV congestion-curtailment histories in Drenthe, statutory restriction of TDTR (>=85% hours) to TenneT HV connections, and thermodynamic exergy/temperature-drop limits near low thermal storage state-of-charge.",
+          "vote_change_test": "Upgrade to support if Track 3 kickoff supplies an industrial process-heat load curve or regional MV capacity-limitation schedule and the model enforces terminal SOC parity plus minimum delivery temperature thresholds; downgrade to oppose if it assumes TenneT TDTR on a 10/20 kV connection.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 3,
+            "distinctiveness": 4,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 4,
+          "change_status": "unchanged",
+          "change_rationale": "Retained conditional and rank 4 (aligned with Argon Coordinator and Argon Judge, dissenting from Astra's and Argon Critic's unconditional support): terminal SOC accounting and equal-hour chronology tests prevent free-energy artifacts, but unlike WIN-03's documented regional GTO contract and portable B2B billing meters, regional MV curtailment calendars and steam-grade thermodynamics remain major unverified dependencies."
+        },
+        {
+          "id": "WIN-08",
+          "vote": "oppose",
+          "confidence": 5,
+          "evidence_readiness": 1,
+          "build_feasibility": 4,
+          "rank": 10,
+          "reason": "Firmly oppose (matching Astra Judge and all three Argon peers): even if intake fields reference public application checklists as Astra Critic/Skeptic suggest, evaluating duplicate flags and false-positive rates on self-authored synthetic dossiers remains 100% circular, cannot deduce physical MW headroom (requests != contracted rights != simultaneous load under Stcrt. 2024-13531 art. 7.13 GOTORK safeguards), wastes power-systems expertise on generic CRUD, and fails Track 2's regional-impact scope.",
+          "blocker": "Complete statutory and commercial confidentiality of applicant-level DSO/TSO connection queues and metered utilization histories, plus zero verified operator bottleneck addressable by an external uncertified intake table.",
+          "vote_change_test": "Reconsider toward conditional only if an organizer explicitly defines an administrative intake challenge at kickoff accompanied by de-identified historical dossier schemas, matching policies and empirical false-positive baselines.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 3,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 2,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 10,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose and rank 10 (confidence 5): cross-review reinforced unanimous Argon opposition and Astra Judge's opportunity-cost verdict; public intake checklists do not cure synthetic duplicate-matching circularity or lack of Track 2 grid relevance."
+        },
+        {
+          "id": "WIN-09",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 3,
+          "rank": 8,
+          "reason": "Principled dissent from Astra's 3/3 support (aligned with unanimous 4/4 Argon Stage 1 opposition): primary verification of Omgevingswet Art. 16.55 lid 6–7 and Omgevingsregeling Art. 7.4 via IPLO confirms applicants report participation process/outcomes (mandatory only for council-designated BOPAs), and preserving dissent plus a 'reject-all' response avoids fake consensus. However, soliciting resident preferences over earth berms and setbacks with unverified radiator cooling, crane access, NEN 3840 safety envelopes and 100 Hz acoustic diffraction actively invites false expectations around sensitive substation siting (noted in IP2026 p.213 response 111) while idling grid-engineering experts.",
+          "blocker": "Lack of validated low-frequency 100 Hz acoustic diffraction, bermed transformer thermal-derating bounds and binding DSO civil/safety clearance envelopes means visual trade-offs are physically ungrounded.",
+          "vote_change_test": "Upgrade toward conditional only if TenneT/Enexis/RENDO mentors provide pre-vetted standard substation footprint and landscaping clearance envelopes at kickoff and Track 4 explicitly prioritizes consultation logging over engineering/spatial analysis.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 2,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 8,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose and rank 8 (all scores unchanged): verified IPLO BOPA participation rules and Astra's dissent/reject-all safeguard prevent fabricated consensus, but do not justify asking stakeholders to compare physically unbuildable visual geometries or spending 30 expert-team hours on a physics-free UI form."
+        },
+        {
+          "id": "WIN-10",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 4,
+          "build_feasibility": 5,
+          "rank": 2,
+          "reason": "Rises to runner-up (#2) after WIN-02's layer-status downgrade: combines verifiable multi-year hourly KNMI Drenthe meteorology (Hoogeveen/Eelde frost spells vs mild winters) and Enexis's published Dalen (Drenthe) DACS-HW hybrid pilot bounds (10–25% evening-peak reduction at ~40% participation) without synthetic weather circularity. Incorporating Astra and Argon Judge's valid critique, the MVP must frame outputs around an equal-comfort switching/crossover boundary (including gas-grid standing charges across Enexis/RENDO networks, finite backup fuel and synchronization cases where hybrid loses its advantage) rather than trivial fuel substitution.",
+          "blocker": "Single-archetype building thermal parameters, unobserved LV feeder non-heating coincidence and transformer hot-spot state preclude neighborhood hosting or safety guarantees, and residential hydrogen availability in Drenthe remains unestablished.",
+          "vote_change_test": "Downgrade to conditional if implemented merely to show burning fuel lowers kW without equal-delivered-comfort accounting, an unfavorable-hybrid cost/emissions crossover case, and real multi-year KNMI Drenthe hourly series.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 3,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained support (confidence 4, evidence 4, feasibility 5) and moved rank from 3 to 2 ahead of WIN-03 and downgraded WIN-02: unlike synthetic-profile WIN-03, WIN-10's tail-risk driver is real measured KNMI Drenthe hourly weather calibrated against local Dalen trial bounds, while adopting Astra/Judge's equal-comfort crossover requirement addresses calculator genericness."
+        }
+      ],
+      "source": "docs/fact-check/hackathon/argon/skeptic-final.json",
+      "sha256": "30dd91e4fc4cbcdeedfa46849a179f32dca70e71187fa96b050f55f784aa2226"
+    },
+    {
+      "reviewer": "judge",
+      "panel": "argon",
+      "model": "argon",
+      "effort": "high",
+      "model_configuration": "Antigravity Argon (EFFORT LEVEL: 1.00 / High reasoning; Model='inherit')",
+      "review_date": "2026-10-30",
+      "ballot_stage": "final_after_cross_review",
+      "assumptions": [
+        "Assumed 3–4 experts combining energy/grid and web/data skills.",
+        "30-hour hackathon.",
+        "Public or explicitly synthetic data.",
+        "Possible hackathon-specific data is a bonus, not a prerequisite.",
+        "No privileged telemetry, hardware deployment or guaranteed pilot.",
+        "Existing-work eligibility and detailed submission requirements remain unverified.",
+        "Two-stage evaluation: judge-initial.json was frozen under strict Stage 1 isolation before inspecting Astra ballots/reports or Argon peer initial ballots (coordinator, critic, skeptic); this Stage 2 final ballot incorporates adversarial cross-review and primary-source verification while preserving genuine judicial disagreement."
+      ],
+      "top_pick": "WIN-01",
+      "runner_up": "WIN-03",
+      "cross_challenge_summary": "WIN-01 retains rank 1 (support) as the strongest Drenthe-contextualized answer to Track 5's verbatim public question, fortified with exhaustive 32-subset weight/hour switching frontiers and Enexis IP2026 p.213 response 111 separation of TenneT/Enexis Wijster from RENDO Riegmeer. WIN-03 rises from rank 4 to rank 2 (support, confidence 3 to 4) ahead of WIN-04 (#3): Enexis's 26 Nov 2025 Pannenweg 14-firm GTO precedent plus synchronized-peak diversity-collapse and participant baseline-loss counterexamples resolve synthetic-circularity concerns and provide a closed energy-and-euro conservation loop that leverages grid/web expertise better than WIN-04's diagnostic cards. WIN-02 moves from support (#3) to conditional (#5) after verifying Provinciaal blad 2026, 15950 (NNN 2026 draft consultation ended 28 Oct 2026, conflicting with a 29 Oct webpage, with adoption expected Dec 2026), PDOK Natura 2000 draft/ring-orientation caveats, missing local extracts, and KLIC/off-site AERIUS blind spots. WIN-10 moves to rank 4 (conditional, evidence_readiness 3 to 4) on open KNMI Drenthe hourly weather and Dalen DACS-HW context while retaining conditional status until an equal-heat crossover boundary avoids a trivial fuel-substitution tautology. WIN-07 stays conditional (#6) over TenneT HV-only TDTR scope versus regional DSO contracts. Oppose is retained on WIN-06 (#7), WIN-09 (#8), WIN-08 (#9), and WIN-05 (#10) despite Astra's support for WIN-06 and WIN-09: team expertise improves build feasibility on small circuit or 2D consultation tasks, but cannot cure GDPR/System Code Art. 8.3 LV data walls, DSO-jury opportunity cost, or physically unvalidated substation berm/setback choices.",
+      "ballots": [
+        {
+          "id": "WIN-01",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 5,
+          "rank": 1,
+          "reason": "Directly answers Track 5's verbatim public question ('Hoe bepaal je welke maatregelen als eerste aandacht verdienen?') while grounding context in reconciled Enexis IP2026 Drenthe/DON station records (Opdracht/Studie maturity, TenneT Fase 2 upstream locks across all 12 Drenthe demand stations, and Enexis's EUR 520m / 458-of-888 execution gap). Enumerating all 32 subsets of five illustrative packages and computing exact weight- and technician-hour rank-reversal frontiers turns unmeasured DSO labor inputs into transparent sensitivity boundaries rather than arbitrary point scores, provided TenneT/Enexis Wijster (NB-WT-i1) and RENDO Riegmeer are kept strictly separate per IP2026 p.213 response 111.",
+          "blocker": "Public IP2026 tables omit project-level technician hours, crew-skill fungibility, and marginal benefit curves, creating risk of double-synthetic circularity or conflation with statutory ACM connection priority and separate TenneT/Enexis/RENDO capital governance.",
+          "vote_change_test": "Retain support if all feasible subsets of 3–5 packages are exhaustively enumerated with explicit upstream blocking, weight/hour switching thresholds, and Wijster/Riegmeer separation; downgrade to conditional or oppose if reduced to a single weighted score or framed as allocating connection rights or unlocked MW.",
+          "assessments": {
+            "problem_fit": 5,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 4,
+            "design_value": 4,
+            "student_fit": 3
+          },
+          "initial_vote": "support",
+          "initial_rank": 1,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support and rank 1 against peer preferences for WIN-03 and WIN-04 because WIN-01 uniquely combines verbatim Track 5 fit with real Drenthe station context. Raised build_feasibility from 4 to 5 (32-subset exact enumeration requires no complex solver) and incorporated IP2026 p.213 response 111 project-ownership boundaries plus Argon Critic/Skeptic switching-frontier safeguards."
+        },
+        {
+          "id": "WIN-02",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 5,
+          "reason": "Remains the strongest Track 4 option for Drenthe's protected landscapes using public PDOK Natura 2000 and provincial NNN geography plus reconciled substation anchors, paired with an honest permitting and engineering missing-evidence checklist. Revised to conditional because primary verification shows Drenthe's NNN 2026 update is an un-adopted draft in November (Provinciaal blad 2026, 15950 closed consultation 28 October with adoption expected December 2026, conflicting with a 29 October provincial webpage), PDOK Natura 2000 mixes draft/designated polygons with documented WFS ring-winding defects, and surface overlap omits WIBON/KLIC underground congestion and off-corridor AERIUS dispersion.",
+          "blocker": "Repository lacks a pre-clipped, CRS-verified Drenthe protected-area extract distinguishing adopted NNN 2024 from draft NNN 2026 boundaries, while 2–3 polyline intersections leave subterranean KLIC/soil-thermal constraints unobserved and under-utilize grid-modeling expertise.",
+          "vote_change_test": "Upgrade to support if within the first 2–4 hours the team archives a versioned local Drenthe extract explicitly labeling NNN 2024 adopted versus NNN 2026 draft status, reproduces two corridor intersections, and surfaces KLIC, easement, hydrology, and off-site nitrogen study triggers; downgrade to oppose if GIS plumbing consumes the sprint or implies permit readiness.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 3,
+          "change_status": "vote_and_rank_changed",
+          "change_rationale": "Changed support to conditional, rank 3 to 5, and evidence_readiness 4 to 3 after verifying Provinciaal blad 2026, 15950 (un-adopted NNN 2026 draft and 28 vs 29 Oct notice discrepancy), PDOK Natura 2000 WFS/status caveats, and Argon Critic/Skeptic challenges on missing local extracts, KLIC blindness, and thin electrical modeling depth."
+        },
+        {
+          "id": "WIN-03",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 5,
+          "rank": 2,
+          "reason": "Promoted to runner-up as the sharpest closed physical-and-financial decision loop for an expert energy/grid and web/data team in Track 3. Grounded in Enexis's public GTO conditions and 26 November 2025 Pannenweg 14-firm EHP-P precedent ('geen extra fysieke capaciteit'), modeling 96-step quarter-hour coincidence, energy-conserving load shifting with rebound, cap breaches, and auditable cost allocation (standalone baseline vs pro-rata, coincident-peak, and 4-player Shapley/core checks) directly exposes both commercial synergy and coalition breakdown when synchronized-peak and participant-loser stress cases are enforced.",
+          "blocker": "All four 15-minute enterprise load curves and shiftable bounds are synthetic, and aggregate cap compliance establishes neither internal MV feeder thermal/voltage safety nor Enexis post-2027 GTO contract eligibility.",
+          "vote_change_test": "Retain support if the demo enforces energy and total-bill conservation alongside a weather-synchronized zero-diversity breach case and an allocation case where at least one firm loses versus standalone contracting; downgrade to conditional if every preset manufactures mutual savings.",
+          "assessments": {
+            "problem_fit": 5,
+            "technical_clarity": 5,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 4,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained support while promoting rank 4 to 2 and raising confidence (3 to 4), build_feasibility (4 to 5), problem_fit (4 to 5), and technical_clarity (4 to 5). Cross-review with Astra Judge/Skeptic and Argon Critic/Coordinator established that mandatory synchronized-peak and baseline-loser counterexamples neutralize synthetic-complementarity circularity and yield higher interactive modeling leverage than WIN-04 or WIN-02."
+        },
+        {
+          "id": "WIN-04",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 5,
+          "build_feasibility": 5,
+          "rank": 3,
+          "reason": "Retains unmatched primary-data readiness across 1,900 reconciled Enexis IP2026 fields covering all 12 Drenthe HS/MS stations, surfacing critical planning distinctions (7 of 12 Drenthe stations locally Enexis Fase 0 on demand yet blocked upstream by TenneT Fase 2, Musselkanaal Zandberg switchgear-bay shortage, Hoogeveen/Steenwijk RENDO enclaves distinct from TenneT/Enexis Wijster, and why annual MWh/MW ratios lack chronology). Moves from rank 2 to rank 3 as the premier high-integrity fallback because DSO jurors authored IP2026 and diagnostic cards plus next-investigation briefs under-utilize an expert modeling team relative to WIN-03.",
+          "blocker": "Lacks chronological station profiles, TenneT 110 kV impedances, and an equivalent public RENDO MV matrix; without an actionable next-investigation workflow or chronological counterexample, cards risk repeating repository tables while facing unverified pre-existing-data rules.",
+          "vote_change_test": "Promote to rank 1–2 if kickoff supplies hourly station loading series enabling verified chronological screening; downgrade to conditional if existing-work rules bar the reconciled CSV or if the UI stops at passive table display without exporting concrete investigation gates.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 5,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 2,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained support, confidence 4, evidence_readiness 5, and build_feasibility 5, while adjusting rank 2 to 3 behind WIN-03 after weighing Argon Critic/Coordinator and Astra Judge/Skeptic critiques that read-only IP2026 station cards plus missing-data checklists provide less quantitative decision-loop leverage for a 3–4 expert team than WIN-03."
+        },
+        {
+          "id": "WIN-05",
+          "vote": "oppose",
+          "confidence": 5,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 10,
+          "reason": "Although energy/grid experts can readily implement a hand-checkable 2–3 cell steady-state power-sharing model with explicit stale/lost messages in 30 hours, removing MVDC cable qualification, sub-2ms fault clearance, and transient stability strips away the exact short-circuit, relay-selectivity, converter-saturation, and N-1 security physics that govern cellular distribution viability. Unanchored to any Drenthe asset, it carries the poorest opportunity cost and highest TenneT/Enexis Q&A vulnerability in the catalog.",
+          "blocker": "Steady-state algebraic power balance cannot evaluate fault isolation, protection blinding, or dynamic stability under communication loss, leaving an underspecified textbook widget disconnected from Drenthe's 2026–2035 grid challenges.",
+          "vote_change_test": "Reconsider toward conditional only if Track 1 kickoff explicitly requests a conceptual cellular-control comparison and supplies benchmark MV feeder impedances, converter current limits, and a specific stale-message policy tradeoff.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 2,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 10,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose (confidence 5) and rank 10, raising only build_feasibility from 3 to 4 in agreement with peer assessments that grid specialists can code a clean steady-state toy; disagreed with Astra Critic/Skeptic's conditional upgrade because coding feasibility does not cure missing protection/transient relevance or Drenthe opportunity cost."
+        },
+        {
+          "id": "WIN-06",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 7,
+          "reason": "Expert grid contributors can construct physically exact four-wire balanced, phase-unbalanced, mixed-constraint, and indeterminate LV circuit examples, but internal calculation accuracy does not create external stakeholder value. Because GDPR, System Code Art. 8.3 (Stcrt. 2026-4089), and the Netbeheer Nederland data code bar public per-phase smart-meter voltages and LV topology (k>=10 grants neither open access nor automatic anonymization), a synthetic street worksheet recovers author-planted labels and teaches basic circuit triage that Enexis and RENDO engineers already know, losing badly on Track 5 opportunity cost to WIN-01.",
+          "blocker": "Total absence of public LV per-phase voltage/current telemetry, customer-phase wiring records, and street cable parameters prevents triaging any real Drenthe neighborhood.",
+          "vote_change_test": "Upgrade to conditional or support if Enexis or RENDO releases an anonymized multi-phase LV transformer/feeder dataset and cable-impedance benchmark at kickoff.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 4,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 7,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose, rank 7, and all scores after directly evaluating Astra's 3/3 support vote: Astra equated expert ability to check synthetic 3-phase math with hackathon product value, overlooking statutory LV data walls, self-confirming synthetic diagnostics, and DSO-jury opportunity cost."
+        },
+        {
+          "id": "WIN-07",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 6,
+          "reason": "Comparing identical annual available hours under dispersed versus multi-day clustered curtailments—with strict charging-MW limits, thermal losses, unmet-steam tracking, and terminal inventory parity (SOC_end >= SOC_start)—delivers a genuinely instructive chronological dispatch test. Kept conditional at rank 6 because ACM's 85% TDTR right applies to TenneT HV users rather than regional Enexis/RENDO MV connections, Flex-e 2026 closed on 15 October, industrial steam curves remain synthetic, and WIN-03 offers stronger regional DSO grounding in Track 3.",
+          "blocker": "Synthetic process-steam demand and curtailment calendars, unverified backup-fuel supply, and legal inapplicability of TenneT HV TDTR to regional MV factories without explicit reframing to Enexis Blokstroom or bespoke congestion windows.",
+          "vote_change_test": "Upgrade to support if kickoff centers Track 3 on industrial heat electrification or supplies process-load and DSO curtailment windows while enforcing SOC_end >= SOC_start and regional contract boundaries; downgrade to oppose if HV TDTR access or free initial storage is implied.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 6,
+          "change_status": "unchanged",
+          "change_rationale": "Retained conditional and rank 6 while raising demo_value from 3 to 4 for Astra/Argon Critic's equal-hours clustered-outage and terminal-SOC experiment; declined to upgrade to support because primary ACM verification confirms 85% TDTR is TenneT HV-only and WIN-03 dominates Track 3 for regional Drenthe parks."
+        },
+        {
+          "id": "WIN-08",
+          "vote": "oppose",
+          "confidence": 5,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 9,
+          "reason": "Even if form fields are mapped to public application checklists with human review and false-positive cases (staged projects vs multi-site optioning), flagging duplicates and missing fields on a team-authored synthetic dossier fixture remains empirically circular. Confidential DSO queues, Netcode Art. 7.13 (Stcrt. 2024-13531 GOTORK) prospective-use safeguards, and the gap between administrative requests and simultaneous physical MW loading leave a generic CRUD workflow that sidelines grid expertise and trails WIN-04 in Track 2.",
+          "blocker": "Complete confidentiality of applicant-level queue records and metered utilization, plus zero verified operator acceptance that synthetic intake flags relieve real administrative handoffs or physical network scarcity.",
+          "vote_change_test": "Upgrade to conditional only if DSO organizers frame a queue-intake workflow challenge at kickoff and provide de-identified historical application schemas and matching rules.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 3,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 9,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose (confidence 5) and rank 9, aligning with Astra Judge and all Argon peers; Astra Critic/Skeptic's public-form-field path does not overcome circularity on self-authored fixtures or severe opportunity cost for an expert grid team."
+        },
+        {
+          "id": "WIN-09",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 8,
+          "reason": "Primary verification of IPLO guidance (Omgevingsregeling Art. 7.4; Omgevingswet Art. 16.55 lid 7) confirms applicants report whether and how participation occurred and its results, and 2D illustrative browser layouts with preserved dissent and a reject-all option avoid heavy 3D build risk. Nevertheless, soliciting resident tradeoffs across visual berm, setback, and screening variants without validated 100 Hz acoustic diffraction, transformer radiator cooling airflow, crane access, or NEN 3840 safety clearances risks anchoring consultation on physically unbuildable designs while leaving grid specialists idle.",
+          "blocker": "Decoupling visual siting choices from low-frequency acoustic diffraction (~3.4 m wavelength at 100 Hz), thermal derating of enclosed transformers, and binding DSO civil/safety envelopes creates misleading physical option framing.",
+          "vote_change_test": "Upgrade to conditional if TenneT/Enexis mentors supply pre-approved modular substation footprints with verified setback, cooling, and landscaping exclusion envelopes at kickoff.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 2,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 8,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose and rank 8 while raising build_feasibility from 3 to 4 (accepting Astra Critic/Skeptic's point that 2D browser visuals with reject-all/dissent logging avoid bespoke 3D overrun). Rejected Astra's 3/3 support because IPLO process reporting does not cure physically unvalidated substation berm/clearance tradeoffs or Track 4 opportunity cost."
+        },
+        {
+          "id": "WIN-10",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 4,
+          "build_feasibility": 5,
+          "rank": 4,
+          "reason": "Rises to rank 4 as the strongest Track 1 candidate once driven by verifiable multi-year KNMI Drenthe hourly weather series (Eelde/Hoogeveen cold spells versus mild winters) and contextualized by Enexis's Dalen DACS-HW hybrid heat-pump pilot (10–25% evening-peak reduction across ~100 units at ~40% participation) alongside co-organizer RENDO's gas-electric role. Kept conditional rather than full support because a single-archetype calculator merely showing fuel substitution cuts electric kW is analytically generic unless anchored to an explicit equal-delivered-heat crossover decision (including dual-grid standing charges and a regime where hybrid loses).",
+          "blocker": "Single-building thermal/COP sensitivity cannot establish LV feeder coincidence diversity, safe transformer hot-spot temperatures, or Drenthe hydrogen availability, and risks tautological fuel-substitution results without equal-comfort accounting and unfavorable-hybrid counterexamples.",
+          "vote_change_test": "Upgrade to support if built on real multi-year KNMI Hoogeveen/Eelde hourly series with strict equal-delivered-heat conservation, finite backup power, dual-network fixed-cost sensitivity, and a hand-checked cost/peak crossover boundary (or multi-home diversity); downgrade to oppose if implemented as a single synthetic cold-day slider.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 5,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained conditional while promoting rank 5 to 4 (ahead of newly conditional WIN-02) and raising evidence_readiness (3 to 4) and distinctiveness (2 to 3): Argon peers substantiated non-synthetic KNMI Drenthe weather + Dalen pilot grounding, while Astra Judge/Skeptic's fuel-substitution tautology critique justified maintaining the equal-heat crossover condition."
+        }
+      ],
+      "source": "docs/fact-check/hackathon/argon/judge-final.json",
+      "sha256": "75efa5812914c69342b9fbd884f3b2318d41c9f2db84f4b72cdf852ab9fd58ab"
+    }
+  ],
+  "ideas": [
+    {
+      "id": "WIN-03",
+      "rank_sum": 7,
+      "votes": {
+        "support": 4,
+        "conditional": 0,
+        "oppose": 0
+      },
+      "confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "evidence_readiness": 3,
+      "build_feasibility": 5,
+      "assessments": {
+        "problem_fit": 5,
+        "technical_clarity": 4.5,
+        "demo_value": 4.5,
+        "distinctiveness": 3.5,
+        "design_value": 3.5,
+        "student_fit": 4
+      },
+      "ballots": [
+        {
+          "id": "WIN-03",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 5,
+          "rank": 1,
+          "reason": "Strongest 30-hour vehicle for an expert energy/grid and web/data team: combines quarter-hour 4-firm coincidence, strictly conserved load shifting, collective-cap breach accounting, and auditable cooperative cost/curtailment allocation (e.g., pro-rata vs peak-contribution vs 4-player Shapley) grounded in Enexis's documented Groepstransportovereenkomst (GTO) structure and the 26 November 2025 Pannenweg 14-company pilot precedent.",
+          "blocker": "All four 15-minute company profiles are synthetic—risking manufactured complementarity unless adversarial weather-synchronized winter peaks are included—and Enexis's GTO rollout (broader obligation from 2027) adds zero physical grid capacity and requires shared-node topology verification.",
+          "vote_change_test": "Retain #1 support only if the demo includes a synchronized-peak stress case with zero diversity gain, conserves shifted energy including rebound, reconciles allocated bills to 100% of total cost, and shows a participant worse off under at least one allocation rule.",
+          "assessments": {
+            "problem_fit": 5,
+            "technical_clarity": 5,
+            "demo_value": 5,
+            "distinctiveness": 4,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 1,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support, confidence 4 and rank 1. Addressed Argon Skeptic's synthetic-profile circularity challenge by making synchronized diversity-collapse and participant-loser allocation counterexamples mandatory acceptance tests, reinforced by Enexis's verified Pannenweg 14-firm GTO boundary.",
+          "reviewer": "coordinator"
+        },
+        {
+          "id": "WIN-03",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 1,
+          "reason": "Strongest end-to-end engineering, economic, and interactive software proposition for a 3–4 person energy/grid and web/data team. Modeling four quarter-hour enterprise profiles under a shared collective limit with energy-conserving load shifting, explicit cap breaches, synchronized-peak failure cases, and auditable cost/curtailment allocation (comparing pro-rata, coincident-peak, and exact 4-player Shapley/core stability) directly addresses commercial GTO governance on Drenthe business parks for Track 3.",
+          "blocker": "Absence of public 15-minute enterprise meter curves and private MV feeder topology means diversity benefits can be overstated unless adversarial synchronized-peak and coalition-instability counterexamples are mandatory views.",
+          "vote_change_test": "Retain rank 1 support only if fully synchronized profiles show zero diversity gain, shifted demand strictly conserves energy, cap breaches remain visible, and at least one naive allocation rule violates participant standalone rationality; downgrade to conditional if every preset guarantees mutual savings.",
+          "assessments": {
+            "problem_fit": 5,
+            "technical_clarity": 4,
+            "demo_value": 5,
+            "distinctiveness": 4,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 1,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support and rank 1 (aligned with Astra group rank 1 and Argon Coordinator). Rejected Argon Skeptic's downgrade to rank 6 conditional because mandatory synchronized-peak and participant-loss counterexamples prevent manufactured complementarity while testing non-obvious physical-rebound and cooperative-allocation mechanics.",
+          "reviewer": "critic"
+        },
+        {
+          "id": "WIN-03",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 5,
+          "rank": 3,
+          "reason": "Upgraded to support under strict anti-circularity acceptance gates established in cross-review: pairing complementary quarter-hour profiles with synchronized winter-peak failure regimes (zero diversity gain), enforcing shifted-energy conservation (including rebound peaks and unserved demand), and exposing individual coalition losers across allocation rules (e.g., Shapley vs peak-share vs standalone baseline) turns synthetic inputs into an honest contract stress-tester anchored in Enexis's GTO rules and 26 November 2025 Pannenweg 14-firm precedent. Kept #3 behind WIN-04 and WIN-10 because all four 15-minute load profiles remain synthetic and cannot verify internal MV feeder suitability.",
+          "blocker": "Absence of public enterprise 15-minute AMR curves for Drenthe business parks and non-public Enexis/RENDO MV feeder topology needed to confirm whether four participants sit behind an unconstrained common distribution node eligible for Enexis's post-2027 GTO rollout.",
+          "vote_change_test": "Downgrade back to conditional if the implementation omits synchronized zero-diversity breach scenarios, silently drops curtailed kWh, or fails to show a valid cost allocation that still leaves at least one participant worse off than standalone contracting.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 6,
+          "change_status": "vote_and_rank_changed",
+          "change_rationale": "Upgraded from conditional (rank 6, evidence 2, feasibility 4, demo_value 3) to support (rank 3, evidence 3, feasibility 5, demo_value 4): Astra's and Argon Critic's mandatory synchronized-peak, energy-conservation and coalition-loser stress tests directly satisfy my Stage 1 vote-change test, and Enexis's documented Pannenweg GTO structure plus B2B AMR data portability raise contractual readiness to 3, though synthetic load shapes prevent ranking it above empirically Drenthe-grounded WIN-04 and WIN-10.",
+          "reviewer": "skeptic"
+        },
+        {
+          "id": "WIN-03",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 5,
+          "rank": 2,
+          "reason": "Promoted to runner-up as the sharpest closed physical-and-financial decision loop for an expert energy/grid and web/data team in Track 3. Grounded in Enexis's public GTO conditions and 26 November 2025 Pannenweg 14-firm EHP-P precedent ('geen extra fysieke capaciteit'), modeling 96-step quarter-hour coincidence, energy-conserving load shifting with rebound, cap breaches, and auditable cost allocation (standalone baseline vs pro-rata, coincident-peak, and 4-player Shapley/core checks) directly exposes both commercial synergy and coalition breakdown when synchronized-peak and participant-loser stress cases are enforced.",
+          "blocker": "All four 15-minute enterprise load curves and shiftable bounds are synthetic, and aggregate cap compliance establishes neither internal MV feeder thermal/voltage safety nor Enexis post-2027 GTO contract eligibility.",
+          "vote_change_test": "Retain support if the demo enforces energy and total-bill conservation alongside a weather-synchronized zero-diversity breach case and an allocation case where at least one firm loses versus standalone contracting; downgrade to conditional if every preset manufactures mutual savings.",
+          "assessments": {
+            "problem_fit": 5,
+            "technical_clarity": 5,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 4,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained support while promoting rank 4 to 2 and raising confidence (3 to 4), build_feasibility (4 to 5), problem_fit (4 to 5), and technical_clarity (4 to 5). Cross-review with Astra Judge/Skeptic and Argon Critic/Coordinator established that mandatory synchronized-peak and baseline-loser counterexamples neutralize synthetic-complementarity circularity and yield higher interactive modeling leverage than WIN-04 or WIN-02.",
+          "reviewer": "judge"
+        }
+      ],
+      "group_rank": 1
+    },
+    {
+      "id": "WIN-04",
+      "rank_sum": 12,
+      "votes": {
+        "support": 3,
+        "conditional": 1,
+        "oppose": 0
+      },
+      "confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "evidence_readiness": 5,
+      "build_feasibility": 5,
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 5,
+        "demo_value": 3.5,
+        "distinctiveness": 3,
+        "design_value": 3.5,
+        "student_fit": 4
+      },
+      "ballots": [
+        {
+          "id": "WIN-04",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 5,
+          "build_feasibility": 5,
+          "rank": 3,
+          "reason": "Anchored in the repository's strongest verified primary dataset (1,900 reconciled Enexis IP2026 fields across 119 assessment records, including all 12 Drenthe stations: HGV 4.8/34.3 MW + RENDO enclave, ZLH 17.5/31.3 MW transformer deficit, MSKZ switchgear-bay shortage with 0 MWh flex need, and local Fase 0 stations blocked by TenneT Fase 2). Pairing source-traced cards with a structured next-evidence investigation brief and an interactive (MW, MWh) chronological counterexample converts static planning records into an honest Track 2 scoping tool.",
+          "blocker": "Public annual MW and MWh planning figures cannot identify hourly congestion duration or network PTDFs, RENDO's internal MV grid lacks a matching public table, and heavy reliance on already-reconciled repository tables creates pre-existing-work eligibility exposure.",
+          "vote_change_test": "Retain support if each station card outputs a concrete next-measurement investigation brief plus an interactive peaky-vs-blocky hourly counterexample matching the station's (MW, MWh) pair; downgrade to conditional if reduced to a passive table viewer or restricted by existing-work rules.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 5,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 5
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 6,
+          "change_status": "vote_and_rank_changed",
+          "change_rationale": "Upgraded from conditional (#6) to support (#3) and raised evidence_readiness from 4 to 5 after Argon Skeptic, Argon Judge and Astra Critic demonstrated that a structured missing-evidence investigation brief plus an (MW, MWh) chronological envelope counterexample delivers genuine Track 2 decision value with zero synthetic station circularity.",
+          "reviewer": "coordinator"
+        },
+        {
+          "id": "WIN-04",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 5,
+          "build_feasibility": 5,
+          "rank": 5,
+          "reason": "Anchored in the repository's highest-integrity verified dataset (1,900 reconciled Enexis IP2026 fields across 119 records, exposing that 7 of 12 Drenthe stations are locally Fase 0 yet blocked upstream by TenneT Fase 2, Musselkanaal Zandberg has bay scarcity, and ZLH-a has 17.5/31.3 MW demand deficits). Even upgraded to an exportable missing-evidence investigation brief with an annual MWh/MW chronological counterexample, however, descriptive cards over Enexis's own published appendix underutilize a 30-hour expert modeling team for Track 2 and carry acute pre-existing-code eligibility risk.",
+          "blocker": "Lack of chronological station loading series or electrical impedances prevents comparative measure evaluation for Track 2, while heavy reliance on already-reconciled repository tables creates unresolved competition-reuse exposure.",
+          "vote_change_test": "Upgrade to support if organizer rules clear pre-existing IP2026 reconciliations AND either kickoff provides hourly station profiles or the tool computes formal hourly envelope bounds (peaky vs blocky) for each station's published (MW, MWh) pair.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 5,
+            "demo_value": 3,
+            "distinctiveness": 2,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 5,
+          "change_status": "unchanged",
+          "change_rationale": "Retained conditional vote and rank 5 despite Astra Critic and Argon Skeptic ranking WIN-04 first. Raised technical_clarity from 4 to 5 to recognize the value of structured missing-evidence briefs and n.v.t.-versus-zero provenance hygiene, but maintained that repackaging Enexis's published planning tables without chronological modeling is an inferior 30-hour allocation for grid specialists.",
+          "reviewer": "critic"
+        },
+        {
+          "id": "WIN-04",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 5,
+          "build_feasibility": 5,
+          "rank": 1,
+          "reason": "Retains first place as the sole option whose primary regional metrics are 100% empirically verified (1,900 reconciled Enexis IP2026 fields across 119 records, including all 12 Drenthe stations and IP2026 p.213 operator boundaries). Accepting Argon Critic's and Astra's challenge that passive cards would under-deliver, an expert team should pair reconciled station diagnostics (7/12 Drenthe stations locally Enexis Fase 0 yet TenneT Fase 2 demand-locked, MSKZ bay scarcity, HGV/SW RENDO enclaves) with mathematical (MW, MWh) chronological feasibility envelopes and an exportable operator investigation brief.",
+          "blocker": "Covers Enexis HS/MS planning disclosures only (missing an equivalent public station matrix for co-organizer RENDO's internal MV grid and TenneT's 110 kV line impedances) and requires confirming organizer rules on reusing or freshly re-extracting repository-reconciled IP2026 subsets.",
+          "vote_change_test": "Downgrade to conditional if built merely as a read-only table of existing repository columns without an exportable next-evidence investigation workflow and chronological (MW, MWh) counterexample envelope, or if organizer rules disallow pre-reconciled IP2026 extracts without time to re-ingest the 12 Drenthe rows from the PDF.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 5,
+            "demo_value": 3,
+            "distinctiveness": 4,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 1,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support and rank 1 (all scores unchanged) after weighing Argon Coordinator/Critic's repackaging critique against Astra Critic (#1) and Argon Judge (#2): requiring mathematical (MW, MWh) hourly envelope counterexamples and an actionable missing-evidence investigation brief gives the expert team real analytical work while preserving unmatched factual non-circularity.",
+          "reviewer": "skeptic"
+        },
+        {
+          "id": "WIN-04",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 5,
+          "build_feasibility": 5,
+          "rank": 3,
+          "reason": "Retains unmatched primary-data readiness across 1,900 reconciled Enexis IP2026 fields covering all 12 Drenthe HS/MS stations, surfacing critical planning distinctions (7 of 12 Drenthe stations locally Enexis Fase 0 on demand yet blocked upstream by TenneT Fase 2, Musselkanaal Zandberg switchgear-bay shortage, Hoogeveen/Steenwijk RENDO enclaves distinct from TenneT/Enexis Wijster, and why annual MWh/MW ratios lack chronology). Moves from rank 2 to rank 3 as the premier high-integrity fallback because DSO jurors authored IP2026 and diagnostic cards plus next-investigation briefs under-utilize an expert modeling team relative to WIN-03.",
+          "blocker": "Lacks chronological station profiles, TenneT 110 kV impedances, and an equivalent public RENDO MV matrix; without an actionable next-investigation workflow or chronological counterexample, cards risk repeating repository tables while facing unverified pre-existing-data rules.",
+          "vote_change_test": "Promote to rank 1–2 if kickoff supplies hourly station loading series enabling verified chronological screening; downgrade to conditional if existing-work rules bar the reconciled CSV or if the UI stops at passive table display without exporting concrete investigation gates.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 5,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 2,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained support, confidence 4, evidence_readiness 5, and build_feasibility 5, while adjusting rank 2 to 3 behind WIN-03 after weighing Argon Critic/Coordinator and Astra Judge/Skeptic critiques that read-only IP2026 station cards plus missing-data checklists provide less quantitative decision-loop leverage for a 3–4 expert team than WIN-03.",
+          "reviewer": "judge"
+        }
+      ],
+      "group_rank": 2
+    },
+    {
+      "id": "WIN-01",
+      "rank_sum": 13,
+      "votes": {
+        "support": 2,
+        "conditional": 2,
+        "oppose": 0
+      },
+      "confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "evidence_readiness": 3,
+      "build_feasibility": 5,
+      "assessments": {
+        "problem_fit": 5,
+        "technical_clarity": 4,
+        "demo_value": 4,
+        "distinctiveness": 3.5,
+        "design_value": 3.5,
+        "student_fit": 3.5
+      },
+      "ballots": [
+        {
+          "id": "WIN-01",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 5,
+          "rank": 2,
+          "reason": "Directly answers Track 5's confirmed public prioritization question across all five organizers while grounding upstream gates in reconciled Enexis IP2026 Drenthe/DON records (including local Fase 0 stations locked upstream by TenneT Fase 2). Exhaustively enumerating 3–5 illustrative work packages (at most 32 subsets) and mapping exact weight- and crew-hour rank-reversal boundaries turns parameter uncertainty into an auditable analytical feature rather than black-box optimization.",
+          "blocker": "Public IP2026 tables omit technician-hour budgets and incremental project yields, so point rankings over fixed weights are illustrative; context examples must also keep TenneT/Enexis Wijster separate from RENDO Riegmeer (IP2026 p.213, response 111) and separate statutory ACM connection priority from DSO construction sequencing.",
+          "vote_change_test": "Enumerate all feasible subsets of five illustrative packages, verify upstream dependency gating and rank-reversal thresholds under crew-hour intervals, and downgrade if the interface conflates discretionary weights with statutory priority or merges Wijster and Riegmeer ownership.",
+          "assessments": {
+            "problem_fit": 5,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 4,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 2,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support, confidence 4 and rank 2 after weighing Argon Critic and Skeptic circularity challenges against Judge and Astra subset-enumeration defenses; raised build_feasibility from 4 to 5 because exhaustive 32-subset sensitivity requires no fragile solver, and added the verified IP2026 p.213 Wijster/Riegmeer boundary.",
+          "reviewer": "coordinator"
+        },
+        {
+          "id": "WIN-01",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 5,
+          "rank": 4,
+          "reason": "Best match to Track 5's verbatim public question ('Hoe bepaal je welke maatregelen als eerste aandacht verdienen?'), strengthened by exhaustive 32-subset enumeration, rank-reversal hyperplane explanations, and verified institutional gating in Enexis IP2026 (including p. 213 Zienswijze 111 separating TenneT/Enexis Wijster NB-WT-i1 from RENDO Riegmeer). Kept conditional rather than support because, unlike thermodynamic or energy-balance models, both technician-hour budgets and work-package payoff vectors are simultaneously unverified authored scalars with no conservation law constraining their switching boundaries.",
+          "blocker": "Absence of public DSO/TSO technician-hour requirements, crew-skill fungibility, and incremental package benefits means rank-reversal boundaries sit at authored parameter locations and risk conflation with statutory ACM societal connection priority.",
+          "vote_change_test": "Upgrade to support if Track 5 kickoff materials or DSO mentors supply bounded crew-effort archetypes or official scoring dimensions; downgrade to oppose if presented as an operational multi-operator schedule or merged Wijster/Riegmeer asset.",
+          "assessments": {
+            "problem_fit": 5,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 4,
+          "change_status": "unchanged",
+          "change_rationale": "Retained conditional vote and rank 4 despite Astra (3/3 support) and Argon Coordinator/Judge support. Accepted the cross-review point that 32-subset exhaustive rank-reversal mapping plus the verified IP2026 p. 213 Wijster/Riegmeer distinction improves problem_fit (4 to 5) and technical_clarity (3 to 4), but shared Argon Skeptic's objection that unverified effort and benefit scalars remain unconstrained without kickoff parameters.",
+          "reviewer": "critic"
+        },
+        {
+          "id": "WIN-01",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 6,
+          "reason": "Fits Track 5's public prioritization question directly and anchors upstream gating in reconciled Enexis IP2026 Drenthe/DON records. However, cross-review confirms Argon Critic's identifiability objection: exhaustively enumerating 32 subsets of five packages solves solver opacity but does not cure double synthetic circularity when both technician hours and benefit scores are authored, and Enexis IP2026 p.213 response 111 proves Wijster (TenneT/Enexis) and Riegmeer (RENDO without Enexis) cannot be pooled under one cross-operator technician budget.",
+          "blocker": "Absence of public DSO/TSO technician-hour budgets, crew-skill fungibility (HV commissioning vs MS cable jointers), and verified incremental package payoffs, compounded by strict operator budget separation (Wijster vs Riegmeer) and statutory ACM connection-priority boundaries.",
+          "vote_change_test": "Upgrade to support if kickoff mentors supply bounded operator-specific crew-hour archetypes or if the tool maps polyhedral weight- and hour-interval rank-reversal regions across partitioned TenneT, Enexis and RENDO gates; downgrade to oppose if presented as a deterministic single-budget ranking.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 3,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 5,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained conditional vote (confidence 4, evidence 3, feasibility 4); rank moved from 5 to 6 behind WIN-02 after WIN-03 rose to #3 and primary inspection of IP2026 p.213 response 111 reinforced that TenneT/Enexis Wijster and RENDO Riegmeer lack a shared crew pool, leaving 32-subset enumeration still wholly dependent on invented effort and payoff ratios.",
+          "reviewer": "skeptic"
+        },
+        {
+          "id": "WIN-01",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 5,
+          "rank": 1,
+          "reason": "Directly answers Track 5's verbatim public question ('Hoe bepaal je welke maatregelen als eerste aandacht verdienen?') while grounding context in reconciled Enexis IP2026 Drenthe/DON station records (Opdracht/Studie maturity, TenneT Fase 2 upstream locks across all 12 Drenthe demand stations, and Enexis's EUR 520m / 458-of-888 execution gap). Enumerating all 32 subsets of five illustrative packages and computing exact weight- and technician-hour rank-reversal frontiers turns unmeasured DSO labor inputs into transparent sensitivity boundaries rather than arbitrary point scores, provided TenneT/Enexis Wijster (NB-WT-i1) and RENDO Riegmeer are kept strictly separate per IP2026 p.213 response 111.",
+          "blocker": "Public IP2026 tables omit project-level technician hours, crew-skill fungibility, and marginal benefit curves, creating risk of double-synthetic circularity or conflation with statutory ACM connection priority and separate TenneT/Enexis/RENDO capital governance.",
+          "vote_change_test": "Retain support if all feasible subsets of 3–5 packages are exhaustively enumerated with explicit upstream blocking, weight/hour switching thresholds, and Wijster/Riegmeer separation; downgrade to conditional or oppose if reduced to a single weighted score or framed as allocating connection rights or unlocked MW.",
+          "assessments": {
+            "problem_fit": 5,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 4,
+            "design_value": 4,
+            "student_fit": 3
+          },
+          "initial_vote": "support",
+          "initial_rank": 1,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support and rank 1 against peer preferences for WIN-03 and WIN-04 because WIN-01 uniquely combines verbatim Track 5 fit with real Drenthe station context. Raised build_feasibility from 4 to 5 (32-subset exact enumeration requires no complex solver) and incorporated IP2026 p.213 response 111 project-ownership boundaries plus Argon Critic/Skeptic switching-frontier safeguards.",
+          "reviewer": "judge"
+        }
+      ],
+      "group_rank": 3
+    },
+    {
+      "id": "WIN-10",
+      "rank_sum": 14,
+      "votes": {
+        "support": 3,
+        "conditional": 1,
+        "oppose": 0
+      },
+      "confidence": {
+        "median": 4,
+        "min": 3,
+        "max": 4
+      },
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 3.5,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 4
+      },
+      "ballots": [
+        {
+          "id": "WIN-10",
+          "vote": "support",
+          "confidence": 3,
+          "evidence_readiness": 4,
+          "build_feasibility": 4,
+          "rank": 5,
+          "reason": "Pairs verifiable multi-year hourly KNMI Drenthe cold-spell series (Eelde/Hoogeveen) with bounded regional context from Enexis's Dalen (Coevorden) DACS-HW hybrid heat-pump pilot (10–25% evening-peak reduction across ~100 homes) to expose equal-comfort crossover boundaries between electric peak kW, temperature-dependent COP, limited backup fuel and dual-grid costs relevant to Enexis and RENDO in Track 1.",
+          "blocker": "Single-archetype RC/COP balances are a familiar calculator genre and cannot establish neighborhood LV transformer hot-spot safety, multi-home coincidence diversity or residential hydrogen availability.",
+          "vote_change_test": "Retain support if equal-comfort hourly balances over real KNMI Drenthe frost spells demonstrate both favorable and unfavorable hybrid cost/fuel crossover regimes; downgrade to conditional if it merely shows fuel substitution lowers electric demand.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 4,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained lower-confidence support (confidence 3) and moved rank from 4 to 5 behind upgraded WIN-04 and WIN-07. Real KNMI Drenthe weather and Dalen pilot context sustain Track 1 value, tempered by Astra Judge/Skeptic and Argon Judge genre-familiarity critiques.",
+          "reviewer": "coordinator"
+        },
+        {
+          "id": "WIN-10",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 4,
+          "build_feasibility": 5,
+          "rank": 3,
+          "reason": "Strongest Track 1 option and best empirically grounded meteorological time-series demo: combines multi-year open KNMI Drenthe hourly temperatures (e.g., Hoogeveen/Eelde frost spells), Carnot/empirical COP degradation, comfort-preserving heat balances, and bounded contextual benchmarks from Enexis's Dalen (Drenthe) DACS-HW hybrid pilot relevant to co-organizers Enexis and RENDO. Must expose an explicit equal-comfort crossover boundary—including regimes where fixed gas charges, fuel caps, or emissions make hybrid unfavorable—rather than merely showing that burning fuel cuts electricity.",
+          "blocker": "Genre familiarity of residential heating calculators unless anchored in an equal-comfort switching/rebound boundary, plus complete inability to certify LV transformer hot-spot safety or regional hydrogen-network availability.",
+          "vote_change_test": "Downgrade to conditional if the tool merely plots lower kW from unconstrained fuel substitution or hides comfort deficits; rises to rank 1–2 if Track 1 kickoff targets Drenthe winter neighborhood peaks or dual-grid Enexis/RENDO transition choices.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 5
+          },
+          "initial_vote": "support",
+          "initial_rank": 3,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support and rank 3 (aligned with Argon Skeptic and Argon Coordinator against Astra Judge/Skeptic and Argon Judge conditional votes), while adopting Astra's decisive acceptance requirement: demonstrating an equal-delivered-comfort crossover boundary including cases where hybrid heating is not preferred.",
+          "reviewer": "critic"
+        },
+        {
+          "id": "WIN-10",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 4,
+          "build_feasibility": 5,
+          "rank": 2,
+          "reason": "Rises to runner-up (#2) after WIN-02's layer-status downgrade: combines verifiable multi-year hourly KNMI Drenthe meteorology (Hoogeveen/Eelde frost spells vs mild winters) and Enexis's published Dalen (Drenthe) DACS-HW hybrid pilot bounds (10–25% evening-peak reduction at ~40% participation) without synthetic weather circularity. Incorporating Astra and Argon Judge's valid critique, the MVP must frame outputs around an equal-comfort switching/crossover boundary (including gas-grid standing charges across Enexis/RENDO networks, finite backup fuel and synchronization cases where hybrid loses its advantage) rather than trivial fuel substitution.",
+          "blocker": "Single-archetype building thermal parameters, unobserved LV feeder non-heating coincidence and transformer hot-spot state preclude neighborhood hosting or safety guarantees, and residential hydrogen availability in Drenthe remains unestablished.",
+          "vote_change_test": "Downgrade to conditional if implemented merely to show burning fuel lowers kW without equal-delivered-comfort accounting, an unfavorable-hybrid cost/emissions crossover case, and real multi-year KNMI Drenthe hourly series.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 3,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained support (confidence 4, evidence 4, feasibility 5) and moved rank from 3 to 2 ahead of WIN-03 and downgraded WIN-02: unlike synthetic-profile WIN-03, WIN-10's tail-risk driver is real measured KNMI Drenthe hourly weather calibrated against local Dalen trial bounds, while adopting Astra/Judge's equal-comfort crossover requirement addresses calculator genericness.",
+          "reviewer": "skeptic"
+        },
+        {
+          "id": "WIN-10",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 4,
+          "build_feasibility": 5,
+          "rank": 4,
+          "reason": "Rises to rank 4 as the strongest Track 1 candidate once driven by verifiable multi-year KNMI Drenthe hourly weather series (Eelde/Hoogeveen cold spells versus mild winters) and contextualized by Enexis's Dalen DACS-HW hybrid heat-pump pilot (10–25% evening-peak reduction across ~100 units at ~40% participation) alongside co-organizer RENDO's gas-electric role. Kept conditional rather than full support because a single-archetype calculator merely showing fuel substitution cuts electric kW is analytically generic unless anchored to an explicit equal-delivered-heat crossover decision (including dual-grid standing charges and a regime where hybrid loses).",
+          "blocker": "Single-building thermal/COP sensitivity cannot establish LV feeder coincidence diversity, safe transformer hot-spot temperatures, or Drenthe hydrogen availability, and risks tautological fuel-substitution results without equal-comfort accounting and unfavorable-hybrid counterexamples.",
+          "vote_change_test": "Upgrade to support if built on real multi-year KNMI Hoogeveen/Eelde hourly series with strict equal-delivered-heat conservation, finite backup power, dual-network fixed-cost sensitivity, and a hand-checked cost/peak crossover boundary (or multi-home diversity); downgrade to oppose if implemented as a single synthetic cold-day slider.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 5,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained conditional while promoting rank 5 to 4 (ahead of newly conditional WIN-02) and raising evidence_readiness (3 to 4) and distinctiveness (2 to 3): Argon peers substantiated non-synthetic KNMI Drenthe weather + Dalen pilot grounding, while Astra Judge/Skeptic's fuel-substitution tautology critique justified maintaining the equal-heat crossover condition.",
+          "reviewer": "judge"
+        }
+      ],
+      "group_rank": 4
+    },
+    {
+      "id": "WIN-07",
+      "rank_sum": 16,
+      "votes": {
+        "support": 2,
+        "conditional": 2,
+        "oppose": 0
+      },
+      "confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4.5,
+        "demo_value": 4,
+        "distinctiveness": 4,
+        "design_value": 3,
+        "student_fit": 3
+      },
+      "ballots": [
+        {
+          "id": "WIN-07",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 4,
+          "reason": "Provides a clean 8,760-hour chronological heat, thermal-storage and backup-fuel dispatch model for Track 3 that proves why equal annual grid-available hours (e.g., 85% hours or nightly Blokstroom windows) yield sharply different electric heat shares and EUR/MWh_th costs when multi-day winter congestion blocks, charger MW caps, standing losses and terminal storage balance (SOC_end >= SOC_start) bind.",
+          "blocker": "Factory steam curves and local MV curtailment chronologies remain synthetic, ACM's 85% TDTR contract applies to TenneT HV rather than regional Enexis/RENDO MV grids, and RVO's 2026 Flex-e round closed oversubscribed on 15 October 2026.",
+          "vote_change_test": "Retain support if equal-availability scenarios with clustered vs nightly interruptions enforce power limits, standing losses, unmet heat reporting and terminal storage state reconciliation without claiming TenneT TDTR or live Flex-e grants.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 5,
+            "demo_value": 4,
+            "distinctiveness": 4,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 5,
+          "change_status": "vote_and_rank_changed",
+          "change_rationale": "Upgraded from conditional (#5, confidence 3) to support (#4, confidence 4) after Argon Critic and Astra demonstrated that contrasting interruption chronologies at equal total available hours—with strict terminal storage conservation and explicit regional MV framing—yields a rigorous, non-circular Track 3 engineering demonstration.",
+          "reviewer": "coordinator"
+        },
+        {
+          "id": "WIN-07",
+          "vote": "support",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 2,
+          "reason": "Sharpest chronological storage-and-dispatch model in the set: solving an 8,760-hour industrial heat, thermal-storage, and backup-fuel balance under equal annual available hours arranged as dispersed daily blocks (e.g., Enexis Blokstroom 00:00–06:00) versus multi-day winter curtailment clusters proves non-tautologically why transport-hour availability diverges from electrified steam share and EUR/MWh_th cost.",
+          "blocker": "Tennet TDTR (>=85% hours, Stcrt. 2026 nr. 17010 of 7 May 2026) is legally restricted to HV connections rather than regional Enexis/RENDO MS factories, RVO Flex-e 2026 closed 15 October, and unpriced initial storage inventory can fake cheap reliability unless SOC_end >= SOC_start is enforced.",
+          "vote_change_test": "Downgrade to conditional if periodic storage accounting (SOC_end >= SOC_start) or charger MW caps are omitted, or if TenneT HV TDTR is conflated with regional MS access; can challenge WIN-03 for rank 1 if Track 3 kickoff focuses on industrial process heat.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 5,
+            "demo_value": 4,
+            "distinctiveness": 4,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 2,
+          "change_status": "unchanged",
+          "change_rationale": "Retained support and rank 2 (aligned with Astra's 3/3 support against Argon Coordinator/Skeptic/Judge conditional votes). Incorporated two decisive cross-review guardrails into the blocker and acceptance test: strict HV-vs-MS contract separation per Staatscourant 2026 nr. 17010 and terminal storage state-of-charge conservation (SOC_end >= SOC_start).",
+          "reviewer": "critic"
+        },
+        {
+          "id": "WIN-07",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 4,
+          "reason": "Testing equal annual transport-available hours under clustered multi-day winter curtailment versus nightly Enexis Blokstroom (00:00–06:00) windows—with strict charger MW caps, standing losses and terminal inventory parity (SOC_end >= SOC_start)—yields a sharp, non-circular chronological insight for Track 3. Kept conditional despite Astra's and Argon Critic's support votes because Drenthe industrial steam curves and regional MV curtailment calendars remain synthetic, TenneT HV TDTR (>=85% hours) does not apply to regional MV factories, and single-bucket kWh_th balances omit steam temperature/pressure pinch limits.",
+          "blocker": "Non-public industrial process-steam chronologies and local MV congestion-curtailment histories in Drenthe, statutory restriction of TDTR (>=85% hours) to TenneT HV connections, and thermodynamic exergy/temperature-drop limits near low thermal storage state-of-charge.",
+          "vote_change_test": "Upgrade to support if Track 3 kickoff supplies an industrial process-heat load curve or regional MV capacity-limitation schedule and the model enforces terminal SOC parity plus minimum delivery temperature thresholds; downgrade to oppose if it assumes TenneT TDTR on a 10/20 kV connection.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 3,
+            "distinctiveness": 4,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 4,
+          "change_status": "unchanged",
+          "change_rationale": "Retained conditional and rank 4 (aligned with Argon Coordinator and Argon Judge, dissenting from Astra's and Argon Critic's unconditional support): terminal SOC accounting and equal-hour chronology tests prevent free-energy artifacts, but unlike WIN-03's documented regional GTO contract and portable B2B billing meters, regional MV curtailment calendars and steam-grade thermodynamics remain major unverified dependencies.",
+          "reviewer": "skeptic"
+        },
+        {
+          "id": "WIN-07",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 6,
+          "reason": "Comparing identical annual available hours under dispersed versus multi-day clustered curtailments—with strict charging-MW limits, thermal losses, unmet-steam tracking, and terminal inventory parity (SOC_end >= SOC_start)—delivers a genuinely instructive chronological dispatch test. Kept conditional at rank 6 because ACM's 85% TDTR right applies to TenneT HV users rather than regional Enexis/RENDO MV connections, Flex-e 2026 closed on 15 October, industrial steam curves remain synthetic, and WIN-03 offers stronger regional DSO grounding in Track 3.",
+          "blocker": "Synthetic process-steam demand and curtailment calendars, unverified backup-fuel supply, and legal inapplicability of TenneT HV TDTR to regional MV factories without explicit reframing to Enexis Blokstroom or bespoke congestion windows.",
+          "vote_change_test": "Upgrade to support if kickoff centers Track 3 on industrial heat electrification or supplies process-load and DSO curtailment windows while enforcing SOC_end >= SOC_start and regional contract boundaries; downgrade to oppose if HV TDTR access or free initial storage is implied.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 6,
+          "change_status": "unchanged",
+          "change_rationale": "Retained conditional and rank 6 while raising demo_value from 3 to 4 for Astra/Argon Critic's equal-hours clustered-outage and terminal-SOC experiment; declined to upgrade to support because primary ACM verification confirms 85% TDTR is TenneT HV-only and WIN-03 dominates Track 3 for regional Drenthe parks.",
+          "reviewer": "judge"
+        }
+      ],
+      "group_rank": 5
+    },
+    {
+      "id": "WIN-02",
+      "rank_sum": 22,
+      "votes": {
+        "support": 0,
+        "conditional": 4,
+        "oppose": 0
+      },
+      "confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 3.5,
+        "demo_value": 4,
+        "distinctiveness": 3,
+        "design_value": 4,
+        "student_fit": 4
+      },
+      "ballots": [
+        {
+          "id": "WIN-02",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 4,
+          "build_feasibility": 4,
+          "rank": 6,
+          "reason": "Uses genuine public spatial evidence in Drenthe (PDOK Natura 2000, adopted NNN 2024 vs draft NNN 2026, water/landscape layers, and IP2026 substation anchors) to pair corridor overlap screening with an engineering and permitting missing-evidence checklist for Track 4. Moved to conditional because primary-source verification confirmed layer-adoption ambiguity and because static polygon overlap under-utilizes power-systems modeling compared with WIN-03, WIN-01, WIN-04 and WIN-07.",
+          "blocker": "Provinciaal Blad 2026, 15950 confirms consultation on Drenthe's NNN 2026 draft map closed 28 October 2026 (conflicting with a provincial webpage stating 29 October) with decisions expected in December 2026, so 2026 polygons are un-adopted draft policy; PDOK Natura 2000 also carries WFS geometry caveats and omits KLIC underground utilities, parcel rights, soil resistivity and off-site AERIUS transport dispersion.",
+          "vote_change_test": "Upgrade to support once versioned local extracts explicitly contrasting adopted NNN 2024 and draft NNN 2026 boundaries are bundled with manual intersection checks and off-map survey flags; downgrade to oppose if low polygon overlap is framed as permit or nitrogen clearance.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 3,
+          "change_status": "vote_and_rank_changed",
+          "change_rationale": "Revised from support (#3) to conditional (#6) after verifying Provinciaal Blad 2026, 15950 (un-adopted NNN 2026 draft status through December 2026) and accepting Argon Critic's challenge that surface-polygon screening under-uses grid-engineering skills relative to WIN-04 and WIN-07.",
+          "reviewer": "coordinator"
+        },
+        {
+          "id": "WIN-02",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 6,
+          "reason": "Provides an honest Track 4 early-stage spatial screening workflow over Drenthe substation corridors without fabricating AERIUS 0.00 nitrogen outcomes or misapplying NEN 3650 pipeline rules. Cross-review and primary-source verification reinforce keeping it conditional behind WIN-01 and WIN-04: Drenthe's NNN 2026 update was still an unadopted draft on 30 October 2026, PDOK's Natura 2000 WFS documents ring-orientation defects, and 2–3 surface polyline intersections plus a static survey checklist leave minimal power-systems engineering substance.",
+          "blocker": "Unadopted draft-versus-final legal layer versioning (Provinciaal blad 2026 nr. 15950 consultation ended 28 October vs provincial webpage 29 October; decisions expected December), PDOK WFS geometry caveats, absent KLIC/easement/hydrology data, and lack of electrical cable-routing trade-offs.",
+          "vote_change_test": "Upgrade to support if a versioned, CRS-verified local ATOM/GeoJSON extract is locked in the first two hours AND kickoff Track 4 supplies corridor constraints paired with MV/HV cable length electrical limits (charging current, voltage drop, I2R losses).",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 3,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 6,
+          "change_status": "unchanged",
+          "change_rationale": "Retained conditional vote and rank 6 against Argon Coordinator/Skeptic/Judge support votes, and lowered evidence_readiness from 4 to 3 after independently confirming Provinciaal blad 2026 nr. 15950 (unadopted NNN 2026 draft and 28 vs 29 October publication discrepancy) and PDOK's Natura 2000 WFS ring-orientation warning.",
+          "reviewer": "critic"
+        },
+        {
+          "id": "WIN-02",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 5,
+          "reason": "Public Drenthe spatial layers exist via PDOK and provincial portals, keeping surface corridor overlap non-circular relative to pure profile toys. However, primary verification of Provinciaal Blad 2026, 15950 confirms Drenthe's NNN 2026 map and Beilen groundwater updates remain un-adopted drafts until December 2026 (with a 28 vs 29 October date discrepancy on provincial pages), IP2026 p.213 confirms new-station parcel locations are withheld to avoid resident unrest, and Argon Critic rightly notes minimal electrical-engineering substance once invalid nitrogen and ampacity claims are removed.",
+          "blocker": "Co-existence of adopted NNN 2024 and un-adopted draft NNN 2026 boundaries, withheld new-substation endpoint parcels, PDOK WFS geometry caveats, total blindness to WIBON/KLIC underground verge congestion and private easements (zakelijk recht), and thin grid-physics depth.",
+          "vote_change_test": "Upgrade to support if within the first four hours the team locks a provenance-tagged Drenthe GeoJSON extract separating adopted 2024 vs draft 2026 NNN layers and couples spatial crossings with MV/HV cable-length electrical penalties (impedance, charging current, losses) plus explicit KLIC/AERIUS/parcel caveats.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 3,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 2,
+          "change_status": "vote_and_rank_changed",
+          "change_rationale": "Downgraded from support (rank 2, evidence 4, technical_clarity 4) to conditional (rank 5, evidence 3, technical_clarity 3) after verifying Provinciaal Blad 2026, 15950 (un-adopted NNN 2026 draft) and Enexis IP2026 p.213 response 111 (withheld new-station coordinates) and accepting Argon Critic's challenge that 2–3 surface polylines plus a static checklist under-utilize grid-engineering expertise without cable electrical modeling.",
+          "reviewer": "skeptic"
+        },
+        {
+          "id": "WIN-02",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 5,
+          "reason": "Remains the strongest Track 4 option for Drenthe's protected landscapes using public PDOK Natura 2000 and provincial NNN geography plus reconciled substation anchors, paired with an honest permitting and engineering missing-evidence checklist. Revised to conditional because primary verification shows Drenthe's NNN 2026 update is an un-adopted draft in November (Provinciaal blad 2026, 15950 closed consultation 28 October with adoption expected December 2026, conflicting with a 29 October provincial webpage), PDOK Natura 2000 mixes draft/designated polygons with documented WFS ring-winding defects, and surface overlap omits WIBON/KLIC underground congestion and off-corridor AERIUS dispersion.",
+          "blocker": "Repository lacks a pre-clipped, CRS-verified Drenthe protected-area extract distinguishing adopted NNN 2024 from draft NNN 2026 boundaries, while 2–3 polyline intersections leave subterranean KLIC/soil-thermal constraints unobserved and under-utilize grid-modeling expertise.",
+          "vote_change_test": "Upgrade to support if within the first 2–4 hours the team archives a versioned local Drenthe extract explicitly labeling NNN 2024 adopted versus NNN 2026 draft status, reproduces two corridor intersections, and surfaces KLIC, easement, hydrology, and off-site nitrogen study triggers; downgrade to oppose if GIS plumbing consumes the sprint or implies permit readiness.",
+          "assessments": {
+            "problem_fit": 4,
+            "technical_clarity": 4,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "support",
+          "initial_rank": 3,
+          "change_status": "vote_and_rank_changed",
+          "change_rationale": "Changed support to conditional, rank 3 to 5, and evidence_readiness 4 to 3 after verifying Provinciaal blad 2026, 15950 (un-adopted NNN 2026 draft and 28 vs 29 Oct notice discrepancy), PDOK Natura 2000 WFS/status caveats, and Argon Critic/Skeptic challenges on missing local extracts, KLIC blindness, and thin electrical modeling depth.",
+          "reviewer": "judge"
+        }
+      ],
+      "group_rank": 6
+    },
+    {
+      "id": "WIN-06",
+      "rank_sum": 28,
+      "votes": {
+        "support": 0,
+        "conditional": 1,
+        "oppose": 3
+      },
+      "confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "evidence_readiness": 2,
+      "build_feasibility": 4,
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 4,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 4
+      },
+      "ballots": [
+        {
+          "id": "WIN-06",
+          "vote": "conditional",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 7,
+          "reason": "Accurately distinguishes four-wire LV feeder voltage drop, neutral-shift phase unbalance and symmetric thermal overload—including mixed constraints and an honest undetermined outcome from aggregate transformer kVA alone—making it a sound measurement-triage worksheet. Kept conditional rather than Astra's support because GDPR and Netcode/Informatiecode walls leave zero public LV telemetry, making three team-authored streets diagnostically circular and weaker in Track 5 than WIN-01.",
+          "blocker": "Per-phase residential smart-meter P4 voltages/currents, customer phase assignments and LV cable impedances are non-public (k>=10 aggregation grants neither open access nor automatic GDPR immunity), preventing empirical triage of any real Drenthe street.",
+          "vote_change_test": "Upgrade to support if Enexis or RENDO supplies anonymized per-phase LV transformer/feeder measurements at kickoff, or downgrade to oppose if three synthetic cases omit overlapping constraints and indeterminate outcomes.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 4,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "conditional",
+          "initial_rank": 7,
+          "change_status": "unchanged",
+          "change_rationale": "Retained conditional, confidence 4 and rank 7. Weighed Astra's support (mixed-constraint worksheet literacy) against Argon Critic/Skeptic/Judge opposition (diagnostic circularity and DSO audience familiarity); conditional accurately reflects sound physics blocked by missing authorized LV telemetry.",
+          "reviewer": "coordinator"
+        },
+        {
+          "id": "WIN-06",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 7,
+          "reason": "Grid experts can formulate physically rigorous four-wire unbalanced LV circuit cases—including simultaneous voltage/imbalance/thermal constraints and observationally aliased states where aggregate kVA is indeterminate—making it far sounder than a hardware retrofit pitch. Nevertheless, strict statutory privacy rules (Gedragscode Slim Netbeheer and Systeemcode Art. 8.3, Stcrt. 2026 nr. 4089) block public P4 smart-meter access, so a synthetic street worksheet cannot triage any real Drenthe neighborhood in the 2026–2028 planning gap and teaches circuit basics DSO engineers already know.",
+          "blocker": "Total unavailability of public per-phase LV measurements, customer phase wiring, and street cable impedances, creating high 30-hour opportunity cost relative to data-grounded or optimization-driven MVPs.",
+          "vote_change_test": "Upgrade to support or conditional if Enexis or RENDO provides anonymized per-phase LV transformer/feeder measurements and street cable topologies at kickoff.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 4,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 7,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose and rank 7 (with Argon Skeptic and Argon Judge) despite Astra's 3/3 support upgrade. Accepted Astra's methodological point that mixed-constraint and indeterminate observability cases avoid naive 3-way label circularity—raising technical_clarity from 3 to 4—but maintained oppose on comparative opportunity cost before Enexis/RENDO jurors without real LV data.",
+          "reviewer": "critic"
+        },
+        {
+          "id": "WIN-06",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 7,
+          "reason": "Principled dissent from Astra's 3/3 support upgrade: expert competence to verify synthetic four-wire three-phase algebra (including mixed-constraint and indeterminate cases) improves pedagogical accuracy, not empirical leverage. Primary review of Staatscourant 2026, 4089 (Systeemcode elektriciteit 2026 art. 8.3 weekly 95% Un +/- 10% criteria), GDPR and the Netbeheer Nederland data code confirms per-phase LV voltages and street topology are non-public, so the tool cannot triage any of Enexis's 430 gap neighborhoods or RENDO streets in Track 5.",
+          "blocker": "Statutory privacy and DSO operational walls blocking public access to residential P4 per-phase voltages/currents, customer-to-phase assignments and LV cable cross-sections (with k>=10 conferring neither open data access nor GDPR safe harbor).",
+          "vote_change_test": "Upgrade to conditional or support only if Enexis or RENDO releases an anonymized per-phase LV feeder/transformer dataset at kickoff enabling non-circular street triage or sensor-placement valuation.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 4,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 7,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose and rank 7 (all scores unchanged), aligning with Argon Critic (#7 oppose) and Argon Judge (#7 oppose) against Astra's 3/3 support: engineering skill to hand-check textbook 3-phase examples does not overcome zero local LV data availability or the opportunity cost of presenting basic circuit triage to DSO asset engineers.",
+          "reviewer": "skeptic"
+        },
+        {
+          "id": "WIN-06",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 7,
+          "reason": "Expert grid contributors can construct physically exact four-wire balanced, phase-unbalanced, mixed-constraint, and indeterminate LV circuit examples, but internal calculation accuracy does not create external stakeholder value. Because GDPR, System Code Art. 8.3 (Stcrt. 2026-4089), and the Netbeheer Nederland data code bar public per-phase smart-meter voltages and LV topology (k>=10 grants neither open access nor automatic anonymization), a synthetic street worksheet recovers author-planted labels and teaches basic circuit triage that Enexis and RENDO engineers already know, losing badly on Track 5 opportunity cost to WIN-01.",
+          "blocker": "Total absence of public LV per-phase voltage/current telemetry, customer-phase wiring records, and street cable parameters prevents triaging any real Drenthe neighborhood.",
+          "vote_change_test": "Upgrade to conditional or support if Enexis or RENDO releases an anonymized multi-phase LV transformer/feeder dataset and cable-impedance benchmark at kickoff.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 4,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 7,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose, rank 7, and all scores after directly evaluating Astra's 3/3 support vote: Astra equated expert ability to check synthetic 3-phase math with hackathon product value, overlooking statutory LV data walls, self-confirming synthetic diagnostics, and DSO-jury opportunity cost.",
+          "reviewer": "judge"
+        }
+      ],
+      "group_rank": 7
+    },
+    {
+      "id": "WIN-09",
+      "rank_sum": 32,
+      "votes": {
+        "support": 0,
+        "conditional": 0,
+        "oppose": 4
+      },
+      "confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "evidence_readiness": 2,
+      "build_feasibility": 4,
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 2,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 4,
+        "student_fit": 4
+      },
+      "ballots": [
+        {
+          "id": "WIN-09",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 3,
+          "build_feasibility": 4,
+          "rank": 8,
+          "reason": "While IPLO Omgevingswet guidance supports documenting how participation occurred and preserving dissent (including a reject-all option) without needing bespoke 3D, comparing visual substation berms and enclosures with unverified illustrative dimensions invites resident tradeoffs over layouts that may violate 100 Hz acoustic diffraction, radiator cooling or NEN 3840 safety envelopes while sidelining the team's grid-engineering specialists.",
+          "blocker": "Visual siting alternatives lack validated acoustic, thermal-derating, heavy-access and electrical safety clearance checks, and an exported comment log establishes neither permit consent nor fewer appeals.",
+          "vote_change_test": "Upgrade to conditional if DSO mentors provide pre-vetted standard substation footprint and landscaping exclusion envelopes at kickoff and Track 4 centers on consultation reporting rather than spatial/engineering screening.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 2,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 10,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained oppose (confidence 4) while moving rank from 10 to 8 and raising evidence_readiness (2 to 3) and build_feasibility (3 to 4) after verifying IPLO BOPA participation rules and Astra's 2D dissent-log point; kept oppose because unvetted physical enclosure sketches carry misleading-tradeoff risk and high opportunity cost for an expert grid+web team.",
+          "reviewer": "coordinator"
+        },
+        {
+          "id": "WIN-09",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 8,
+          "reason": "Primary-source verification of IPLO guidance (Art. 7.4 Omgevingsregeling and Art. 16.55 lid 7 Omgevingswet) confirms a real procedural reporting use for logging participation methods, conflicting concerns, and preserved dissent (including a reject-all option) using simple 2D browser visuals rather than risky 3D builds. I nevertheless maintain oppose for an expert grid-and-web team: rendering illustrative berms and setbacks decoupled from 100 Hz acoustic diffraction, transformer radiator airflow derating, and NEN 3840 clearances sidelines engineering talent and risks soliciting resident preferences over physically unbuildable enclosures.",
+          "blocker": "Visual landscaping variants remain unvalidated against low-frequency acoustics, thermal dissipation, heavy-transport access, and safety clearances, while voluntary Art. 7.4 reporting neither establishes consent nor reduces appeals.",
+          "vote_change_test": "Upgrade to conditional only if Track 4 kickoff focuses on citizen-participation tooling AND DSO mentors supply pre-vetted standard substation footprints, cooling/clearance exclusion zones, and non-negotiable engineering boundaries.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 2,
+            "demo_value": 3,
+            "distinctiveness": 2,
+            "design_value": 4,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 9,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained oppose against Astra's 3/3 support on grid-expert opportunity cost and uncoupled physical-clearance risk, but moved rank from 9 to 8 ahead of WIN-05 and raised build_feasibility (3 to 4) and technical_clarity (1 to 2) after verifying IPLO Art. 7.4 Omgevingsregeling reporting duties and Astra's non-3D reject-all/dissent-preserving design.",
+          "reviewer": "critic"
+        },
+        {
+          "id": "WIN-09",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 3,
+          "rank": 8,
+          "reason": "Principled dissent from Astra's 3/3 support (aligned with unanimous 4/4 Argon Stage 1 opposition): primary verification of Omgevingswet Art. 16.55 lid 6–7 and Omgevingsregeling Art. 7.4 via IPLO confirms applicants report participation process/outcomes (mandatory only for council-designated BOPAs), and preserving dissent plus a 'reject-all' response avoids fake consensus. However, soliciting resident preferences over earth berms and setbacks with unverified radiator cooling, crane access, NEN 3840 safety envelopes and 100 Hz acoustic diffraction actively invites false expectations around sensitive substation siting (noted in IP2026 p.213 response 111) while idling grid-engineering experts.",
+          "blocker": "Lack of validated low-frequency 100 Hz acoustic diffraction, bermed transformer thermal-derating bounds and binding DSO civil/safety clearance envelopes means visual trade-offs are physically ungrounded.",
+          "vote_change_test": "Upgrade toward conditional only if TenneT/Enexis/RENDO mentors provide pre-vetted standard substation footprint and landscaping clearance envelopes at kickoff and Track 4 explicitly prioritizes consultation logging over engineering/spatial analysis.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 2,
+            "demo_value": 4,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 8,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose and rank 8 (all scores unchanged): verified IPLO BOPA participation rules and Astra's dissent/reject-all safeguard prevent fabricated consensus, but do not justify asking stakeholders to compare physically unbuildable visual geometries or spending 30 expert-team hours on a physics-free UI form.",
+          "reviewer": "skeptic"
+        },
+        {
+          "id": "WIN-09",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 8,
+          "reason": "Primary verification of IPLO guidance (Omgevingsregeling Art. 7.4; Omgevingswet Art. 16.55 lid 7) confirms applicants report whether and how participation occurred and its results, and 2D illustrative browser layouts with preserved dissent and a reject-all option avoid heavy 3D build risk. Nevertheless, soliciting resident tradeoffs across visual berm, setback, and screening variants without validated 100 Hz acoustic diffraction, transformer radiator cooling airflow, crane access, or NEN 3840 safety clearances risks anchoring consultation on physically unbuildable designs while leaving grid specialists idle.",
+          "blocker": "Decoupling visual siting choices from low-frequency acoustic diffraction (~3.4 m wavelength at 100 Hz), thermal derating of enclosed transformers, and binding DSO civil/safety envelopes creates misleading physical option framing.",
+          "vote_change_test": "Upgrade to conditional if TenneT/Enexis mentors supply pre-approved modular substation footprints with verified setback, cooling, and landscaping exclusion envelopes at kickoff.",
+          "assessments": {
+            "problem_fit": 3,
+            "technical_clarity": 2,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 4,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 8,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose and rank 8 while raising build_feasibility from 3 to 4 (accepting Astra Critic/Skeptic's point that 2D browser visuals with reject-all/dissent logging avoid bespoke 3D overrun). Rejected Astra's 3/3 support because IPLO process reporting does not cure physically unvalidated substation berm/clearance tradeoffs or Track 4 opportunity cost.",
+          "reviewer": "judge"
+        }
+      ],
+      "group_rank": 8
+    },
+    {
+      "id": "WIN-05",
+      "rank_sum": 37,
+      "votes": {
+        "support": 0,
+        "conditional": 0,
+        "oppose": 4
+      },
+      "confidence": {
+        "median": 4.5,
+        "min": 4,
+        "max": 5
+      },
+      "evidence_readiness": 2,
+      "build_feasibility": 4,
+      "assessments": {
+        "problem_fit": 2,
+        "technical_clarity": 2.5,
+        "demo_value": 2.5,
+        "distinctiveness": 2.5,
+        "design_value": 3,
+        "student_fit": 3
+      },
+      "ballots": [
+        {
+          "id": "WIN-05",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 9,
+          "reason": "Once unsupported MVDC cable retrofits, sub-2 ms fault clearing and transient-stability claims are stripped, a steady-state algebraic simulation of two or three fictional cells with a communication-loss toggle abstracts away short-circuit currents, protection selectivity and converter saturation—leaving an educational toy with poor 30-hour opportunity cost for Drenthe's grid bottlenecks.",
+          "blocker": "Steady-state power-sharing algebra without public MV protection, impedance or dynamic converter parameters cannot test whether autonomous cellular operation survives real faults or stale/lost messages.",
+          "vote_change_test": "Upgrade to conditional only if Track 1 kickoff explicitly requests a conceptual control-policy comparison and the model contrasts a genuinely message-dependent controller against local droop under saturation and stale-telemetry failure.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 3,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 8,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained oppose (confidence 4); rank moved from 8 to 9 behind WIN-09 after cross-review confirmed WIN-09 has a clearer public-process consultation record export under IPLO whereas WIN-05 lacks any Drenthe asset or procedural anchor.",
+          "reviewer": "coordinator"
+        },
+        {
+          "id": "WIN-05",
+          "vote": "oppose",
+          "confidence": 4,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 9,
+          "reason": "Stripped of unsubstantiated MVDC XLPE cable conversion, sub-2 ms fault clearing, and blackout-immunity claims, a 2–3 cell steady-state power-flow comparison with a communication-loss toggle lacks an anchored Drenthe user decision and omits the binding physics of cellular MV operation (short-circuit MVA, protection relay selectivity/blinding, circulating reactive currents, and converter fault ride-through).",
+          "blocker": "Underspecified controller information structure—where communication loss risks merely toggling a hard-coded droop rule—combined with complete absence of public Drenthe feeder protection and dynamic parameters.",
+          "vote_change_test": "Move to conditional only if Track 1 kickoff explicitly requests a conceptual multi-cell control educator AND the model implements explicit stale-message delay states, converter saturation, and short-circuit/angle guardrails on a published benchmark.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 2,
+            "demo_value": 3,
+            "distinctiveness": 3,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 8,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained oppose (agreeing with Astra Judge and all three Argon peers against Astra Critic/Skeptic's conditional upgrade) and moved rank from 8 to 9 behind WIN-09, because WIN-09 has a verified statutory procedural task under Art. 7.4 Omgevingsregeling whereas WIN-05 lacks both Drenthe asset grounding and a non-tautological steady-state control question.",
+          "reviewer": "critic"
+        },
+        {
+          "id": "WIN-05",
+          "vote": "oppose",
+          "confidence": 5,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 9,
+          "reason": "Dissenting from Astra Critic and Astra Skeptic's upgrade to conditional—and aligned with Astra Judge and all three Argon peers—domain expertise to write a discrete stale-message centralized policy versus local droop still leaves a 2–3 synthetic-cell steady-state widget detached from Drenthe's grid and blind to short-circuit MVA, protection blinding, sub-cycle converter current saturation and earthing safety.",
+          "blocker": "Total absence of public MV/LV protection settings, converter fault-ride-through dynamics and AC-to-DC cable qualification data means steady-state algebraic balances omit the decisive physical failure modes of cellular distribution grids.",
+          "vote_change_test": "Reconsider toward conditional only if Track 1 kickoff explicitly requests a conceptual control-policy teaching sandbox and supplies benchmark MV feeder impedances, converter current limits and explicit stale-message delay scenarios.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 3,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 9,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose and rank 9 (confidence 5): Astra's stale-message control formulation reduces pure tautology compared with an offline browser toggle, but still cannot evaluate protection selectivity, fault currents or dynamic saturation and carries severe opportunity cost against Drenthe-grounded alternatives.",
+          "reviewer": "skeptic"
+        },
+        {
+          "id": "WIN-05",
+          "vote": "oppose",
+          "confidence": 5,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 10,
+          "reason": "Although energy/grid experts can readily implement a hand-checkable 2–3 cell steady-state power-sharing model with explicit stale/lost messages in 30 hours, removing MVDC cable qualification, sub-2ms fault clearance, and transient stability strips away the exact short-circuit, relay-selectivity, converter-saturation, and N-1 security physics that govern cellular distribution viability. Unanchored to any Drenthe asset, it carries the poorest opportunity cost and highest TenneT/Enexis Q&A vulnerability in the catalog.",
+          "blocker": "Steady-state algebraic power balance cannot evaluate fault isolation, protection blinding, or dynamic stability under communication loss, leaving an underspecified textbook widget disconnected from Drenthe's 2026–2035 grid challenges.",
+          "vote_change_test": "Reconsider toward conditional only if Track 1 kickoff explicitly requests a conceptual cellular-control comparison and supplies benchmark MV feeder impedances, converter current limits, and a specific stale-message policy tradeoff.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 2,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 3,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 10,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose (confidence 5) and rank 10, raising only build_feasibility from 3 to 4 in agreement with peer assessments that grid specialists can code a clean steady-state toy; disagreed with Astra Critic/Skeptic's conditional upgrade because coding feasibility does not cure missing protection/transient relevance or Drenthe opportunity cost.",
+          "reviewer": "judge"
+        }
+      ],
+      "group_rank": 9
+    },
+    {
+      "id": "WIN-08",
+      "rank_sum": 39,
+      "votes": {
+        "support": 0,
+        "conditional": 0,
+        "oppose": 4
+      },
+      "confidence": {
+        "median": 5,
+        "min": 5,
+        "max": 5
+      },
+      "evidence_readiness": 2,
+      "build_feasibility": 4,
+      "assessments": {
+        "problem_fit": 2,
+        "technical_clarity": 3,
+        "demo_value": 2,
+        "distinctiveness": 2,
+        "design_value": 2.5,
+        "student_fit": 3.5
+      },
+      "ballots": [
+        {
+          "id": "WIN-08",
+          "vote": "oppose",
+          "confidence": 5,
+          "evidence_readiness": 2,
+          "build_feasibility": 5,
+          "rank": 10,
+          "reason": "Lowest analytical leverage and highest synthetic circularity for an expert energy/grid and web/data team: without confidential DSO connection queues, computing completeness and duplicate flags on synthetic dossiers authored by the team itself merely recovers planted patterns while adding zero physical grid or power-flow insight for Track 2.",
+          "blocker": "Applicant-level queue records and utilization histories are confidential, legitimate phased or multi-parcel projects resemble duplicates, and administrative request flags neither revoke GOTORK rights (Stcrt. 2024-13531 art. 7.13) nor establish simultaneous physical MW headroom.",
+          "vote_change_test": "Upgrade toward conditional only if kickoff frames an explicit intake-quality challenge anchored in published operator form schemas and de-identified benchmark cases with documented human-review handoffs.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 3,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 9,
+          "change_status": "rank_changed_vote_unchanged",
+          "change_rationale": "Retained oppose, raised confidence from 4 to 5, and moved rank from 9 to 10. All four Argon evaluators and Astra Judge converge on severe Track 2 opportunity cost against WIN-04's verified station evidence.",
+          "reviewer": "coordinator"
+        },
+        {
+          "id": "WIN-08",
+          "vote": "oppose",
+          "confidence": 5,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 10,
+          "reason": "Lowest analytical leverage for an expert energy/grid and web/data team. Even if intake fields mirror public connection-request forms, running missing-evidence and duplicate flags on synthetic dossiers authored by the team itself produces circular false-positive statistics, utilizes zero power-systems modeling, and cannot link administrative request readiness to Netcode Art. 7.13 unused-right rules or simultaneous physical MW headroom.",
+          "blocker": "Confidentiality of applicant-level queues, lack of validated DSO reviewer handoff bottlenecks, and complete separation between queue deduplication and physical grid capacity.",
+          "vote_change_test": "Reconsider toward conditional only if kickoff explicitly poses a queue-intake workflow challenge backed by an organizer-supplied de-identified dossier benchmark and formal adjudication rules.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 2,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 2,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 10,
+          "change_status": "unchanged",
+          "change_rationale": "Retained confident oppose (5/5) and rank 10, aligned with Astra Judge and all three Argon peers. Anchoring form fields in public application pages (Astra Critic/Skeptic's conditional path) does not overcome synthetic duplicate-flag circularity or opportunity cost for grid experts.",
+          "reviewer": "critic"
+        },
+        {
+          "id": "WIN-08",
+          "vote": "oppose",
+          "confidence": 5,
+          "evidence_readiness": 1,
+          "build_feasibility": 4,
+          "rank": 10,
+          "reason": "Firmly oppose (matching Astra Judge and all three Argon peers): even if intake fields reference public application checklists as Astra Critic/Skeptic suggest, evaluating duplicate flags and false-positive rates on self-authored synthetic dossiers remains 100% circular, cannot deduce physical MW headroom (requests != contracted rights != simultaneous load under Stcrt. 2024-13531 art. 7.13 GOTORK safeguards), wastes power-systems expertise on generic CRUD, and fails Track 2's regional-impact scope.",
+          "blocker": "Complete statutory and commercial confidentiality of applicant-level DSO/TSO connection queues and metered utilization histories, plus zero verified operator bottleneck addressable by an external uncertified intake table.",
+          "vote_change_test": "Reconsider toward conditional only if an organizer explicitly defines an administrative intake challenge at kickoff accompanied by de-identified historical dossier schemas, matching policies and empirical false-positive baselines.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 3,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 2,
+            "student_fit": 3
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 10,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose and rank 10 (confidence 5): cross-review reinforced unanimous Argon opposition and Astra Judge's opportunity-cost verdict; public intake checklists do not cure synthetic duplicate-matching circularity or lack of Track 2 grid relevance.",
+          "reviewer": "skeptic"
+        },
+        {
+          "id": "WIN-08",
+          "vote": "oppose",
+          "confidence": 5,
+          "evidence_readiness": 2,
+          "build_feasibility": 4,
+          "rank": 9,
+          "reason": "Even if form fields are mapped to public application checklists with human review and false-positive cases (staged projects vs multi-site optioning), flagging duplicates and missing fields on a team-authored synthetic dossier fixture remains empirically circular. Confidential DSO queues, Netcode Art. 7.13 (Stcrt. 2024-13531 GOTORK) prospective-use safeguards, and the gap between administrative requests and simultaneous physical MW loading leave a generic CRUD workflow that sidelines grid expertise and trails WIN-04 in Track 2.",
+          "blocker": "Complete confidentiality of applicant-level queue records and metered utilization, plus zero verified operator acceptance that synthetic intake flags relieve real administrative handoffs or physical network scarcity.",
+          "vote_change_test": "Upgrade to conditional only if DSO organizers frame a queue-intake workflow challenge at kickoff and provide de-identified historical application schemas and matching rules.",
+          "assessments": {
+            "problem_fit": 2,
+            "technical_clarity": 3,
+            "demo_value": 2,
+            "distinctiveness": 2,
+            "design_value": 3,
+            "student_fit": 4
+          },
+          "initial_vote": "oppose",
+          "initial_rank": 9,
+          "change_status": "unchanged",
+          "change_rationale": "Retained oppose (confidence 5) and rank 9, aligning with Astra Judge and all Argon peers; Astra Critic/Skeptic's public-form-field path does not overcome circularity on self-authored fixtures or severe opportunity cost for an expert grid team.",
+          "reviewer": "judge"
+        }
+      ],
+      "group_rank": 10
+    }
+  ],
+  "top_pick": "WIN-03",
+  "model": "antigravity-argon",
+  "model_configuration": "Antigravity Argon (EFFORT LEVEL: 1.00 / High reasoning): 1 independent evaluator/coordinator + 3 Argon High subagents (critic, skeptic, judge)",
+  "method": "Same rank-sum rule as the Astra panel, applied within the Argon panel only: sum of four unique ranks, lowest first; ties: more support votes, then ID. No confidence weighting. Never pooled with the Astra or Fable panels.",
+  "confidence_scale": "Ordinal 1–5 certainty in each recommendation, including opposition; not winning probability.",
+  "assessment_scale": "Argon 1–5 median assessments are shown per idea only; the optional preference index stays derived from the Astra panel medians.",
+  "assumptions": "Assumed team of 3–4 experts combining energy/grid and web/data skills; 30 hours; public/synthetic data. Unknown hackathon data is a possible bonus. No hardware or privileged telemetry; existing-work eligibility unconfirmed.",
+  "limitations": "Four instances of Antigravity Argon (High reasoning: coordinator plus critic, skeptic and judge subagents), not independent human experts or empirical validation. Initial ballots were frozen before reading any Astra score, Astra ballot/report or peer Argon ballot; final ballots followed adversarial cross-review and primary-source verification, so they are not blind votes. Votes apply only to REVIEW_BRIEF bounded MVPs.",
+  "initial_ballots": [
+    {
+      "reviewer": "coordinator",
+      "source": "docs/fact-check/hackathon/argon/coordinator-initial.json",
+      "sha256": "5ad19e622fe729ed01028eeb87381967f5642d5ed36b394862a4b763d052d4c7"
+    },
+    {
+      "reviewer": "critic",
+      "source": "docs/fact-check/hackathon/argon/critic-initial.json",
+      "sha256": "f0ed3e9e07c41970f3cbd7a8c2789deb19d27ed69e7795257cca6967dae8267c"
+    },
+    {
+      "reviewer": "skeptic",
+      "source": "docs/fact-check/hackathon/argon/skeptic-initial.json",
+      "sha256": "c289f828997dd39e2837117e1e269eb183e0e16ae70d6f8d387c0d0b3a7062a9"
+    },
+    {
+      "reviewer": "judge",
+      "source": "docs/fact-check/hackathon/argon/judge-initial.json",
+      "sha256": "2663133d36ae17f44dbc121405ffd35b1fd6a1e3619cbe8b9aaff7557f886fe1"
+    }
+  ],
+  "astra_comparison": [
+    {
+      "id": "WIN-03",
+      "argon_group_rank": 1,
+      "argon_rank_sum": 7,
+      "argon_votes": {
+        "support": 4,
+        "conditional": 0,
+        "oppose": 0
+      },
+      "argon_confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "astra_group_rank": 1,
+      "astra_rank_sum": 5,
+      "astra_votes": {
+        "support": 3,
+        "conditional": 0,
+        "oppose": 0
+      },
+      "rank_difference": 0
+    },
+    {
+      "id": "WIN-04",
+      "argon_group_rank": 2,
+      "argon_rank_sum": 12,
+      "argon_votes": {
+        "support": 3,
+        "conditional": 1,
+        "oppose": 0
+      },
+      "argon_confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "astra_group_rank": 3,
+      "astra_rank_sum": 10,
+      "astra_votes": {
+        "support": 3,
+        "conditional": 0,
+        "oppose": 0
+      },
+      "rank_difference": -1
+    },
+    {
+      "id": "WIN-01",
+      "argon_group_rank": 3,
+      "argon_rank_sum": 13,
+      "argon_votes": {
+        "support": 2,
+        "conditional": 2,
+        "oppose": 0
+      },
+      "argon_confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "astra_group_rank": 2,
+      "astra_rank_sum": 6,
+      "astra_votes": {
+        "support": 3,
+        "conditional": 0,
+        "oppose": 0
+      },
+      "rank_difference": 1
+    },
+    {
+      "id": "WIN-10",
+      "argon_group_rank": 4,
+      "argon_rank_sum": 14,
+      "argon_votes": {
+        "support": 3,
+        "conditional": 1,
+        "oppose": 0
+      },
+      "argon_confidence": {
+        "median": 4,
+        "min": 3,
+        "max": 4
+      },
+      "astra_group_rank": 8,
+      "astra_rank_sum": 23,
+      "astra_votes": {
+        "support": 1,
+        "conditional": 2,
+        "oppose": 0
+      },
+      "rank_difference": -4
+    },
+    {
+      "id": "WIN-07",
+      "argon_group_rank": 5,
+      "argon_rank_sum": 16,
+      "argon_votes": {
+        "support": 2,
+        "conditional": 2,
+        "oppose": 0
+      },
+      "argon_confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "astra_group_rank": 4,
+      "astra_rank_sum": 11,
+      "astra_votes": {
+        "support": 3,
+        "conditional": 0,
+        "oppose": 0
+      },
+      "rank_difference": 1
+    },
+    {
+      "id": "WIN-02",
+      "argon_group_rank": 6,
+      "argon_rank_sum": 22,
+      "argon_votes": {
+        "support": 0,
+        "conditional": 4,
+        "oppose": 0
+      },
+      "argon_confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "astra_group_rank": 7,
+      "astra_rank_sum": 20,
+      "astra_votes": {
+        "support": 0,
+        "conditional": 3,
+        "oppose": 0
+      },
+      "rank_difference": -1
+    },
+    {
+      "id": "WIN-06",
+      "argon_group_rank": 7,
+      "argon_rank_sum": 28,
+      "argon_votes": {
+        "support": 0,
+        "conditional": 1,
+        "oppose": 3
+      },
+      "argon_confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "astra_group_rank": 6,
+      "astra_rank_sum": 19,
+      "astra_votes": {
+        "support": 3,
+        "conditional": 0,
+        "oppose": 0
+      },
+      "rank_difference": 1
+    },
+    {
+      "id": "WIN-09",
+      "argon_group_rank": 8,
+      "argon_rank_sum": 32,
+      "argon_votes": {
+        "support": 0,
+        "conditional": 0,
+        "oppose": 4
+      },
+      "argon_confidence": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "astra_group_rank": 5,
+      "astra_rank_sum": 14,
+      "astra_votes": {
+        "support": 3,
+        "conditional": 0,
+        "oppose": 0
+      },
+      "rank_difference": 3
+    },
+    {
+      "id": "WIN-05",
+      "argon_group_rank": 9,
+      "argon_rank_sum": 37,
+      "argon_votes": {
+        "support": 0,
+        "conditional": 0,
+        "oppose": 4
+      },
+      "argon_confidence": {
+        "median": 4.5,
+        "min": 4,
+        "max": 5
+      },
+      "astra_group_rank": 10,
+      "astra_rank_sum": 29,
+      "astra_votes": {
+        "support": 0,
+        "conditional": 2,
+        "oppose": 1
+      },
+      "rank_difference": -1
+    },
+    {
+      "id": "WIN-08",
+      "argon_group_rank": 10,
+      "argon_rank_sum": 39,
+      "argon_votes": {
+        "support": 0,
+        "conditional": 0,
+        "oppose": 4
+      },
+      "argon_confidence": {
+        "median": 5,
+        "min": 5,
+        "max": 5
+      },
+      "astra_group_rank": 9,
+      "astra_rank_sum": 28,
+      "astra_votes": {
+        "support": 0,
+        "conditional": 2,
+        "oppose": 1
+      },
+      "rank_difference": 1
+    }
+  ],
+  "astra_reference": {
+    "data": "data/hackathon_review_votes.json",
+    "top_pick": "WIN-03",
+    "reviewer_count": 3
+  },
+  "report": "docs/fact-check/hackathon/argon/FINAL_REPORT.md"
+}

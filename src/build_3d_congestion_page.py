@@ -12,6 +12,8 @@ affects, and HOW smart flexibility + AC DistFlow reconfiguration unlocks the wai
 
 from __future__ import annotations
 
+from html_readability import readable_page
+
 import csv
 import json
 import sys
@@ -30,6 +32,10 @@ from html_3d_congestion_assets import (  # noqa: E402
     ZONES_DATA,
 )
 from html_3d_webgl_engine import CONGESTION_3D_ENGINE_JS  # noqa: E402
+from html_3d_assets_nature import ASSETS_NATURE_JS  # noqa: E402
+from html_3d_assets_buildings import ASSETS_BUILDINGS_JS  # noqa: E402
+from html_3d_assets_energy import ASSETS_ENERGY_JS  # noqa: E402
+from html_3d_assets_vehicles import ASSETS_VEHICLES_JS  # noqa: E402
 from html_delight_css import DELIGHT_CSS, HEAD_DELIGHT_TAGS_SUBPAGE_DARK  # noqa: E402
 from html_standalone_delight_runtime import (  # noqa: E402
     STANDALONE_DELIGHT_CONTROLLER_JS,
@@ -106,6 +112,11 @@ def build_3d_congestion_page() -> Path:
         scope_all_label="Scope: Full 49-Step 24h Curve & All 9 Zones",
     )
 
+    # One script per asset family, before the engine: a syntax error in one only blanks that family.
+    asset_scripts = "\n".join(
+        f"  <script>\n{js}  </script>"
+        for js in (ASSETS_NATURE_JS, ASSETS_BUILDINGS_JS, ASSETS_ENERGY_JS, ASSETS_VEHICLES_JS)
+    )
     html_out = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -345,6 +356,7 @@ def build_3d_congestion_page() -> Path:
 
   {modals_html}
 
+{asset_scripts}
   <script>
   (function () {{
     'use strict';
@@ -363,7 +375,7 @@ def build_3d_congestion_page() -> Path:
 
     out_path = base_dir / "pages" / "grid_congestion_3d.html"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(html_out, encoding="utf-8", newline="\n")
+    out_path.write_text(readable_page(html_out), encoding="utf-8", newline="\n")
     print(f"Successfully generated {out_path} ({out_path.stat().st_size:,} bytes)")
     return out_path
 

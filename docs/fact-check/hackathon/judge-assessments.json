@@ -1,0 +1,19 @@
+{
+  "reviewer": "judge",
+  "model": "gpt-6-astra",
+  "effort": "ultra",
+  "status": "Independent addendum made after writing judge-initial.json and before reading any other hackathon ultra ballot. The initial votes and ranks are unchanged.",
+  "scale": "Ordinal subjective assessment of the current bounded MVP: 1 weak, 3 adequate, 5 strong. These are not probabilities, official jury scores, empirical impact estimates or calibrated intervals. A median multiplied by 20 would remain an authored comparison scale.",
+  "ballots": [
+    {"id": "WIN-01", "assessments": {"problem_fit": 5, "technical_clarity": 4, "demo_value": 4, "distinctiveness": 3, "design_value": 4, "student_fit": 5}},
+    {"id": "WIN-02", "assessments": {"problem_fit": 4, "technical_clarity": 3, "demo_value": 4, "distinctiveness": 3, "design_value": 4, "student_fit": 3}},
+    {"id": "WIN-03", "assessments": {"problem_fit": 5, "technical_clarity": 5, "demo_value": 5, "distinctiveness": 3, "design_value": 4, "student_fit": 5}},
+    {"id": "WIN-04", "assessments": {"problem_fit": 4, "technical_clarity": 5, "demo_value": 4, "distinctiveness": 2, "design_value": 4, "student_fit": 5}},
+    {"id": "WIN-05", "assessments": {"problem_fit": 3, "technical_clarity": 2, "demo_value": 3, "distinctiveness": 3, "design_value": 4, "student_fit": 2}},
+    {"id": "WIN-06", "assessments": {"problem_fit": 4, "technical_clarity": 3, "demo_value": 3, "distinctiveness": 3, "design_value": 3, "student_fit": 3}},
+    {"id": "WIN-07", "assessments": {"problem_fit": 4, "technical_clarity": 4, "demo_value": 4, "distinctiveness": 3, "design_value": 3, "student_fit": 4}},
+    {"id": "WIN-08", "assessments": {"problem_fit": 3, "technical_clarity": 5, "demo_value": 3, "distinctiveness": 2, "design_value": 3, "student_fit": 4}},
+    {"id": "WIN-09", "assessments": {"problem_fit": 4, "technical_clarity": 5, "demo_value": 4, "distinctiveness": 3, "design_value": 5, "student_fit": 5}},
+    {"id": "WIN-10", "assessments": {"problem_fit": 3, "technical_clarity": 4, "demo_value": 3, "distinctiveness": 2, "design_value": 3, "student_fit": 4}}
+  ]
+}

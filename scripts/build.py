@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import runpy
 import shutil
 import subprocess
 import sys
@@ -56,6 +57,8 @@ CANONICAL_SUBDIRS = {
     "assets",
     "data",
     "docs",
+    "hackathon-idea-prep",
+    "hackathon-solution-draft",
     "pages",
     "schemas",
     "scripts",
@@ -96,6 +99,12 @@ def sha256_file(path: Path) -> str:
 def build_provenance_manifest() -> Path:
     tracked_specs = [
         (
+            "data/fact_check_claims.json",
+            "dataset",
+            "MIT",
+            "Reviewed claim dispositions and scope from canonical AUD and CNG ledgers; review date 2026-10-30",
+        ),
+        (
             "data/enexis_hs_ms_stations_ip2026_matrix.csv",
             "dataset",
             "Public Sector Open Data (Who / CC-BY 4.0 attribution)",
@@ -135,13 +144,13 @@ def build_provenance_manifest() -> Path:
             "data/powerup_drenthe_hackathon_tracks.json",
             "dataset",
             "MIT / CC-BY 4.0",
-            "Generated deterministically from src/build_powerup_drenthe_page.py (PowerUp Drenthe HackPack v0.8, TenneT/Enexis/RENDO DON-regio & Enexis IP2026)",
+            "Generated deterministically from src/build_powerup_drenthe_page.py (Public PowerUp Drenthe event pages, Enexis IP2026 and explicitly authored DON scenarios)",
         ),
         (
             "data/powerup_winning_ideas.json",
             "dataset",
             "MIT / CC-BY 4.0",
-            "Generated deterministically from src/build_hackathon_ideas_page.py (10 jury-calibrated PowerUp Drenthe 2026 winning hackathon blueprints WIN-01..WIN-10)",
+            "Generated deterministically from src/build_hackathon_ideas_page.py (10 bounded PowerUp Drenthe 2026 concepts and preserved Astra reviewer assessments WIN-01..WIN-10)",
         ),
         (
             "index.html",
@@ -189,7 +198,7 @@ def build_provenance_manifest() -> Path:
             "pages/hackathon_winning_ideas.html",
             "compiled-ui",
             "MIT",
-            "Standalone PowerUp Drenthe 2026 Winning Hackathon Ideas Lab, Jury Win-Probability Simulator & 30h Blueprints (src/build_hackathon_ideas_page.py)",
+            "Standalone PowerUp Drenthe 2026 Hackathon Ideas Review, Preference Comparison & 30h Demo Plans (src/build_hackathon_ideas_page.py)",
         ),
         (
             "assets/enexis_congestion_map_inline_widget.html",
@@ -208,6 +217,18 @@ def build_provenance_manifest() -> Path:
             "dataset",
             "MIT",
             "Three-layer W3C DTCG design & physics motion token specification (Primitive -> Semantic -> Component)",
+        ),
+        (
+            "assets/readability.css",
+            "source-code",
+            "MIT",
+            "Shared responsive reading layout embedded in all eight standalone pages",
+        ),
+        (
+            "src/html_readability.py",
+            "source-code",
+            "MIT",
+            "Build-time shared navigation disclosure and offline readability stylesheet embedding",
         ),
         (
             "docs/Enexis_Grid_Congestion_Technical_Report.md",
@@ -315,13 +336,19 @@ def build_provenance_manifest() -> Path:
             "docs/reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.md",
             "documentation",
             "MIT / CC-BY 4.0",
-            "Volume 07 of 07 (Markdown) — Data Governance, 7 JSON Schemas, 76 Audited Claims & Glossary",
+            "Volume 07 of 07 (Markdown) — Data Governance, 8 JSON Schemas, 76 Audited Claims & Glossary",
         ),
         (
             "docs/reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.pdf",
             "documentation",
             "MIT / CC-BY 4.0",
-            "Volume 07 of 07 (Matching Vector PDF) — Data Governance, 7 JSON Schemas, 76 Audited Claims & Glossary",
+            "Volume 07 of 07 (Matching Vector PDF) — Data Governance, 8 JSON Schemas, 76 Audited Claims & Glossary",
+        ),
+        (
+            "src/markdown_katex_utils.py",
+            "source-code",
+            "MIT",
+            "Strict KaTeX & GFM math normalizer for all generated Markdown monographs and reading-series volumes",
         ),
         (
             "src/enexis_graph_topology_pipeline.py",
@@ -387,7 +414,7 @@ def build_provenance_manifest() -> Path:
             "src/powerup_drenthe_assets.py",
             "source-code",
             "MIT",
-            "PowerUp Drenthe 2026 HackPack v0.8 tracks, DON-regio 43-station PDOK cartography, Track 5 work packages & 3-mode localization assets",
+            "PowerUp Drenthe 2026 public track summaries, 43-station provincial context with 21-record authored DON selection, illustrative work packages & 3-mode localization assets",
         ),
         (
             "src/build_powerup_drenthe_page.py",
@@ -399,7 +426,7 @@ def build_provenance_manifest() -> Path:
             "src/hackathon_ideas_assets.py",
             "source-code",
             "MIT",
-            "10 jury-calibrated PowerUp Drenthe 2026 winning hackathon blueprints (WIN-01..WIN-10), 30h sprint plans & 3-mode localization assets",
+            "10 bounded PowerUp Drenthe 2026 concepts and preserved Astra reviewer assessments (WIN-01..WIN-10), 30h sprint plans & 3-mode localization assets",
         ),
         (
             "src/build_hackathon_ideas_page.py",
@@ -408,6 +435,26 @@ def build_provenance_manifest() -> Path:
             "Deterministic compiler for pages/hackathon_winning_ideas.html & data/powerup_winning_ideas.json",
         ),
     ]
+
+    tracked_specs.extend([
+        ("data/hackathon_review_votes.json", "dataset", "MIT", "Reproduced from the three preserved final ballots via src/hackathon_review.py"),
+        ("src/hackathon_review.py", "source-code", "MIT", "Validated ordinal ballot aggregation; source hashes and individual votes retained"),
+    ])
+    for role in ("critic", "skeptic", "judge"):
+        for stage in ("initial", "final"):
+            tracked_specs.append((f"docs/fact-check/hackathon/{role}-{stage}.json", "documentation", "MIT", "Preserved Astra ultra reviewer ballot; model opinion, not empirical verification"))
+    tracked_specs.append(("data/hackathon_review_votes_argon.json", "dataset", "MIT", "Reproduced from the four preserved Argon High final ballots via src/hackathon_review.py; separate panel, never pooled with Astra or Fable"))
+    tracked_specs.append(("docs/fact-check/hackathon/argon/FINAL_REPORT.md", "documentation", "MIT", "Argon 4-reviewer panel synthesis, cross-review shifts and Astra comparison"))
+    for role in ("coordinator", "critic", "skeptic", "judge"):
+        for stage in ("initial", "final"):
+            tracked_specs.append((f"docs/fact-check/hackathon/argon/{role}-{stage}.json", "documentation", "MIT", "Preserved Antigravity Argon High reviewer ballot; model opinion, not empirical verification"))
+    tracked_specs.append(("data/hackathon_review_votes_fable.json", "dataset", "MIT", "Reproduced from the preserved solo Fable final ballot via src/hackathon_review.py; separate panel, never pooled with Astra"))
+    for stage in ("initial", "final"):
+        tracked_specs.append((f"docs/fact-check/hackathon/fable/evaluator-{stage}.json", "documentation", "MIT", "Preserved Claude Fable 5.1 solo evaluator ballot; model opinion, not empirical verification"))
+
+    for name in ("build.py", "content.json", "template.html", "styles.css", "models.js", "app.js", "data.js", "mark.svg", "README.md", "dashboard.html", "data/stations.json", "data/review-snapshot.json", "data/provenance.json", "data/astra-votes.json", "data/argon-votes.json", "data/fable-votes.json"):
+        tracked_specs.append((f"hackathon-idea-prep/{name}", "documentation" if name.endswith(".md") else "source-code", "MIT", "Standalone preparation guide; authored examples and preserved source snapshots"))
+    tracked_specs.append(("hackathon-idea-prep.html", "compiled-ui", "MIT", "Generated from hackathon-idea-prep/build.py; explicitly requested root entry point"))
 
     artifacts = []
     for rel_path, category, license_str, source_str in tracked_specs:
@@ -447,6 +494,7 @@ def main() -> None:
     from build_scale_dashboard_page import build_scale_dashboard_page  # noqa: WPS433
     from build_starting_page import build_starting_page  # noqa: WPS433
     from export_schema_and_solutions_markdown import export_markdown  # noqa: WPS433
+    from build_fact_check_register import build_fact_check_register
 
     if (ROOT_DIR / "node_modules" / "framer-motion" / "package.json").exists():
         subprocess.run(["node", str(ROOT_DIR / "scripts" / "bundle_framer_motion.mjs")], check=True, cwd=str(ROOT_DIR))
@@ -461,6 +509,8 @@ def main() -> None:
     build_energy_market_page()
     export_markdown()
     build_reading_series()
+    build_fact_check_register()
+    runpy.run_path(str(ROOT_DIR / "hackathon-idea-prep" / "build.py"))["build"]()
     norm_files = normalize_root_lf_and_prune_pycache()
     prov_path = build_provenance_manifest()
     print(f"Updated {prov_path.name} (LF-normalized {norm_files} file(s); 0 __pycache__ dirs in root).")

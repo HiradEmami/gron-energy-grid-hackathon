@@ -57,7 +57,7 @@
   <g class="f-sans">
     <text x="24" y="27" class="t-kicker">Figure 12 • Scarcity Horizon &amp; Commissioning Cliff</text>
     <text x="24" y="49" class="t-title">Enexis 2026–2035 Deficit Growth, Post-2030 IBN Cliff &amp; Directional MWh Flex Shift</text>
-    <text x="24" y="68" class="t-sub">Why bridge contracts and non-wires solutions are indispensable through 2032: 84% of HV/MS reinforcements arrive in 2030–2035+</text>
+    <text x="24" y="68" class="t-sub">Record-based planning aggregation; dates are scheduled, not guaranteed. Annual flex need already accounts for planned investments</text>
     <line x1="24" y1="80" x2="1136" y2="80" stroke="#e2e8f0" stroke-width="1"/>
     <rect x="28" y="96" width="542" height="456" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
     <text x="44" y="119" class="t-kicker">PROVINCIAL MW DEFICIT TRAJECTORY (2026 → 2035)</text>
@@ -94,7 +94,7 @@
     <text x="246.5" y="488" class="t-xs f-mono" fill="#b45309">2035 Opwek: 273.9 MW O</text>
     <rect x="590" y="96" width="542" height="224" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
     <text x="608" y="119" class="t-kicker">THE 2030–2035 COMMISSIONING CLIFF (INBEDRIJFNAME / IBN)</text>
-    <text x="608" y="138" class="t-h2">84% of Major Grid Expansions Commission in 2030–2035+</text>
+    <text x="608" y="138" class="t-h2">Scheduled Commissioning Horizons in Repository Records</text>
     <rect x="618" y="265.3" width="72" height="12.7" rx="5" fill="#059669"/>
     <text x="654" y="259.3" text-anchor="middle" class="t-xs f-mono" font-weight="800" fill="#059669">4 (3%)</text>
     <text x="654" y="296" text-anchor="middle" class="t-xs f-mono">2026–2027</text>

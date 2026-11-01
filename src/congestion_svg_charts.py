@@ -39,17 +39,17 @@ def _rings_to_d(rings: List[List[List[float]]]) -> str:
 
 def build_congestion_anatomy_svg() -> str:
     """Renders the 3-panel Physical vs. Contractual Envelope, Queue Funnel & ACM State Machine SVG."""
-    return """<svg id="nl-congestion-anatomy-svg" viewBox="0 0 1060 296" style="width:100%; height:auto; display:block;" role="img" aria-label="Dutch Network Congestion Anatomy: Contractual GTV vs Physical Envelope, 75.98 GW Queue Deduplication Funnel, and ACM Scarcity Phases">
+    return """<svg id="nl-congestion-anatomy-svg" viewBox="0 0 1060 296" style="width:100%; height:auto; display:block;" role="img" aria-label="Dutch Network Congestion Anatomy: Contractual GTV vs Physical Envelope, Reported queues by operator and direction, and ACM Scarcity Phases">
   <!-- PANEL 1: CONTRACTUAL GTV VS PHYSICAL DIURNAL ENVELOPE -->
   <rect x="8" y="10" width="356" height="276" rx="10" fill="var(--subcard)" stroke="var(--border)" />
   <text x="22" y="32" fill="var(--blue-text)" font-size="9.5" font-weight="700" letter-spacing="0.06em">1. CONTRACTUAL GTV LOCK VS. PHYSICAL LOAD</text>
-  <text x="22" y="48" fill="var(--muted)" font-size="10">Mean trafo load is 25&ndash;45%, yet 105% booked GTV + 18h peak lock queues</text>
+  <text x="22" y="48" fill="var(--muted)" font-size="10">Illustrative profile: contractual rights differ from physical use</text>
 
   <!-- Plot axes (x=42..346, y=68..232) -->
   <rect x="42" y="96" width="304" height="106" fill="rgba(16,185,129,0.08)" />
   <!-- Booked GTV 105% ceiling -->
   <line x1="42" y1="84" x2="346" y2="84" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="5,3" />
-  <text x="46" y="79" fill="var(--amber-text)" font-size="9" font-weight="700">Booked GTV = 105% (incl. 2,986 MW GOTORK unused slack)</text>
+  <text x="46" y="79" fill="var(--amber-text)" font-size="9" font-weight="700">Illustrative contracted envelope = 105%</text>
   <!-- N-1 Firm Thermal Ceiling 100% -->
   <line x1="42" y1="96" x2="346" y2="96" stroke="var(--red)" stroke-width="1.5" />
   <text x="344" y="108" fill="var(--red-text)" font-size="8.8" font-weight="700" text-anchor="end">+100% N-1 Afname Limit</text>
@@ -73,62 +73,62 @@ def build_congestion_anatomy_svg() -> str:
   <text x="194" y="252" fill="var(--muted)" font-size="8.5">12h</text>
   <text x="270" y="252" fill="var(--muted)" font-size="8.5">18h</text>
   <text x="334" y="252" fill="var(--muted)" font-size="8.5">24h</text>
-  <text x="22" y="273" fill="var(--fg-soft)" font-size="9.5" font-weight="600">12 chronic stations (&gt;400 h) = 78.8% of Enexis Afname MWh</text>
+  <text x="22" y="273" fill="var(--fg-soft)" font-size="9.5" font-weight="600">Equivalent full-load hours do not measure clock-hour duration</text>
 
   <!-- PANEL 2: NATIONAL QUEUE DEDUPLICATION FUNNEL -->
   <rect x="376" y="10" width="352" height="276" rx="10" fill="var(--subcard)" stroke="var(--border)" />
-  <text x="390" y="32" fill="var(--amber-text)" font-size="9.5" font-weight="700" letter-spacing="0.06em">2. NL QUEUE DEDUPLICATION FUNNEL (H1 2026)</text>
-  <text x="390" y="48" fill="var(--muted)" font-size="10">Separating phantom BESS/escalation bloat from net physical GW</text>
+  <text x="390" y="32" fill="var(--amber-text)" font-size="9.5" font-weight="700" letter-spacing="0.06em">2. REPORTED TRANSPORT REQUESTS (H1 2026)</text>
+  <text x="390" y="48" fill="var(--muted)" font-size="10">Queue capacity is not simultaneous demand or a physical deficit</text>
 
   <rect x="392" y="62" width="320" height="40" rx="6" fill="var(--card)" stroke="var(--red)" stroke-width="1.3" />
-  <text x="404" y="79" fill="var(--fg)" font-size="11" font-weight="700">Gross Declared Queues: 75.98 GW</text>
-  <text x="404" y="94" fill="var(--muted)" font-size="9.3">44.19 GW Afname (34.2 TSO + 9.99 RNB) + 31.79 GW Opwek</text>
+  <text x="404" y="79" fill="var(--fg)" font-size="11" font-weight="700">Regional demand: 9.986 GW</text>
+  <text x="404" y="94" fill="var(--muted)" font-size="9.3">15,498 requests; LAN October 2026, p21</text>
 
   <line x1="552" y1="102" x2="552" y2="118" stroke="var(--muted)" stroke-width="1.5" />
   <rect x="410" y="118" width="284" height="44" rx="6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.2" />
-  <text x="422" y="135" fill="var(--amber-text)" font-size="10.2" font-weight="700">Minus ~28&ndash;32 GW Non-Additive Afname Inflation</text>
-  <text x="422" y="150" fill="var(--muted)" font-size="9">&bull; &gt;87% duplicate BESS (&gt;70 GW) &bull; DSO&rarr;TSO double-count &bull; Pre-FID H2</text>
+  <text x="422" y="135" fill="var(--amber-text)" font-size="10.2" font-weight="700">TenneT demand: 34.2 GW</text>
+  <text x="422" y="150" fill="var(--muted)" font-size="9">205 direct-HV requests; separate from regional customers</text>
 
   <line x1="552" y1="162" x2="552" y2="178" stroke="var(--muted)" stroke-width="1.5" />
   <rect x="426" y="178" width="252" height="42" rx="6" fill="var(--card)" stroke="var(--blue)" stroke-width="1.4" />
-  <text x="438" y="195" fill="var(--blue-text)" font-size="11" font-weight="700">Net Coincident Demand Backlog: ~12&ndash;16 GW</text>
-  <text x="438" y="210" fill="var(--muted)" font-size="9.2">~25&ndash;40% Admin/Firmware Recoverable &bull; ~60&ndash;75% Hard Copper</text>
+  <text x="438" y="195" fill="var(--blue-text)" font-size="11" font-weight="700">TenneT feed-in: 26.1 GW</text>
+  <text x="438" y="210" fill="var(--muted)" font-size="9.2">156 requests; do not add to demand as a load deficit</text>
 
   <rect x="392" y="232" width="320" height="42" rx="6" fill="var(--card)" stroke="var(--border)" />
-  <text x="404" y="249" fill="var(--fg)" font-size="9.8" font-weight="700">4-Quadrant PC6 Census (N = 462,940 Dutch Postcodes):</text>
-  <text x="404" y="264" fill="var(--muted)" font-size="9.1">47.30% Double Lock &bull; 32.61% TSO-Only &bull; 14.05% DSO-Only &bull; 6.04% Open</text>
+  <text x="404" y="249" fill="var(--fg)" font-size="9.8" font-weight="700">No verified national net-physical backlog estimate</text>
+  <text x="404" y="264" fill="var(--muted)" font-size="9.1">Battery system need does not identify duplicate applications</text>
 
   <!-- PANEL 3: ACM SCARCITY LADDER & 5 REGIMES -->
   <rect x="740" y="10" width="312" height="276" rx="10" fill="var(--subcard)" stroke="var(--border)" />
-  <text x="754" y="32" fill="var(--emerald-text)" font-size="9.5" font-weight="700" letter-spacing="0.06em">3. ACM SCARCITY LADDER &amp; 5 REGIMES</text>
-  <text x="754" y="48" fill="var(--muted)" font-size="10">Netcode elektriciteit color phases &amp; physical limits</text>
+  <text x="754" y="32" fill="var(--emerald-text)" font-size="9.5" font-weight="700" letter-spacing="0.06em">3. MAP STATUS AND LOCAL CONSTRAINTS</text>
+  <text x="754" y="48" fill="var(--muted)" font-size="10">Indicative map for new/heavier large-user connections</text>
 
   <rect x="754" y="62" width="284" height="33" rx="6" fill="rgba(16,185,129,0.12)" stroke="#059669" />
-  <text x="766" y="82" fill="var(--fg)" font-size="10.2" font-weight="700">Fase 0 (Transparant) &mdash; Firm GTV Open (6.04% PC6)</text>
+  <text x="766" y="82" fill="var(--fg)" font-size="10.2" font-weight="700">Available: subject to the connection assessment</text>
 
   <rect x="754" y="101" width="284" height="33" rx="6" fill="rgba(245,158,11,0.12)" stroke="#d97706" />
-  <text x="766" y="121" fill="var(--fg)" font-size="10.2" font-weight="700">Fase 1 (Geel) &mdash; Tight Margin / Pre-Alert</text>
+  <text x="766" y="121" fill="var(--fg)" font-size="10.2" font-weight="700">Limited availability: assess the request</text>
 
   <rect x="754" y="140" width="284" height="36" rx="6" fill="rgba(234,88,12,0.14)" stroke="#ea580c" />
-  <text x="766" y="157" fill="var(--fg)" font-size="10.2" font-weight="700">Fase 2 (Oranje) &mdash; Congestion Mgmt Investigation</text>
-  <text x="766" y="170" fill="var(--muted)" font-size="8.8">Mandatory GOPACS / CBC offers; queue waits</text>
+  <text x="766" y="157" fill="var(--fg)" font-size="10.2" font-weight="700">Congestion-management investigation</text>
+  <text x="766" y="170" fill="var(--muted)" font-size="8.8">Conditions depend on network and applicable code</text>
 
   <rect x="754" y="182" width="284" height="36" rx="6" fill="rgba(220,38,38,0.14)" stroke="#dc2626" />
-  <text x="766" y="199" fill="var(--fg)" font-size="10.2" font-weight="700">Fase 3 (Rood) &mdash; Structural Lock (No Flex Left)</text>
-  <text x="766" y="212" fill="var(--muted)" font-size="8.8">Wait for HV/MV buildout (84% Enexis IBN &ge; 2030)</text>
+  <text x="766" y="199" fill="var(--fg)" font-size="10.2" font-weight="700">Insufficient capacity: examine available options</text>
+  <text x="766" y="212" fill="var(--muted)" font-size="8.8">Red does not exclude every possible connection</text>
 
-  <text x="754" y="238" fill="var(--fg)" font-size="9.5" font-weight="700">5 Distinct Scarcity Regimes:</text>
+  <text x="754" y="238" fill="var(--fg)" font-size="9.5" font-weight="700">Different constraints require different evidence:</text>
   <text x="754" y="253" fill="var(--muted)" font-size="8.9">(1) Admin GTV &bull; (2) Thermal MVA &bull; (3) Steady &Delta;V (207&ndash;253V)</text>
-  <text x="754" y="268" fill="var(--muted)" font-size="8.9">(4) Dynamic FIDVR/MVAr (FGU) &bull; (5) Short-Circuit Ik&prime;&prime; / Bays</text>
+  <text x="754" y="268" fill="var(--muted)" font-size="8.9">(4) Dynamic stability &bull; (5) Fault current / connection bays</text>
 </svg>"""
 
 
 def build_congestion_damage_svg() -> str:
     """Renders the National €10B–€40B/yr 4-Channel Damage Stack & Cost Benchmark SVG."""
-    return """<svg id="nl-congestion-damage-svg" viewBox="0 0 1060 220" style="width:100%; height:auto; display:block;" role="img" aria-label="Dutch Macroeconomic Congestion Damage Breakdown: 10 to 40 Billion Euros per Year Across 4 Channels">
+    return """<svg id="nl-congestion-damage-svg" viewBox="0 0 1060 220" style="width:100%; height:auto; display:block;" role="img" aria-label="Illustrative allocation of the BCG 2024 opportunity range; shares are not measured">
   <rect x="8" y="8" width="1044" height="204" rx="10" fill="var(--subcard)" stroke="var(--border)" />
-  <text x="26" y="31" fill="var(--fg)" font-size="11.5" font-weight="700">ANNUAL DUTCH MACROECONOMIC DAMAGE DECOMPOSITION (&euro;10B &ndash; &euro;40B / YR OPPORTUNITY COST &bull; 100% = 4 CHANNELS)</text>
-  <text x="26" y="47" fill="var(--muted)" font-size="9.8">Qualified by CPB/IBO full-employment (~3.7% unemployment) reallocation bounds: net welfare losses peak in Housing, Brainport &amp; anchor industry</text>
+  <text x="26" y="31" fill="var(--fg)" font-size="11.5" font-weight="700">ILLUSTRATIVE ALLOCATION OF BCG 2024 &euro;10B&ndash;&euro;40B/YR ESTIMATE &bull; SHARES ARE SCENARIO ASSUMPTIONS</text>
+  <text x="26" y="47" fill="var(--muted)" font-size="9.8">BCG estimates potential LV/MV benefits; dependencies, substitution and adaptation are excluded. This is not measured net welfare loss.</text>
 
   <!-- Proportional 1000px Stacked Bar (x=26..1026): 440 + 240 + 190 + 130 = 1000 -->
   <rect x="26"  y="62" width="438" height="44" rx="5" fill="#dc2626" />
@@ -150,37 +150,37 @@ def build_congestion_damage_svg() -> str:
 
   <!-- 3 Benchmark Callout Cards Along Bottom -->
   <rect x="26" y="122" width="322" height="74" rx="8" fill="var(--card)" stroke="var(--border)" />
-  <text x="40" y="142" fill="var(--red-text)" font-size="9.5" font-weight="700">ECORYS UNSERVED ENERGY WELFARE COST</text>
+  <text x="40" y="142" fill="var(--red-text)" font-size="9.5" font-weight="700">ECORYS MODEL-AVERAGE VALUATION</text>
   <text x="40" y="164" fill="var(--fg)" font-size="16" font-weight="800">&euro;3,500 &rarr; &euro;2,500 / MWh</text>
-  <text x="40" y="182" fill="var(--muted)" font-size="9.3">Gross welfare loss vs. net cost after diesel/BESS workarounds</text>
+  <text x="40" y="182" fill="var(--muted)" font-size="9.3">Averages across cost posts/scenarios; not diesel costs</text>
 
   <rect x="364" y="122" width="324" height="74" rx="8" fill="var(--card)" stroke="var(--border)" />
-  <text x="378" y="142" fill="var(--emerald-text)" font-size="9.5" font-weight="700">ACCELERATED GRID EXECUTION PAYBACK</text>
+  <text x="378" y="142" fill="var(--emerald-text)" font-size="9.5" font-weight="700">ILLUSTRATIVE ACCELERATION SCENARIO</text>
   <text x="378" y="164" fill="var(--fg)" font-size="16" font-weight="800">+&euro;8B &ndash; &euro;30B / yr Benefit</text>
-  <text x="378" y="182" fill="var(--muted)" font-size="9.3">Annual societal gain from faster permitting, flex &amp; modular build</text>
+  <text x="378" y="182" fill="var(--muted)" font-size="9.3">Authored scenario range; no verified national payback</text>
 
   <rect x="704" y="122" width="322" height="74" rx="8" fill="var(--card)" stroke="var(--border)" />
-  <text x="718" y="142" fill="var(--blue-text)" font-size="9.5" font-weight="700">IBO 2040 CUMULATIVE INFRASTRUCTURE OUTLAY</text>
-  <text x="718" y="164" fill="var(--fg)" font-size="16" font-weight="800">~&euro;195B Total to 2040</text>
-  <text x="718" y="182" fill="var(--muted)" font-size="9.3">System CAPEX/OPEX envelope (~&euro;7B&ndash;&euro;11B/yr across TSO + 6 DSOs)</text>
+  <text x="718" y="142" fill="var(--blue-text)" font-size="9.5" font-weight="700">HISTORICAL IBO 2025 INVESTMENT FORECAST</text>
+  <text x="718" y="164" fill="var(--fg)" font-size="16" font-weight="800">~&euro;195B for 2024&ndash;2040</text>
+  <text x="718" y="182" fill="var(--muted)" font-size="9.3">Investment forecast, not actual outlays; later forecasts differ</text>
 </svg>"""
 
 
 def build_regional_scarcity_map_svg(prov_geo: Dict[str, Any]) -> str:
     """Renders an interactive 12-province Kadaster/CBS map linked to the 6 Dutch Macro-Regions."""
     prov_to_reg: Dict[str, Tuple[str, str, str, str]] = {
-        "Flevoland": ("REG-FGU", "#dc2626", "0.34", "FL 79%"),
-        "Gelderland": ("REG-FGU", "#dc2626", "0.32", "GD 76%"),
-        "Utrecht": ("REG-FGU", "#dc2626", "0.38", "UT Pause"),
-        "Noord-Brabant": ("REG-SOUTH", "#ea580c", "0.34", "NB 656MW"),
-        "Limburg": ("REG-SOUTH", "#ea580c", "0.30", "LB 292MW"),
-        "Noord-Holland": ("REG-RANDSTAD", "#d97706", "0.30", "NH 87%"),
-        "Zuid-Holland": ("REG-RANDSTAD", "#d97706", "0.26", "ZH 56%"),
-        "Groningen": ("REG-NORTH", "#2563eb", "0.26", "GR PV"),
-        "Drenthe": ("REG-NORTH", "#2563eb", "0.28", "DR 76%"),
-        "Friesland": ("REG-NORTH", "#2563eb", "0.26", "FR 87%"),
-        "Overijssel": ("REG-EAST", "#7c3aed", "0.28", "OV +322%"),
-        "Zeeland": ("REG-DELTA", "#059669", "0.26", "ZL 24x"),
+        "Flevoland": ("REG-FGU", "#dc2626", "0.34", "Flevoland"),
+        "Gelderland": ("REG-FGU", "#dc2626", "0.32", "Gelderland"),
+        "Utrecht": ("REG-FGU", "#dc2626", "0.38", "Utrecht"),
+        "Noord-Brabant": ("REG-SOUTH", "#ea580c", "0.34", "Noord-Brabant"),
+        "Limburg": ("REG-SOUTH", "#ea580c", "0.30", "Limburg"),
+        "Noord-Holland": ("REG-RANDSTAD", "#d97706", "0.30", "Noord-Holland"),
+        "Zuid-Holland": ("REG-RANDSTAD", "#d97706", "0.26", "Zuid-Holland"),
+        "Groningen": ("REG-NORTH", "#2563eb", "0.26", "Groningen"),
+        "Drenthe": ("REG-NORTH", "#2563eb", "0.28", "Drenthe"),
+        "Friesland": ("REG-NORTH", "#2563eb", "0.26", "Friesland"),
+        "Overijssel": ("REG-EAST", "#7c3aed", "0.28", "Overijssel"),
+        "Zeeland": ("REG-DELTA", "#059669", "0.26", "Zeeland"),
     }
 
     polys: List[str] = []

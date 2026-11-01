@@ -57,14 +57,14 @@
   <g class="f-sans">
     <text x="24" y="27" class="t-kicker">Figure 22 • Energy Hubs &amp; Intraday Congestion Markets</text>
     <text x="24" y="49" class="t-title">GTO Cooperative Smart Energy Hubs &amp; GOPACS Balance-Neutral IDCONS Redispatch</text>
-    <text x="24" y="68" class="t-sub">Behind-the-group-meter peak pooling (Pannenweg II / Hapert) paired with location-tagged wholesale spread clearing</text>
+    <text x="24" y="68" class="t-sub">Authored group-envelope and redispatch examples; actual GTO announcements do not validate the displayed compression ratio</text>
     <line x1="24" y1="80" x2="1136" y2="80" stroke="#e2e8f0" stroke-width="1"/>
     <rect x="28" y="96" width="542" height="456" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
-    <text x="46" y="119" class="t-kicker">SOL-07 • GROEPSTRANSPORTOVEREENKOMST (GTO) SMART ENERGY HUB</text>
-    <text x="46" y="139" class="t-h2">Pannenweg II (Weert): 1,600 kW Summed Peaks Inside 493 kW GTV</text>
-    <text x="46" y="157" class="t-sm">3.25× simultaneity factor via behind-the-group-meter EMS, rooftop PV &amp; shared BESS</text>
+    <text x="46" y="119" class="t-kicker">ILLUSTRATIVE GTO GROUP; NUMBERS ARE SCENARIO INPUTS</text>
+    <text x="46" y="139" class="t-h2">Hypothetical 1,600 kW Peaks and 493 kW Group Envelope</text>
+    <text x="46" y="157" class="t-sm">Authored diversity example; not a reported Pannenweg performance result</text>
     <rect x="46" y="176" width="506" height="236" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,3"/>
-    <text x="299" y="196" text-anchor="middle" class="t-xs f-mono" fill="#1d4ed8">VIRTUAL GTO GROUP ENVELOPE ON ENEXIS STATION WEERT (MAX COLLECTIVE GTV = 493 kW)</text>
+    <text x="299" y="196" text-anchor="middle" class="t-xs f-mono" fill="#1d4ed8">HYPOTHETICAL GROUP ENVELOPE (ASSUMED COLLECTIVE LIMIT = 493 kW)</text>
     <rect x="64" y="216" width="102" height="68" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
     <text x="115" y="242" text-anchor="middle" class="t-xs" font-weight="800" fill="#1d4ed8">SMEs 1–5</text>
     <text x="115" y="260" text-anchor="middle" class="t-xs" fill="#475569">Cold &amp; Food</text>
@@ -79,14 +79,14 @@
     <text x="487" y="260" text-anchor="middle" class="t-xs" fill="#475569">Local Peak Shave</text>
     <rect x="116" y="314" width="366" height="44" rx="6" fill="#0f172a"/>
     <text x="299" y="340" text-anchor="middle" class="t-xs f-mono" fill="#38bdf8">Real-Time Cooperative Hub EMS + MLOEA Sub-Allocation</text>
-    <text x="299" y="394" text-anchor="middle" class="t-xs f-mono" fill="#047857">Result: 69% Lower Substation Reservation • Replicated at Hapert (18 firms) &amp; Hessenpoort</text>
-    <text x="46" y="440" class="t-xs" fill="#334155">• Individual GTV sum: Σ P_max,i = 1,600 kW (blocked in Fase 2 queue).</text>
-    <text x="46" y="462" class="t-xs" fill="#334155">• Group GTV contract: max_t Σ P_i(t) ≤ 493 kW with joint liability &amp; automated curtailment.</text>
-    <text x="46" y="484" class="t-xs" fill="#334155">• Backed by €165M RVO Energiehubs &amp; €62M Flex-e subsidy schemes.</text>
+    <text x="299" y="394" text-anchor="middle" class="t-xs f-mono" fill="#047857">Illustration: 69% lower envelope under the assumed profiles; no measured pilot attribution</text>
+    <text x="46" y="440" class="t-xs" fill="#334155">• Assumed individual-peak sum: Σ P_max,i = 1,600 kW.</text>
+    <text x="46" y="462" class="t-xs" fill="#334155">• Assumed group limit: max_t Σ P_i(t) ≤ 493 kW; feasibility needs measured profiles.</text>
+    <text x="46" y="484" class="t-xs" fill="#334155">• Real example: 14 EHP-P firms signed Enexis’s first GTO in November 2025.</text>
     <rect x="590" y="96" width="542" height="456" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
     <text x="608" y="119" class="t-kicker">SOL-04 • GOPACS INTRADAY CONGESTION SPREADS (IDCONS)</text>
-    <text x="608" y="139" class="t-h2">Balance-Neutral Spatial Redispatch (ΔACE = 0.0 MW National)</text>
-    <text x="608" y="157" class="t-sm">Coupling ETPA &amp; EPEX SPOT orderbooks with EAN-18 location tags</text>
+    <text x="608" y="139" class="t-h2">Illustrative Paired Redispatch Volumes</text>
+    <text x="608" y="157" class="t-sm">Illustrative quantities and prices; actual products follow GOPACS terms</text>
     <rect x="608" y="182" width="232" height="148" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
     <text x="724" y="206" text-anchor="middle" class="t-lbl" fill="#dc2626">Congested Pocket (e.g. MRD)</text>
     <text x="724" y="232" text-anchor="middle" class="t-xs f-mono" fill="#991b1b">1. CSP Sell/Down-Load Bid</text>
@@ -96,15 +96,15 @@
     <rect x="882" y="182" width="232" height="148" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
     <text x="998" y="206" text-anchor="middle" class="t-lbl" fill="#059669">Open Zone (Outside Pocket)</text>
     <text x="998" y="232" text-anchor="middle" class="t-xs f-mono" fill="#065f46">2. Counter-Order Matched</text>
-    <text x="998" y="254" text-anchor="middle" class="f-mono" font-size="15" font-weight="800" fill="#059669">+10.0 MW Up-Gen</text>
-    <text x="998" y="278" text-anchor="middle" class="t-xs" fill="#475569">Generator / BESS ramps up</text>
+    <text x="998" y="254" text-anchor="middle" class="f-mono" font-size="15" font-weight="800" fill="#059669">+10.0 MW Afname</text>
+    <text x="998" y="278" text-anchor="middle" class="t-xs" fill="#475569">Flexible consumption ramps up</text>
     <text x="998" y="296" text-anchor="middle" class="t-xs f-mono" fill="#334155">Bid: €85/MWh</text>
     <rect x="608" y="352" width="506" height="84" rx="8" fill="#0f172a"/>
-    <text x="861" y="378" text-anchor="middle" class="t-lbl" fill="#fbbf24">GOPACS Engine Pays €30/MWh Congestion Spread (€300/MWh·h)</text>
-    <text x="861" y="400" text-anchor="middle" class="t-xs f-mono" fill="#cbd5e1">Local Transformer Relieved by 10.0 MW • National 50.00 Hz Balance (−10 + 10 = 0 MW) Preserved!</text>
+    <text x="861" y="378" text-anchor="middle" class="t-lbl" fill="#fbbf24">Illustration: €30/MWh Spread; €300 for 10 MWh</text>
+    <text x="861" y="400" text-anchor="middle" class="t-xs f-mono" fill="#cbd5e1">Assumed local load reduction 10 MW; matched consumption change sums to zero</text>
     <text x="861" y="419" text-anchor="middle" class="t-xs f-mono" fill="#38bdf8">Joint TSO/DSO Screening Prevents DSO Bid from Worsening Upstream TenneT Line</text>
-    <text x="608" y="468" class="t-xs" fill="#334155">• Mandatory participation duty in Fase 2 CM zones for assets ≥1 MW (ACM Netcode).</text>
-    <text x="608" y="490" class="t-xs" fill="#334155">• Limitation: Cannot solve &apos;Tekort MS velden&apos; (physical bay shortage) or multi-day frost energy.</text>
+    <text x="608" y="468" class="t-xs" fill="#334155">• Participation duties are conditional on code provisions and operator designation.</text>
+    <text x="608" y="490" class="t-xs" fill="#334155">• Limits depend on the bottleneck, resource availability and chronological energy needs.</text>
     <line x1="24" y1="570" x2="1136" y2="570" stroke="#e2e8f0" stroke-width="1"/>
     <text x="24" y="590" class="t-foot">Sources: Enexis Groepstransportovereenkomst (GTO) Pilots, GOPACS.eu (ETPA / EPEX SPOT IDCONS) &amp; ACM Netcode Elektriciteit.</text>
     <text x="1136" y="590" text-anchor="end" class="t-foot f-mono">Enexis Grid Congestion Research • v2.2</text>

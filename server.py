@@ -47,7 +47,7 @@ MIME_TYPES = {
     ".png": "image/png",
 }
 
-ALLOWED_PUBLIC_DIRS = {"assets", "data", "docs", "pages", "schemas"}
+ALLOWED_PUBLIC_DIRS = {"assets", "data", "docs", "pages", "schemas", "hackathon-idea-prep", "hackathon-solution-draft"}
 FORBIDDEN_PREFIXES = ("/src/", "/scripts/", "/tests/", "/.git/", "/.github/")
 FORBIDDEN_EXACT = {
     "/server.py",

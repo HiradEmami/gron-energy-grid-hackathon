@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+<title data-i18n="bs.deck.pageTitle">BuurtSynergie · presentation</title>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/deck.css">
+</head>
+<body class="deck" data-deck="BuurtSynergie">
+<main class="stage">
+  <section class="slide title-slide" data-title="Title" data-i18n-attr="data-title:bs.deck.title.title" data-pitch="20">
+    <span class="eyebrow">PowerUp Drenthe 2026 · <span data-i18n="common.track3">Track 3 · Growth within limits</span></span>
+    <h1>BuurtSynergie</h1>
+    <p class="lead" data-i18n="bs.deck.s1.lead">Share one grid limit as a business park, and see the trade-offs before anyone signs a contract.</p>
+    <p class="note" data-i18n="bs.deck.s1.note">Solution draft · numbers on these slides are computed live by the same model as the demo</p>
+    <figure class="title-art"><svg class="motif" viewBox="0 0 320 190" role="img" aria-label="Illustration: four company load curves under one assumed shared limit" data-i18n-attr="aria-label:bs.deck.s1.art"><line class="m-axis" x1="16" y1="168" x2="304" y2="168"/><line class="m-cap" x1="16" y1="44" x2="304" y2="44"/><text class="m-label" x="304" y="34" text-anchor="end" data-i18n="bs.deck.s1.artLabel">assumed limit</text><path class="m-line m-1" d="M16 142C60 138 80 98 112 102S170 148 200 130 260 88 304 112"/><path class="m-line m-2" d="M16 126C46 112 92 66 136 84S206 122 248 104 290 70 304 76"/><path class="m-line m-3" d="M16 152C80 152 120 134 164 114S240 140 304 138"/><path class="m-line m-4" d="M16 114C60 120 104 112 148 68S230 94 304 92"/></svg><figcaption data-i18n="deck.illustration">Illustration, not data</figcaption></figure>
+    <aside class="notes" data-i18n="bs.deck.notes.1">Open with the user: a business-park coordinator with four companies that want to grow but cannot get more grid capacity. We built a tool for one conversation: can we share a limit, and who pays?</aside>
+  </section>
+
+  <section class="slide" data-title="The problem" data-i18n-attr="data-title:bs.deck.problem" data-pitch="40">
+    <span class="eyebrow" data-i18n="bs.deck.problem">The problem</span>
+    <h2 data-i18n="bs.deck.s2.h">Drenthe's large users peak at weekday midday</h2>
+    <div class="cols wide-left">
+      <div class="chart-box"><svg id="s2-chart"></svg><p class="note" id="s2-note"></p></div>
+      <div>
+        <div class="stat"><div class="big" id="s2-day"></div><span id="s2-day-label"></span></div>
+        <div class="stat"><div class="big" id="s2-peak"></div><span id="s2-peak-label"></span></div>
+        <p class="small" data-i18n-html="bs.deck.s2.gto">Enexis now offers some business parks a <strong>group transport agreement</strong>: one shared capacity, split internally. A broader offer is expected from 2027.</p>
+      </div>
+    </div>
+    <aside class="notes" data-i18n="bs.deck.notes.2">This is measured open data from the grid operators: all large consumers in Emmen, averaged per quarter hour. Demand climbs on weekday mornings and peaks around midday. That is the window a shared limit has to survive.</aside>
+  </section>
+
+  <section class="slide" data-title="The decision" data-i18n-attr="data-title:bs.deck.decision">
+    <span class="eyebrow" data-i18n="bs.deck.decision">The decision</span>
+    <h2 data-i18n="bs.deck.s3.h">“Can our group serve the same demand within one limit, and who pays for the shared peak?”</h2>
+    <div class="cols">
+      <div><h3 data-i18n="bs.deck.s3.who">Who uses it</h3><ul><li data-i18n="bs.deck.s3.who1">Business-park coordinator</li><li data-i18n="bs.deck.s3.who2">The participating companies</li><li data-i18n="bs.deck.s3.who3">A grid expert in the room</li></ul></div>
+      <div><h3 data-i18n="bs.deck.s3.what">What they get</h3><ul><li data-i18n="bs.deck.s3.what1">One inspectable day, quarter by quarter</li><li data-i18n="bs.deck.s3.what2">One flexible load they can move</li><li data-i18n="bs.deck.s3.what3">The group's kW-max charge split two ways</li></ul></div>
+    </div>
+    <aside class="notes" data-i18n="bs.deck.notes.3">We keep it to one decision. Not an energy-management system and not a contract: a shared, checkable picture before the expensive steps start.</aside>
+  </section>
+
+  <section class="slide" data-title="The shared day" data-i18n-attr="data-title:bs.demo.h.day" data-pitch="45">
+    <span class="eyebrow" data-i18n="bs.demo.h.day">The shared day</span>
+    <h2 id="s4-title"></h2>
+    <div class="chart-box"><svg id="s4-chart"></svg></div>
+    <div class="legend" id="s4-legend"></div>
+    <p class="small" id="s4-note"></p>
+    <aside class="notes" data-i18n="bs.deck.notes.4">Four example companies: a workshop, a cold store, an office and a depot that tops up delivery vans at midday. They are authored, but shaped like the measured midday peak. The red area is demand above the assumed limit. We never hide it.</aside>
+  </section>
+
+  <section class="slide" data-title="Moving load moves the peak" data-i18n-attr="data-title:bs.deck.s5.title" data-pitch="40">
+    <span class="eyebrow" data-i18n="bs.deck.s5.eyebrow">One flexible load</span>
+    <h2 data-i18n="bs.deck.s5.h">Moving load also moves the peak</h2>
+    <div class="cols">
+      <div class="chart-box"><svg id="s5-before"></svg><p class="small" id="s5-before-note"></p></div>
+      <div class="chart-box"><svg id="s5-after"></svg><p class="small" id="s5-after-note"></p></div>
+    </div>
+    <div class="legend" id="s5-legend"></div>
+    <aside class="notes" data-i18n="bs.deck.notes.5">Moving the depot's charging to the night lowers the midday peak, but the peak does not disappear: it moves to midnight. A credible tool shows that rebound instead of claiming the problem is solved.</aside>
+  </section>
+
+  <section class="slide" data-title="Who pays" data-i18n-attr="data-title:bs.deck.s6.title" data-pitch="45">
+    <span class="eyebrow" data-i18n="bs.deck.s6.eyebrow">Who pays the shared kW-max charge</span>
+    <h2 data-i18n="bs.deck.s6.h">The rule decides who pays</h2>
+    <table id="s6-table"></table>
+    <p class="small" id="s6-note"></p>
+    <aside class="notes" data-i18n="bs.deck.notes.6">Under a group contract the group pays jointly for its contracted kW and its kW max, and splits that internally. Split by energy, the depot pays a small share. Split by contribution to the peak, it pays most, even though it was the company that moved its load. That is the conversation the group needs before signing.</aside>
+  </section>
+
+  <section class="slide" data-title="Live demo" data-i18n-attr="data-title:deck.liveDemo" data-pitch="75">
+    <span class="eyebrow" data-i18n="deck.liveDemo">Live demo</span>
+    <p class="note" data-i18n-html="deck.demoFallback">If the demo does not appear below (some servers block embedded pages), <a href="index.html" target="_blank" rel="noopener">open it in a new tab</a>.</p>
+    <iframe class="demo-frame" src="index.html" title="BuurtSynergie demo" data-i18n-attr="title:bs.deck.demoFrame" loading="lazy"></iframe>
+    <aside class="notes" data-i18n="bs.deck.notes.7">Demo order: 1) default day and the red excess; 2) slide the moved share to 100% and point at the midnight peak; 3) switch to the counterexample and show zero diversity; 4) enter the official rate and compare both splits; 5) export.</aside>
+  </section>
+
+  <section class="slide" data-title="What we prove" data-i18n-attr="data-title:bs.deck.s8.title">
+    <span class="eyebrow" data-i18n="bs.deck.s8.eyebrow">What the demo checks, every time it recalculates</span>
+    <h2 data-i18n="bs.deck.s8.h">Honest by construction</h2>
+    <ul id="s8-checks" class="checks"></ul>
+    <aside class="notes" data-i18n="bs.deck.notes.8">These checks run in the page and in our automated tests. They are what makes the numbers defensible in front of grid experts.</aside>
+  </section>
+
+  <section class="slide" data-title="What it is not" data-i18n-attr="data-title:bs.deck.s9.title">
+    <span class="eyebrow" data-i18n="deck.limits">Limits</span>
+    <h2 data-i18n="bs.deck.s9.h">What BuurtSynergie does not claim</h2>
+    <div class="cols">
+      <ul class="small">
+        <li data-i18n="bs.deck.s9.capacity">No new grid capacity, transport right or contract</li>
+        <li data-i18n="bs.deck.s9.tariff">No real tariff: the rate is entered from the official sheet</li>
+        <li data-i18n="bs.deck.s9.month">One day stands in for the month's kW max</li>
+        <li data-i18n="bs.deck.s9.profiles">Example profiles are authored, not company measurements</li>
+      </ul>
+      <div class="small"><strong data-i18n="bs.deck.s9.gto">Group contract conditions (Enexis)</strong><ul class="small"><li data-i18n="bs.deck.s9.gto1">Connections above 3 × 80 A</li><li data-i18n="bs.deck.s9.gto2">Same voltage level and transport station</li><li data-i18n="bs.deck.s9.gto3">A legal entity and a written agreement</li><li data-i18n="bs.deck.s9.gto4">Telemetry meters on every connection</li></ul></div>
+    </div>
+    <aside class="notes" data-i18n="bs.deck.notes.9">Say the limits before the jury asks. It builds trust, and it shows we know how a group contract actually works.</aside>
+  </section>
+
+  <section class="slide" data-title="Next steps" data-i18n-attr="data-title:bs.deck.s10.title" data-pitch="35">
+    <span class="eyebrow" data-i18n="deck.nextSteps">Next steps and our ask</span>
+    <h2 data-i18n="bs.deck.s10.h">From a demo to a real park</h2>
+    <ul>
+      <li data-i18n="bs.deck.s10.data">Load authorized 15-minute data from one business park (CSV import is ready)</li>
+      <li data-i18n="bs.deck.s10.month">Enter the official 2026 rate and model a full month, not one day</li>
+      <li data-i18n="bs.deck.s10.feedIn">Add feed-in: several Drenthe municipalities export far more than they draw</li>
+      <li data-i18n-html="bs.deck.s10.ask"><strong>Ask:</strong> one park and a grid-operator mentor to test it with</li>
+    </ul>
+    <aside class="notes" data-i18n="bs.deck.notes.10">End with a concrete ask: a park willing to share data and a mentor to check the assumptions.</aside>
+  </section>
+
+  <section class="slide" data-title="Sources" data-i18n-attr="data-title:deck.sources">
+    <span class="eyebrow" data-i18n="deck.sources">Sources</span>
+    <h2 data-i18n="deck.sourcesTitle">Where the numbers come from</h2>
+    <ul class="small" id="s11-sources"></ul>
+    <div class="footer-line"><span data-i18n="bs.deck.footer">BuurtSynergie · solution draft</span><span data-i18n="deck.keys">N speaker notes · P 5-minute cut · F full screen</span></div>
+  </section>
+</main>
+<div class="deck-progress"></div>
+<nav class="deck-nav" aria-label="Slides" data-i18n-attr="aria-label:deck.slides"><button type="button" data-go="prev" aria-label="Previous slide" data-i18n-attr="aria-label:deck.prev">‹</button><span id="deck-count"></span><button type="button" data-go="next" aria-label="Next slide" data-i18n-attr="aria-label:deck.next">›</button><button type="button" data-go="notes" data-i18n="deck.notes">Notes</button><button type="button" data-go="full" data-i18n="deck.full">Full screen</button><span data-lang-switch></span><a href="index.html" data-i18n="common.demo">Demo</a></nav>
+<script src="../shared/i18n.js"></script>
+<script src="../shared/chart.js"></script>
+<script src="strings.js"></script>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="presentation.js"></script>
+<script src="../shared/deck.js"></script>
+</body>
+</html>

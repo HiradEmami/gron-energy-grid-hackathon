@@ -12,6 +12,8 @@ Themes, 3-mode localization (`nl` | `en` | `en-nl`), 6-format Export Studio, and
 
 from __future__ import annotations
 
+from html_readability import readable_page
+
 import json
 from pathlib import Path
 
@@ -50,6 +52,8 @@ POWERUP_SHORTCUT_CARDS_HTML = r"""
 POWERUP_RUNTIME_JS = r"""
     const PU_DATA = deepFreezeDataset(__RAW_POWERUP_DATA__);
     const PU_I18N = deepFreezeDataset(__RAW_I18N_BUNDLE__);
+    const PU_EVENT_NOTE = 'Published event: 12–13 November 2026, 30 hours online. Exact times, submission rules, track owners and eligibility of pre-existing work remain unverified.';
+    const PU_SCENARIO_NOTE = 'Authored synthetic planning illustration. Package benefits, costs, technician effort, weights and phase allocations are assumptions, not measured outcomes, an operator plan or legal connection priority.';
 
     const puState = {
       selectedTrackId: 'TRK-05',
@@ -154,6 +158,7 @@ POWERUP_RUNTIME_JS = r"""
       const valid = ['nl', 'en', 'en-nl'];
       currentLangMode = valid.includes(mode) ? mode : 'en-nl';
       document.documentElement.setAttribute('data-lang-mode', currentLangMode);
+    document.documentElement.setAttribute('lang', currentLangMode === 'nl' ? 'nl' : 'en');
       const dict = PU_I18N[currentLangMode] || PU_I18N['en-nl'];
 
       ['nl', 'en', 'en-nl'].forEach(m => {
@@ -200,43 +205,21 @@ POWERUP_RUNTIME_JS = r"""
     }
 
     /* ------------------------------------------------------------------ */
-    /*  Section 1: Live Countdown & Jury Pillars                          */
+    /*  Section 1: Verified Event Basics & Preparation Questions          */
     /* ------------------------------------------------------------------ */
-    function updateCountdownClock() {
-      const startMs = Date.parse(PU_DATA.event_metadata.start_iso);
-      const deadlineMs = Date.parse(PU_DATA.event_metadata.deadline_iso);
-      const nowMs = Date.now();
-      let targetMs = startMs;
-      let phaseLabel = currentLangMode === 'nl'
-        ? 'Tot Officieel Startschot (do 12 nov 2026 • 10:00)'
-        : 'Until Official 30h Kickoff (Thu 12 Nov 2026 • 10:00 CET)';
-      if (nowMs >= startMs && nowMs < deadlineMs) {
-        targetMs = deadlineMs;
-        phaseLabel = currentLangMode === 'nl'
-          ? 'LIVE SPRINT ACTIEF — Tijd tot 16:00 .MP4 Deadline!'
-          : 'LIVE 30H SPRINT ACTIVE — Remaining to Fri 16:00 .MP4 Deadline!';
-      } else if (nowMs >= deadlineMs) {
-        targetMs = nowMs;
-        phaseLabel = currentLangMode === 'nl'
-          ? '30-Uurs Sprint Voltooid (12–13 nov 2026 Archiefstand)'
-          : '30-Hour Sprint Completed (12–13 Nov 2026 Archive Mode)';
-      }
-      const diff = Math.max(0, targetMs - nowMs);
-      const days = Math.floor(diff / 86400000);
-      const hrs = Math.floor((diff % 86400000) / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      const secs = Math.floor((diff % 60000) / 1000);
-
-      const dEl = document.getElementById('pu-cd-days');
-      const hEl = document.getElementById('pu-cd-hrs');
-      const mEl = document.getElementById('pu-cd-mins');
-      const sEl = document.getElementById('pu-cd-secs');
+    function renderEventFacts() {
+      // Dates and duration are published; no exact start or deadline is verified.
+      const values = { 'pu-cd-days': 12, 'pu-cd-hrs': 13,
+        'pu-cd-mins': PU_DATA.event_metadata.duration_hours,
+        'pu-cd-secs': PU_DATA.event_metadata.partners.length };
+      Object.entries(values).forEach(([id, value]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(value);
+      });
       const pEl = document.getElementById('pu-cd-phase');
-      if (dEl) dEl.textContent = String(days).padStart(2, '0');
-      if (hEl) hEl.textContent = String(hrs).padStart(2, '0');
-      if (mEl) mEl.textContent = String(mins).padStart(2, '0');
-      if (sEl) sEl.textContent = String(secs).padStart(2, '0');
-      if (pEl) pEl.textContent = phaseLabel;
+      if (pEl) pEl.textContent = currentLangMode === 'nl'
+        ? '12–13 november 2026 • exacte tijden en inzenddeadline onbevestigd'
+        : '12–13 November 2026 • exact times and submission deadline unconfirmed';
     }
 
     function renderJuryCriteria() {
@@ -255,14 +238,24 @@ POWERUP_RUNTIME_JS = r"""
     }
 
     /* ------------------------------------------------------------------ */
-    /*  Section 2: 5 Official Challenge Tracks & Coverage Inspector       */
+    /*  Section 2: Public Tracks & Available Inputs                      */
     /* ------------------------------------------------------------------ */
+    const trackInputGroups = Object.freeze({
+      PLANNING: ['TRK-02', 'TRK-05'], SCENARIOS: ['TRK-01', 'TRK-03'], SPATIAL: ['TRK-04']
+    });
+
+    function matchesTrackInputFilter(track) {
+      return puState.trackTierFilter === 'ALL' ||
+        (trackInputGroups[puState.trackTierFilter] || []).includes(track.id);
+    }
+
     function renderTracksMatrix() {
       const listEl = document.getElementById('pu-tracks-list');
       const detailEl = document.getElementById('pu-track-inspector');
       if (!listEl || !detailEl) return;
 
-      ['ALL', 'READY_NOW', 'STRONG_CORE', 'ECOLOGY_GAP'].forEach(f => {
+      if (puState.trackTierFilter !== 'ALL' && !trackInputGroups[puState.trackTierFilter]) puState.trackTierFilter = 'ALL';
+      ['ALL', 'PLANNING', 'SCENARIOS', 'SPATIAL'].forEach(f => {
         const btn = document.getElementById('pu-tf-' + f);
         if (btn) {
           const isAct = puState.trackTierFilter === f;
@@ -272,39 +265,32 @@ POWERUP_RUNTIME_JS = r"""
         }
       });
 
-      const visibleTracks = PU_DATA.challenge_tracks.filter(t =>
-        puState.trackTierFilter === 'ALL' || t.readiness_tier === puState.trackTierFilter
-      );
+      const visibleTracks = PU_DATA.challenge_tracks.filter(matchesTrackInputFilter);
       if (visibleTracks.length > 0 && !visibleTracks.some(t => t.id === puState.selectedTrackId)) {
         puState.selectedTrackId = visibleTracks[0].id;
       }
 
       listEl.innerHTML = visibleTracks.map(t => {
         const isSel = t.id === puState.selectedTrackId;
-        const barCol = t.coverage_pct >= 85 ? 'var(--emerald)' : (t.coverage_pct >= 70 ? 'var(--blue)' : 'var(--amber)');
-        const badgeCls = t.coverage_pct >= 85 ? 'badge-emerald' : (t.coverage_pct >= 70 ? 'badge-blue' : 'badge-amber');
-        const covLbl = currentLangMode === 'nl' ? (t.coverage_pct + '% gedekt') : (t.coverage_pct + '% covered');
+        const covLbl = currentLangMode === 'nl' ? 'Bronnen en open vragen' : 'Inputs and open questions';
         return (
           '<button type="button" class="pu-track-card' + (isSel ? ' active' : '') + '" ' +
           'id="pu-card-' + escapeHtml(t.id) + '" data-action="select-pu-track" data-track-id="' + escapeHtml(t.id) + '" ' +
           'aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
             '<div class="flex flex-wrap items-center justify-between gap-1 mb-1">' +
-              '<span class="mono text-xs font-bold" style="color:var(--blue-text);">Track 0' + t.track_num + ' &bull; ' + escapeHtml(t.owner) + '</span>' +
-              '<span class="badge ' + badgeCls + '">' + escapeHtml(covLbl) + '</span>' +
+              '<span class="mono text-xs font-bold" style="color:var(--blue-text);">Track 0' + t.track_num + ' &bull; Track owner unconfirmed</span>' +
+              '<span class="badge badge-blue">' + escapeHtml(covLbl) + '</span>' +
             '</div>' +
             '<div class="font-bold text-sm mb-2">' + escapeHtml(pickLangField(t, 'title')) + '</div>' +
-            '<div class="pu-meter-rail">' +
-              '<div class="pu-meter-fill" style="width:' + t.coverage_pct + '%; background:' + barCol + ';"></div>' +
-            '</div>' +
+            '<div class="text-xs text-muted">' + escapeHtml(pickLangField(t, 'covered_evidence')) + '</div>' +
           '</button>'
         );
       }).join('');
 
       const sel = PU_DATA.challenge_tracks.find(t => t.id === puState.selectedTrackId) || PU_DATA.challenge_tracks[0];
-      const covCol = sel.coverage_pct >= 85 ? 'badge-emerald' : (sel.coverage_pct >= 70 ? 'badge-blue' : 'badge-amber');
-      const lblPrompt = currentLangMode === 'nl' ? 'Officiële Hackathon Opdracht (HackPack p. 9)' : 'Official Challenge Scope (HackPack p. 9)';
-      const lblHave = currentLangMode === 'nl' ? 'Wat Al Kant-en-Klaar in Onze Onderzoekssuite Zit' : 'Already Covered & Verified in Our Research Suite';
-      const lblGap = currentLangMode === 'nl' ? 'Delta naar een 10/10 Winnende Finale-Pitch' : 'Delta to a 100% Winning Finale Pitch';
+      const lblPrompt = currentLangMode === 'nl' ? 'Publieke track in eigen woorden; details volgen bij de kick-off' : 'Public track paraphrase; details arrive at kickoff';
+      const lblHave = currentLangMode === 'nl' ? 'Beschikbare invoer en beperkingen' : 'Available inputs and limitations';
+      const lblGap = currentLangMode === 'nl' ? 'Voorgestelde toepassing en open vragen' : 'Suggested application and remaining questions';
       const lblLinks = currentLangMode === 'nl' ? 'Directe Bewijsstukken & Interactieve Modules:' : 'Direct Supporting Modules, PDFs & Datasets:';
 
       const linksHtml = sel.repo_links.map(lnk => {
@@ -317,8 +303,8 @@ POWERUP_RUNTIME_JS = r"""
       detailEl.innerHTML =
         '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
           '<div class="flex flex-wrap items-center gap-2">' +
-            '<span class="badge ' + covCol + '">Track 0' + sel.track_num + ' &bull; ' + sel.coverage_pct + '% Repo Readiness</span>' +
-            '<span class="badge">' + escapeHtml(sel.owner) + '</span>' +
+            '<span class="badge badge-blue">Track 0' + sel.track_num + ' &bull; Public scope</span>' +
+            '<span class="badge">Track owner unconfirmed</span>' +
           '</div>' +
           '<button type="button" class="copy-chip" data-copy-kind="track" data-copy-key="' + escapeHtml(sel.id) + '" title="Click: Summary • Shift+Click: Markdown • Alt+Click: JSON">Copy ' + escapeHtml(sel.id) + '</button>' +
         '</div>' +
@@ -335,10 +321,9 @@ POWERUP_RUNTIME_JS = r"""
           '<div class="text-xs font-bold mb-1" style="color:var(--amber-text);">' + escapeHtml(lblGap) + '</div>' +
           '<p class="text-xs" style="margin:0; line-height:1.55;">' + escapeHtml(pickLangField(sel, 'gap_delta')) + '</p>' +
         '</div>' +
-        '<div class="grid-2 mb-3 text-xs">' +
-          '<div class="subcard"><strong>Jury 1 (Knelpunt):</strong> <span class="mono">' + sel.criteria_scores.bottleneck + '%</span> ready</div>' +
-          '<div class="subcard"><strong>Jury 2 (Architectuur) / 3 (Impact):</strong> <span class="mono">' + sel.criteria_scores.architecture + '% / ' + sel.criteria_scores.impact + '%</span></div>' +
-        '</div>' +
+        '<p class="text-xs text-muted mb-3">' + escapeHtml(currentLangMode === 'nl'
+          ? 'Geen officiële juryscore of gemeten dekkingspercentage beschikbaar. De toepassingen zijn eigen voorstellen.'
+          : 'No official jury score or measured coverage percentage is available. Applications are authored suggestions.') + '</p>' +
         '<div class="text-xs font-semibold text-muted mb-1">' + escapeHtml(lblLinks) + '</div>' +
         '<div class="flex flex-wrap gap-1">' + linksHtml + '</div>';
     }
@@ -347,7 +332,7 @@ POWERUP_RUNTIME_JS = r"""
       const found = PU_DATA.challenge_tracks.find(t => t.id === trackId);
       if (!found) return null;
       puState.selectedTrackId = found.id;
-      if (puState.trackTierFilter !== 'ALL' && found.readiness_tier !== puState.trackTierFilter) {
+      if (!matchesTrackInputFilter(found)) {
         puState.trackTierFilter = 'ALL';
       }
       renderTracksMatrix();
@@ -377,7 +362,7 @@ POWERUP_RUNTIME_JS = r"""
         };
       }).sort((a, b) => (b.composite - a.composite) || (b.bcRatio - a.bcRatio));
 
-      // Allocate across 3 execution windows (2027-2029, 2030-2032, 2033-2035) constrained by Monteurs FTE pool
+      // Authored greedy phase allocation; assumed budgets, not an operator schedule or optimization proof.
       const p1Budget = Math.round(52 * (puState.fteCapPct / 100));
       const p2Budget = Math.round(58 * (puState.fteCapPct / 100));
       let cumFte = 0;
@@ -496,8 +481,9 @@ POWERUP_RUNTIME_JS = r"""
             '<div><strong>Joint IBN:</strong> <span class="mono">' + escapeHtml(st.joint_ibn_year) + '</span> (' + escapeHtml(st.investment_status) + ')</div>' +
           '</div>' +
           '<div class="text-xs text-muted mb-2"><strong>IP2026 Measure (' + escapeHtml(st.investment_ids) + '):</strong> ' + escapeHtml(st.planned_measure) + '</div>' +
+          '<p class="text-xs text-muted">Planning quantities; no metered shortage, hourly profile or connection entitlement is established. Map anchors are approximate.</p>' +
           '<div class="flex flex-wrap items-center justify-between gap-1 text-xs">' +
-            '<span>' + (coupledWp ? ('<strong>Track 5 Priority Rank #' + coupledWp.rank + ' (' + coupledWp.phase + '):</strong> Score ' + coupledWp.composite + '/100 &bull; B/C ' + coupledWp.bcRatio + 'x') : 'Contextual Overijssel HS/MS switchyard') + '</span>' +
+            '<span>' + (coupledWp ? ('<strong>Illustrative package rank #' + coupledWp.rank + ' (' + coupledWp.phase + '):</strong> Authored weighted score ' + coupledWp.composite + '/100 &bull; Assumed benefit/cost ' + coupledWp.bcRatio + 'x') : 'Contextual Overijssel HS/MS switchyard') + '</span>' +
             '<a href="' + escapeHtml(atlasHref) + '" class="btn-chip" style="text-decoration:none;">Open in GIS Atlas &rarr;</a>' +
           '</div>';
       }
@@ -545,14 +531,14 @@ POWERUP_RUNTIME_JS = r"""
       const phaseWrap = document.getElementById('pu-roadmap-phases');
       if (phaseWrap) {
         const phases = [
-          { lbl: 'Phase 1: 2027–2029 (Immediate)', col: 'var(--emerald)', items: p1 },
-          { lbl: 'Phase 2: 2030–2032 (Mid-Term)', col: 'var(--blue)', items: p2 },
-          { lbl: 'Phase 3: 2033–2035 (Backbone)', col: 'var(--amber)', items: p3 }
+          { lbl: 'Illustrative phase 1: 2027–2029', col: 'var(--emerald)', items: p1 },
+          { lbl: 'Illustrative phase 2: 2030–2032', col: 'var(--blue)', items: p2 },
+          { lbl: 'Illustrative phase 3: 2033–2035', col: 'var(--amber)', items: p3 }
         ];
         phaseWrap.innerHTML = phases.map(ph => (
           '<div class="subcard" style="border-top:3px solid ' + ph.col + ';">' +
             '<div class="text-xs font-bold mb-1">' + escapeHtml(ph.lbl) + '</div>' +
-            '<div class="mono font-bold text-sm" style="color:var(--fg);">+' + sumMw(ph.items) + ' MW &bull; ' + sumHomes(ph.items) + ' homes</div>' +
+            '<div class="mono font-bold text-sm" style="color:var(--fg);">Assumed ' + sumMw(ph.items) + ' MW &bull; ' + sumHomes(ph.items) + ' home equivalents</div>' +
             '<div class="text-xs text-muted mt-1">' +
               (ph.items.length ? ph.items.map(i => '#' + i.rank + ' ' + i.municipality.split(' (')[0]).join(' • ') : '0 queued in window') +
             '</div>' +
@@ -568,20 +554,20 @@ POWERUP_RUNTIME_JS = r"""
             '<div class="pu-wp-row" data-action="focus-wp-station" data-st-code="' + escapeHtml(wp.station_codes[0]) + '" style="cursor:pointer;">' +
               '<div class="flex flex-wrap items-center justify-between gap-1 mb-1">' +
                 '<div class="flex flex-wrap items-center gap-1">' +
-                  '<span class="badge badge-blue">#' + wp.rank + '</span>' +
+                  '<span class="badge badge-blue">Scenario #' + wp.rank + '</span>' +
                   '<strong class="text-xs">' + escapeHtml(wp.municipality) + '</strong>' +
                   '<span class="badge">' + escapeHtml(wp.dso_zone) + '</span>' +
                 '</div>' +
                 '<div class="flex items-center gap-1">' +
                   '<span class="badge ' + phCls + '">' + escapeHtml(wp.phase) + '</span>' +
-                  '<span class="mono text-xs font-bold">' + wp.composite.toFixed(1) + '/100</span>' +
+                  '<span class="mono text-xs font-bold">Authored score ' + wp.composite.toFixed(1) + '/100</span>' +
                   '<button type="button" class="copy-chip" data-copy-kind="wp" data-copy-key="' + escapeHtml(wp.id) + '">' + escapeHtml(wp.id) + '</button>' +
                 '</div>' +
               '</div>' +
               '<div class="text-xs mb-1">' + escapeHtml(pickLangField(wp, 'title')) + '</div>' +
               '<div class="flex flex-wrap items-center justify-between gap-1 text-xs text-muted">' +
-                '<span><strong>+' + wp.mw_unlocked.toFixed(1) + ' MW</strong> &bull; ' + wp.homes_eq.toLocaleString('en-US') + ' homes &bull; CapEx €' + wp.capex_eur_m.toFixed(1) + 'M &bull; <strong>B/C ' + wp.bcRatio + 'x</strong> &bull; ' + wp.fte_months + ' FTE-mo</span>' +
-                '<span class="mono">' + escapeHtml(wp.acm_category) + '</span>' +
+                '<span>Assumed inputs: <strong>' + wp.mw_unlocked.toFixed(1) + ' MW</strong> &bull; ' + wp.homes_eq.toLocaleString('en-US') + ' home equivalents &bull; Cost €' + wp.capex_eur_m.toFixed(1) + 'M &bull; Benefit/cost ' + wp.bcRatio + 'x &bull; ' + wp.fte_months + ' FTE-months</span>' +
+                '<span>Eligibility and deliverable benefits unassessed</span>' +
               '</div>' +
             '</div>'
           );
@@ -618,7 +604,8 @@ POWERUP_RUNTIME_JS = r"""
     function renderTimetable() {
       const wrap = document.getElementById('pu-tt-cards');
       if (!wrap) return;
-      ['ALL', 'THU', 'FRI', 'MANDATORY'].forEach(f => {
+      if (!['ALL', 'THU', 'FRI', 'BOTH'].includes(puState.ttFilter)) puState.ttFilter = 'ALL';
+      ['ALL', 'THU', 'FRI', 'BOTH'].forEach(f => {
         const b = document.getElementById('pu-ttbtn-' + f);
         if (b) {
           const act = puState.ttFilter === f;
@@ -628,24 +615,21 @@ POWERUP_RUNTIME_JS = r"""
       });
 
       const items = PU_DATA.timetable.filter(s => {
-        if (puState.ttFilter === 'THU') return s.day === 'THU';
-        if (puState.ttFilter === 'FRI') return s.day === 'FRI';
-        if (puState.ttFilter === 'MANDATORY') return s.mandatory || s.tag === 'GOLDEN TICKET';
+        if (puState.ttFilter === 'THU') return s.day === 'THU' || s.day === 'BOTH';
+        if (puState.ttFilter === 'FRI') return s.day === 'FRI' || s.day === 'BOTH';
+        if (puState.ttFilter === 'BOTH') return s.day === 'BOTH';
         return true;
       });
 
       wrap.innerHTML = items.map(s => {
-        const isGold = s.tag === 'GOLDEN TICKET';
-        const badgeCls = s.mandatory ? 'badge-red' : (isGold ? 'badge-amber' : 'badge-blue');
-        const extraCls = s.mandatory ? ' is-mandatory' : (isGold ? ' is-golden' : '');
         const tTitle = currentLangMode === 'nl' ? s.title_nl : s.title_en;
         const tDet = currentLangMode === 'nl' ? s.detail_nl : s.detail_en;
         return (
-          '<div class="pu-tt-card' + extraCls + '" data-spotlight>' +
+          '<div class="pu-tt-card" data-spotlight>' +
             '<div>' +
               '<div class="flex items-center justify-between gap-1 mb-1">' +
-                '<span class="mono text-xs font-bold">' + escapeHtml(s.date_label + ' \u2022 ' + s.time) + '</span>' +
-                '<span class="badge ' + badgeCls + '">' + escapeHtml(s.tag) + '</span>' +
+                '<span class="mono text-xs font-bold">' + escapeHtml(s.date_label + ' \u2022 ' + (s.time || 'Exact time unconfirmed')) + '</span>' +
+                '<span class="badge badge-blue">Public program phase</span>' +
               '</div>' +
               '<div class="font-bold text-sm mb-1">' + escapeHtml(tTitle) + '</div>' +
               '<p class="text-xs text-muted" style="margin:0; line-height:1.48;">' + escapeHtml(tDet) + '</p>' +
@@ -656,7 +640,7 @@ POWERUP_RUNTIME_JS = r"""
     }
 
     /* ------------------------------------------------------------------ */
-    /*  Section 5: HackPack Reconciliation & Golden-Ticket Quiz Trainer   */
+    /*  Section 5: Evidence Notes & Optional Practice Quiz               */
     /* ------------------------------------------------------------------ */
     function renderReconciliationAndQuiz() {
       const tbody = document.getElementById('pu-rec-tbody');
@@ -733,7 +717,7 @@ POWERUP_RUNTIME_JS = r"""
     }
 
     function renderAllPowerUpViews() {
-      updateCountdownClock();
+      renderEventFacts();
       renderJuryCriteria();
       renderTracksMatrix();
       renderDonBeslismodel();
@@ -755,33 +739,38 @@ POWERUP_RUNTIME_JS = r"""
         record = PU_DATA.challenge_tracks.find(t => t.id === key);
         if (record) {
           title = record.id + ' (' + record.owner + ')';
-          summary = record.id + ' — ' + pickLangField(record, 'title') + ' [' + record.coverage_pct + '% Repo Coverage]: ' + pickLangField(record, 'covered_evidence');
+          summary = record.id + ' — ' + pickLangField(record, 'title') + ': ' + pickLangField(record, 'covered_evidence') + ' Suggested application: ' + pickLangField(record, 'gap_delta') + ' ' + PU_EVENT_NOTE;
         }
       } else if (kind === 'station') {
         record = PU_DATA.don_regio_stations.find(s => s.code === key);
         if (record) {
           title = record.station_name + ' (' + record.code + ')';
-          summary = record.station_name + ' (' + record.province + ', ' + record.code + '): 2026 Afname Deficit ' + record.deficit_2026_afname_mw + ' MW -> 2035 ' + record.deficit_2035_afname_mw + ' MW; Flex ' + record.flex_2026_mwh + ' MWh; IBN ' + record.joint_ibn_year;
+          summary = record.station_name + ' (' + record.province + ', ' + record.code + '): planning demand deficit, 2026 ' + record.deficit_2026_afname_mw + ' MW -> 2035 ' + record.deficit_2035_afname_mw + ' MW; theoretical flexibility energy ' + record.flex_2026_mwh + ' MWh; planned IBN ' + record.joint_ibn_year + '. Different planning bases; no metered shortage, hourly chronology or connection entitlement is established.';
         }
       } else if (kind === 'wp') {
         record = computeRankedWorkPackages().find(w => w.id === key);
         if (record) {
           title = record.id + ' #' + record.rank;
-          summary = record.id + ' (Rank #' + record.rank + ', ' + record.phase + ') — ' + record.municipality + ': +' + record.mw_unlocked + ' MW, B/C ' + record.bcRatio + 'x, Score ' + record.composite + '/100';
+          summary = record.id + ' (Illustrative rank #' + record.rank + ', ' + record.phase + ') — ' + record.municipality + ': assumed ' + record.mw_unlocked + ' MW, assumed benefit/cost ' + record.bcRatio + 'x, authored score ' + record.composite + '/100. ' + PU_SCENARIO_NOTE;
         }
       } else if (kind === 'jury') {
         record = PU_DATA.jury_criteria.find(j => j.id === key);
         if (record) {
           title = record.id;
-          summary = pickLangField(record, 'title') + ': ' + pickLangField(record, 'desc');
+          summary = 'Authored preparation question, not an official judging criterion. ' + pickLangField(record, 'title') + ': ' + pickLangField(record, 'desc');
         }
       }
       if (!record) return null;
+      const sourceContext = kind === 'track'
+        ? 'Public track paraphrase: https://www.powerup-drenthe.nl/ ; repository applications are authored.'
+        : (kind === 'station'
+          ? 'Enexis IP2026 planning context; see ../data/enexis_v2_data_schema_and_lineage.json for field provenance and limits.'
+          : 'Repository-authored ' + (kind === 'wp' ? 'synthetic scenario; not an empirical benefit-cost analysis.' : 'preparation advice; no official rubric established.'));
       if (isAlt) {
-        return { fmt: 'JSON Record', title, text: JSON.stringify(record, null, 2), swatch: '#38bdf8' };
+        return { fmt: 'JSON Record', title, text: JSON.stringify({ ...record, source_context: sourceContext, evidence_note: summary }, null, 2), swatch: '#38bdf8' };
       }
       if (isShift) {
-        return { fmt: 'Markdown Citation', title, text: '- **' + title + '**: ' + summary + ' *(Source: PowerUp Drenthe HackPack v0.8 & Enexis IP2026)*', swatch: '#a855f7' };
+        return { fmt: 'Markdown Citation', title, text: '- **' + title + '**: ' + summary + '\n\n' + sourceContext, swatch: '#a855f7' };
       }
       return { fmt: 'Summary', title, text: summary, swatch: '#10b981' };
     }
@@ -791,13 +780,13 @@ POWERUP_RUNTIME_JS = r"""
       PU_DATA.challenge_tracks.forEach(t => {
         const hay = (t.id + ' ' + t.owner + ' ' + t.title_nl + ' ' + t.title_en + ' ' + t.prompt_nl).toLowerCase();
         if (hay.includes(q)) {
-          results.push({ kind: 'track', key: t.id, badge: t.id, badgeClass: 'badge-blue', title: pickLangField(t, 'title'), meta: t.coverage_pct + '% ready • ' + t.owner });
+          results.push({ kind: 'track', key: t.id, badge: t.id, badgeClass: 'badge-blue', title: pickLangField(t, 'title'), meta: 'Public scope; application authored • ' + t.owner });
         }
       });
       PU_DATA.don_work_packages.forEach(wp => {
         const hay = (wp.id + ' ' + wp.municipality + ' ' + wp.dso_zone + ' ' + wp.title_nl + ' ' + wp.title_en).toLowerCase();
         if (hay.includes(q)) {
-          results.push({ kind: 'wp', key: wp.station_codes[0], badge: wp.id, badgeClass: 'badge-emerald', title: wp.municipality, meta: '+' + wp.mw_unlocked + ' MW' });
+          results.push({ kind: 'wp', key: wp.station_codes[0], badge: wp.id, badgeClass: 'badge-emerald', title: wp.municipality, meta: 'Synthetic package • assumed ' + wp.mw_unlocked + ' MW; benefits unverified' });
         }
       });
       PU_DATA.don_regio_stations.forEach(s => {
@@ -831,37 +820,39 @@ POWERUP_RUNTIME_JS = r"""
       const stem = 'powerup_drenthe_2026_' + (scope === 'active' ? puState.selectedTrackId.toLowerCase() : 'full_suite');
 
       if (fmt === 'csv') {
-        const header = 'rank,id,phase,municipality,dso_zone,mw_unlocked,homes_eq,capex_eur_m,bc_ratio,composite_score';
+        const header = 'illustrative_rank,id,assumed_phase,municipality,dso_zone,assumed_mw,assumed_home_equivalents,assumed_cost_eur_m,assumed_benefit_cost_ratio,authored_score,evidence_note,event_note';
+        const csvCell = value => '"' + String(value).replace(/"/g, '""') + '"';
         const rows = ranked.map(w =>
-          [w.rank, w.id, '"' + w.phase + '"', '"' + w.municipality + '"', '"' + w.dso_zone + '"', w.mw_unlocked, w.homes_eq, w.capex_eur_m, w.bcRatio, w.composite].join(',')
+          [w.rank, w.id, w.phase, w.municipality, w.dso_zone, w.mw_unlocked, w.homes_eq, w.capex_eur_m, w.bcRatio, w.composite, PU_SCENARIO_NOTE, PU_EVENT_NOTE].map(csvCell).join(',')
         );
         return { filename: stem + '_don_roadmap.csv', mime: 'text/csv;charset=utf-8', content: [header, ...rows].join('\n') };
       }
       if (fmt === 'md') {
-        const mdTracks = tracks.map(t => '- **' + t.id + ' (' + t.owner + ' — ' + t.coverage_pct + '% Ready):** ' + pickLangField(t, 'title')).join('\n');
+        const mdTracks = tracks.map(t => '- **' + t.id + ':** ' + pickLangField(t, 'title') + ' — ' + t.owner + '. Available inputs: ' + pickLangField(t, 'covered_evidence') + ' ' + pickLangField(t, 'gap_delta')).join('\n');
         const mdWps = ranked.map(w => '| #' + w.rank + ' | `' + w.id + '` | ' + w.phase + ' | ' + w.municipality + ' | +' + w.mw_unlocked + ' MW | ' + w.bcRatio + 'x | **' + w.composite + '** |').join('\n');
-        const content = '# PowerUp Drenthe 2026 — 5-Track Coverage & DON-Regio Roadmap\n\n## Selected Challenge Tracks\n' + mdTracks +
-          '\n\n## DON-Regio Smart Prioritization (2027–2035)\n| Rank | ID | Phase | Municipality | MW | B/C | Score |\n|---|---|---|---|---|---|---|\n' + mdWps + '\n';
+        const content = '# PowerUp Drenthe 2026 — Public tracks and illustrative planning\n\n' + PU_EVENT_NOTE + '\n\nOfficial portal: https://www.powerup-drenthe.nl/\n\n## Selected public track paraphrases\n\n' + mdTracks +
+          '\n\n## Authored DON scenario (2027–2035)\n\n' + PU_SCENARIO_NOTE + '\n\n| Illustrative rank | ID | Assumed phase | Municipality | Assumed MW | Assumed benefit/cost | Authored score |\n|---|---|---|---|---|---|---|\n' + mdWps + '\n';
         return { filename: stem + '.md', mime: 'text/markdown;charset=utf-8', content };
       }
       if (fmt === 'css') {
         return {
           filename: 'powerup_drenthe_tokens.css',
           mime: 'text/css;charset=utf-8',
-          content: ':root {\n  --pu-theme: "' + currentStudioTheme + '";\n  --pu-lang: "' + currentLangMode + '";\n  --pu-don-fte-pct: ' + puState.fteCapPct + '%;\n}\n'
+          content: '/* Appearance and authored scenario settings; no measured technician capacity. */\n:root {\n  --pu-theme: "' + currentStudioTheme + '";\n  --pu-lang: "' + currentLangMode + '";\n  --pu-don-fte-pct: ' + puState.fteCapPct + '%;\n}\n'
         };
       }
       if (fmt === 'svg') {
         const svgEl = document.getElementById('pu-don-svg');
         const rawSvg = svgEl ? svgEl.outerHTML : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 548"></svg>';
-        return { filename: stem + '_don_map.svg', mime: 'image/svg+xml;charset=utf-8', content: rawSvg };
+        const annotatedSvg = rawSvg.replace(/(<svg\b[^>]*>)/, '$1<title>DON planning context and illustrative package ranking</title><desc>Approximate map anchors and authored DON selection. Planning fields are not telemetry; rank highlights represent a synthetic scenario, not connection priority.</desc>');
+        return { filename: stem + '_don_map.svg', mime: 'image/svg+xml;charset=utf-8', content: annotatedSvg };
       }
       if (fmt === 'html') {
         return {
           filename: stem + '_brief.html',
           mime: 'text/html;charset=utf-8',
-          content: '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PowerUp Drenthe Brief</title></head><body><h1>PowerUp Drenthe 2026 DON-Regio Priority #1: ' +
-            escapeHtml(ranked[0].municipality) + '</h1><p>Score: ' + ranked[0].composite + '/100 (' + ranked[0].phase + ')</p></body></html>'
+          content: '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PowerUp Drenthe Scenario Brief</title></head><body><h1>Illustrative DON scenario rank #1: ' +
+            escapeHtml(ranked[0].municipality) + '</h1><p>Authored weighted score: ' + ranked[0].composite + '/100; assumed phase: ' + ranked[0].phase + '</p><p>' + escapeHtml(PU_SCENARIO_NOTE) + '</p><p>' + escapeHtml(PU_EVENT_NOTE) + '</p><p><a href="https://www.powerup-drenthe.nl/">Official event portal</a></p></body></html>'
         };
       }
       return {
@@ -869,6 +860,9 @@ POWERUP_RUNTIME_JS = r"""
         mime: 'application/json;charset=utf-8',
         content: JSON.stringify({
           dataset: PU_DATA.dataset_id,
+          event_metadata: PU_DATA.event_metadata,
+          event_note: PU_EVENT_NOTE,
+          scenario_note: PU_SCENARIO_NOTE,
           state: { ...puState, theme: currentStudioTheme, lang: currentLangMode },
           tracks,
           don_ranked_roadmap: ranked
@@ -913,7 +907,7 @@ POWERUP_RUNTIME_JS = r"""
         selectPowerUpTrack(trk.id, false);
         showRichToast({
           title: 'Track 0' + trk.track_num + ': ' + pickLangField(trk, 'title'),
-          detail: trk.owner + ' \u2022 ' + trk.coverage_pct + '% covered in repo',
+          detail: trk.owner + ' \u2022 Public scope; repository application is authored',
           swatchColor: '#2563eb',
           badge: trk.id
         });
@@ -960,7 +954,7 @@ POWERUP_RUNTIME_JS = r"""
         applyDonPreset('balanced', true);
         renderAllPowerUpViews();
         if (!silent) {
-          showRichToast({ title: 'Filters & DON Weights Reset', detail: 'Restored DON Core (21 stations) & consensus MCDA weights', swatchColor: '#10b981', badge: 'RESET' });
+          showRichToast({ title: 'Filters & DON Weights Reset', detail: 'Restored authored DON selection and example preference weights', swatchColor: '#10b981', badge: 'RESET' });
         }
       },
       generateExportPayload: generatePowerUpExport,
@@ -1079,20 +1073,13 @@ POWERUP_RUNTIME_JS = r"""
         window.__enexisSyncPrefs(currentStudioTheme, currentLangMode);
       }
 
-      function scheduleCountdownTick() {
-        TimerRegistry.setTimer(() => {
-          updateCountdownClock();
-          scheduleCountdownTick();
-        }, 1000, 'powerup-countdown');
-      }
-      scheduleCountdownTick();
       syncAllFlipGliders(true);
       bootHydrating = false;
     })();
 
     const PowerUpDev = Object.freeze({
       help() {
-        return 'PowerUpDev: stats(), selectTrack("TRK-01".."TRK-05"), filterTracks(tier), selectStation(code), setMapScope(scope), setPreset(id), applyPreset(id), setWeights({tech,cost,exec,soc,ftePct}), filterSchedule(mode), answerQuiz(optIdx), random(), export(fmt,scope), theme(id), lang(mode), diag()';
+        return 'PowerUpDev: stats(), selectTrack("TRK-01".."TRK-05"), filterTracks("ALL"|"PLANNING"|"SCENARIOS"|"SPATIAL"), selectStation(code), setMapScope(scope), setPreset(id), applyPreset(id), setWeights({tech,cost,exec,soc,ftePct}), filterSchedule("ALL"|"THU"|"FRI"|"BOTH"), answerQuiz(optIdx), random(), export(fmt,scope), theme(id), lang(mode), diag()';
       },
       stats() {
         const ranked = computeRankedWorkPackages();
@@ -1181,7 +1168,7 @@ def build_powerup_drenthe_page() -> Path:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PowerUp Drenthe 2026 Netcongestie Hackathon — 5-Track Coverage &amp; DON-Regio Beslismodel (v2.2)</title>
+  <title>PowerUp Drenthe 2026 — Public Tracks, Evidence &amp; Illustrative Planning</title>
   {HEAD_DELIGHT_TAGS_SUBPAGE}
   <style>{INLINE_CSS}\n{STANDALONE_EXTRA_DELIGHT_CSS}\n{POWERUP_CSS}</style>
 </head>
@@ -1198,7 +1185,7 @@ def build_powerup_drenthe_page() -> Path:
         <span class="topbar-sub" data-i18n="puBrandSub">&bull; 5 Tracks &amp; DON-Regio</span>
       </a>
       <a href="../index.html" class="btn-chip" data-i18n="puBackAtlas">&larr; 10-Tab Grid Atlas</a>
-      <a href="hackathon_winning_ideas.html" class="btn-chip active">Winning Ideas Lab (10)</a>
+      <a href="hackathon_winning_ideas.html" class="btn-chip active">Scoped Ideas &amp; Reviews (10)</a>
       <a href="congestion_scale_dashboard.html" class="btn-chip" data-i18n="puNavScale">Cost &amp; Scale Bento</a>
       <a href="grid_congestion_nl.html" class="btn-chip" data-i18n="puNavCongestion">Congestion &amp; Top-5</a>
       <a href="energy_market_nl.html" class="btn-chip" data-i18n="puNavMarket">NL Energy Market</a>
@@ -1246,20 +1233,20 @@ def build_powerup_drenthe_page() -> Path:
   <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
     <div class="hero-doc-strip" data-roving-group="pu-jumps" style="margin:0;">
       <button type="button" class="hero-doc-pill" data-roving-item tabindex="0" data-action="scroll-pu-sec" data-target="pu-sec-hero" data-i18n="puJump1">1. Mission Control</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-pu-sec" data-target="pu-sec-tracks" data-i18n="puJump2">2. 5 Tracks &amp; Coverage (68%)</button>
+      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-pu-sec" data-target="pu-sec-tracks" data-i18n="puJump2">2. Public tracks &amp; available inputs</button>
       <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-pu-sec" data-target="pu-sec-don" data-i18n="puJump3">3. Live DON-Regio Beslismodel</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-pu-sec" data-target="pu-sec-schedule" data-i18n="puJump4">4. 30h Timetable</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-pu-sec" data-target="pu-sec-quiz" data-i18n="puJump5">5. HackPack &amp; Pubquiz Trainer</button>
+      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-pu-sec" data-target="pu-sec-schedule" data-i18n="puJump4">4. Public program overview</button>
+      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-pu-sec" data-target="pu-sec-quiz" data-i18n="puJump5">5. Evidence &amp; practice quiz</button>
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <span id="pu-hover-telemetry" class="coord-telemetry-pill">HGV &bull; Hoogeveen &bull; RD (228525, 528330)</span>
       <a href="../data/powerup_drenthe_hackathon_tracks.json" target="_blank" rel="noopener noreferrer" class="btn-chip">PowerUp JSON &nearr;</a>
-      <a href="https://www.powerup-drenthe.nl/deelnemers/deelnemers.pdf" target="_blank" rel="noopener noreferrer" class="btn-chip active">Official HackPack PDF &nearr;</a>
+      <a href="https://www.powerup-drenthe.nl/" target="_blank" rel="noopener noreferrer" class="btn-chip active">Official event portal &nearr;</a>
     </div>
   </div>
 
   <!-- =====================================================================
-       SECTION 01: EXECUTIVE MISSION CONTROL & JURY SCORECARD
+       SECTION 01: EVENT BASICS & AUTHORED PREPARATION QUESTIONS
        ===================================================================== -->
   <header id="pu-sec-hero" class="pu-hero-card mb-4" data-spotlight>
     <div class="pu-hero-ribbon" aria-hidden="true">
@@ -1274,66 +1261,65 @@ def build_powerup_drenthe_page() -> Path:
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-2">
           <span class="badge badge-red">12 &amp; 13 Nov 2026 &bull; 30 Hours Online</span>
-          <span class="badge badge-emerald">100% Team IP Retention</span>
-          <span class="badge badge-blue">€3,250 Cash + Co-Development</span>
-          <span class="badge badge-amber">Max 120s .MP4 Pitch (Fri 16:00)</span>
+          <span class="badge badge-emerald">Teams retain solution IP</span>
+          <span class="badge badge-blue">€3,250 published cash prizes</span>
+          <span class="badge badge-amber">Detailed submission rules unverified</span>
         </div>
-        <div class="section-kicker" data-i18n="puKicker">Official Participant Readiness &amp; DON-Regio Decision Suite &bull; 12 &amp; 13 Nov 2026</div>
-        <h1 style="font-size:clamp(1.6rem, 2.5vw, 2.25rem); line-height:1.15; margin:4px 0 10px 0;" data-i18n="puHeroTitle">PowerUp Drenthe Netcongestie Hackathon: 5-Track Research Coverage &amp; Live DON-Regio Beslismodel</h1>
+        <div class="section-kicker" data-i18n="puKicker">Independent event preparation &bull; 12–13 November 2026</div>
+        <h1 style="font-size:clamp(1.6rem, 2.5vw, 2.25rem); line-height:1.15; margin:4px 0 10px 0;" data-i18n="puHeroTitle">PowerUp Drenthe: public tracks, evidence and illustrative planning</h1>
         <p class="text-sm text-muted" style="line-height:1.62; margin:0 0 14px 0;" data-i18n="puHeroLead">
-          Complete engineering alignment between the official PowerUp Drenthe HackPack (Versie 0.8 — Provincie Drenthe, TenneT, Enexis, N.V. RENDO &amp; Netbeheer Nederland) and our audited Dutch Grid Congestion research suite. Inspect exact coverage across all 5 Challenge Tracks (up to 92% turnkey), explore the interactive Drenthe + Noord-Overijssel (DON-regio) enclave substation map &amp; 2027–2035 prioritization simulator, track mandatory 30-hour sprint checkpoints, and rehearse for Thursday's Golden-Ticket Pubquiz.
+          The public event has five broad tracks and a 30-hour online format. Detailed rules, track owners and eligibility of pre-existing work remain unverified. Repository models and suggested applications are authored demonstrations.
         </p>
 
         <div class="flex flex-wrap items-center gap-2">
-          <a href="hackathon_winning_ideas.html" class="btn-chip active" style="text-decoration:none;">10 Winning Hackathon Ideas &amp; Jury Lab &rarr;</a>
-          <a href="https://www.powerup-drenthe.nl/deelnemers" target="_blank" rel="noopener noreferrer" class="btn-chip" style="text-decoration:none;">Participant Hub (powerup-drenthe.nl/deelnemers) &nearr;</a>
-          <a href="https://www.powerup-drenthe.nl/deelnemers/deelnemers.pdf" target="_blank" rel="noopener noreferrer" class="btn-chip" style="text-decoration:none;">HackPack v0.8 (12p PDF) &nearr;</a>
-          <a href="https://discord.gg/powerup-drenthe" target="_blank" rel="noopener noreferrer" class="btn-chip" style="text-decoration:none;">Discord Server &nearr;</a>
-          <a href="https://www.youtube.com/@powerup-drenthe" target="_blank" rel="noopener noreferrer" class="btn-chip" style="text-decoration:none;">YouTube Studio Stream &nearr;</a>
+          <a href="hackathon_winning_ideas.html" class="btn-chip active" style="text-decoration:none;">10 scoped ideas &amp; reviewer comparison &rarr;</a>
+          <a href="https://www.powerup-drenthe.nl/" target="_blank" rel="noopener noreferrer" class="btn-chip" style="text-decoration:none;">Official event portal &nearr;</a>
+          <a href="https://www.powerup-drenthe.nl/aanmelden" target="_blank" rel="noopener noreferrer" class="btn-chip" style="text-decoration:none;">Registration &nearr;</a>
         </div>
       </div>
 
-      <aside class="pu-countdown-box" aria-label="Live Sprint Countdown and Prize Breakdown">
+      <aside class="pu-countdown-box" aria-label="Verified Event Dates, Duration, Partners and Prizes">
         <div>
           <div class="flex items-center justify-between gap-1 mb-2">
-            <span class="text-xs font-bold" id="pu-cd-phase">Until Official 30h Kickoff (Thu 12 Nov 2026 &bull; 10:00 CET)</span>
-            <span class="badge badge-blue">CET / UTC+1</span>
+            <span class="text-xs font-bold" id="pu-cd-phase">12–13 November 2026 &bull; exact times and submission deadline unconfirmed</span>
+            <span class="badge badge-blue">Online</span>
           </div>
           <div class="pu-clock-cells">
-            <div class="pu-clock-cell"><div class="pu-clock-num" id="pu-cd-days">14</div><div class="pu-clock-lbl">Days</div></div>
-            <div class="pu-clock-cell"><div class="pu-clock-num" id="pu-cd-hrs">13</div><div class="pu-clock-lbl">Hours</div></div>
-            <div class="pu-clock-cell"><div class="pu-clock-num" id="pu-cd-mins">30</div><div class="pu-clock-lbl">Mins</div></div>
-            <div class="pu-clock-cell"><div class="pu-clock-num" id="pu-cd-secs">00</div><div class="pu-clock-lbl">Secs</div></div>
+            <div class="pu-clock-cell"><div class="pu-clock-num" id="pu-cd-days">12</div><div class="pu-clock-lbl">Nov start</div></div>
+            <div class="pu-clock-cell"><div class="pu-clock-num" id="pu-cd-hrs">13</div><div class="pu-clock-lbl">Nov finale</div></div>
+            <div class="pu-clock-cell"><div class="pu-clock-num" id="pu-cd-mins">30</div><div class="pu-clock-lbl">Hours</div></div>
+            <div class="pu-clock-cell"><div class="pu-clock-num" id="pu-cd-secs">5</div><div class="pu-clock-lbl">Partners</div></div>
           </div>
         </div>
 
         <div class="subcard text-xs">
-          <div class="font-bold mb-1">Prizes (€3,250) &amp; Finale Qualification</div>
+          <div class="font-bold mb-1">Published prizes (€3,250)</div>
           <div class="text-muted" style="line-height:1.5;">
             <strong>€1,000</strong> Overall &bull; <strong>€1,000</strong> Best Student Team &bull; <strong>€500</strong> Best Design &bull; <strong>€500</strong> Most Impact &bull; <strong>€250</strong> Public Vote.<br/>
-            <strong>Finale Berth:</strong> 2 nominees per Track (10) + <strong>1 Pubquiz Golden Ticket</strong> (2m video + 4m live MS Teams Q&amp;A).
+            <strong>To confirm:</strong> submission format, deadline, finalist selection and eligibility of pre-existing work. Team IP retention does not settle these questions.
           </div>
         </div>
       </aside>
     </div>
 
-    <div class="pu-jury-grid" id="pu-jury-cards" aria-label="3 Official Jury Evaluation Criteria"></div>
+    <p class="text-xs text-muted mt-3">Preparation questions below are authored guidance. They are not an official jury rubric.</p>
+    <div class="pu-jury-grid" id="pu-jury-cards" aria-label="Authored Preparation Questions"></div>
   </header>
 
   <!-- =====================================================================
-       SECTION 02: 5 OFFICIAL CHALLENGE TRACKS & REPO COVERAGE MATRIX
+       SECTION 02: PUBLIC TRACKS & AVAILABLE INPUTS
        ===================================================================== -->
-  <section id="pu-sec-tracks" class="card mb-4" data-scroll-reveal aria-label="5 Official Challenge Tracks and Repo Coverage Matrix">
+  <section id="pu-sec-tracks" class="card mb-4" data-scroll-reveal aria-label="Public Tracks and Available Repository Inputs">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
       <div>
-        <div class="section-kicker" data-i18n="puSec2Kicker">02 &bull; Challenge Alignment &amp; Gap-Closure Matrix (HackPack p. 9)</div>
-        <h2 data-i18n="puSec2Title">How Much of PowerUp Drenthe Do We Already Cover? (5 Official Tracks)</h2>
+        <div class="section-kicker" data-i18n="puSec2Kicker">02 &bull; Public track paraphrases and suggested applications</div>
+        <h2 data-i18n="puSec2Title">Five tracks: available inputs and remaining questions</h2>
       </div>
-      <div class="flex flex-wrap gap-1" role="group" aria-label="Filter Challenge Tracks by Readiness">
-        <button type="button" id="pu-tf-ALL" class="btn-chip active" data-action="filter-pu-tracks" data-tier="ALL" aria-pressed="true" tabindex="0">All 5 Tracks (68.4% Avg)</button>
-        <button type="button" id="pu-tf-READY_NOW" class="btn-chip" data-action="filter-pu-tracks" data-tier="READY_NOW" aria-pressed="false" tabindex="-1">Turnkey &ge;85% (Tracks 2 &amp; 5)</button>
-        <button type="button" id="pu-tf-STRONG_CORE" class="btn-chip" data-action="filter-pu-tracks" data-tier="STRONG_CORE" aria-pressed="false" tabindex="-1">Strong Core 70–75% (Tracks 1 &amp; 3)</button>
-        <button type="button" id="pu-tf-ECOLOGY_GAP" class="btn-chip" data-action="filter-pu-tracks" data-tier="ECOLOGY_GAP" aria-pressed="false" tabindex="-1">Natura 2000 Gap (Track 4: 20%)</button>
+      <div class="flex flex-wrap gap-1" role="group" aria-label="Filter Suggested Applications by Input Type">
+        <button type="button" id="pu-tf-ALL" class="btn-chip active" data-action="filter-pu-tracks" data-tier="ALL" aria-pressed="true" tabindex="0">All public tracks</button>
+        <button type="button" id="pu-tf-PLANNING" class="btn-chip" data-action="filter-pu-tracks" data-tier="PLANNING" aria-pressed="false" tabindex="-1">Planning records</button>
+        <button type="button" id="pu-tf-SCENARIOS" class="btn-chip" data-action="filter-pu-tracks" data-tier="SCENARIOS" aria-pressed="false" tabindex="-1">Educational scenarios</button>
+        <button type="button" id="pu-tf-SPATIAL" class="btn-chip" data-action="filter-pu-tracks" data-tier="SPATIAL" aria-pressed="false" tabindex="-1">Spatial inputs</button>
       </div>
     </div>
 
@@ -1349,10 +1335,10 @@ def build_powerup_drenthe_page() -> Path:
   <section id="pu-sec-don" class="card mb-4" data-scroll-reveal aria-label="Interactive DON-Regio Map and Track 5 Smart Prioritization Simulator">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
       <div>
-        <div class="section-kicker" data-i18n="puSec3Kicker">03 &bull; Track 5 &amp; Track 3 Live Decision Workbench (TenneT + Enexis + N.V. RENDO)</div>
-        <h2 data-i18n="puSec3Title">Interactive DON-Regio Substation Map, Wijk/Gemeente Priority Ranker &amp; 2027–2035 Roadmap</h2>
+        <div class="section-kicker" data-i18n="puSec3Kicker">03 &bull; Authored planning demonstration</div>
+        <h2 data-i18n="puSec3Title">Station context and illustrative work-package comparison</h2>
         <p class="text-xs text-muted mt-1">
-          Real Kadaster/CBS PDOK boundaries + all <strong>12 Drenthe</strong> &amp; <strong>31 Overijssel</strong> HS/MS records (highlighting the <strong>21 DON-regio core stations</strong> and <strong>N.V. RENDO net-op-net enclaves</strong> at <em>Hoogeveen OS Riegmeer</em> &amp; <em>Steenwijk</em>).
+          Public province boundaries and <strong>43 Drenthe/Overijssel station records</strong> provide planning context. The <strong>21-record DON subset</strong>, envelope and connecting lines are authored map selections; they are not a complete electrical topology. Coordinates are approximate.
         </p>
       </div>
       <div class="flex flex-wrap gap-1" role="group" aria-label="DON Map Station Scope">
@@ -1367,7 +1353,7 @@ def build_powerup_drenthe_page() -> Path:
       <!-- LEFT: PDOK DRENTHE + OVERIJSSEL DON-REGIO SVG MAP -->
       <div>
         <div class="pu-map-stage">
-          <svg id="pu-don-svg" viewBox="0 0 540 548" style="width:100%; height:auto; display:block; user-select:none;" role="img" aria-label="PDOK GIS Map of Drenthe and Overijssel showing the DON-Regio envelope, N.V. RENDO enclaves at Hoogeveen and Steenwijk, and 43 HS/MS stations">
+          <svg id="pu-don-svg" viewBox="0 0 540 548" style="width:100%; height:auto; display:block; user-select:none;" role="img" aria-label="Drenthe and Overijssel planning map with approximate station anchors and an authored DON selection; lines are illustrative">
             <path d="{svg_layers['overijssel_path']}" class="pu-don-prov-ov" />
             <path d="{svg_layers['drenthe_path']}" class="pu-don-prov" />
             <polygon points="{svg_layers['don_envelope_points']}" fill="rgba(124, 58, 237, 0.07)" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="5,4" pointer-events="none" />
@@ -1389,8 +1375,8 @@ def build_powerup_drenthe_page() -> Path:
         <div class="flex flex-wrap items-center justify-between gap-1 text-xs text-muted mt-2 mb-2">
           <span><i style="display:inline-block;width:9px;height:9px;border-radius:99px;background:#7c3aed;margin-right:4px;"></i>N.V. RENDO Enclave (HGV, SW)</span>
           <span><i style="display:inline-block;width:9px;height:9px;border-radius:99px;background:#dc2626;margin-right:4px;"></i>&ge;15 MW '26 Deficit</span>
-          <span><i style="display:inline-block;width:9px;height:9px;border-radius:99px;background:#d97706;margin-right:4px;"></i>Scarcity Lock</span>
-          <span><i style="display:inline-block;width:9px;height:9px;border-radius:99px;border:2px solid var(--emerald);margin-right:4px;"></i>Top-3 Beslismodel</span>
+          <span><i style="display:inline-block;width:9px;height:9px;border-radius:99px;background:#d97706;margin-right:4px;"></i>Planning scarcity classification</span>
+          <span><i style="display:inline-block;width:9px;height:9px;border-radius:99px;border:2px solid var(--emerald);margin-right:4px;"></i>Top-3 synthetic packages</span>
         </div>
 
         <div id="pu-station-hud" class="subcard" data-spotlight aria-live="polite"></div>
@@ -1400,37 +1386,38 @@ def build_powerup_drenthe_page() -> Path:
       <div>
         <div class="subcard mb-3" data-spotlight>
           <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-            <strong class="text-sm">Track 5 DON-Regio Policy Weights &amp; Technician Capacity (Shortcut: <kbd>P</kbd>)</strong>
+            <strong class="text-sm">Illustrative preference weights &amp; assumed technician budget (Shortcut: <kbd>P</kbd>)</strong>
             <div class="flex flex-wrap gap-1">
-              <button type="button" id="pu-preset-balanced" class="btn-chip active" data-action="set-don-preset" data-preset="balanced">Consensus</button>
+              <button type="button" id="pu-preset-balanced" class="btn-chip active" data-action="set-don-preset" data-preset="balanced">Balanced example</button>
               <button type="button" id="pu-preset-exec_first" class="btn-chip" data-action="set-don-preset" data-preset="exec_first">Monteurs-First</button>
               <button type="button" id="pu-preset-housing_care" class="btn-chip" data-action="set-don-preset" data-preset="housing_care">Woningbouw &amp; Zorg</button>
               <button type="button" id="pu-preset-industrial" class="btn-chip" data-action="set-don-preset" data-preset="industrial">Industrie &amp; Hubs</button>
             </div>
           </div>
 
+          <p class="text-xs text-muted">Authored synthetic scenario: benefits, costs, effort, scores and phase budgets are assumptions. The weighted ordering and simple phase allocation are not an operator plan, an optimization proof or legal connection priority.</p>
           <div class="grid-2 text-xs" style="gap:10px 14px;">
             <div>
-              <div class="flex justify-between mb-1"><label for="pu-sl-tech">1. Technical MW / Flex Impact</label><span id="pu-val-wtech" class="mono font-bold">30%</span></div>
+              <div class="flex justify-between mb-1"><label for="pu-sl-tech">1. Assumed technical benefit score</label><span id="pu-val-wtech" class="mono font-bold">30%</span></div>
               <input id="pu-sl-tech" type="range" min="0" max="100" step="5" value="30" class="w-full" />
             </div>
             <div>
-              <div class="flex justify-between mb-1"><label for="pu-sl-cost">2. Cost-Benefit Efficiency (€/kW)</label><span id="pu-val-wcost" class="mono font-bold">25%</span></div>
+              <div class="flex justify-between mb-1"><label for="pu-sl-cost">2. Authored cost score</label><span id="pu-val-wcost" class="mono font-bold">25%</span></div>
               <input id="pu-sl-cost" type="range" min="0" max="100" step="5" value="25" class="w-full" />
             </div>
             <div>
-              <div class="flex justify-between mb-1"><label for="pu-sl-exec">3. Execution &amp; Monteurs Feasibility</label><span id="pu-val-wexec" class="mono font-bold">25%</span></div>
+              <div class="flex justify-between mb-1"><label for="pu-sl-exec">3. Assumed execution score</label><span id="pu-val-wexec" class="mono font-bold">25%</span></div>
               <input id="pu-sl-exec" type="range" min="0" max="100" step="5" value="25" class="w-full" />
             </div>
             <div>
-              <div class="flex justify-between mb-1"><label for="pu-sl-soc">4. Societal Value (ACM Cat 1–3)</label><span id="pu-val-wsoc" class="mono font-bold">20%</span></div>
+              <div class="flex justify-between mb-1"><label for="pu-sl-soc">4. Illustrative social preference</label><span id="pu-val-wsoc" class="mono font-bold">20%</span></div>
               <input id="pu-sl-soc" type="range" min="0" max="100" step="5" value="20" class="w-full" />
             </div>
           </div>
 
           <div class="mt-2 pt-2 text-xs" style="border-top:1px solid var(--border);">
             <div class="flex justify-between mb-1">
-              <label for="pu-sl-fte"><strong>Regional Enexis + RENDO Technician Execution Pool (Monteurs-FTE Cap):</strong></label>
+              <label for="pu-sl-fte"><strong>Assumed technician budget relative to the example baseline:</strong></label>
               <span id="pu-val-fte" class="mono font-bold">100%</span>
             </div>
             <input id="pu-sl-fte" type="range" min="60" max="140" step="5" value="100" class="w-full" />
@@ -1449,14 +1436,14 @@ def build_powerup_drenthe_page() -> Path:
   <section id="pu-sec-schedule" class="card mb-4" data-scroll-reveal aria-label="PowerUp Drenthe 30-Hour Timetable">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
       <div>
-        <div class="section-kicker" data-i18n="puSec4Kicker">04 &bull; 30-Hour Sprint Choreography (Thu 12 Nov 09:00 – Fri 13 Nov 21:00)</div>
-        <h2 data-i18n="puSec4Title">Official Timetable, Mandatory Checkpoints &amp; 120-Second .MP4 Pitch Rules</h2>
+        <div class="section-kicker" data-i18n="puSec4Kicker">04 &bull; Verified public phases; exact times unconfirmed</div>
+        <h2 data-i18n="puSec4Title">Program overview and details to confirm</h2>
       </div>
       <div class="flex flex-wrap gap-1" role="group" aria-label="Filter Timetable Slots">
-        <button type="button" id="pu-ttbtn-ALL" class="btn-chip active" data-action="filter-pu-tt" data-tt="ALL" aria-pressed="true">All 15 Milestones</button>
-        <button type="button" id="pu-ttbtn-THU" class="btn-chip" data-action="filter-pu-tt" data-tt="THU" aria-pressed="false">Thu 12 Nov (8)</button>
-        <button type="button" id="pu-ttbtn-FRI" class="btn-chip" data-action="filter-pu-tt" data-tt="FRI" aria-pressed="false">Fri 13 Nov (7)</button>
-        <button type="button" id="pu-ttbtn-MANDATORY" class="btn-chip" data-action="filter-pu-tt" data-tt="MANDATORY" aria-pressed="false">Mandatory &amp; Golden Ticket (6)</button>
+        <button type="button" id="pu-ttbtn-ALL" class="btn-chip active" data-action="filter-pu-tt" data-tt="ALL" aria-pressed="true">All public phases</button>
+        <button type="button" id="pu-ttbtn-THU" class="btn-chip" data-action="filter-pu-tt" data-tt="THU" aria-pressed="false">Thu 12 Nov</button>
+        <button type="button" id="pu-ttbtn-FRI" class="btn-chip" data-action="filter-pu-tt" data-tt="FRI" aria-pressed="false">Fri 13 Nov</button>
+        <button type="button" id="pu-ttbtn-BOTH" class="btn-chip" data-action="filter-pu-tt" data-tt="BOTH" aria-pressed="false">Across both days</button>
       </div>
     </div>
 
@@ -1464,12 +1451,12 @@ def build_powerup_drenthe_page() -> Path:
   </section>
 
   <!-- =====================================================================
-       SECTION 05: HACKPACK BASELINE RECONCILIATION & PUBQUIZ TRAINER
+       SECTION 05: EVIDENCE COMPARISON & OPTIONAL PRACTICE
        ===================================================================== -->
-  <section id="pu-sec-quiz" class="card mb-4" data-scroll-reveal aria-label="HackPack Baseline Reconciliation and Pubquiz Trainer">
+  <section id="pu-sec-quiz" class="card mb-4" data-scroll-reveal aria-label="Evidence Comparison and Optional Practice Quiz">
     <div class="mb-3">
-      <div class="section-kicker" data-i18n="puSec5Kicker">05 &bull; Jury Fact Alignment (HackPack p. 5 vs. H1-2026 Census) &amp; Golden-Ticket Trainer</div>
-      <h2 data-i18n="puSec5Title">Baseline Stat Reconciliation &amp; Interactive 10-Question Pubquiz Practice</h2>
+      <div class="section-kicker" data-i18n="puSec5Kicker">05 &bull; Evidence comparison and optional practice</div>
+      <h2 data-i18n="puSec5Title">Source notes and grid-knowledge practice quiz</h2>
     </div>
 
     <div class="pu-quiz-layout">
@@ -1478,19 +1465,19 @@ def build_powerup_drenthe_page() -> Path:
           <thead>
             <tr>
               <th>Metric</th>
-              <th>HackPack v0.8 (p. 5)</th>
-              <th>Repo Audited (H1-2026 / IP2026)</th>
-              <th>Jury &amp; Pitch Alignment Note</th>
+              <th>Participant-pack attribution</th>
+              <th>Repository evidence and estimates</th>
+              <th>Scope and uncertainty</th>
             </tr>
           </thead>
           <tbody id="pu-rec-tbody"></tbody>
         </table>
       </div>
 
-      <aside class="card" style="margin:0; padding:18px 20px;" data-spotlight aria-label="Interactive Golden Ticket Pubquiz Trainer">
+      <aside class="card" style="margin:0; padding:18px 20px;" data-spotlight aria-label="Optional Grid-Knowledge Practice Quiz">
         <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-          <span class="badge badge-amber">Thu 20:00 &bull; Golden Ticket Rehearsal</span>
-          <span id="pu-quiz-score-badge" class="badge badge-blue">Score: 0 / 0 (1/10)</span>
+          <span class="badge badge-amber">Authored practice; not an event qualification</span>
+          <span id="pu-quiz-score-badge" class="badge badge-blue">Practice score</span>
         </div>
         <div id="pu-quiz-stage"></div>
       </aside>
@@ -1505,7 +1492,7 @@ def build_powerup_drenthe_page() -> Path:
     <a href="grid_congestion_nl.html">Congestion &amp; Top-5</a> &bull;
     <a href="energy_market_nl.html">NL Energy Market &amp; EDSN</a> &bull;
     <a href="grid_congestion_3d.html">3D Substation Twin</a> &bull;
-    <a href="hackathon_winning_ideas.html">10 Winning Hackathon Ideas</a> &bull;
+    <a href="hackathon_winning_ideas.html">10 Scoped Hackathon Ideas</a> &bull;
     <a href="../data/powerup_drenthe_hackathon_tracks.json">Download PowerUp JSON</a>
   </footer>
 </main>
@@ -1526,7 +1513,7 @@ def build_powerup_drenthe_page() -> Path:
 
     html_out = base_dir / "pages" / "powerup_drenthe.html"
     html_out.parent.mkdir(parents=True, exist_ok=True)
-    html_out.write_text(html_content, encoding="utf-8", newline="\n")
+    html_out.write_text(readable_page(html_content), encoding="utf-8", newline="\n")
     print(f"Successfully generated {html_out} ({html_out.stat().st_size:,} bytes) & {json_out.name}")
     return html_out
 

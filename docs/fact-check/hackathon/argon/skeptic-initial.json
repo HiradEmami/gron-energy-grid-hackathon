@@ -1,0 +1,211 @@
+{
+  "reviewer": "skeptic",
+  "panel": "argon",
+  "model": "argon",
+  "effort": "high",
+  "model_configuration": "Antigravity Argon (EFFORT LEVEL: 1.00 / High reasoning; Model='inherit')",
+  "review_date": "2026-10-30",
+  "ballot_stage": "independent_initial_frozen",
+  "assumptions": [
+    "Assumed 3–4 experts combining energy/grid and web/data skills.",
+    "30-hour hackathon.",
+    "Public or explicitly synthetic data.",
+    "Possible hackathon-specific data is a bonus, not a prerequisite.",
+    "No privileged telemetry, hardware deployment or guaranteed pilot.",
+    "Existing-work eligibility and detailed submission requirements remain unverified."
+  ],
+  "top_pick": "WIN-04",
+  "runner_up": "WIN-02",
+  "ballots": [
+    {
+      "id": "WIN-01",
+      "vote": "conditional",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 5,
+      "reason": "Directly targets Track 5's public prioritization question and can anchor upstream gates in verified Enexis IP2026 station statuses (including TenneT Fase 2 demand locks across Drenthe stations and RENDO net-op-net enclave dependencies at Hoogeveen/Steenwijk). However, neither Enexis, TenneT nor RENDO publishes project technician-hours, crew-skill fungibility or feeder-level payoff metrics, so ranking 3–5 illustrative work packages risks double synthetic circularity unless framed around rank-reversal boundaries under uncertainty rather than point-estimate rankings.",
+      "blocker": "Complete absence of public DSO/TSO technician-hour budgets and specialized crew constraints (HV commissioning vs MS cable jointers), compounded by the institutional boundary between non-discriminatory ACM connection-priority rules, provincial pMIEK advice, and separate TenneT/Enexis/RENDO capital execution schedules.",
+      "vote_change_test": "Upgrade to support if kickoff mentors provide bounded DSO/TSO labor-effort archetypes per project class (or if the MVP computes full global weight- and hour-interval rank-stability regions across real IP2026 station dependency chains); downgrade to oppose if reduced to a 3-row deterministic weighted spreadsheet.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 3,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-02",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 4,
+      "rank": 2,
+      "reason": "Strong public geospatial foundation in Drenthe via PDOK (Natura 2000, NNN, BGT/TOP10NL, waterboard crossings and BRO soil/peat layers) paired with verified IP2026 substation anchors, avoiding synthetic data circularity on surface corridor overlaps. Stripped of false zero-nitrogen, NEN 3650 root-clearance and permit-acceleration claims, linking measured spatial crossings directly to triggered Omgevingswet, waterschap, AERIUS and geotechnical evidence gaps yields a credible Track 4 screening tool.",
+      "blocker": "Public PDOK layers are blind to WIBON/KLIC underground utility congestion inside road verges, private parcel easement holdouts (zakelijk recht), multi-season protected-species presence and non-local AERIUS nitrogen dispersion from construction transport and mobile machinery.",
+      "vote_change_test": "Downgrade to conditional or oppose if the UI presents low surface-polygon overlap as a buildable or low-nitrogen route without prominent KLIC, Kadaster and AERIUS dispersion caveats, or if GIS layer integration slips into static pre-rendered screenshots.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 4,
+        "distinctiveness": 3,
+        "design_value": 4,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-03",
+      "vote": "conditional",
+      "confidence": 4,
+      "evidence_readiness": 2,
+      "build_feasibility": 4,
+      "rank": 6,
+      "reason": "Quarter-hour collective cap modeling and auditable cost/curtailment allocation address a genuine commercial governance bottleneck for Drenthe business parks (Track 3), and post-hackathon B2B sharing of customer-owned Grootverbruik AMR CSVs under NDA is legally plausible. Nevertheless, under public-data constraints all four 15-minute company profiles and shiftable blocks are 100% synthetic, creating high circularity risk where team-authored anti-correlated loads trivially manufacture diversity gains.",
+      "blocker": "Confidentiality of commercial 15-minute load profiles and private Enexis/RENDO MV feeder topology needed to verify whether four firms actually share a single unconstrained distribution node eligible for Enexis's post-2027 Groepstransportovereenkomst (GTO) framework.",
+      "vote_change_test": "Upgrade to support if kickoff supplies anonymized business-park 15-minute metering data or if the demo centers on adversarial winter-coincidence stress tests showing when diversity collapses and how cost-allocation rules diverge under curtailment penalties.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-04",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 5,
+      "build_feasibility": 5,
+      "rank": 1,
+      "reason": "Highest empirical integrity and zero synthetic circularity: rests on 1,900 reconciled Enexis IP2026 fields across 119 assessment records (including all 12 Drenthe HS/MS stations) with exact source traceability. Exposes decisive institutional facts routinely missed in pitches—that 7 of 12 Drenthe stations are locally Enexis Fase 0 yet blocked upstream by TenneT Fase 2, Musselkanaal Zandberg faces switchgear-bay scarcity rather than MWh deficit, and Hoogeveen/Steenwijk couple into RENDO enclaves—while refuting the annual MWh/MW battery-duration fallacy.",
+      "blocker": "Covers Enexis HS/MS planning tables only (lacking an equivalent public station-level matrix for co-organizer RENDO's internal MV grid or TenneT's internal 110 kV line impedances), faces unverified organizer rules on reusing pre-reconciled repository data, and risks feeling like a passive appendix viewer unless paired with an interactive chronology counterexample.",
+      "vote_change_test": "Downgrade to conditional if organizer rules prohibit reusing existing IP2026 reconciliations without leaving time to re-extract a clean Drenthe subset and interactive chronological counterexample, or if kickoff provides rich hourly station telemetry that unlocks direct time-series modeling elsewhere.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 5,
+        "demo_value": 3,
+        "distinctiveness": 4,
+        "design_value": 3,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-05",
+      "vote": "oppose",
+      "confidence": 5,
+      "evidence_readiness": 2,
+      "build_feasibility": 4,
+      "rank": 9,
+      "reason": "Operates on two or three fictional cells with zero Drenthe grid data, impedances, protection settings or asset anchors. Once transient stability, short-circuit protection, earthing, converter fault saturation and AC-to-DC cable qualification are rightly excluded, toggling 'communication loss' in a browser steady-state droop equation is near-tautological and leaves behind a generic textbook widget uncompetitive before TenneT, Enexis and RENDO engineers.",
+      "blocker": "Complete absence of real MV/LV protection, converter dynamic-limit and cable-qualification parameters in public data, meaning the steady-state algebraic toy omits every physical failure mode that actually governs cellular or SOP/MVDC grid viability.",
+      "vote_change_test": "Reconsider toward conditional only if Track 1 kickoff explicitly requests a pedagogical conceptual architecture explainer and supplies benchmark MV feeder impedances, converter ratings and contingency test cases.",
+      "assessments": {
+        "problem_fit": 2,
+        "technical_clarity": 3,
+        "demo_value": 2,
+        "distinctiveness": 2,
+        "design_value": 3,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-06",
+      "vote": "oppose",
+      "confidence": 4,
+      "evidence_readiness": 2,
+      "build_feasibility": 4,
+      "rank": 7,
+      "reason": "Although the three-phase physical distinction between feeder voltage drop, neutral-shift phase unbalance and thermal ampacity is technically clean and honestly includes an 'undetermined from aggregate kVA' case, hard statutory privacy and DSO data walls leave zero public LV telemetry or street topology in Drenthe. Consequently, it cannot triage or prioritize a single real neighborhood for Track 5 and teaches basic three-phase diagnostics that DSO asset engineers already know.",
+      "blocker": "Residential per-phase smart-meter P4 voltages/currents, customer-to-phase wiring and LV cable cross-sections are strictly non-public under GDPR, System Code article 8.3 and the Netbeheer Nederland data code (with k>=10 offering neither open access nor automatic GDPR immunity).",
+      "vote_change_test": "Upgrade to conditional or support if Enexis or RENDO releases an anonymized per-phase LV transformer/street measurement dataset at kickoff that enables empirical neighborhood triage.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 4,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-07",
+      "vote": "conditional",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 4,
+      "reason": "Chronological 8,760-hour industrial heat, thermal storage and backup-fuel dispatch under restricted grid-charging windows exposes a real, non-circular physical constraint for Track 3: annual percentage hour availability does not translate into equivalent electric heat share when MW charging caps and multi-day winter curtailment blocks bind. Can use real NL hourly day-ahead prices and Enexis Blokstroom rules, but remains conditional because factory steam curves and local MV curtailment chronologies are synthetic.",
+      "blocker": "No public hourly industrial steam profiles or station-specific MV congestion-curtailment histories exist for Drenthe, and TenneT's TDTR (>=85% hours) contract is legally unavailable to regional Enexis/RENDO MV-connected factories.",
+      "vote_change_test": "Upgrade to support if bounded strictly to regional MV contract structures (e.g., Enexis Blokstroom 00:00–06:00 plus parametric multi-day winter curtailment sweeps) or paired with an industrial partner load profile at kickoff; downgrade to oppose if it conflates TenneT TDTR with regional MV access.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 3,
+        "distinctiveness": 4,
+        "design_value": 3,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-08",
+      "vote": "oppose",
+      "confidence": 5,
+      "evidence_readiness": 1,
+      "build_feasibility": 4,
+      "rank": 10,
+      "reason": "Suffers from fatal synthetic circularity and a complete public-data blackout: customer connection queues, KvK identities, consent records and utilization telemetry are confidential, so flagging duplicates or missing fields on team-authored synthetic dossiers merely rediscovers patterns planted in the fixture. Stripped of live queue access and physical headroom math, it collapses into a generic administrative CRUD review table unable to inform Track 2 regional choices.",
+      "blocker": "Total statutory and commercial confidentiality of applicant-level DSO/TSO connection queues, plus the fundamental disconnect between administrative request deduplication, legal GOTORK unused-right safeguards (Stcrt. 2024-13531 art. 7.13), and simultaneous physical MW headroom.",
+      "vote_change_test": "Reconsider toward conditional only if an organizer explicitly scopes a queue-intake workflow challenge at kickoff and provides de-identified historical application schemas, operator matching policies and empirical false-positive benchmarks.",
+      "assessments": {
+        "problem_fit": 2,
+        "technical_clarity": 3,
+        "demo_value": 2,
+        "distinctiveness": 2,
+        "design_value": 2,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-09",
+      "vote": "oppose",
+      "confidence": 4,
+      "evidence_readiness": 2,
+      "build_feasibility": 3,
+      "rank": 8,
+      "reason": "While browser-based visual siting comparisons and consultation logs have superficial UI appeal for Track 4, rendering earth berms, vegetation and setbacks with unverified illustrative dimensions risks misleading residents into preferring layouts that fail thermal radiator cooling, heavy-transport access, NEN 3840 safety clearances or 100 Hz low-frequency acoustic diffraction. Once invalid physics and permit claims are stripped, analytical substance reduces to illustrative mockups plus a comment export.",
+      "blocker": "Absence of site-validated acoustic source/diffraction models (especially around 100 Hz transformer hum), thermal derating constraints for enclosed/bermed equipment, and binding DSO civil/safety clearance envelopes.",
+      "vote_change_test": "Upgrade toward conditional only if kickoff provides official DSO standard substation civil/clearance envelopes and Track 4 explicitly prioritizes resident-consultation UX prototypes over spatial/engineering feasibility.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 2,
+        "demo_value": 4,
+        "distinctiveness": 3,
+        "design_value": 4,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-10",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 3,
+      "reason": "Avoids synthetic weather circularity by driving hourly electric vs hybrid heating balances with verifiable multi-year KNMI Drenthe meteorological series (e.g., Hoogeveen/Eelde cold spells vs mild winters), physical COP-temperature degradation and empirical reference bounds from Enexis's Dalen (Drenthe) hybrid heat-pump pilot (10–25% evening-peak reduction at ~40% participation). Cleanly quantifies the Track 1 trade-off between rare frost-hour electric kW peaks, annual backup-fuel share and dual-grid cost sensitivity in 30 hours.",
+      "blocker": "Unobserved neighborhood LV transformer thermal state, household non-heating load coincidence and building-specific radiator temperatures prevent any grid-safety guarantee, while residential hydrogen-network availability in Drenthe is unestablished and hybrid calculators face genre familiarity.",
+      "vote_change_test": "Downgrade to conditional if built on a single synthetic cold-day curve instead of real multi-year KNMI Drenthe weather series with Dalen synchronization/participation sensitivity and gas-grid standing-charge tradeoffs.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 4
+      }
+    }
+  ]
+}

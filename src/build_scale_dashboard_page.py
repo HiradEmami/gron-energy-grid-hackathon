@@ -14,6 +14,9 @@ Dutch primary-source figures.
 
 from __future__ import annotations
 
+from html_readability import readable_page
+from link_policy import SOURCE_LINK_JS
+
 import json
 from pathlib import Path
 
@@ -104,7 +107,7 @@ SCALE_BODY_HTML = r"""
           <div class="flex flex-wrap items-baseline gap-3 mt-2">
             <svg id="bento-dot-num" class="bento-dots" height="44" role="img" aria-label="€25.0B"></svg>
             <span class="bento-delta" id="bento-stream-delta">&euro;10B&ndash;&euro;40B/yr BCG/NBNL range</span>
-            <span class="bento-muted" id="bento-stream-sub">&bull; ~2.2% of Dutch GDP &bull; 75.98 GW gross queue</span>
+            <span class="bento-muted" id="bento-stream-sub">&bull; Authored scenario &bull; Not measured annual damage</span>
           </div>
 
           <div class="bento-plot-stage" id="bento-stream-box">
@@ -161,10 +164,10 @@ SCALE_BODY_HTML = r"""
         <div class="bento-in" style="justify-content:space-between;">
           <div class="flex items-center justify-between gap-2">
             <span class="bento-cap" data-i18n="sdKpiBacklogCap">GV Queue &amp; 2030 IBN Cliff</span>
-            <span class="bento-delta" id="bento-backlog-badge">84% &ge; 2030</span>
+            <span class="bento-delta" id="bento-backlog-badge">Assumed 84% &ge; 2030</span>
           </div>
           <div class="flex items-baseline gap-2">
-            <span class="bento-big" id="bento-backlog-val">15,106</span>
+            <span class="bento-big" id="bento-backlog-val">15,498</span>
             <span class="bento-muted" id="bento-backlog-unit">DSO GV requests (9.99 GW)</span>
           </div>
           <div>
@@ -284,7 +287,7 @@ SCALE_BODY_HTML = r"""
     <div class="filter-toolbar">
       <div>
         <h2 style="margin:0; font-size:1.12rem;" data-i18n="sdLedgerHeading">Primary-Source Financial &amp; Physical Scale Ledger (28 Audited Claims)</h2>
-        <div class="text-xs text-muted mt-1" id="scale-ledger-count">Showing 28 of 28 audited primary-source claims</div>
+        <div class="text-xs text-muted mt-1" id="scale-ledger-count">Showing 28 of 28 reviewed source claims</div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <div class="pill-group-flip" data-flip-group="scale-cat" role="group" aria-label="Filter Evidence Category">
@@ -322,7 +325,7 @@ SCALE_BODY_HTML = r"""
   <div id="bento-tooltip" class="bento-tip" role="status" aria-live="polite"></div>
 """
 
-SCALE_RUNTIME_JS = r"""
+SCALE_RUNTIME_JS = SOURCE_LINK_JS + r"""
     const SCALE_DATA = deepFreezeDataset(__RAW_SCALE_DATA__);
     const I18N_BUNDLE = deepFreezeDataset(__RAW_I18N_BUNDLE__);
     const NS = 'http://www.w3.org/2000/svg';
@@ -957,7 +960,7 @@ SCALE_RUNTIME_JS = r"""
       const bSub = document.getElementById('bento-backlog-sub');
       const bSvg = document.getElementById('bento-backlog-bars');
 
-      const activeReqs = isMit ? 7250 : 15106;
+      const activeReqs = isMit ? 7250 : 15498;
       const cliffRatio = isMit ? 0.56 : 0.84;
       const backlogTargetNum = bentoState.unit === 'PHYS' ? (isMit ? 21.8 : 44.2) : activeReqs;
       const prevBacklogNum = lastBacklogNumVal === null ? 0 : lastBacklogNumVal;
@@ -972,12 +975,12 @@ SCALE_RUNTIME_JS = r"""
           : (isNl ? 'RNB GV-wachtrij (9,99 GW)' : 'DSO GV requests (9.99 GW)');
       }
       if (bBadge) {
-        bBadge.textContent = Math.round(cliffRatio * 100) + '% >= 2030';
+        bBadge.textContent = (isNl ? 'Aanname ' : 'Assumed ') + Math.round(cliffRatio * 100) + '% >= 2030';
       }
       if (bSub) {
         bSub.textContent = isMit
-          ? (isNl ? 'Gate-2 schrapt >50% spook-BESS + prefab FUN' : 'Gate-2 purges >50% phantom BESS + prefab FUN')
-          : (isNl ? '8–12 jr HS-bouwtijd • 11.128 bij Enexis' : '8–12 yr HV build vs. 11,128 Enexis GV queue');
+          ? (isNl ? 'Zelfgekozen afname van aanvragen; geen vastgestelde ontdubbeling' : 'Assumed request reduction; no verified deduplication')
+          : (isNl ? 'H1 2026 broncijfers; jaaraandeel is een aanname' : 'H1 2026 source counts; timing share is assumed');
       }
 
       const backlogRects = [];
@@ -1053,7 +1056,7 @@ SCALE_RUNTIME_JS = r"""
         mWrap.innerHTML = '';
         const meters = [
           {
-            label: isNl ? 'Kopervrij Piekpotentieel (GOTORK/ATR/GTO)' : 'Non-Copper Peak Relief Ceiling',
+            label: isNl ? 'Kopervrij Piekpotentieel (GOTORK/ATR/GTO)' : 'Illustrative Non-Copper Relief Assumption',
             pct: isMit ? 82.0 : 52.0,
             right: isMit ? '82% active' : '52.0% max'
           },
@@ -1505,8 +1508,8 @@ SCALE_RUNTIME_JS = r"""
           bar.setAttribute('fill-opacity', '1');
           showBentoTip(ev, '#' + it.rank + ' ' + fullTitle, [
             { label: 'MCDA Rubric Score', val: it.score + ' / 100', color: '#fbbf24' },
-            { label: isNl ? 'Vrijgespeeld vermogen' : 'Gross Unlocked Headroom', val: '+' + it.gw_unlock.toFixed(1) + ' GW', color: '#34d399' },
-            { label: isNl ? 'Schadereductie' : 'Annual Damage Saved', val: '−€' + it.eur_save_b.toFixed(1) + 'B/yr', color: '#60a5fa' }
+            { label: isNl ? 'Aangenomen extra vermogen' : 'Assumed Additional Headroom', val: '+' + it.gw_unlock.toFixed(1) + ' GW', color: '#34d399' },
+            { label: isNl ? 'Aangenomen voordeel' : 'Assumed Annual Benefit', val: '−€' + it.eur_save_b.toFixed(1) + 'B/yr', color: '#60a5fa' }
           ]);
         });
         bar.addEventListener('pointerleave', () => {
@@ -1570,8 +1573,8 @@ SCALE_RUNTIME_JS = r"""
       const countEl = document.getElementById('scale-ledger-count');
       if (countEl) {
         countEl.textContent = isNl
-          ? ('Toont ' + filtered.length + ' van ' + SCALE_DATA.evidence_ledger.length + ' geverifieerde primaire claims')
-          : ('Showing ' + filtered.length + ' of ' + SCALE_DATA.evidence_ledger.length + ' audited primary-source claims');
+          ? ('Toont ' + filtered.length + ' van ' + SCALE_DATA.evidence_ledger.length + ' beoordeelde bronclaims')
+          : ('Showing ' + filtered.length + ' of ' + SCALE_DATA.evidence_ledger.length + ' reviewed source claims');
       }
 
       const emptyWrap = document.getElementById('scale-empty-wrap');
@@ -1598,8 +1601,8 @@ SCALE_RUNTIME_JS = r"""
             '<td class="mono font-bold" style="padding:8px 10px; white-space:nowrap;">' + escapeHtml(e.id) + '</td>' +
             '<td style="padding:8px 10px; white-space:nowrap;"><span class="badge">' + escapeHtml(e.category) + '</span></td>' +
             '<td class="mono font-semibold" style="padding:8px 10px; color:var(--blue-text); white-space:nowrap;">' + escapeHtml(e.metric) + '</td>' +
-            '<td style="padding:8px 10px; line-height:1.45;">' + escapeHtml(claimTxt) + '</td>' +
-            '<td style="padding:8px 10px; white-space:nowrap;"><a href="' + escapeHtml(e.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(e.source_title) + ' &nearr;</a></td>' +
+            '<td style="padding:8px 10px; line-height:1.45;">' + '<strong>' + escapeHtml(e.evidence_status) + '</strong><br>' + escapeHtml(claimTxt) + '<br><span class="text-muted">' + escapeHtml(e.evidence_note) + '</span></td>' +
+            '<td style="padding:8px 10px; white-space:nowrap;">' + sourceLink(e.url, escapeHtml(e.source_title), '', escapeHtml(e.source_title)) + '</td>' +
             '<td style="padding:8px 10px;"><button type="button" class="copy-chip" data-copy-kind="claim" data-copy-key="' + escapeHtml(e.id) + '">Copy</button></td>' +
           '</tr>';
         }).join('');
@@ -1888,6 +1891,8 @@ SCALE_RUNTIME_JS = r"""
             year: r.year,
             unit_mode: bentoState.unit,
             scenario: bentoState.scenario,
+            evidence_status: 'illustrative',
+            evidence_note: 'Authored annual paths, channel shares and mitigation assumptions; not measured losses or a calibrated forecast.',
             industry_44pct: Number(ch[0].toFixed(2)),
             housing_lv_24pct: Number(ch[1].toFixed(2)),
             curtailment_diesel_32pct: Number(ch[2].toFixed(2)),
@@ -1904,6 +1909,8 @@ SCALE_RUNTIME_JS = r"""
         const mdLines = [
           '# Dutch Network Congestion Cost & Scale Bento Snapshot (' + bentoState.horizon + ' • ' + bentoState.unit + ' • ' + bentoState.scenario + ')',
           '',
+          'Illustrative annual paths, channel shares and mitigation assumptions; not measured losses or a calibrated forecast.',
+          '',
           '| Year | Industry (44%) | Housing & LV (24%) | Curtailment & Diesel (32%) | Total | Gross Queue (GW) | Enexis Deficit (MW) |',
           '| :--- | :---: | :---: | :---: | :---: | :---: | :---: |',
           ...rows.map(r => {
@@ -1911,8 +1918,8 @@ SCALE_RUNTIME_JS = r"""
             return '| ' + r.year + ' | ' + formatChannelTipValue(ch[0]) + ' | ' + formatChannelTipValue(ch[1]) + ' | ' + formatChannelTipValue(ch[2]) + ' | **' + formatChannelTipValue(ch[0] + ch[1] + ch[2]) + '** | ' + r.queue_gw + ' GW | ' + r.enexis_mw + ' MW |';
           }),
           '',
-          '## Audited Scale Claims (' + claims.length + ')',
-          ...claims.slice(0, 12).map(c => '- **' + c.id + ' (' + c.metric + '):** ' + c.claim + ' (' + c.source_title + ')')
+          '## Reviewed Scale Claims (' + claims.length + ')',
+          ...claims.map(c => '- **' + c.id + ' (' + c.metric + ') — ' + c.evidence_status + ':** ' + c.claim + ' Scope: ' + c.evidence_note + ' (' + c.source_title + ')')
         ];
         return { filename: stem + '.md', mime: 'text/markdown;charset=utf-8', content: mdLines.join('\n') };
       }
@@ -1932,13 +1939,14 @@ SCALE_RUNTIME_JS = r"""
 
       if (fmt === 'svg') {
         const streamSvg = document.getElementById('bento-stream-svg');
-        const raw = streamSvg ? streamSvg.outerHTML : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 215"></svg>';
+        const raw = streamSvg ? streamSvg.outerHTML.replace(/(<svg\b[^>]*>)/, '$1<desc>Illustrative annual cost paths and assumed channel shares; not measured losses or a calibrated forecast.</desc>') : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 215"></svg>';
         return { filename: stem + '_streamgraph.svg', mime: 'image/svg+xml;charset=utf-8', content: raw };
       }
 
       if (fmt === 'html') {
         const htmlDoc = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>NL Congestion Scale Snapshot</title></head><body style="font-family:system-ui,sans-serif;padding:24px;max-width:880px;margin:auto;">' +
           '<h1>Dutch Grid Congestion Cost &amp; Scale Snapshot (' + escapeHtml(bentoState.horizon) + ')</h1>' +
+          '<p>Illustrative annual paths, channel shares and mitigation assumptions; not measured losses or a calibrated forecast.</p>' +
           '<p>Scenario: <strong>' + escapeHtml(bentoState.scenario) + '</strong> &bull; Lens: <strong>' + escapeHtml(bentoState.unit) + '</strong></p>' +
           '<ul>' + rows.map(r => '<li><strong>' + r.year + ':</strong> ' + escapeHtml(r.note) + ' (' + r.queue_gw + ' GW queue)</li>').join('') + '</ul>' +
           '</body></html>';
@@ -1947,6 +1955,8 @@ SCALE_RUNTIME_JS = r"""
 
       const jsonObj = {
         exported_at: new Date().toISOString(),
+        evidence_status: 'illustrative',
+        evidence_note: 'Authored annual paths, channel shares and mitigation assumptions; not measured losses or a calibrated forecast.',
         state: { ...bentoState, theme: currentStudioTheme, lang: currentLangMode },
         national_kpis: SCALE_DATA.national_kpis,
         series: rows,
@@ -2273,10 +2283,10 @@ def build_scale_dashboard_page() -> None:
 <main class="container" style="padding-top:18px; padding-bottom:42px;">
   <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
     <div class="flex flex-wrap items-center gap-2">
-      <span class="badge badge-red">€10B–€40B / yr NL Damage</span>
-      <span class="badge badge-amber">93.96% PC6 Afname Lock</span>
-      <span class="badge badge-blue">75.98 GW Gross Queue</span>
-      <span class="badge badge-emerald">€195B 2040 System CapEx</span>
+      <span class="badge badge-red">BCG 2024: €10–40B/yr potential</span>
+      <span class="badge badge-amber">PC6 snapshot: unverified</span>
+      <span class="badge badge-blue">Illustrative cost &amp; queue scenarios</span>
+      <span class="badge badge-emerald">€195B: historical IBO forecast</span>
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <span id="scale-hover-telemetry" class="coord-telemetry-pill">2026 &bull; EUR_B &bull; Unmitigated</span>
@@ -2315,7 +2325,7 @@ def build_scale_dashboard_page() -> None:
 
     html_out = base_dir / "pages" / "congestion_scale_dashboard.html"
     html_out.parent.mkdir(parents=True, exist_ok=True)
-    html_out.write_text(html_content, encoding="utf-8", newline="\n")
+    html_out.write_text(readable_page(html_content), encoding="utf-8", newline="\n")
     print(f"Successfully generated {html_out} ({html_out.stat().st_size:,} bytes)")
 
 

@@ -1,0 +1,306 @@
+{
+  "reviewer": "evaluator",
+  "panel": "fable",
+  "model": "claude-fable-5-1",
+  "effort": "high",
+  "model_configuration": "Claude Fable 5.1 (claude-fable-5-1) in Claude Code, high reasoning effort, solo evaluator; no subagents were used and no other reviewer votes were invented.",
+  "review_date": "2026-10-30",
+  "ballot_stage": "final_after_cross_review_of_astra_and_argon_ballots_amended_after_self_check",
+  "initial_ballot": {
+    "source": "docs/fact-check/hackathon/fable/evaluator-initial.json",
+    "sha256": "f622552ca28c626de3b736c214b41cbe7256fd8a0ee249fa9c2211037a5042df"
+  },
+  "assumptions": [
+    "Assumed 3-4 experts combining energy/grid and web/data skills.",
+    "30-hour hackathon.",
+    "Public or explicitly synthetic data.",
+    "Possible hackathon-specific data is a bonus, not a prerequisite.",
+    "No privileged telemetry, hardware deployment or guaranteed pilot.",
+    "Existing-work eligibility and detailed submission requirements remain unverified.",
+    "Unlike the Astra initial ballots, this initial ballot already uses the final expert-team assumptions, so any difference between this and the final ballot reflects cross-review only.",
+    "The bounded MVPs in REVIEW_BRIEF.md are assessed, not the original inflated claims; confidence is certainty in the recommendation, including opposition, not winning probability.",
+    "Final ballot follows reading FINAL_REPORT.md, the Astra critic/skeptic/judge initial and final ballots and reports, data/hackathon_review_votes.json and the Argon coordinator's initial ballot (the only Argon file present when this review started); it is therefore not a blind vote.",
+    "Disagreement with the Astra panel is preserved where the evidence did not change; agreement among model instances establishes no fact."
+  ],
+  "top_pick": "WIN-03",
+  "runner_up": "WIN-01",
+  "ballots": [
+    {
+      "id": "WIN-03",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 1,
+      "reason": "A self-contained quarter-hour model with four synthetic profiles, a collective cap, limited shifting and a transparent allocation example is fully buildable in 30 hours and yields physically meaningful before/after peaks within its stated assumptions. Cross-review verification found group transport agreements being signed now (Pannenweg with 14 firms in November 2025, De Waterlaat in Bergeijk, Deventer, Hapert) and a Noord-Brabant hub scheme that requires a per-park feasibility study, while a search found no open public simulator. That gives the bounded demo a documented user beyond the jury and matches Track 3 directly.",
+      "blocker": "Applicability of a group contract depends on a shared distribution station, compliant metering and participant agreements that synthetic profiles cannot show; profile complementarity can be manufactured, so a synchronized-peak case with no diversity benefit must be part of the demo.",
+      "vote_change_test": "If the Track 3 detail excludes collective business-park capacity, or Enexis mentors state that group contracts do not apply to the typical Drenthe park topology, reduce to conditional and rank below WIN-01. Downgrade also if synchronized profiles still show a diversity benefit or allocated costs do not sum to the modelled total.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 4,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 4
+      },
+      "change_status": "rank_and_assessment_changed_vote_unchanged",
+      "change_rationale": "Support, confidence 4, evidence 4 and build 5 unchanged; rank 2 to 1 and distinctiveness 2 to 3. The initial ballot called WIN-01 and WIN-03 close. Two verified facts moved the order: hubs with group contracts are being signed and a provincial scheme requires per-park feasibility studies, with no open public simulator found, so the demo has a documented user; and the IP2026 chapter 4 text shows Enexis already operates its own prioritisation systematics, which lowers the operator-side usefulness of WIN-01. The move is evidence-driven, not deference to the Astra or Argon top picks.",
+      "initial_vote": "support",
+      "initial_rank": 2
+    },
+    {
+      "id": "WIN-01",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 2,
+      "reason": "Closest fit to the only confirmed public Track 5 question. Cross-review verification in the IP2026 text (chapter 4, printed pages 27-33) confirms that Enexis cannot execute its whole work package on time because of its own execution capacity and external delays, names the shortfall the maakbaarheidsgat, applies a prioritisation systematics and aligns investments with TenneT scarcity. A budget-constrained sequencing explainer over published DON station records therefore addresses a real, public constraint, and investment IDs, status, planned measures, TenneT scarcity phase and joint IBN years are public. It is second because the same chapter shows the operator already prioritises internally, so the demo's value is explanation to province and municipalities, and because its hour and benefit inputs stay authored while WIN-03's outputs are physically consistent within synthetic inputs.",
+      "blocker": "No public technician-hour or crew-capacity data per work package (IP2026 expresses makeability in euro per year, not hours), so the ordering is illustrative; the demo must stay visibly separate from statutory connection prioritisation and must not merge the TenneT/Enexis Wijster project with RENDO's separate Riegmeer station.",
+      "vote_change_test": "If the Track 5 detail revealed at kickoff is operator work sequencing and mentors accept the published execution-capacity framing as context, raise back to first; if it concerns customer connection prioritisation, drop to conditional.",
+      "assessments": {
+        "problem_fit": 5,
+        "technical_clarity": 4,
+        "demo_value": 4,
+        "distinctiveness": 4,
+        "design_value": 3,
+        "student_fit": 3
+      },
+      "change_status": "rank_changed_vote_unchanged",
+      "change_rationale": "Support, confidence 4, evidence 3 and build 4 unchanged; rank 1 to 2. The premise was strengthened by the IP2026 chapter 4 text, but the same source shows an existing operator prioritisation process, and the skeptic's and judge's point that package hours and benefits remain authored stands. Evidence readiness stays 3 rather than the Astra panel's 4 because the essential budget input is not public.",
+      "initial_vote": "support",
+      "initial_rank": 1
+    },
+    {
+      "id": "WIN-07",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 3,
+      "reason": "An hourly heat-dispatch model with restricted charging windows, storage losses and backup fuel is a tractable expert build that speaks to industrial electrification under a limited connection, a concrete Track 3 problem for Drenthe's process industry around Emmen and Coevorden. Cost per delivered heat unit is the right comparison basis. Cross-review added a concrete acceptance test: equal available hours arranged in different chronologies must change unmet heat, and initial and final storage state must be accounted for.",
+      "blocker": "No public industrial steam-demand profile; storage cost and efficiency inputs come from vendor claims, so outputs are input-driven and must be shown as sensitivities rather than conclusions. Free initial storage energy or unlimited charging power would manufacture reliability.",
+      "vote_change_test": "If no normalised industrial heat-profile shape can be sourced publicly or from mentors, or a hand-calculated short case with matched initial and final storage state fails, move to conditional and rank below WIN-02.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 2,
+        "student_fit": 3
+      },
+      "change_status": "unchanged",
+      "change_rationale": "Vote, rank and scores unchanged. The Astra panel's unanimous final support and the judge's chronology experiment agree with this placement; the test was sharpened, not the recommendation.",
+      "initial_vote": "support",
+      "initial_rank": 3
+    },
+    {
+      "id": "WIN-02",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 4,
+      "reason": "Natura 2000, national nature network and landscape layers are public through PDOK and provincial services, so a two-or-three corridor overlap comparison with a missing-evidence checklist is buildable and fits Track 4. Cross-review established that layer version and legal status are part of the product: the Astra judge and skeptic record the formal gazette notice giving 17 September to 28 October 2026 for the NNN 2026 consultation with decisions expected in December, so the adopted NNN 2024 and Natura 2000 layers must be labelled by date and status. For a GIS-capable expert team that is a routine feature, not a material dependency, so support stands.",
+      "blocker": "Overlap length is a thin indicator; without soil, land-rights or existing-cable layers the comparison stays schematic, a versioned local extract must be prepared early, and a GIS-capable team member is required.",
+      "vote_change_test": "If a versioned local extract and two hand-checked intersections cannot be produced in the first six hours, drop to conditional; if a public corridor study can serve as the baseline, raise to rank 3.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 3,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 4,
+        "student_fit": 4
+      },
+      "change_status": "rank_and_evidence_changed_vote_unchanged",
+      "change_rationale": "Support and confidence 3 unchanged; rank 5 to 4 and evidence 4 to 3. Evidence drops because no local extract exists yet and version status must be handled, which I accept from the critic's challenge. Rank rises only because WIN-10 falls for its own reason. I keep support where all three Astra reviewers vote conditional: versioned-layer labelling is routine GIS work for the assumed team.",
+      "initial_vote": "support",
+      "initial_rank": 5
+    },
+    {
+      "id": "WIN-10",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 4,
+      "build_feasibility": 4,
+      "rank": 5,
+      "reason": "Public KNMI hourly weather and the public RVO Voorbeeldwoningen 2022 dwelling archetypes (brochure; it references a companion data spreadsheet that was not located) make this the most reproducible energy-balance demonstration; comparing all-electric and hybrid heating peaks under a cold spell is relevant to Track 1 and to low-voltage congestion, with the Dalen pilot as local motivation. It moves below WIN-02 after cross-review because its headline result is already known and the demo needs one specific decision, such as an equal-heat break-even between electric and hybrid operation, to be more than sensitivity charts.",
+      "blocker": "The headline conclusion that hybrid heating lowers cold-snap electric peaks is already established in sector studies, so usefulness depends on choosing a decision and holding delivered heat and comfort equal; no transformer or network inference is allowed.",
+      "vote_change_test": "If the team cannot define a single equal-service decision within the first six hours, or Track 1 concerns high-voltage infrastructure rather than demand-side futures, drop to conditional.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 4,
+        "demo_value": 3,
+        "distinctiveness": 2,
+        "design_value": 2,
+        "student_fit": 4
+      },
+      "change_status": "rank_and_assessment_changed_after_self_check_vote_unchanged",
+      "change_rationale": "Support and all scores unchanged; rank 4 to 5. The skeptic's and judge's objection that a generic calculator adds little unless it answers a specific equal-service question is accepted as a scoping requirement, not as a reason to withdraw support, which separates this ballot from their conditional votes. Self-check amendment: problem fit lowered 4 to 3; a demand-side heating comparison is adjacent to, not central to, the Track 1 infrastructure question.",
+      "initial_vote": "support",
+      "initial_rank": 4
+    },
+    {
+      "id": "WIN-09",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 6,
+      "reason": "A browser comparison of two or three siting alternatives with resident concerns recorded per alternative fits the people dimension of Track 4. Cross-review verification at IPLO shows that under article 7.4 of the Omgevingsregeling an applicant must report whether participation took place, how and with what results, which gives a structured concern-to-response record a concrete, bounded procedural use as reporting input, not approval. The brief does not require 3D, so a 2D or 2.5D comparison is credible in 30 hours. The vote therefore changes to support, with illustrative dimensions and a locked project boundary.",
+      "blocker": "No acoustic, cooling or clearance substance; the export is not consent, not representative participation and not a permit. Visual variants must stay inside a fixed, visibly assumed footprint so residents are not asked to prefer layouts that could be physically non-compliant.",
+      "vote_change_test": "Downgrade if the demo cannot preserve dissent, a reject-all response and unresolved concerns in the export, or if it spends the sprint on bespoke 3D geometry instead of the record.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 3,
+        "demo_value": 4,
+        "distinctiveness": 3,
+        "design_value": 5,
+        "student_fit": 4
+      },
+      "change_status": "vote_rank_feasibility_and_assessment_changed",
+      "change_rationale": "Conditional to support; rank 7 to 6; build 3 to 4; technical clarity 2 to 3. The IPLO reporting duty is a verified fact that answers my initial blocker that the record carried no procedural weight, and re-reading the brief shows 3D is not required. The Argon coordinator's opposition over physically non-compliant layouts is addressed by the fixed project boundary already in the brief, which I add to the blocker.",
+      "initial_vote": "conditional",
+      "initial_rank": 7
+    },
+    {
+      "id": "WIN-04",
+      "vote": "conditional",
+      "confidence": 3,
+      "evidence_readiness": 5,
+      "build_feasibility": 5,
+      "rank": 7,
+      "reason": "Inputs are verified public planning records already reconciled field-by-field against the IP2026 PDF, so evidence readiness is the highest of the ten, but evidence cards plus follow-up questions form a data explorer rather than a decision aid. Credible mainly as a component feeding WIN-01, not as the whole 30 hours. The Astra panel's unanimous support rests on traceability and low delivery risk, which I accept, and on an investigation-brief task whose benefit the critic concedes no reviewer has observed.",
+      "blocker": "Low demonstration value on its own; it largely restates public Enexis material and this repository's existing atlas, so existing-work eligibility matters more here than elsewhere.",
+      "vote_change_test": "If paired with a decision layer, or the Track 2 detail explicitly asks for a station-level evidence base, raise to support; if reuse of existing repository work is prohibited, the hours would mostly rebuild what exists, so move to oppose.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 4,
+        "demo_value": 2,
+        "distinctiveness": 2,
+        "design_value": 3,
+        "student_fit": 3
+      },
+      "change_status": "rank_changed_vote_unchanged",
+      "change_rationale": "Conditional and all scores unchanged; rank 6 to 7 only because WIN-09 gains a verified use. This is the largest standing disagreement with the Astra panel, which ranks it third with three support votes.",
+      "initial_vote": "conditional",
+      "initial_rank": 6
+    },
+    {
+      "id": "WIN-08",
+      "vote": "oppose",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 5,
+      "rank": 8,
+      "reason": "Request-readiness and duplicate flagging is a genuine queue-hygiene theme, but there is no public data path, operators already run such processes internally, and a synthetic record workflow with flags has little jury or partner value compared with the alternatives. The Astra critic and skeptic prefer conditional because a public-process-anchored checklist is attainable; I keep oppose because the attainable product is still a form workflow with no capacity meaning and the team's grid expertise goes unused.",
+      "blocker": "All value depends on confidential queue records that cannot be used, and the demo cannot show any capacity effect.",
+      "vote_change_test": "If the organiser supplies an anonymised or synthetic queue dataset with realistic duplicate structure for Track 2, raise to conditional.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 3,
+        "demo_value": 2,
+        "distinctiveness": 2,
+        "design_value": 2,
+        "student_fit": 3
+      },
+      "change_status": "assessment_changed_after_self_check_vote_unchanged",
+      "change_rationale": "Oppose, rank 8 and scores unchanged after reading the critic's and skeptic's conditional reasoning; the disagreement is about opportunity cost, which expertise does not change. Self-check amendment: distinctiveness lowered 3 to 2 for consistency with the reason that operators already run such processes internally.",
+      "initial_vote": "oppose",
+      "initial_rank": 8
+    },
+    {
+      "id": "WIN-06",
+      "vote": "oppose",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 5,
+      "rank": 9,
+      "reason": "Distinguishing voltage, phase-imbalance and thermal constraints is sound engineering pedagogy, but a synthetic worksheet without any measurement feed produces a training aid rather than a demonstration that answers Track 5 for a jury. All three Astra reviewers moved to support because experts can check per-phase examples; I accept the feasibility point but a checked worksheet is still a training aid, so opportunity cost keeps this at oppose.",
+      "blocker": "No public per-phase low-voltage measurements; the outcome is a checklist, not a tool.",
+      "vote_change_test": "If the Track 5 detail is explicitly about low-voltage neighbourhood measures and mentors provide anonymised per-phase measurements, raise to conditional.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 3,
+        "demo_value": 2,
+        "distinctiveness": 2,
+        "design_value": 2,
+        "student_fit": 3
+      },
+      "change_status": "unchanged",
+      "change_rationale": "Oppose, rank 9 and scores unchanged. This is a standing disagreement with the Astra panel's unanimous final support, which rests on build feasibility rather than on usefulness of the output.",
+      "initial_vote": "oppose",
+      "initial_rank": 9
+    },
+    {
+      "id": "WIN-05",
+      "vote": "oppose",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 10,
+      "reason": "A two-or-three cell steady-state toy with control rules and a communication-loss case is buildable but abstract; it demonstrates neither stability nor capacity and has no Drenthe data anchor, so it is the weakest use of an expert team's 30 hours. The Astra critic's and skeptic's conditional votes rest on expert competence; the missing element is a control question whose answer matters to Drenthe, not competence.",
+      "blocker": "No link to a public dataset or an operator decision; a communication-loss toggle is tautological unless a policy actually depends on messages.",
+      "vote_change_test": "If the Track 1 detail explicitly asks for future system-architecture concepts such as energy cells and the jury includes system-design staff, raise to conditional.",
+      "assessments": {
+        "problem_fit": 2,
+        "technical_clarity": 3,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 4
+      },
+      "change_status": "confidence_changed_after_self_check_vote_unchanged",
+      "change_rationale": "Oppose, rank 10 and scores unchanged; the judge's opposition and the Argon coordinator's opposition reason the same way. Self-check amendment: confidence raised 3 to 4; every panel places this idea last or ninth and my certainty that another option is preferable is high.",
+      "initial_vote": "oppose",
+      "initial_rank": 10
+    }
+  ],
+  "cross_challenge_summary": "Three changes: WIN-03 and WIN-01 swap first and second after verifying that group-contract hubs are being realised and that a provincial scheme requires per-park feasibility studies while no open simulator was found, and that IP2026 chapter 4 already describes an operator prioritisation process; WIN-09 changes from conditional to support after verifying the Omgevingsregeling article 7.4 participation-reporting duty at IPLO; WIN-02 and WIN-10 swap fourth and fifth because a generic heating calculator needs a specific decision while versioned nature layers are routine GIS work. Standing disagreements with the Astra panel: WIN-04 (conditional, rank 7 against their unanimous support at rank 3), WIN-06 (oppose against unanimous support), WIN-02 (support against unanimous conditional), WIN-10 (support against two conditional votes), WIN-08 and WIN-05 (oppose against two conditional votes each). Vote-change tests were sharpened from the Astra reviewers' acceptance tests where they were concrete.",
+  "post_final_disclosure": "A separate, concurrent Argon session completed its own panel in docs/fact-check/hackathon/argon/ while this review ran. After this final ballot was issued, the first lines of the Argon coordinator's report (its final ranking table) were seen while checking that no source file had been edited by both sessions; no vote, rank, score or text in the ballots above was changed in response, and the Argon files are not integrated into the Fable panel.",
+  "self_check_amendment": {
+    "date": "2026-10-30",
+    "trigger": "User asked for a second check of the issued grades; the evaluator re-read every grade against the brief's anchors and re-verified the two least-checked external claims.",
+    "votes_and_ranks_unchanged": true,
+    "changes": [
+      "WIN-03 reason, change rationale and cross-review summary: 'feasibility study with simulation' corrected to 'per-park feasibility study'; the Brabant document read directly does not mention simulation.",
+      "WIN-10 reason: the RVO companion data spreadsheet is referenced by the brochure but was not located.",
+      "WIN-01 verification: the quoted required-versus-makeable totals are electricity and gas combined; electricity-only figures added.",
+      "Hub verification entry: Hapert verified directly (cooperative with a group transport agreement from Enexis, 8 May 2024).",
+      "WIN-05 confidence 3 to 4; WIN-08 distinctiveness 3 to 2; WIN-10 problem fit 4 to 3. None of these feeds the preference index."
+    ]
+  },
+  "verification": [
+    {
+      "claim": "Enexis cannot execute its full work package on time because of its own execution capacity and external delays; it calls the shortfall the maakbaarheidsgat, uses a prioritisation systematics (section 4.1) and aligns its investments with TenneT scarcity.",
+      "status": "supported",
+      "source": "Enexis IP2026 final PDF, chapter 4 (printed pp. 27-33), via the repository extraction docs/fact-check/evidence/ip2026.txt; table 4.1 states required versus makeable work package in EUR million per year for 2026-2028 (2,390/2,480/2,500 required; 2,150/2,370/2,330 makeable). The totals are electricity and gas combined; electricity capacity alone is 1,920/1,980/2,040 required against 1,680/1,870/1,870 makeable."
+    },
+    {
+      "claim": "An applicant for an omgevingsvergunning must report whether participation took place, how and with what results; participation itself is voluntary except where a municipal council designates mandatory cases for a buitenplanse omgevingsplanactiviteit.",
+      "status": "supported",
+      "source": "https://iplo.nl/regelgeving/omgevingswet/participatie/participatie-instrumenten/participatie-omgevingsvergunning/ (article 7.4 Omgevingsregeling), retrieved 2026-10-30."
+    },
+    {
+      "claim": "Group transport agreements for business-park energy hubs are being concluded (De Waterlaat in Bergeijk with Enexis; Deventer with Liander; Hapert, where a cooperative of 18 companies receives a group transport agreement from Enexis, reported 8 May 2024; Pannenweg with 14 firms), a Noord-Brabant scheme requires a per-park feasibility study (Provincial Executive letter to the CDA group, PDF dated 6 May 2025: 20 selected parks, EUR 60,000 budget contribution per municipality, feasibility study must show whether a hub is viable; no mention of simulation software), and no dedicated open public simulator was found.",
+      "status": "supported for the examples and the feasibility-study requirement; absence of an open tool is a search result, not proof. Amended after self-check: the earlier wording 'feasibility study with simulation' was not supported by the Brabant document, and the Hapert item was verified directly rather than from a search title.",
+      "source": "https://solarmagazine.nl/nieuws-zonne-energie/i44429/ondernemers-bergeijk-tekenen-groepstransportovereenkomst ; https://solarmagazine.nl/nieuws-zonne-energie/i41235/liander-sluit-groepstransportcontract-voor-energiehub-deventer ; https://solarmagazine.nl/nieuws-zonne-energie/i37398/18-bedrijven-in-hapert-gaan-energiedelen-als-oplossing-voor-vol-stroomnet ; https://noordbrabant.bestuurlijkeinformatie.nl/Document/View/7ad2229e-8a9c-4d4e-8b40-7f4c80e5061a ; https://www.netbeheernederland.nl/sites/default/files/2024-04/vragen_en_antwoorden_energiehubs_250424.pdf ; Pannenweg as cited by the Astra judge. Retrieved 2026-10-30."
+    },
+    {
+      "claim": "Public dwelling archetypes exist for a hybrid-heating comparison.",
+      "status": "supported",
+      "source": "https://www.rvo.nl/onderwerpen/wetten-en-regels-gebouwen/voorbeeldwoningen-bestaande-bouw and https://www.rvo.nl/sites/default/files/2023-01/brochure-voorbeeldwoningen-bestaande-bouw-2022.pdf (51 example homes, NTA 8800 basis), retrieved 2026-10-30."
+    },
+    {
+      "claim": "NNN 2026 consultation ran 17 September to 28 October 2026 with map decisions expected in December; a province page says 29 October.",
+      "status": "accepted from the Astra judge and skeptic, who both opened the gazette notice; not re-opened by this evaluator",
+      "source": "https://zoek.officielebekendmakingen.nl/prb-2026-15950.html as recorded in judge.md and skeptic.md."
+    },
+    {
+      "claim": "KNMI hourly weather data are publicly downloadable.",
+      "status": "accepted from the Astra skeptic; consistent with this evaluator's prior knowledge; not re-opened",
+      "source": "https://www.daggegevens.knmi.nl/klimatologie/uurgegevens as recorded in skeptic.md."
+    }
+  ],
+  "assessment_addendum": "Ranks weigh four things in order: fit to the confirmed public track question, whether the essential demonstration inputs are public or honestly synthetic, what a province, operator, business park or municipality could actually do with the output, and opportunity cost against the other nine. The six assessment dimensions are subjective 1-5 ordinals for the optional preference index and are not jury scores. One model instance is not an independent expert panel; this ballot should be read as one reasoned opinion with its sources exposed."
+}

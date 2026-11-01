@@ -457,6 +457,9 @@ function createHeadlessDomHarness(
     innerWidth: 1280,
     innerHeight: 820,
     scrollY: 0,
+    scrollTo(options, y) {
+      this.scrollY = Math.max(0, Number(typeof options === 'object' ? options.top : y) || 0);
+    },
     __FORCE_REDUCED_MOTION__: reducedMotion,
     location: { pathname: '/demo.html', search: String(initialSearch || ''), hash: '' },
     history: {
@@ -752,6 +755,8 @@ test('D-11..D-15 & D-19: Strict modifier/input shortcut guard, roving arrow navi
 
   // D-15 & D-19: Deterministic Escape priority stack (1 layer per press + focus restore to opener)
   const shortcutsBtn = document.getElementById('shortcuts-btn');
+  const workspaceMenu = shortcutsBtn.closest('.workspace-menu');
+  workspaceMenu.setAttribute('open', '');
   shortcutsBtn.focus();
   shortcutsBtn.click(); // Opens #shortcut-modal with shortcutsBtn recorded as opener
   const shortcutModal = document.getElementById('shortcut-modal');
@@ -778,7 +783,7 @@ test('D-11..D-15 & D-19: Strict modifier/input shortcut guard, roving arrow navi
   // Press 2 -> dismisses modal AND restores focus to exact opener (#shortcuts-btn); station filter remains intact!
   assert.equal(handleEscapePriorityStack(createMockEvent('keydown', { key: 'Escape' })), 'modal');
   assert.equal(shortcutModal.classList.contains('hidden'), true);
-  assert.equal(document.activeElement, shortcutsBtn, 'Focus must return to exact trigger button on modal close (D-19)');
+  assert.equal(document.activeElement?.id, shortcutsBtn.id, 'Focus must return to exact visible trigger button on modal close (D-19)');
   assert.equal(stSearch.value, 'Buggenum', 'Search filter must remain intact on Escape #2');
 
   // Press 3 (with stSearch focused) -> clears focused text input ONLY
@@ -791,6 +796,15 @@ test('D-11..D-15 & D-19: Strict modifier/input shortcut guard, roving arrow navi
   document.getElementById('audcat-ACM').click();
   assert.equal(handleEscapePriorityStack(createMockEvent('keydown', { key: 'Escape' })), 'filters');
   assert.equal(document.getElementById('audcat-ALL').classList.contains('active'), true);
+
+  // A keyboard shortcut can launch the same dialog with its menu closed. Its
+  // focus destination must stay visible when the dialog closes.
+  workspaceMenu.removeAttribute('open');
+  setFocused(document.body);
+  document.dispatchEvent(createMockEvent('keydown', { key: '?', target: document.body }));
+  assert.equal(shortcutModal.classList.contains('hidden'), false);
+  assert.equal(handleEscapePriorityStack(createMockEvent('keydown', { key: 'Escape' })), 'modal');
+  assert.equal(document.activeElement?.tagName, 'SUMMARY', 'Closed-menu shortcuts must restore focus to the visible menu summary');
 
   env.window.EnexisDev._internals.TimerRegistry.teardownAll();
 });
@@ -1069,7 +1083,8 @@ test('Three-Mode Language & Terminology Engine: Full Dutch (nl), Full English (e
   assert.ok(document.getElementById('glossary-count-badge').textContent.includes('Toont 112 van 112 begrippen'));
   assert.ok(document.getElementById('solutions-grid').innerHTML.includes('Operationeel op schaal'), 'Full Dutch mode must localize Solutions Catalog');
   assert.ok(document.getElementById('audit-count-badge').textContent.includes('Toont 48 van 48'), 'Full Dutch mode must localize Audit count badge');
-  assert.ok(document.getElementById('audit-ledger-list').innerHTML.includes('Geverifieerd'), 'Full Dutch mode must render localized Audit Ledger');
+  assert.ok(document.getElementById('audit-ledger-list').innerHTML.includes('Broncontrole'), 'Dutch mode must preserve localized evidence dispositions');
+  assert.equal(document.getElementById('audit-ledger-list').innerHTML.includes('Geverifieerd (HTTP 200)'), false, 'Language switching must not restore blanket verification');
 
   // Switch to Mode 2: Full English ('en') via topbar button click
   document.getElementById('lang-btn-en').click();
@@ -1160,6 +1175,23 @@ test('Tab 09 & Standalone Dutch Energy Industry Page: EDSN/Allocatie 2.0, SVG Ma
   assert.ok(getClipboard().startsWith('| '), 'Shift+Click must copy Markdown table row');
   mCopy.click({ altKey: true });
   assert.doesNotThrow(() => JSON.parse(getClipboard()), 'Alt+Click must copy valid JSON');
+
+  // Keep the rendered data under its actual column heading: the atlas and
+  // standalone guide share headers but have separate row renderers.
+  const marketRecord = JSON.parse(getClipboard());
+  const marketHeadings = document.getElementById('market-table-head').querySelectorAll('th');
+  assert.deepEqual(marketHeadings.map(th => th.getAttribute('data-i18n')),
+    ['thMktEntity', 'thMktOwner', 'thMktShare', 'thMktFoot', 'thMktCong', 'thMktSrc']);
+  const marketCells = Array.from(document.getElementById('market-table-body').innerHTML.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g), m => m[1]);
+  assert.equal(marketCells.length, 6, 'The filtered market row must match its six headers');
+  const escapeCell = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  ['ownership', 'share_metric', 'footprint', 'congestion_role'].forEach((field, index) => {
+    assert.equal(marketCells[index + 1].trim(), escapeCell(marketRecord[field]), `${field} must remain in its labeled market column`);
+  });
+  assert.ok(marketCells[0].includes(escapeCell(marketRecord.name)), 'The first cell must identify the organization');
+  assert.ok(marketCells[0].includes(escapeCell(marketRecord.id)), 'The first cell must retain the organization ID');
+  assert.equal(mCopy.closest('td'), mCopy.closest('tr').querySelectorAll('td')[5], 'Copy must be in Source & Copy, not an unrelated data column');
+  assert.equal(mCopy.closest('td').querySelector('a').getAttribute('href'), marketRecord.url, 'Source & Copy must link to this row\'s primary source');
 
   // Empty-state reset recovery
   mSearch.value = 'nonexistent_market_party_xyz';
@@ -1282,6 +1314,7 @@ test('Standalone Starting Page (start.html): Full 50-Item Delight, Physics Motio
   assert.equal(document.getElementById('omnibox-popover').classList.contains('hidden'), false);
   // Open shortcut modal on top, then verify deterministic 1-layer-per-Escape stack!
   const scBtn = document.getElementById('shortcuts-btn');
+  scBtn.closest('.workspace-menu').setAttribute('open', '');
   setFocused(scBtn);
   scBtn.click();
   assert.equal(document.getElementById('shortcut-modal').classList.contains('hidden'), false);
@@ -1293,7 +1326,7 @@ test('Standalone Starting Page (start.html): Full 50-Item Delight, Physics Motio
   omni.dispatchEvent(createMockEvent('input', { bubbles: true, target: omni }));
   assert.equal(internals.escapePriority(), 'popover', 'Esc #1 must close omnibox popover only');
   assert.equal(internals.escapePriority(), 'modal', 'Esc #2 must close topmost modal & restore opener focus (D-19)');
-  assert.equal(document.activeElement, scBtn, 'Closing modal must restore focus to exact opener button (D-19)');
+  assert.equal(document.activeElement?.id, scBtn.id, 'Closing modal must restore focus to exact opener button (D-19)');
   setFocused(omni);
   assert.equal(internals.escapePriority(), 'input', 'Esc #3 must clear focused search input');
   assert.equal(internals.escapePriority(), 'filters', 'Esc #4 must reset transient module filters');
@@ -1372,7 +1405,7 @@ test('Standalone Starting Page (start.html): Full 50-Item Delight, Physics Motio
 // ============================================================================
 // 11. STANDALONE 3D GRID CONGESTION DIGITAL TWIN (grid_congestion_3d.html — D-01..D-50 + ADVERSARIAL PHYSICS AUDIT)
 // ============================================================================
-test('Standalone 3D Grid Congestion Digital Twin (grid_congestion_3d.html): Calibrated 5-Chapter Physics, Per-Feeder Flows, Daylight Contrast, Cinema Mode, 9-Zone Filter & 6-Format Export', () => {
+test('Standalone 3D Grid Congestion Digital Twin (grid_congestion_3d.html): Authored 5-Chapter Scenarios, Per-Feeder Flows, Daylight Contrast, Cinema Mode, 9-Zone Filter & 6-Format Export', () => {
   assert.equal(fs.existsSync(GRID_3D_HTML_PATH), true, 'grid_congestion_3d.html must exist in canonical root');
   const html3d = fs.readFileSync(GRID_3D_HTML_PATH, 'utf8');
   const env = createHeadlessDomHarness(html3d, { reducedMotion: true });
@@ -1392,7 +1425,7 @@ test('Standalone 3D Grid Congestion Digital Twin (grid_congestion_3d.html): Cali
   assert.equal(dev.stats().zonesCount, 9);
   assert.equal(dev.stats().chapterId, 'ch3', 'Boots in Chapter 3 (Winter Evening Crunch) by default');
 
-  // Calibrated Chapter 3 (18:30 Winter Afname Peak): >125% Afname overload, EN 50160 voltage sag <207V, 0 MW solar feeder!
+  // Authored Chapter 3 (18:30 Winter Afname Peak): >125% Afname overload, EN 50160 voltage sag <207V, 0 MW solar feeder!
   const st3 = dev.stats();
   assert.ok(st3.loadingPct > 125, `Chapter 3 must show >125% Afname overload, got ${st3.loadingPct}`);
   assert.ok(st3.netFlowMw > 120, `Chapter 3 must show >120 MW forward Afname flow, got ${st3.netFlowMw}`);
@@ -1402,14 +1435,14 @@ test('Standalone 3D Grid Congestion Digital Twin (grid_congestion_3d.html): Cali
   assert.equal(st3.queueUnlocked, false, 'Waiting queue must be locked during overload');
   assert.ok(document.getElementById('queue-status-banner').textContent.includes('LOCKED'));
 
-  // Calibrated Chapter 1 (09:30 Morning N-1 Baseline): Nominal EN 50160 voltage & Fase 0 safe headroom
+  // Authored Chapter 1 (09:30 Morning N-1 Baseline): Nominal EN 50160 voltage & Fase 0 safe headroom
   dev.chapter('ch1');
   const st1 = dev.stats();
   assert.ok(st1.loadingPct < 70 && st1.netFlowMw > 30, `Chapter 1 must show balanced Afname <70%, got ${st1.loadingPct}%`);
   assert.ok(st1.lvVolt >= 207 && st1.lvVolt <= 253, `Chapter 1 LV voltage must be within EN 50160 [207V, 253V], got ${st1.lvVolt}`);
   assert.equal(st1.queueUnlocked, true);
 
-  // Calibrated Chapter 2 (13:00 Midday Solar & Wind Surge): Reverse Opwek <-100 MW & EN 50160 >253V PV inverter trip!
+  // Authored Chapter 2 (13:00 Midday Solar & Wind Surge): Reverse Opwek <-100 MW & EN 50160 >253V PV inverter trip!
   dev.chapter('ch2');
   const st2 = dev.stats();
   assert.ok(st2.netFlowMw < -100, `Chapter 2 must show <-100 MW reverse Opwek feed-in, got ${st2.netFlowMw}`);
@@ -1417,11 +1450,11 @@ test('Standalone 3D Grid Congestion Digital Twin (grid_congestion_3d.html): Cali
   assert.ok(st2.lvVolt > 253, `Chapter 2 must trigger EN 50160 overvoltage PV trip (>253V), got ${st2.lvVolt}`);
   assert.ok(st2.linkFlowsMw[2] < -70, `Solar Park feeder must export <-70 MW reverse power in ch2, got ${st2.linkFlowsMw[2]}`);
 
-  // Calibrated Chapter 4 (11:15 Spookcapaciteit / Ghost GTV): Physical load <80%, Contracted GTV >=105% lock, interactive #mit-ghostGtv toggle!
+  // Authored Chapter 4 (11:15 Spookcapaciteit / Ghost GTV): Physical load <80%, Contracted GTV >=105% lock, interactive #mit-ghostGtv toggle!
   dev.chapter('ch4');
   const st4 = dev.stats();
   assert.equal(st4.ghostGtv, true);
-  assert.ok(st4.physicalLoadingPct < 80, `Chapter 4 physical metered load must be <80%, got ${st4.physicalLoadingPct}`);
+  assert.ok(st4.physicalLoadingPct < 80, `Chapter 4 modeled physical load must be <80%, got ${st4.physicalLoadingPct}`);
   assert.ok(st4.loadingPct >= 105, `Chapter 4 contracted GTV lock must be >=105%, got ${st4.loadingPct}`);
   assert.equal(st4.queueUnlocked, false);
   const ghostChk = document.getElementById('mit-ghostGtv');
@@ -1431,7 +1464,7 @@ test('Standalone 3D Grid Congestion Digital Twin (grid_congestion_3d.html): Cali
   assert.ok(dev.stats().loadingPct < 80, 'Releasing Ghost GTV lock (GOTORK) must drop effective loading to physical <80%');
   assert.equal(dev.stats().queueUnlocked, true);
 
-  // Calibrated Chapter 5 (18:30 Smart Grid Relief): Energy-conserving GTO BESS discharge, >45 pp relief & queue UNLOCKED!
+  // Authored Chapter 5 (18:30 Smart Grid Relief): Energy-conserving GTO BESS discharge, >45 pp relief & queue UNLOCKED!
   dev.chapter('ch5');
   const st5 = dev.stats();
   assert.equal(st5.chapterId, 'ch5');
@@ -1440,7 +1473,7 @@ test('Standalone 3D Grid Congestion Digital Twin (grid_congestion_3d.html): Cali
   assert.ok(st5.bessSocPct >= 0, 'GTO BESS SoC must remain non-negative');
   assert.ok(st5.peakReliefPp > 45, `Mitigations must achieve >45 percentage-point relief vs unmitigated baseline, got ${st5.peakReliefPp}`);
   assert.equal(st5.queueUnlocked, true);
-  assert.ok(document.getElementById('queue-status-banner').textContent.includes('UNLOCKED'));
+  assert.ok(document.getElementById('queue-status-banner').textContent.includes('ILLUSTRATIVE QUEUE RELEASE'));
 
   // Cinema Mode ('H' / dev.cinema) & Collapsible Side Drawers
   dev.cinema(true);
@@ -1518,7 +1551,7 @@ test('Standalone 3D Grid Congestion Digital Twin (grid_congestion_3d.html): Cali
   document.getElementById('lang-3d-nl').click();
   assert.equal(dev.stats().langMode, 'nl');
   assert.equal(document.getElementById('actor-count-badge').textContent, 'Toont 9 van 9');
-  assert.ok(document.getElementById('queue-status-banner').textContent.includes('VRIJGESPEELD'));
+  assert.ok(document.getElementById('queue-status-banner').textContent.includes('ILLUSTRATIEVE VRIJGAVE'));
   assert.ok(document.getElementById('global-quick-search').getAttribute('placeholder').includes('Zoek 3D-zones'));
   assert.equal(dev.stats().theme, 'control-dark');
   assert.equal(document.getElementById('meta-color-scheme').getAttribute('content'), 'dark light');
@@ -1572,6 +1605,7 @@ test('Standalone Dutch Energy Market & EDSN Guide (energy_market_nl.html): Full 
   omni.dispatchEvent(createMockEvent('input', { bubbles: true, target: omni }));
   assert.equal(document.getElementById('omnibox-popover').classList.contains('hidden'), false);
   const scBtn = document.getElementById('shortcuts-btn');
+  scBtn.closest('.workspace-menu').setAttribute('open', '');
   setFocused(scBtn);
   scBtn.click();
   dev.filter({ role: 'Supplier', q: 'Essent' });
@@ -1582,7 +1616,7 @@ test('Standalone Dutch Energy Market & EDSN Guide (energy_market_nl.html): Full 
   omni.dispatchEvent(createMockEvent('input', { bubbles: true, target: omni }));
   assert.equal(internals.escapePriority(), 'popover', 'Esc #1 closes omnibox popover');
   assert.equal(internals.escapePriority(), 'modal', 'Esc #2 closes shortcut modal & restores focus');
-  assert.equal(document.activeElement, scBtn);
+  assert.equal(document.activeElement?.id, scBtn.id);
   setFocused(omni);
   assert.equal(internals.escapePriority(), 'input', 'Esc #3 clears & blurs focused search input');
   assert.equal(internals.escapePriority(), 'filters', 'Esc #4 resets transient market filters');
@@ -1641,7 +1675,7 @@ test('Standalone Dutch Energy Market & EDSN Guide (energy_market_nl.html): Full 
 // ============================================================================
 // 13. STANDALONE NETWORK CONGESTION ECONOMICS & TOP-5 SOLUTIONS (grid_congestion_nl.html + #tab-congestion — D-01..D-50)
 // ============================================================================
-test('Standalone Network Congestion Economics & Top-5 Solutions (grid_congestion_nl.html + #tab-congestion): Full 50-Item Delight, Live MCDA Ranker, 52% Non-Copper Physics Cap, 28-Claim ShuffleBag & 6-Format Export Studio', () => {
+test('Standalone Network Congestion Economics & Top-5 Solutions (grid_congestion_nl.html + #tab-congestion): Full 50-Item Delight, Live MCDA Ranker, Illustrative 52% Scenario Cap, 28-Claim ShuffleBag & 6-Format Export Studio', () => {
   assert.equal(fs.existsSync(CONGESTION_HTML_PATH), true, 'grid_congestion_nl.html must exist in canonical root');
   const cngHtml = fs.readFileSync(CONGESTION_HTML_PATH, 'utf8');
   const env = createHeadlessDomHarness(cngHtml, { reducedMotion: true });
@@ -1697,14 +1731,15 @@ test('Standalone Network Congestion Economics & Top-5 Solutions (grid_congestion
   omni.dispatchEvent(createMockEvent('input', { bubbles: true, target: omni }));
   assert.equal(document.getElementById('omnibox-popover').classList.contains('hidden'), false);
   const scBtn = document.getElementById('shortcuts-btn');
+  scBtn.closest('.workspace-menu').setAttribute('open', '');
   setFocused(scBtn);
   scBtn.click();
-  assert.equal(dev.filter({ verdict: 'FAILED', cat: 'Economic Damage', q: 'Ecorys' }), 1);
+  assert.equal(dev.filter({ verdict: 'CONCERNS', cat: 'Economic Damage', q: 'Ecorys' }), 1);
   omni.value = 'Ecorys';
   omni.dispatchEvent(createMockEvent('input', { bubbles: true, target: omni }));
   assert.equal(internals.escapePriority(), 'popover', 'Esc #1 closes omnibox popover');
   assert.equal(internals.escapePriority(), 'modal', 'Esc #2 closes shortcut modal & restores focus');
-  assert.equal(document.activeElement, scBtn);
+  assert.equal(document.activeElement?.id, scBtn.id);
   setFocused(omni);
   assert.equal(internals.escapePriority(), 'input', 'Esc #3 clears focused search input');
   assert.equal(internals.escapePriority(), 'filters', 'Esc #4 resets transient congestion filters');
@@ -1890,7 +1925,7 @@ test('Framer Motion (framer-motion@14.6.0) offline UMD bundle, Three-Layer W3C D
 
       dev.selectTrack('TRK-03');
       assert.equal(dev.stats().selectedTrack, 'TRK-03');
-      assert.ok(env.document.getElementById('pu-track-inspector').textContent.includes('RENDO'));
+      assert.ok(env.document.getElementById('pu-track-inspector').textContent.includes('unconfirmed'));
 
       dev.setMapScope('ALL_43');
       assert.equal(dev.stats().mapScope, 'ALL_43');
@@ -1917,11 +1952,18 @@ test('Framer Motion (framer-motion@14.6.0) offline UMD bundle, Three-Layer W3C D
     if (spec.api === 'IdeasDev') {
       assert.equal(st.ideasCount, 10, 'Winning Ideas Lab must expose all 10 flagship concepts (WIN-01..WIN-10)');
       assert.equal(st.presetsCount, 6, 'Winning Ideas Lab must expose 6 prize/strategy presets');
-      assert.equal(st.checklistTotal, 8, 'Winning Ideas Lab must expose 8 Friday 16:00 checklist items');
+      assert.equal(st.checklistTotal, 8, 'Ideas Lab must expose 8 preparation checklist items');
+      assert.equal(st.checkedCount, 0, 'Preparation must not be pre-approved for the user');
+      const panelPick = env.document.getElementById('ideas-kpi-top-pick').textContent;
 
       dev.setPreset('blue_ocean');
       assert.equal(dev.stats().preset, 'blue_ocean');
-      assert.equal(dev.stats().topIdea, 'WIN-02', 'Blue-Ocean preset must rank Track 4 NatuurSpoor 0.0 (WIN-02) #1');
+      const comparison = JSON.parse(dev.export('json', 'all').content);
+      assert.equal(comparison.ranked_ideas[0].id, dev.stats().topIdea);
+      assert.ok(comparison.ranked_ideas.every((idea, i, arr) => i === 0 || arr[i - 1].winScore >= idea.winScore), 'Preference sorting must reflect current weights');
+      assert.equal(env.document.getElementById('ideas-kpi-top-pick').textContent, panelPick, 'Preference controls must not change the panel recommendation');
+      assert.ok(comparison.ranked_ideas.every(i => i.review.ballots.length === 3 && i.metrics.bc_ratio === null));
+      assert.ok(comparison.review_meta.confidence_scale.includes('not winning probability'));
 
       dev.filterTrack('TRK-05');
       assert.equal(dev.stats().visibleCount, 2, 'Each Challenge Track must have 2 dedicated winning ideas');

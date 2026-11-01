@@ -19,9 +19,18 @@
     "pubquiz_questions"
   ],
   "properties": {
-    "dataset_id": { "type": "string", "const": "powerup_drenthe_hackathon_tracks" },
-    "version": { "type": "string", "minLength": 3 },
-    "reference_date": { "type": "string", "pattern": "^202[5-9]-[0-1][0-9]-[0-3][0-9]$" },
+    "dataset_id": {
+      "type": "string",
+      "const": "powerup_drenthe_hackathon_tracks"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 3
+    },
+    "reference_date": {
+      "type": "string",
+      "pattern": "^202[5-9]-[0-1][0-9]-[0-3][0-9]$"
+    },
     "event_metadata": {
       "type": "object",
       "additionalProperties": false,
@@ -40,18 +49,83 @@
         "weighted_repo_coverage_pct"
       ],
       "properties": {
-        "event_name": { "type": "string", "minLength": 5 },
-        "start_iso": { "type": "string", "minLength": 15 },
-        "deadline_iso": { "type": "string", "minLength": 15 },
-        "finale_iso": { "type": "string", "minLength": 15 },
-        "duration_hours": { "type": "integer", "const": 30 },
-        "format": { "type": "string", "minLength": 5 },
-        "ip_policy": { "type": "string", "minLength": 5 },
-        "total_cash_prizes_eur": { "type": "integer", "const": 3250 },
-        "prizes": { "type": "array", "minItems": 5, "maxItems": 5 },
-        "partners": { "type": "array", "minItems": 5, "maxItems": 6 },
-        "official_links": { "type": "object" },
-        "weighted_repo_coverage_pct": { "type": "number", "minimum": 50, "maximum": 100 }
+        "event_name": {
+          "type": "string",
+          "minLength": 5
+        },
+        "start_iso": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Exact official time, null until verified."
+        },
+        "deadline_iso": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Exact official time, null until verified."
+        },
+        "finale_iso": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Exact official time, null until verified."
+        },
+        "duration_hours": {
+          "type": "integer",
+          "const": 30
+        },
+        "format": {
+          "type": "string",
+          "minLength": 5
+        },
+        "ip_policy": {
+          "type": "string",
+          "minLength": 5
+        },
+        "total_cash_prizes_eur": {
+          "type": "integer",
+          "const": 3250
+        },
+        "prizes": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5
+        },
+        "partners": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 6
+        },
+        "official_links": {
+          "type": "object"
+        },
+        "weighted_repo_coverage_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "No measured completeness percentage is established."
+        },
+        "evidence_status": {
+          "type": "string",
+          "minLength": 3
+        },
+        "evidence_notes": {
+          "type": "string",
+          "minLength": 3
+        },
+        "evidence_note": {
+          "type": "string",
+          "minLength": 3
+        },
+        "model_status": {
+          "type": "string",
+          "minLength": 3
+        }
       }
     },
     "jury_criteria": {
@@ -60,7 +134,16 @@
       "maxItems": 3,
       "items": {
         "type": "object",
-        "required": ["id", "weight_label", "title_nl", "title_en", "title_ennl", "desc_nl", "desc_en", "desc_ennl"]
+        "required": [
+          "id",
+          "weight_label",
+          "title_nl",
+          "title_en",
+          "title_ennl",
+          "desc_nl",
+          "desc_en",
+          "desc_ennl"
+        ]
       }
     },
     "challenge_tracks": {
@@ -91,25 +174,82 @@
           "repo_links"
         ],
         "properties": {
-          "id": { "type": "string", "pattern": "^TRK-0[1-5]$" },
-          "track_num": { "type": "integer", "minimum": 1, "maximum": 5 },
-          "owner": { "type": "string", "minLength": 3 },
-          "coverage_pct": { "type": "integer", "minimum": 0, "maximum": 100 },
-          "readiness_tier": { "type": "string", "enum": ["READY_NOW", "STRONG_CORE", "ECOLOGY_GAP"] },
-          "title_nl": { "type": "string", "minLength": 5 },
-          "title_en": { "type": "string", "minLength": 5 },
-          "title_ennl": { "type": "string", "minLength": 5 },
-          "prompt_nl": { "type": "string", "minLength": 15 },
-          "prompt_en": { "type": "string", "minLength": 15 },
-          "prompt_ennl": { "type": "string", "minLength": 15 },
-          "covered_evidence_nl": { "type": "string", "minLength": 15 },
-          "covered_evidence_en": { "type": "string", "minLength": 15 },
-          "covered_evidence_ennl": { "type": "string", "minLength": 15 },
-          "gap_delta_nl": { "type": "string", "minLength": 15 },
-          "gap_delta_en": { "type": "string", "minLength": 15 },
-          "gap_delta_ennl": { "type": "string", "minLength": 15 },
-          "criteria_scores": { "type": "object" },
-          "repo_links": { "type": "array", "minItems": 2 }
+          "id": {
+            "type": "string",
+            "pattern": "^TRK-0[1-5]$"
+          },
+          "track_num": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 3
+          },
+          "coverage_pct": {
+            "type": "null",
+            "description": "No validated numerical coverage score."
+          },
+          "readiness_tier": {
+            "type": "string",
+            "const": "AUTHOR_INTERPRETATION"
+          },
+          "title_nl": {
+            "type": "string",
+            "minLength": 5
+          },
+          "title_en": {
+            "type": "string",
+            "minLength": 5
+          },
+          "title_ennl": {
+            "type": "string",
+            "minLength": 5
+          },
+          "prompt_nl": {
+            "type": "string",
+            "minLength": 15
+          },
+          "prompt_en": {
+            "type": "string",
+            "minLength": 15
+          },
+          "prompt_ennl": {
+            "type": "string",
+            "minLength": 15
+          },
+          "covered_evidence_nl": {
+            "type": "string",
+            "minLength": 15
+          },
+          "covered_evidence_en": {
+            "type": "string",
+            "minLength": 15
+          },
+          "covered_evidence_ennl": {
+            "type": "string",
+            "minLength": 15
+          },
+          "gap_delta_nl": {
+            "type": "string",
+            "minLength": 15
+          },
+          "gap_delta_en": {
+            "type": "string",
+            "minLength": 15
+          },
+          "gap_delta_ennl": {
+            "type": "string",
+            "minLength": 15
+          },
+          "criteria_scores": {
+            "type": "object"
+          },
+          "repo_links": {
+            "type": "array",
+            "minItems": 2
+          }
         }
       }
     },
@@ -145,7 +285,16 @@
       "minItems": 4,
       "items": {
         "type": "object",
-        "required": ["name", "province", "municipality", "exist_mw", "add_mw", "domain", "lat", "lon"]
+        "required": [
+          "name",
+          "province",
+          "municipality",
+          "exist_mw",
+          "add_mw",
+          "domain",
+          "lat",
+          "lon"
+        ]
       }
     },
     "don_work_packages": {
@@ -173,11 +322,21 @@
     },
     "timetable": {
       "type": "array",
-      "minItems": 15,
-      "maxItems": 15,
+      "minItems": 3,
+      "maxItems": 3,
       "items": {
         "type": "object",
-        "required": ["id", "day", "time", "tag", "mandatory", "title_nl", "title_en", "detail_nl", "detail_en"]
+        "required": [
+          "id",
+          "day",
+          "time",
+          "tag",
+          "mandatory",
+          "title_nl",
+          "title_en",
+          "detail_nl",
+          "detail_en"
+        ]
       }
     },
     "baseline_reconciliation": {
@@ -186,7 +345,15 @@
       "maxItems": 8,
       "items": {
         "type": "object",
-        "required": ["id", "metric_nl", "metric_en", "hackpack_val", "repo_val", "reconciliation_nl", "reconciliation_en"]
+        "required": [
+          "id",
+          "metric_nl",
+          "metric_en",
+          "hackpack_val",
+          "repo_val",
+          "reconciliation_nl",
+          "reconciliation_en"
+        ]
       }
     },
     "pubquiz_questions": {
@@ -195,8 +362,33 @@
       "maxItems": 10,
       "items": {
         "type": "object",
-        "required": ["id", "q_nl", "q_en", "options_nl", "options_en", "correct_idx", "explain_nl", "explain_en"]
+        "required": [
+          "id",
+          "q_nl",
+          "q_en",
+          "options_nl",
+          "options_en",
+          "correct_idx",
+          "explain_nl",
+          "explain_en"
+        ]
       }
+    },
+    "evidence_status": {
+      "type": "string",
+      "minLength": 3
+    },
+    "evidence_notes": {
+      "type": "string",
+      "minLength": 3
+    },
+    "evidence_note": {
+      "type": "string",
+      "minLength": 3
+    },
+    "model_status": {
+      "type": "string",
+      "minLength": 3
     }
   }
 }

@@ -1,0 +1,6293 @@
+{
+  "source_url": "https://edge-www.enexis.nl/v1/media/edge/images/project/enexisnl/enexisnl/over-ons-pdf/enexis-netbeheer-investeringsplan-2026-definitief.pdf",
+  "source_sha256": "e7c9a5b44a3a86757c5b5106fb274ce1305a9668c100481e24afea21abc903b3",
+  "retrieved_date": "2026-10-30",
+  "page_numbering": "Printed PDF page numbers, one-based; 256 PDF pages",
+  "local_records": 119,
+  "source_capacity_direction_records": 238,
+  "source_flex_direction_records": 238,
+  "source_scarcity_direction_records": 236,
+  "comparisons": {
+    "capacity": 714,
+    "flex": 714,
+    "scarcity": 472
+  },
+  "mismatches": [],
+  "missing_source_ids": [
+    {
+      "table": "10.4",
+      "id": "VVL20-a"
+    },
+    {
+      "table": "10.4",
+      "id": "VVL20-o"
+    }
+  ],
+  "source_totals": {
+    "afname": {
+      "all_first_year_mw": 1295.5,
+      "first_year_2026_mw": 1252.6,
+      "2035_mw": 2852.8,
+      "flex_2026_mwh": 586180,
+      "flex_2030_mwh": 467396,
+      "flex_2035_mwh": 521,
+      "enexis_source_phases": {
+        "Fase 0": 82,
+        "Fase 1a": 7,
+        "Fase 1": 2,
+        "Fase 2 met CM": 26,
+        "Fase 2 zonder CM": 1
+      },
+      "tennet_source_phases": {
+        "Fase 1": 1,
+        "Fase 0": 3,
+        "Fase 2 met CM": 114
+      }
+    },
+    "opwek": {
+      "all_first_year_mw": 398.1,
+      "first_year_2026_mw": 248.7,
+      "2035_mw": 2228.3,
+      "flex_2026_mwh": 10205,
+      "flex_2030_mwh": 38424,
+      "flex_2035_mwh": 89671,
+      "enexis_source_phases": {
+        "Fase 1a": 12,
+        "Fase 2 met CM": 39,
+        "Fase 0": 49,
+        "Fase 1": 15,
+        "Fase 2 zonder CM": 3
+      },
+      "tennet_source_phases": {
+        "Fase 2 met CM": 103,
+        "Fase 1": 15
+      }
+    }
+  },
+  "source_id_typos_normalized_by_printed_type_column": [
+    {
+      "page": 127,
+      "printed_id": "ODZ-a",
+      "printed_type": "Opwek",
+      "normalized_id": "ODZ-o"
+    }
+  ],
+  "investment_only_duplicate_rows": [
+    {
+      "id": "VVL10-o",
+      "page": 88,
+      "scenario_values_GB_KM_EV": [
+        "0",
+        "0",
+        "0",
+        "0,0",
+        "0,0",
+        "0,0",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "VVL10-o               Vierverlaten 10            10kV         Capaciteitstekort          0          0         0         0,0        0,0     0,0       0,0        0,0     0,0     VVL10-i2      Studie     2032    HS/MS-"
+    },
+    {
+      "id": "WSMR-o",
+      "page": 88,
+      "scenario_values_GB_KM_EV": [
+        "0",
+        "0",
+        "0",
+        "0,0",
+        "0,0",
+        "0,0",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "WSMR-o                Winsum-Ranum               10kV         Capaciteitstekort          0          0         0         0,0        0,0     0,0       0,0        0,0     0,0     WSMR-i2       Opdracht   2030    HS-veld + HS/MS-"
+    }
+  ],
+  "capacity": {
+    "EHAVM-a": {
+      "page": 86,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "EHAVM-a               Eemshaven Midden           10kV         Tekort MS velden          n.v.t.     n.v.t.    n.v.t   n.v.t     n.v.t   n.v.t     n.v.t      n.v.t   n.v.t   n.v.t         n.v.t      n.v.t    n.v.t."
+    },
+    "EHAVM-o": {
+      "page": 86,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "EHAVM-o               Eemshaven Midden           10kV         Tekort MS velden          n.v.t.     n.v.t.    n.v.t   n.v.t     n.v.t   n.v.t     n.v.t      n.v.t   n.v.t   n.v.t         n.v.t      n.v.t    n.v.t."
+    },
+    "EHAVO-a": {
+      "page": 86,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "EHAVO-a               Eemshaven Oost             20kV         Tekort MS velden          n.v.t.     n.v.t.    n.v.t   n.v.t     n.v.t   n.v.t     n.v.t      n.v.t   n.v.t   n.v.t         n.v.t      n.v.t    Zie onderstaande"
+    },
+    "EHAVO-o": {
+      "page": 86,
+      "scenario_values_GB_KM_EV": [
+        "2040",
+        "2035",
+        "2033",
+        "0,0",
+        "3,8",
+        "8,6",
+        "0,0",
+        "3,8",
+        "39,4"
+      ],
+      "source_line": "EHAVO-o               Eemshaven Oost             20kV         Capaciteitstekort         2040       2035      2033    0,0       3,8     8,6       0,0        3,8     39,4    n.v.t         n.v.t      n.v.t    Zie onderstaande"
+    },
+    "GNBH-a": {
+      "page": 86,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "4,6",
+        "7,3",
+        "9,9",
+        "18,6",
+        "28,6",
+        "44,1"
+      ],
+      "source_line": "GNBH-a                Groningen                  10kV         Capaciteitstekort         2026       2026      2026    4,6       7,3     9,9       18,6       28,6    44,1    n.v.t         n.v.t      n.v.t    Zie onderstaande"
+    },
+    "GNBH-o": {
+      "page": 86,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "3,3",
+        "5,8",
+        "6,5",
+        "27,5",
+        "60,6",
+        "98,7"
+      ],
+      "source_line": "GNBH-o                Groningen                  10kV         Capaciteitstekort         2026       2026      2026    3,3       5,8     6,5       27,5       60,6    98,7    n.v.t         n.v.t      n.v.t    Zie onderstaande"
+    },
+    "GNBS-a": {
+      "page": 86,
+      "scenario_values_GB_KM_EV": [
+        "2035",
+        "2034",
+        "2033",
+        "1,1",
+        "1,7",
+        "1,0",
+        "1,1",
+        "3,7",
+        "4,8"
+      ],
+      "source_line": "GNBS-a                Groningen Bloemsingel      10kV         Capaciteitstekort         2035       2034      2033    1,1       1,7     1,0       1,1        3,7     4,8     GNBS-i1       Studie     2031     Zie onderstaande"
+    },
+    "GNBS-o": {
+      "page": 86,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2031",
+        "n.v.t",
+        "n.v.t",
+        "4,1",
+        "n.v.t",
+        "n.v.t",
+        "27,6"
+      ],
+      "source_line": "GNBS-o                Groningen Bloemsingel      10kV         Capaciteitstekort         n.v.t.     n.v.t.    2031    n.v.t     n.v.t   4,1       n.v.t      n.v.t   27,6    GNBS-i1       Studie     2031     HS/MS-"
+    },
+    "GNHK-a": {
+      "page": 86,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "4,0",
+        "4,6",
+        "5,2",
+        "13,2",
+        "17,7",
+        "24,4"
+      ],
+      "source_line": "GNHK-a                Groningen                  10kV         Capaciteitstekort         2026       2026      2026    4,0       4,6     5,2       13,2       17,7    24,4    n.v.t         n.v.t      n.n.b.   MS-net omzwaaien"
+    },
+    "GNHK-o": {
+      "page": 86,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2036",
+        "n.v.t",
+        "n.v.t",
+        "1,8",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "GNHK-o                Groningen                  10kV         Capaciteitstekort         n.v.t.     n.v.t.    2036    n.v.t     n.v.t   1,8       n.v.t      n.v.t   0,0     n.v.t         n.v.t      n.n.b.   Zie bovenstaande"
+    },
+    "GNHU-a": {
+      "page": 86,
+      "scenario_values_GB_KM_EV": [
+        "2029",
+        "2029",
+        "2028",
+        "0,1",
+        "1,1",
+        "0,4",
+        "11,8",
+        "17,0",
+        "24,4"
+      ],
+      "source_line": "GNHU-a                Groningen Hunze            10kV         Capaciteitstekort         2029       2029      2028    0,1       1,1     0,4       11,8       17,0    24,4    GNHU-i1       Studie     2030     HS-veld + HS/MS-"
+    },
+    "GNHU-o": {
+      "page": 86,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2036",
+        "2033",
+        "n.v.t",
+        "4,3",
+        "2,5",
+        "n.v.t",
+        "0,0",
+        "22,1"
+      ],
+      "source_line": "GNHU-o                Groningen Hunze            10kV         Capaciteitstekort         n.v.t.     2036      2033    n.v.t     4,3     2,5       n.v.t      0,0     22,1    GNHU-i1       Studie     2030     Zie bovenstaande"
+    },
+    "KWD-a": {
+      "page": 87,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "3,7",
+        "4,2",
+        "4,8",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "KWD-a                 Kropswolde                  10kV         Capaciteitstekort       2026       2026      2026   3,7        4,2    4,8      0,0        0,0    0,0     KWD-i1        Studie     2029    Zie onderstaande"
+    },
+    "KWD-o": {
+      "page": 87,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2032",
+        "2029",
+        "n.v.t",
+        "1,8",
+        "0,5",
+        "n.v.t",
+        "0,0",
+        "23,5"
+      ],
+      "source_line": "KWD-o                 Kropswolde                  10kV         Capaciteitstekort       n.v.t.     2032      2029   n.v.t      1,8    0,5      n.v.t      0,0    23,5    KWD-i1        Studie     2029    HS-veld + HS/MS-"
+    },
+    "MEE-a": {
+      "page": 87,
+      "scenario_values_GB_KM_EV": [
+        "2027",
+        "2026",
+        "2026",
+        "0,5",
+        "0,3",
+        "2,2",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "MEE-a                 Meeden                      20kV         Capaciteitstekort       2027       2026      2026   0,5        0,3    2,2      0,0        0,0    0,0     n.v.t         n.v.t      n.v.t   Zie onderstaande"
+    },
+    "MEE-o": {
+      "page": 87,
+      "scenario_values_GB_KM_EV": [
+        "2035",
+        "2027",
+        "2026",
+        "0,8",
+        "2,1",
+        "3,4",
+        "0,0",
+        "0,0",
+        "62,8"
+      ],
+      "source_line": "MEE-o                 Meeden                      20kV         Capaciteitstekort       2035       2027      2026   0,8        2,1    3,4      0,0        0,0    62,8    n.v.t         n.v.t      n.v.t   Zie onderstaande"
+    },
+    "SKN-a": {
+      "page": 87,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "26,2",
+        "27,5",
+        "28,9",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "SKN-a                 Stadskanaal                 10kV         Capaciteitstekort       2026       2026      2026   26,2       27,5   28,9     0,0        0,0    0,0     SKN-i1        Opdracht   2027    Zie onderstaande"
+    },
+    "SKN-o": {
+      "page": 87,
+      "scenario_values_GB_KM_EV": [
+        "2027",
+        "2026",
+        "2026",
+        "0,4",
+        "2,3",
+        "2,1",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "SKN-o                 Stadskanaal                 10kV         Capaciteitstekort       2027       2026      2026   0,4        2,3    2,1      0,0        0,0    0,0     SKN-i1        Opdracht   2027    HS/MS-"
+    },
+    "VDM-a": {
+      "page": 87,
+      "scenario_values_GB_KM_EV": [
+        "2027",
+        "2026",
+        "2026",
+        "0,6",
+        "0,2",
+        "2,3",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "VDM-a                 Veendam                     10kV         Capaciteitstekort       2027       2026      2026   0,6        0,2    2,3      0,0        0,0    0,0     VDM-i1        Studie     2029    Zie onderstaande"
+    },
+    "VDM-o": {
+      "page": 87,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "2,4",
+        "5,8",
+        "4,4",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "VDM-o                 Veendam                     10kV         Capaciteitstekort       2026       2026      2026   2,4        5,8    4,4      0,0        0,0    0,0     VDM-i1        Studie     2029    HS-veld + HS/MS-"
+    },
+    "VVL10-a": {
+      "page": 87,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "28,6",
+        "33,0",
+        "38,0",
+        "74,2",
+        "82,5",
+        "92,5"
+      ],
+      "source_line": "VVL10-a               Vierverlaten 10             10/20kV Capaciteitstekort            2026       2026      2026   28,6       33,0   38,0     74,2       82,5   92,5    VVL10-i1      Opdracht   2034    Zie onderstaande"
+    },
+    "VVL10-o": {
+      "page": 87,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2029",
+        "2028",
+        "n.v.t",
+        "2,9",
+        "9,4",
+        "n.v.t",
+        "25,1",
+        "171,6"
+      ],
+      "source_line": "VVL10-o               Vierverlaten 10             10/20kV Capaciteitstekort            n.v.t.     2029      2028   n.v.t      2,9    9,4      n.v.t      25,1   171,6   VVL10-i1      Opdracht   2034    HS-veld + HS/MS-"
+    },
+    "VVL20-a": {
+      "page": 88,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "VVL20-a               Vierverlaten 20            20kV         Capaciteitstekort          n.v.t.     n.v.t.    n.v.t     n.v.t      n.v.t   n.v.t     n.v.t      n.v.t   n.v.t   VVL20-i1      Opdracht   2029    Zie onderstaande"
+    },
+    "VVL20-o": {
+      "page": 88,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "VVL20-o               Vierverlaten 20            20kV         Capaciteitstekort          n.v.t.     n.v.t.    n.v.t     n.v.t      n.v.t   n.v.t     n.v.t      n.v.t   n.v.t   VVL20-i1      Opdracht   2029    MS-"
+    },
+    "WEW-a": {
+      "page": 88,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "19,0",
+        "19,0",
+        "19,0",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "WEW-a                 Weiwerd                    20kV         Tekort MS velden           2026       2026      2026      19,0       19,0    19,0      0,0        0,0     0,0     n.v.t         n.v.t      n.v.t   Zie onderstaande"
+    },
+    "WEW-o": {
+      "page": 88,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2028",
+        "2028",
+        "n.v.t",
+        "0,8",
+        "5,2",
+        "n.v.t",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "WEW-o                 Weiwerd                    20kV         Capaciteitstekort          n.v.t.     2028      2028      n.v.t      0,8     5,2       n.v.t      0,0     0,0     n.v.t         n.v.t      n.v.t   Zie onderstaande"
+    },
+    "WS-a": {
+      "page": 88,
+      "scenario_values_GB_KM_EV": [
+        "2029",
+        "2028",
+        "2027",
+        "0,4",
+        "2,1",
+        "1,4",
+        "10,5",
+        "14,4",
+        "19,7"
+      ],
+      "source_line": "WS-a                  Winschoten                 10kV         Capaciteitstekort          2029       2028      2027      0,4        2,1     1,4       10,5       14,4    19,7    WS-i1         Studie     2030    HS/MS-"
+    },
+    "WS-o": {
+      "page": 88,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2036",
+        "2032",
+        "n.v.t",
+        "2,0",
+        "2,3",
+        "n.v.t",
+        "0,0",
+        "42,5"
+      ],
+      "source_line": "WS-o                  Winschoten                 10kV         Capaciteitstekort          n.v.t.     2036      2032      n.v.t      2,0     2,3       n.v.t      0,0     42,5    WS-i1         Studie     2030    Zie bovenstaande"
+    },
+    "WSMR-a": {
+      "page": 88,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "14,2",
+        "14,3",
+        "14,4",
+        "35,5",
+        "38,5",
+        "39,6"
+      ],
+      "source_line": "WSMR-a                Winsum-Ranum               10kV         Capaciteitstekort          2026       2026      2026      14,2       14,3    14,4      35,5       38,5    39,6    WSMR-i1       Opdracht   2027    Zie onderstaande"
+    },
+    "WSMR-o": {
+      "page": 88,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "0,5",
+        "5,4",
+        "9,4",
+        "0,0",
+        "29,3",
+        "86,1"
+      ],
+      "source_line": "WSMR-o                Winsum-Ranum               10kV         Capaciteitstekort          2026       2026      2026      0,5        5,4     9,4       0,0        29,3    86,1    WSMR-i1       Opdracht   2027    HS-veld + HS/MS-"
+    },
+    "BGMR-a": {
+      "page": 89,
+      "scenario_values_GB_KM_EV": [
+        "2028",
+        "2027",
+        "2027",
+        "1,0",
+        "0,9",
+        "2,7",
+        "0,0",
+        "1,0",
+        "3,8"
+      ],
+      "source_line": "BGMR-a                Bargermeer                10kV    Capaciteitstekort          2028        2027      2027      1,0     0,9      2,7     0,0     1,0     3,8      BGMR-i1       Studie     2029     HS/MS-transformator"
+    },
+    "BGMR-o": {
+      "page": 89,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2033",
+        "2031",
+        "n.v.t",
+        "5,4",
+        "7,1",
+        "n.v.t",
+        "21,3",
+        "61,5"
+      ],
+      "source_line": "BGMR-o                Bargermeer                10kV    Capaciteitstekort          n.v.t.      2033      2031      n.v.t   5,4      7,1     n.v.t   21,3    61,5     BGMR-i1       Studie     2029     Zie bovenstaande"
+    },
+    "BL-a": {
+      "page": 89,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "BL-a                  Beilen                    10kV    Geen                       n.v.t.      n.v.t.    n.v.t     n.v.t   n.v.t    n.v.t   n.v.t   n.v.t   n.v.t    BL-i1         Studie     n.n.b.   Zie onderstaande"
+    },
+    "BL-o": {
+      "page": 89,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2038",
+        "n.v.t",
+        "n.v.t",
+        "3,8",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "BL-o                  Beilen                    10kV    Capaciteitstekort          n.v.t.      n.v.t.    2038      n.v.t   n.v.t    3,8     n.v.t   n.v.t   0,0      BL-i1         Studie     n.n.b.   MS-net omzwaaien"
+    },
+    "CVD-a": {
+      "page": 89,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "CVD-a                 Coevorden                 10kV    Geen                       n.v.t.      n.v.t.    n.v.t     n.v.t   n.v.t    n.v.t   n.v.t   n.v.t   n.v.t    n.v.t         n.v.t      n.v.t    MS-net omzwaaien"
+    },
+    "CVD-o": {
+      "page": 89,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2036",
+        "2031",
+        "n.v.t",
+        "6,7",
+        "2,6",
+        "n.v.t",
+        "0,0",
+        "61,5"
+      ],
+      "source_line": "CVD-o                 Coevorden                 10kV    Capaciteitstekort          n.v.t.      2036      2031      n.v.t   6,7      2,6     n.v.t   0,0     61,5     n.v.t         n.v.t      n.v.t    Zie bovenstaande"
+    },
+    "EMW-a": {
+      "page": 89,
+      "scenario_values_GB_KM_EV": [
+        "2030",
+        "2030",
+        "2030",
+        "0,5",
+        "0,5",
+        "0,8",
+        "8,3",
+        "11,0",
+        "8,6"
+      ],
+      "source_line": "EMW-a                 Emmen Weerdinge           10kV    Geen                       2030        2030      2030      0,5     0,5      0,8     8,3     11,0    8,6      EMW-i1        Studie     2030     Zie onderstaande"
+    },
+    "EMW-o": {
+      "page": 89,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "4,1",
+        "7,7",
+        "11,0",
+        "33,8",
+        "65,3",
+        "120,0"
+      ],
+      "source_line": "EMW-o                 Emmen Weerdinge           10kV    Capaciteitstekort          2026        2026      2026      4,1     7,7      11,0    33,8    65,3    120,0    EMW-i1        Studie     2030     HS-veld + HS/MS-"
+    },
+    "GLTK-a": {
+      "page": 89,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "0,4",
+        "0,4",
+        "0,4",
+        "12,9",
+        "12,9",
+        "12,9"
+      ],
+      "source_line": "GLTK-a                Gasselte                  10kV    Capaciteitstekort          2026        2026      2026      0,4     0,4      0,4     12,9    12,9    12,9     GLTK-i1       Opdracht   2029     HS-veld + HS/MS-"
+    },
+    "GLTK-o": {
+      "page": 89,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "5,5",
+        "8,2",
+        "10,5",
+        "0,0",
+        "0,0",
+        "20,6"
+      ],
+      "source_line": "GLTK-o                Gasselte                  10kV    Capaciteitstekort          2026        2026      2026      5,5     8,2      10,5    0,0     0,0     20,6     GLTK-i1       Opdracht   2029     Zie bovenstaande"
+    },
+    "HGV-a": {
+      "page": 89,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "0,2",
+        "4,8",
+        "10,5",
+        "26,8",
+        "34,3",
+        "57,8"
+      ],
+      "source_line": "HGV-a                 Hoogeveen                 10kV    Capaciteitstekort          2026        2026      2026      0,2     4,8      10,5    26,8    34,3    57,8     HGV-i1        Opdracht   2027     Zie onderstaande"
+    },
+    "HGV-o": {
+      "page": 90,
+      "scenario_values_GB_KM_EV": [
+        "2032",
+        "2027",
+        "2026",
+        "0,3",
+        "0,9",
+        "3,4",
+        "4,8",
+        "71,1",
+        "147,1"
+      ],
+      "source_line": "HGV-o                 Hoogeveen                10kV    Capaciteitstekort          2032        2027      2026      0,3     0,9      3,4     4,8     71,1    147,1    HGV-i1        Opdracht   2027    HS/MS-transformator"
+    },
+    "KZVZ-a": {
+      "page": 90,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "KZVZ-a                Klazienaveen Zwet        10kV    Geen                       n.v.t.      n.v.t.    n.v.t     n.v.t   n.v.t    n.v.t   n.v.t   n.v.t   n.v.t    n.v.t         n.v.t      n.v.t   Zie onderstaande"
+    },
+    "KZVZ-o": {
+      "page": 90,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "0,8",
+        "2,8",
+        "4,4",
+        "17,2",
+        "32,2",
+        "54,9"
+      ],
+      "source_line": "KZVZ-o                Klazienaveen Zwet        10kV    Capaciteitstekort          2026        2026      2026      0,8     2,8      4,4     17,2    32,2    54,9     KZVZ-i1       Studie     2031    HS/MS-transformator"
+    },
+    "MAK-a": {
+      "page": 90,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "3,3",
+        "4,9",
+        "6,8",
+        "26,9",
+        "30,8",
+        "33,2"
+      ],
+      "source_line": "MAK-a                 Marsdijk                 10kV    Capaciteitstekort          2026        2026      2026      3,3     4,9      6,8     26,9    30,8    33,2     MAK-i1        Studie     2031    HS-veld + HS/MS-"
+    },
+    "MAK-o": {
+      "page": 90,
+      "scenario_values_GB_KM_EV": [
+        "2033",
+        "2029",
+        "2027",
+        "0,0",
+        "13,3",
+        "12,5",
+        "5,3",
+        "47,9",
+        "92,7"
+      ],
+      "source_line": "MAK-o                 Marsdijk                 10kV    Capaciteitstekort          2033        2029      2027      0,0     13,3     12,5    5,3     47,9    92,7     MAK-i1        Studie     2031    Zie bovenstaande"
+    },
+    "MP-a": {
+      "page": 90,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "19,1",
+        "20,4",
+        "21,6",
+        "40,2",
+        "46,2",
+        "59,2"
+      ],
+      "source_line": "MP-a                  Meppel                   10kV    Capaciteitstekort          2026        2026      2026      19,1    20,4     21,6    40,2    46,2    59,2     n.v.t         n.v.t      n.v.t   Zie onderstaande"
+    },
+    "MP-o": {
+      "page": 90,
+      "scenario_values_GB_KM_EV": [
+        "2038",
+        "2030",
+        "2028",
+        "0,8",
+        "0,8",
+        "3,1",
+        "0,0",
+        "0,0",
+        "14,3"
+      ],
+      "source_line": "MP-o                  Meppel                   10kV    Capaciteitstekort          2038        2030      2028      0,8     0,8      3,1     0,0     0,0     14,3     n.v.t         n.v.t      n.v.t   Zie onderstaande"
+    },
+    "MSKZ-a": {
+      "page": 90,
+      "scenario_values_GB_KM_EV": [
+        "2039",
+        "2033",
+        "2028",
+        "0,3",
+        "0,2",
+        "1,1",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "MSKZ-a                Musselkanaal             10kV    Tekort MS velden           2039        2033      2028      0,3     0,2      1,1     0,0     0,0     0,0      MSKZ-i1       Studie     2030    Zie onderstaande"
+    },
+    "MSKZ-o": {
+      "page": 90,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2033",
+        "2029",
+        "n.v.t",
+        "7,9",
+        "14,0",
+        "n.v.t",
+        "24,8",
+        "144,3"
+      ],
+      "source_line": "MSKZ-o                Musselkanaal             10kV    Capaciteitstekort          n.v.t.      2033      2029      n.v.t   7,9      14,0    n.v.t   24,8    144,3    MSKZ-i1       Studie     2030    HS-veld + HS/MS-"
+    },
+    "VO-a": {
+      "page": 90,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "15,4",
+        "15,8",
+        "16,0",
+        "29,2",
+        "29,7",
+        "33,9"
+      ],
+      "source_line": "VO-a                  Veenoord                 10kV    Capaciteitstekort          2026        2026      2026      15,4    15,8     16,0    29,2    29,7    33,9     VO-i1         Studie     2031    HS/MS-transformator"
+    },
+    "VO-o": {
+      "page": 91,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2031",
+        "2028",
+        "n.v.t",
+        "1,7",
+        "13,0",
+        "n.v.t",
+        "11,3",
+        "60,7"
+      ],
+      "source_line": "VO-o                  Veenoord                 10kV    Capaciteitstekort          n.v.t.      2031      2028     n.v.t   1,7     13,0    n.v.t   11,3   60,7      VO-i1         Studie     2031   Zie bovenstaande"
+    },
+    "ZYV-a": {
+      "page": 91,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "6,1",
+        "5,8",
+        "5,9",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "ZYV-a                 Zeyerveen                10kV    Capaciteitstekort          2026        2026      2026     6,1     5,8     5,9     0,0     0,0    0,0       ZYV-i1        Opdracht   2026   MS-schakelinstallatie"
+    },
+    "ZYV-o": {
+      "page": 91,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "3,4",
+        "7,2",
+        "30,7",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "ZYV-o                 Zeyerveen                10kV    Capaciteitstekort          2026        2026      2026     3,4     7,2     30,7    0,0     0,0    0,0       ZYV-i1        Opdracht   2026   Zie bovenstaande"
+    },
+    "AMLM-a": {
+      "page": 92,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "0,1",
+        "1,9",
+        "4,0",
+        "7,3",
+        "15,5",
+        "23,9"
+      ],
+      "source_line": "AMLM-a                 Almelo Mosterdpot        10kV    Capaciteitstekort          2026       2026     2026      0,1      1,9       4,0    7,3     15,5    23,9     AMLM-i1       Opdracht   2030    HS-veld + HS/MS-"
+    },
+    "AMLM-o": {
+      "page": 92,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2034",
+        "n.v.t",
+        "n.v.t",
+        "0,5",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "AMLM-o                 Almelo Mosterdpot        10kV    Capaciteitstekort          n.v.t.     n.v.t.   2034      n.v.t    n.v.t     0,5    n.v.t   n.v.t   0,0      AMLM-i1       Opdracht   2030    Zie bovenstaande"
+    },
+    "AMLU-a": {
+      "page": 92,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "33,0",
+        "38,6",
+        "44,1",
+        "29,7",
+        "40,8",
+        "52,6"
+      ],
+      "source_line": "AMLU-a                 Almelo Urenco            10kV    Capaciteitstekort          2026       2026     2026      33,0     38,6      44,1   29,7    40,8    52,6     AMLU-i1       Studie     2028    HS/MS-transformator"
+    },
+    "AMLU-o": {
+      "page": 92,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "0,0",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "AMLU-o                 Almelo Urenco            10kV    Capaciteitstekort          n.v.t.     n.v.t.   n.v.t     n.v.t    n.v.t     0,0    n.v.t   n.v.t   0,0      AMLU-i1       Studie     2029    Zie bovenstaande"
+    },
+    "DDV-a": {
+      "page": 92,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2039",
+        "2036",
+        "n.v.t",
+        "1,5",
+        "1,2",
+        "n.v.t",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "DDV-a                  Dedemsvaart              10kV    Capaciteitstekort          n.v.t.     2039     2036      n.v.t    1,5       1,2    n.v.t   0,0     0,0      DDV-i1        Studie     2029    HS-veld + HS/MS-"
+    },
+    "DDV-o": {
+      "page": 92,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2034",
+        "n.v.t",
+        "n.v.t",
+        "0,8",
+        "n.v.t",
+        "n.v.t",
+        "4,6"
+      ],
+      "source_line": "DDV-o                  Dedemsvaart              10kV    Capaciteitstekort          n.v.t.     n.v.t.   2034      n.v.t    n.v.t     0,8    n.v.t   n.v.t   4,6      DDV-i1        Studie     2029    Zie bovenstaande"
+    },
+    "DVTB-a": {
+      "page": 92,
+      "scenario_values_GB_KM_EV": [
+        "2030",
+        "2028",
+        "2028",
+        "0,7",
+        "0,7",
+        "4,2",
+        "15,0",
+        "20,5",
+        "24,2"
+      ],
+      "source_line": "DVTB-a                 Deventer Bergweide       10kV    Capaciteitstekort          2030       2028     2028      0,7      0,7       4,2    15,0    20,5    24,2     DVTB-i1       Studie     2029    HS/MS-transformator"
+    },
+    "DVTB-o": {
+      "page": 92,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "3,7",
+        "4,8",
+        "5,6",
+        "23,8",
+        "52,3",
+        "110,4"
+      ],
+      "source_line": "DVTB-o                 Deventer Bergweide       10kV    Capaciteitstekort          2026       2026     2026      3,7      4,8       5,6    23,8    52,3    110,4    DVTB-i1       Studie     2029    Zie bovenstaande"
+    },
+    "DVTP-a": {
+      "page": 92,
+      "scenario_values_GB_KM_EV": [
+        "2032",
+        "2032",
+        "2031",
+        "2,7",
+        "2,3",
+        "0,1",
+        "8,4",
+        "7,7",
+        "5,6"
+      ],
+      "source_line": "DVTP-a                 Deventer Platvoet        10kV    Capaciteitstekort          2032       2032     2031      2,7      2,3       0,1    8,4     7,7     5,6      DVTP-i1       Opdracht   2028    HS-veld + HS/MS-"
+    },
+    "DVTP-o": {
+      "page": 92,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2034",
+        "2031",
+        "n.v.t",
+        "1,2",
+        "3,2",
+        "n.v.t",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "DVTP-o                 Deventer Platvoet        10kV    Capaciteitstekort          n.v.t.     2034     2031      n.v.t    1,2       3,2    n.v.t   0,0     0,0      DVTP-i1       Opdracht   2028    Zie bovenstaande"
+    },
+    "ESDH-a": {
+      "page": 92,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "4,9",
+        "5,1",
+        "5,3",
+        "0,0",
+        "0,3",
+        "0,0"
+      ],
+      "source_line": "ESDH-a                 Enschede Heekstraat      10kV    Capaciteitstekort          2026       2026     2026      4,9      5,1       5,3    0,0     0,3     0,0      ESDH-i1       Studie     2030    HS/MS-transformator"
+    },
+    "ESDH-o": {
+      "page": 93,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2039",
+        "n.v.t",
+        "n.v.t",
+        "1,7",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "ESDH-o                 Enschede Heekstraat      10kV    Capaciteitstekort          n.v.t.     n.v.t.   2039      n.v.t    n.v.t     1,7     n.v.t   n.v.t   0,0      ESDH-i1       Studie   2030   MS-net omzwaaien"
+    },
+    "ESDM-a": {
+      "page": 93,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "0,1",
+        "2,9",
+        "5,8",
+        "11,0",
+        "18,0",
+        "25,0"
+      ],
+      "source_line": "ESDM-a                 Enschede Marssteden      10kV    Capaciteitstekort          2026       2026     2026      0,1      2,9       5,8     11,0    18,0    25,0     ESDM-i1       Studie   2031   HS-veld + HS/MS-"
+    },
+    "ESDM-o": {
+      "page": 93,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2034",
+        "n.v.t",
+        "n.v.t",
+        "0,7",
+        "n.v.t",
+        "n.v.t",
+        "5,7"
+      ],
+      "source_line": "ESDM-o                 Enschede Marssteden      10kV    Capaciteitstekort          n.v.t.     n.v.t.   2034      n.v.t    n.v.t     0,7     n.v.t   n.v.t   5,7      ESDM-i1       Studie   2031   Zie bovenstaande"
+    },
+    "ESDV-a": {
+      "page": 93,
+      "scenario_values_GB_KM_EV": [
+        "2033",
+        "2031",
+        "2029",
+        "1,5",
+        "0,9",
+        "1,0",
+        "0,0",
+        "4,6",
+        "6,3"
+      ],
+      "source_line": "ESDV-a                 Enschede Vechtstraat     10kV    Tekort MS velden           2033       2031     2029      1,5      0,9       1,0     0,0     4,6     6,3      ESDV-i1       Studie   2027   MS-schakelinstallatie"
+    },
+    "ESDV-o": {
+      "page": 93,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "ESDV-o                 Enschede Vechtstraat     10kV    Tekort MS velden           n.v.t.     n.v.t.   n.v.t     n.v.t    n.v.t     n.v.t   n.v.t   n.v.t   n.v.t    ESDV-i1       Studie   2027   Zie bovenstaande"
+    },
+    "ESDW-a": {
+      "page": 93,
+      "scenario_values_GB_KM_EV": [
+        "2030",
+        "2029",
+        "2029",
+        "0,7",
+        "0,3",
+        "0,2",
+        "7,5",
+        "9,0",
+        "5,8"
+      ],
+      "source_line": "ESDW-a                 Enschede                 10kV    Capaciteitstekort          2030       2029     2029      0,7      0,3       0,2     7,5     9,0     5,8      ESDW-i1       Studie   2029   HS/MS-transformator"
+    },
+    "ESDW-o": {
+      "page": 93,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2034",
+        "2031",
+        "n.v.t",
+        "2,0",
+        "3,3",
+        "n.v.t",
+        "6,3",
+        "31,0"
+      ],
+      "source_line": "ESDW-o                 Enschede                 10kV    Capaciteitstekort          n.v.t.     2034     2031      n.v.t    2,0       3,3     n.v.t   6,3     31,0     ESDW-i2       Studie   2032   HS-veld + HS/MS-"
+    },
+    "GO-a": {
+      "page": 93,
+      "scenario_values_GB_KM_EV": [
+        "2039",
+        "2037",
+        "2036",
+        "0,4",
+        "0,6",
+        "0,9",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "GO-a                   Goor                     10kV    Capaciteitstekort          2039       2037     2036      0,4      0,6       0,9     0,0     0,0     0,0      GO-i2         Studie   2030   HS-veld + HS/MS-"
+    },
+    "GO-o": {
+      "page": 93,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2035",
+        "n.v.t",
+        "n.v.t",
+        "4,6",
+        "n.v.t",
+        "n.v.t",
+        "4,6"
+      ],
+      "source_line": "GO-o                   Goor                     10kV    Capaciteitstekort          n.v.t.     n.v.t.   2035      n.v.t    n.v.t     4,6     n.v.t   n.v.t   4,6      GO-i2         Studie   2030   Zie bovenstaande"
+    },
+    "HBG-a": {
+      "page": 93,
+      "scenario_values_GB_KM_EV": [
+        "2029",
+        "2028",
+        "2027",
+        "0,1",
+        "0,8",
+        "0,6",
+        "3,5",
+        "6,7",
+        "9,0"
+      ],
+      "source_line": "HBG-a                  Haaksbergen              10kV    Capaciteitstekort          2029       2028     2027      0,1      0,8       0,6     3,5     6,7     9,0      HBG-i1        Studie   2030   HS/MS-transformator"
+    },
+    "HBG-o": {
+      "page": 93,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2035",
+        "n.v.t",
+        "n.v.t",
+        "2,2",
+        "n.v.t",
+        "n.v.t",
+        "2,2"
+      ],
+      "source_line": "HBG-o                  Haaksbergen              10kV    Capaciteitstekort          n.v.t.     n.v.t.   2035      n.v.t    n.v.t     2,2     n.v.t   n.v.t   2,2      HBG-i1        Studie   2030   Zie bovenstaande"
+    },
+    "HDB-a": {
+      "page": 94,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "8,4",
+        "9,1",
+        "10,0",
+        "8,3",
+        "11,5",
+        "18,6"
+      ],
+      "source_line": "HDB-a                  Hardenberg               10kV    Capaciteitstekort          2026       2026     2026      8,4      9,1       10,0    8,3     11,5    18,6     HDB-i1        Opdracht   2027    HS/MS-transformator"
+    },
+    "HDB-o": {
+      "page": 94,
+      "scenario_values_GB_KM_EV": [
+        "2029",
+        "2027",
+        "2026",
+        "5,0",
+        "0,6",
+        "17,7",
+        "27,3",
+        "55,2",
+        "111,3"
+      ],
+      "source_line": "HDB-o                  Hardenberg               10kV    Capaciteitstekort          2029       2027     2026      5,0      0,6       17,7    27,3    55,2    111,3    HDB-i1        Opdracht   2027    Zie bovenstaande"
+    },
+    "HGLB-a": {
+      "page": 94,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "7,2",
+        "7,6",
+        "7,9",
+        "13,7",
+        "16,3",
+        "18,1"
+      ],
+      "source_line": "HGLB-a                 Hengelo Bolderhoek       10kV    Capaciteitstekort          2026       2026     2026      7,2      7,6       7,9     13,7    16,3    18,1     HGLB-i1       Opdracht   2028    HS/MS-transformator"
+    },
+    "HGLB-o": {
+      "page": 94,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2034",
+        "2030",
+        "n.v.t",
+        "0,8",
+        "5,9",
+        "n.v.t",
+        "2,2",
+        "22,0"
+      ],
+      "source_line": "HGLB-o                 Hengelo Bolderhoek       10kV    Capaciteitstekort          n.v.t.     2034     2030      n.v.t    0,8       5,9     n.v.t   2,2     22,0     HGLB-i1       Opdracht   2028    Zie bovenstaande"
+    },
+    "HGLW-a": {
+      "page": 94,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "3,8",
+        "6,3",
+        "8,5",
+        "25,0",
+        "35,5",
+        "41,3"
+      ],
+      "source_line": "HGLW-a                 Hengelo Weideweg         10kV    Capaciteitstekort          2026       2026     2026      3,8      6,3       8,5     25,0    35,5    41,3     HGLW-i1       Opdracht   2028    HS/MS-transformator"
+    },
+    "HGLW-o": {
+      "page": 94,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2039",
+        "2032",
+        "n.v.t",
+        "0,1",
+        "6,8",
+        "n.v.t",
+        "0,0",
+        "37,3"
+      ],
+      "source_line": "HGLW-o                 Hengelo Weideweg         10kV    Capaciteitstekort          n.v.t.     2039     2032      n.v.t    0,1       6,8     n.v.t   0,0     37,3     HGLW-i1       Opdracht   2028    Zie bovenstaande"
+    },
+    "ISM-a": {
+      "page": 94,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "5,2",
+        "5,0",
+        "5,0",
+        "5,0",
+        "5,7",
+        "9,5"
+      ],
+      "source_line": "ISM-a                  IJsselmuiden             10kV    Capaciteitstekort          2026       2026     2026      5,2      5,0       5,0     5,0     5,7     9,5      ISM-i1        Opdracht   2031    HS/MS-transformator"
+    },
+    "ISM-o": {
+      "page": 94,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "ISM-o                  IJsselmuiden             10kV    Capaciteitstekort          n.v.t.     n.v.t.   n.v.t     n.v.t    n.v.t     n.v.t   n.v.t   n.v.t   n.v.t    ISM-i1        Opdracht   2031    Zie bovenstaande"
+    },
+    "KP-a": {
+      "page": 94,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "2,9",
+        "2,9",
+        "2,9",
+        "1,4",
+        "4,8",
+        "11,2"
+      ],
+      "source_line": "KP-a                   Kampen                   10kV    Capaciteitstekort          2026       2026     2026      2,9      2,9       2,9     1,4     4,8     11,2     KP-i2         Studie     2032    HS-veld + HS/MS-"
+    },
+    "KP-o": {
+      "page": 94,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2035",
+        "n.v.t",
+        "n.v.t",
+        "4,0",
+        "n.v.t",
+        "n.v.t",
+        "4,0"
+      ],
+      "source_line": "KP-o                   Kampen                   10kV    Capaciteitstekort          n.v.t.     n.v.t.   2035      n.v.t    n.v.t     4,0     n.v.t   n.v.t   4,0      KP-i2         Studie     2032    Zie bovenstaande"
+    },
+    "LS-a": {
+      "page": 94,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "LS-a                   Losser                   10kV    Tekort MS velden           n.v.t.     n.v.t.   n.v.t     n.v.t    n.v.t     n.v.t   n.v.t   n.v.t   n.v.t    LS-i1         Studie     2030    MS-schakelinstallatie"
+    },
+    "LS-o": {
+      "page": 94,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2033",
+        "n.v.t",
+        "n.v.t",
+        "0,1",
+        "n.v.t",
+        "n.v.t",
+        "8,7"
+      ],
+      "source_line": "LS-o                   Losser                   10kV    Tekort MS velden           n.v.t.     n.v.t.   2033      n.v.t    n.v.t     0,1     n.v.t   n.v.t   8,7      LS-i1         Studie     2030    Zie bovenstaande"
+    },
+    "NVD-a": {
+      "page": 95,
+      "scenario_values_GB_KM_EV": [
+        "2027",
+        "2026",
+        "2026",
+        "1,2",
+        "0,7",
+        "2,0",
+        "11,6",
+        "14,7",
+        "17,0"
+      ],
+      "source_line": "NVD-a                 Nijverdal                10kV    Capaciteitstekort          2027       2026     2026      1,2      0,7       2,0     11,6    14,7    17,0     NVD-i1        Opdracht   2026   HS/MS-transformator"
+    },
+    "NVD-o": {
+      "page": 95,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2036",
+        "n.v.t",
+        "n.v.t",
+        "2,2",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "NVD-o                 Nijverdal                10kV    Capaciteitstekort          n.v.t.     n.v.t.   2036      n.v.t    n.v.t     2,2     n.v.t   n.v.t   0,0      NVD-i2        Studie     2030   HS-veld + HS/MS-"
+    },
+    "ODZ-a": {
+      "page": 95,
+      "scenario_values_GB_KM_EV": [
+        "2035",
+        "2033",
+        "2031",
+        "0,1",
+        "0,7",
+        "0,7",
+        "0,0",
+        "1,9",
+        "8,2"
+      ],
+      "source_line": "ODZ-a                 Oldenzaal                10kV    Capaciteitstekort          2035       2033     2031      0,1      0,7       0,7     0,0     1,9     8,2      ODZ-i1        Opdracht   2026   HS/MS-transformator"
+    },
+    "ODZ-o": {
+      "page": 95,
+      "scenario_values_GB_KM_EV": [
+        "2038",
+        "2026",
+        "2026",
+        "0,3",
+        "5,0",
+        "15,4",
+        "0,0",
+        "43,9",
+        "80,7"
+      ],
+      "source_line": "ODZ-o                 Oldenzaal                10kV    Capaciteitstekort          2038       2026     2026      0,3      5,0       15,4    0,0     43,9    80,7     ODZ-i2        Opdracht   2029   HS-veld + HS/MS-"
+    },
+    "OL-a": {
+      "page": 95,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "OL-a                  Olst                     10kV    Geen                       n.v.t.     n.v.t.   n.v.t     n.v.t    n.v.t     n.v.t   n.v.t   n.v.t   n.v.t    OL-i2         Studie     2034   HS/MS-transformator"
+    },
+    "OL-o": {
+      "page": 95,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "OL-o                  Olst                     10kV    Capaciteitstekort          n.v.t.     n.v.t.   n.v.t     n.v.t    n.v.t     n.v.t   n.v.t   n.v.t   n.v.t    OL-i2         Studie     2034   Zie bovenstaande"
+    },
+    "OMD-a": {
+      "page": 95,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "18,5",
+        "20,8",
+        "23,3",
+        "35,8",
+        "41,7",
+        "48,7"
+      ],
+      "source_line": "OMD-a                 Ommen Dante              10kV    Capaciteitstekort          2026       2026     2026      18,5     20,8      23,3    35,8    41,7    48,7     OMD-i1        Studie     2028   HS/MS-transformator"
+    },
+    "OMD-o": {
+      "page": 95,
+      "scenario_values_GB_KM_EV": [
+        "2029",
+        "2026",
+        "2026",
+        "0,8",
+        "2,4",
+        "5,2",
+        "6,2",
+        "29,1",
+        "57,2"
+      ],
+      "source_line": "OMD-o                 Ommen Dante              10kV    Capaciteitstekort          2029       2026     2026      0,8      2,4       5,2     6,2     29,1    57,2     OMD-i1        Studie     2028   MS-net omzwaaien"
+    },
+    "RS-a": {
+      "page": 95,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "7,0",
+        "7,8",
+        "7,9",
+        "27,2",
+        "41,3",
+        "55,3"
+      ],
+      "source_line": "RS-a                  Rijssen                  10kV    Capaciteitstekort          2026       2026     2026      7,0      7,8       7,9     27,2    41,3    55,3     RS-i1         Opdracht   2028   HS-veld + HS/MS-"
+    },
+    "RS-o": {
+      "page": 95,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2032",
+        "2029",
+        "n.v.t",
+        "1,2",
+        "2,9",
+        "n.v.t",
+        "13,5",
+        "53,9"
+      ],
+      "source_line": "RS-o                  Rijssen                  10kV    Capaciteitstekort          n.v.t.     2032     2029      n.v.t    1,2       2,9     n.v.t   13,5    53,9     RS-i2         Studie     2034   HS/MS-transformator"
+    },
+    "RT-a": {
+      "page": 95,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "3,1",
+        "4,4",
+        "6,0",
+        "25,6",
+        "35,9",
+        "49,3"
+      ],
+      "source_line": "RT-a                  Raalte                   10kV    Capaciteitstekort          2026       2026     2026      3,1      4,4       6,0     25,6    35,9    49,3     RT-i1         Opdracht   2027   HS/MS-transformator"
+    },
+    "RT-o": {
+      "page": 95,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "3,2",
+        "11,9",
+        "23,1",
+        "0,0",
+        "0,0",
+        "48,9"
+      ],
+      "source_line": "RT-o                  Raalte                   10kV    Capaciteitstekort          2026       2026     2026      3,2      11,9      23,1    0,0     0,0     48,9     RT-i1         Opdracht   2027   Zie bovenstaande"
+    },
+    "SW-a": {
+      "page": 96,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "0,0",
+        "0,0",
+        "0,0",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "SW-a                  Steenwijk                10kV    Capaciteitstekort          2026       2026     2026       0,0      0,0       0,0      0,0     0,0     0,0      SW-i1         Studie     2031    HS-veld + HS/MS-"
+    },
+    "SW-o": {
+      "page": 96,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "0,2",
+        "0,2",
+        "0,2",
+        "0,0",
+        "0,0",
+        "10,8"
+      ],
+      "source_line": "SW-o                  Steenwijk                10kV    Capaciteitstekort          2026       2026     2026       0,2      0,2       0,2      0,0     0,0     10,8     SW-i1         Studie     2031    Zie bovenstaande"
+    },
+    "TBG-a": {
+      "page": 96,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t."
+      ],
+      "source_line": "TBG-a                 Tubbergen                10kV    Geen                       n.v.t.     n.v.t.   n.v.t.     n.v.t    n.v.t     n.v.t.   n.v.t   n.v.t   n.v.t.   n.v.t         n.v.t      n.v.t   Zie onderstaande"
+    },
+    "TBG-o": {
+      "page": 96,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2038",
+        "n.v.t",
+        "n.v.t",
+        "2,3",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "TBG-o                 Tubbergen                10kV    Capaciteitstekort          n.v.t.     n.v.t.   2038       n.v.t    n.v.t     2,3      n.v.t   n.v.t   0,0      n.v.t         n.v.t      n.v.t   Zie onderstaande"
+    },
+    "VH-a": {
+      "page": 96,
+      "scenario_values_GB_KM_EV": [
+        "2027",
+        "2026",
+        "2026",
+        "0,3",
+        "0,3",
+        "3,6",
+        "10,2",
+        "18,3",
+        "27,2"
+      ],
+      "source_line": "VH-a                  Vroomshoop               10kV    Capaciteitstekort          2027       2026     2026       0,3      0,3       3,6      10,2    18,3    27,2     VH-i1         Opdracht   2028    HS/MS-transformator"
+    },
+    "VH-o": {
+      "page": 96,
+      "scenario_values_GB_KM_EV": [
+        "2034",
+        "2029",
+        "2027",
+        "1,1",
+        "4,2",
+        "1,9",
+        "2,5",
+        "30,5",
+        "68,8"
+      ],
+      "source_line": "VH-o                  Vroomshoop               10kV    Capaciteitstekort          2034       2029     2027       1,1      4,2       1,9      2,5     30,5    68,8     VH-i1         Opdracht   2028    Zie bovenstaande"
+    },
+    "VLH-a": {
+      "page": 96,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "VLH-a                 Vollenhove               10kV    Geen                       n.v.t.     n.v.t.   n.v.t      n.v.t    n.v.t     n.v.t    n.v.t   n.v.t   n.v.t    VLH-i1        Studie     2032    Zie onderstaande"
+    },
+    "VLH-o": {
+      "page": 96,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "VLH-o                 Vollenhove               10kV    Capaciteitstekort          n.v.t.     n.v.t.   n.v.t      n.v.t    n.v.t     n.v.t    n.v.t   n.v.t   n.v.t    VLH-i1        Studie     2032    HS-veld + HS/MS-"
+    },
+    "ZLF-a": {
+      "page": 96,
+      "scenario_values_GB_KM_EV": [
+        "2030",
+        "2030",
+        "2030",
+        "3,9",
+        "5,3",
+        "7,9",
+        "14,6",
+        "14,4",
+        "19,3"
+      ],
+      "source_line": "ZLF-a                 Zwolle Frankhuis         10kV    Capaciteitstekort          2030       2030     2030       3,9      5,3       7,9      14,6    14,4    19,3     ZLF-i2        Studie     2029    HS-veld + HS/MS-"
+    },
+    "ZLF-o": {
+      "page": 96,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2039",
+        "n.v.t",
+        "n.v.t",
+        "4,1",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "ZLF-o                 Zwolle Frankhuis         10kV    Capaciteitstekort          n.v.t.     n.v.t.   2039       n.v.t    n.v.t     4,1      n.v.t   n.v.t   0,0      ZLF-i2        Studie     2029    Zie bovenstaande"
+    },
+    "ZLH-a": {
+      "page": 96,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "10,9",
+        "17,5",
+        "24,1",
+        "17,2",
+        "31,3",
+        "44,5"
+      ],
+      "source_line": "ZLH-a                 Zwolle Hessenweg         10kV    Capaciteitstekort          2026       2026     2026       10,9     17,5      24,1     17,2    31,3    44,5     ZLH-i1        Studie     2030    MS-schakelinstallatie"
+    },
+    "ZLH-o": {
+      "page": 97,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2035",
+        "n.v.t",
+        "n.v.t",
+        "6,2",
+        "n.v.t",
+        "n.v.t",
+        "6,2"
+      ],
+      "source_line": "ZLH-o                 Zwolle Hessenweg         10kV    Capaciteitstekort          n.v.t.     n.v.t.   2035     n.v.t    n.v.t     6,2    n.v.t   n.v.t   6,2      ZLH-i1        Studie     2030   Zie bovenstaande"
+    },
+    "ZLW-a": {
+      "page": 97,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "11,5",
+        "11,5",
+        "11,7",
+        "35,8",
+        "33,2",
+        "40,5"
+      ],
+      "source_line": "ZLW-a                 Zwolle Weteringkade      10kV    Capaciteitstekort          2026       2026     2026     11,5     11,5      11,7   35,8    33,2    40,5     ZLW-i1        Studie     2031   HS/MS-transformator"
+    },
+    "ZLW-o": {
+      "page": 97,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2035",
+        "n.v.t",
+        "n.v.t",
+        "3,5",
+        "n.v.t",
+        "n.v.t",
+        "3,5"
+      ],
+      "source_line": "ZLW-o                 Zwolle Weteringkade      10kV    Capaciteitstekort          n.v.t.     n.v.t.   2035     n.v.t    n.v.t     3,5    n.v.t   n.v.t   3,5      ZLW-i1        Studie     2031   Zie bovenstaande"
+    },
+    "ZS-a": {
+      "page": 97,
+      "scenario_values_GB_KM_EV": [
+        "2030",
+        "2029",
+        "2028",
+        "2,0",
+        "0,0",
+        "0,3",
+        "7,3",
+        "9,8",
+        "18,2"
+      ],
+      "source_line": "ZS-a                  Zwartsluis               10kV    Capaciteitstekort          2030       2029     2028     2,0      0,0       0,3    7,3     9,8     18,2     ZS-i1         Studie     2029   HS/MS-transformator"
+    },
+    "ZS-o": {
+      "page": 97,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2031",
+        "2028",
+        "n.v.t",
+        "0,8",
+        "1,3",
+        "n.v.t",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "ZS-o                  Zwartsluis               10kV    Capaciteitstekort          n.v.t.     2031     2028     n.v.t    0,8       1,3    n.v.t   0,0     0,0      ZS-i1         Studie     2029   Zie bovenstaande"
+    },
+    "ARI-a": {
+      "page": 98,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "6,6",
+        "7,3",
+        "8,4",
+        "5,9",
+        "10,5",
+        "20,7"
+      ],
+      "source_line": "ARI-a                 Aarle Rixtel               10kV      Capaciteitstekort         2026 2026 2026             6,6   7,3     8,4      5,9      10,5     20,7   ARI-i1        Studie     2030   HS-veld + HS/MS-"
+    },
+    "ARI-o": {
+      "page": 98,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "12,4",
+        "19,6",
+        "28,0",
+        "22,5",
+        "72,5",
+        "161,9"
+      ],
+      "source_line": "ARI-o                 Aarle Rixtel               10kV      Capaciteitstekort         2026 2026 2026             12,4 19,6     28,0     22,5     72,5     161,9 ARI-i1         Studie     2030   Zie bovenstaande"
+    },
+    "BBS-a": {
+      "page": 98,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "3,6",
+        "3,6",
+        "3,6",
+        "9,5",
+        "11,3",
+        "14,0"
+      ],
+      "source_line": "BBS-a                 Biesbosch                  10kV      Capaciteitstekort         2026 2026 2026             3,6   3,6     3,6      9,5      11,3     14,0   BBS-i1        Studie     2030   HS/MS-transformator"
+    },
+    "BBS-o": {
+      "page": 98,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2032",
+        "2028",
+        "n.v.t",
+        "1,1",
+        "0,6",
+        "n.v.t",
+        "4,8",
+        "19,0"
+      ],
+      "source_line": "BBS-o                 Biesbosch                  10kV      Capaciteitstekort         n.v.t. 2032 2028           n.v.t 1,1     0,6      n.v.t    4,8      19,0   BBS-i1        Studie     2030   Zie bovenstaande"
+    },
+    "BD-a": {
+      "page": 98,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "29,5",
+        "29,5",
+        "29,8",
+        "61,6",
+        "65,2",
+        "79,4"
+      ],
+      "source_line": "BD-a                  Breda*                     10kV      Capaciteitstekort         2026 2026 2026             29,5 29,5     29,8     61,6     65,2     79,4   BD-i1*        Studie     2028   HS-veld + HS/MS-"
+    },
+    "BD-o": {
+      "page": 98,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2035",
+        "2031",
+        "n.v.t",
+        "3,2",
+        "6,0",
+        "n.v.t",
+        "0,0",
+        "41,6"
+      ],
+      "source_line": "BD-o                  Breda*                     10kV      Capaciteitstekort         n.v.t. 2035 2031           n.v.t 3,2     6,0      n.v.t    0,0      41,6   BD-i1*        Studie     2028   Zie bovenstaande"
+    },
+    "BOZ-a": {
+      "page": 98,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "34,8",
+        "35,0",
+        "34,5",
+        "0,0",
+        "3,2",
+        "8,9"
+      ],
+      "source_line": "BOZ-a                 Bergen op Zoom             10kV      Capaciteitstekort         2026 2026 2026             34,8 35,0     34,5     0,0      3,2      8,9    NB-HALS-i1* Studie       2030   Nieuw HS/MS-station"
+    },
+    "BOZ-o": {
+      "page": 98,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2034",
+        "2029",
+        "n.v.t",
+        "0,5",
+        "0,5",
+        "n.v.t",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "BOZ-o                 Bergen op Zoom             10kV      Capaciteitstekort         n.v.t. 2034 2029           n.v.t 0,5     0,5      n.v.t    0,0      0,0    NB-HALS-i1* Studie       2030   Nieuw HS/MS-station"
+    },
+    "BT-a": {
+      "page": 98,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "10,1",
+        "10,7",
+        "11,4",
+        "59,6",
+        "69,1",
+        "72,7"
+      ],
+      "source_line": "BT-a                  Best*                      10kV      Capaciteitstekort         2026 2026 2026             10,1 10,7     11,4     59,6     69,1     72,7   BT-i1*        Opdracht   2028   HS-veld + HS/MS-"
+    },
+    "BT-o": {
+      "page": 98,
+      "scenario_values_GB_KM_EV": [
+        "2036",
+        "2030",
+        "2028",
+        "1,9",
+        "9,4",
+        "6,4",
+        "0,0",
+        "57,0",
+        "132,3"
+      ],
+      "source_line": "BT-o                  Best*                      10kV      Capaciteitstekort         2036 2030 2028             1,9   9,4     6,4      0,0      57,0     132,3 BT-i1*         Opdracht   2028   Zie bovenstaande"
+    },
+    "BXT-a": {
+      "page": 99,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "13,7",
+        "14,0",
+        "14,5",
+        "25,3",
+        "28,7",
+        "37,1"
+      ],
+      "source_line": "BXT-a                 Boxtel                   10kV      Capaciteitstekort MS      2026 2026 2026             13,7 14,0     14,5     25,3     28,7     37,1    BXT-i1        Studie     2030   MS-schakelinstallatie"
+    },
+    "BXT-o": {
+      "page": 99,
+      "scenario_values_GB_KM_EV": [
+        "2031",
+        "2029",
+        "2027",
+        "0,4",
+        "6,7",
+        "1,4",
+        "4,5",
+        "26,1",
+        "59,0"
+      ],
+      "source_line": "BXT-o                 Boxtel                   10kV      Capaciteitstekort MS      2031 2029 2027             0,4   6,7     1,4      4,5      26,1     59,0    BXT-i1        Studie     2030   Zie bovenstaande"
+    },
+    "CU-a": {
+      "page": 99,
+      "scenario_values_GB_KM_EV": [
+        "2034",
+        "2033",
+        "2033",
+        "0,1",
+        "0,1",
+        "0,7",
+        "0,1",
+        "1,0",
+        "1,2"
+      ],
+      "source_line": "CU-a                  Cuijk                    10kV      Capaciteitstekort         2034 2033 2033             0,1   0,1     0,7      0,1      1,0      1,2     CU-i1         Studie     2033   HS/MS-transformator"
+    },
+    "CU-o": {
+      "page": 99,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2038",
+        "n.v.t",
+        "n.v.t",
+        "0,3",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "CU-o                  Cuijk                    10kV      Tekort MS velden          n.v.t. n.v.t. 2038         n.v.t n.v.t   0,3      n.v.t    n.v.t    0,0     CU-i1         Studie     2033   Zie bovenstaande"
+    },
+    "DTO-a": {
+      "page": 99,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2026",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "DTO-a                 Dinteloord               20kV      Tekort MS velden          n.v.t. 2026 n.v.t          n.v.t n.v.t   n.v.t    n.v.t    n.v.t    n.v.t   DTO-i1        Opdracht   2028   Zie onderstaande"
+    },
+    "DTO-o": {
+      "page": 99,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2039",
+        "n.v.t",
+        "n.v.t",
+        "5,0",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "DTO-o                 Dinteloord               20kV      Capaciteitstekort         n.v.t. n.v.t. 2039         n.v.t n.v.t   5,0      n.v.t    n.v.t    0,0     DTO-i1        Opdracht   2028   HS-veld + HS/MS-"
+    },
+    "EHVN-a": {
+      "page": 99,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "35,8",
+        "38,4",
+        "41,2",
+        "70,5",
+        "81,8",
+        "101,5"
+      ],
+      "source_line": "EHVN-a                Eindhoven Noord          10kV      Capaciteitstekort         2026 2026 2026             35,8 38,4     41,2     70,5     81,8     101,5 EHVN-i1         Studie     2027   HS-veld + HS/MS-"
+    },
+    "EHVN-o": {
+      "page": 99,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2035",
+        "n.v.t",
+        "n.v.t",
+        "2,1",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "EHVN-o                Eindhoven Noord          10kV      Capaciteitstekort         n.v.t. n.v.t. 2035         n.v.t n.v.t   2,1      n.v.t    n.v.t    0,0     EHVN-i1       Studie     2027   Zie bovenstaande"
+    },
+    "EHVO-a": {
+      "page": 99,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "8,8",
+        "10,9",
+        "11,9",
+        "40,1",
+        "59,1",
+        "60,9"
+      ],
+      "source_line": "EHVO-a                Eindhoven Oost           10kV      Capaciteitstekort         2026 2026 2026             8,8   10,9    11,9     40,1     59,1     60,9    EHVO-i1       Studie     2030   HS-veld + HS/MS-"
+    },
+    "EHVO-o": {
+      "page": 99,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2035",
+        "2030",
+        "n.v.t",
+        "1,0",
+        "0,2",
+        "n.v.t",
+        "0,0",
+        "40,5"
+      ],
+      "source_line": "EHVO-o                Eindhoven Oost           10kV      Capaciteitstekort         n.v.t. 2035 2030           n.v.t 1,0     0,2      n.v.t    0,0      40,5    EHVO-i1       studie     2030   Zie bovenstaande"
+    },
+    "EHVW-a": {
+      "page": 99,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "44,7",
+        "46,9",
+        "48,6",
+        "91,2",
+        "101,5",
+        "114,6"
+      ],
+      "source_line": "EHVW-a                Eindhoven West*          10kV      Capaciteitstekort         2026 2026 2026             44,7 46,9     48,6     91,2     101,5    114,6 EHVW-i1*        Studie     2030   HS-veld + HS/MS-"
+    },
+    "EHVW-o": {
+      "page": 99,
+      "scenario_values_GB_KM_EV": [
+        "2038",
+        "2032",
+        "2029",
+        "2,1",
+        "6,0",
+        "5,6",
+        "0,0",
+        "27,7",
+        "77,6"
+      ],
+      "source_line": "EHVW-o                Eindhoven West*          10kV      Capaciteitstekort         2038 2032 2029             2,1   6,0     5,6      0,0      27,7     77,6    EHVW-i1*      Studie     2030   Zie bovenstaande"
+    },
+    "EHVZ-a": {
+      "page": 100,
+      "scenario_values_GB_KM_EV": [
+        "2032",
+        "2031",
+        "2031",
+        "1,4",
+        "0,2",
+        "2,1",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "EHVZ-a                Eindhoven Zuid*          10kV      Capaciteitstekort         2032 2031 2031             1,4   0,2     2,1      0,0       0,0     0,0    EHVZ-i1*      Opdracht   2030   HS-veld + HS/MS-"
+    },
+    "EHVZ-o": {
+      "page": 100,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2034",
+        "2030",
+        "n.v.t",
+        "1,6",
+        "4,5",
+        "n.v.t",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "EHVZ-o                Eindhoven Zuid*          10kV      Capaciteitstekort         n.v.t. 2034 2030           n.v.t 1,6     4,5      n.v.t     0,0     0,0    EHVZ-i1*      Opdracht   2030   Zie bovenstaande"
+    },
+    "ERD-a": {
+      "page": 100,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "16,3",
+        "17,6",
+        "19,9",
+        "56,7",
+        "65,8",
+        "84,7"
+      ],
+      "source_line": "ERD-a                 Eerde                    10kV      Capaciteitstekort         2026 2026 2026             16,3 17,6     19,9     56,7      65,8    84,7   ERD-i1        Opdracht   2028   HS-veld + HS/MS-"
+    },
+    "ERD-o": {
+      "page": 100,
+      "scenario_values_GB_KM_EV": [
+        "2038",
+        "2029",
+        "2027",
+        "3,2",
+        "5,5",
+        "6,2",
+        "0,0",
+        "71,3",
+        "186,2"
+      ],
+      "source_line": "ERD-o                 Eerde                    10kV      Capaciteitstekort         2038 2029 2027             3,2   5,5     6,2      0,0       71,3    186,2 ERD-i1         Opdracht   2028   Zie bovenstaande"
+    },
+    "ETN-a": {
+      "page": 100,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "17,4",
+        "18,0",
+        "18,8",
+        "4,8",
+        "20,1",
+        "52,9"
+      ],
+      "source_line": "ETN-a                 Etten                    10kV      Capaciteitstekort         2026 2026 2026             17,4 18,0     18,8     4,8       20,1    52,9   ETN-i1        Opdracht   2028   HS-veld + HS/MS-"
+    },
+    "ETN-o": {
+      "page": 100,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "1,5",
+        "12,0",
+        "19,3",
+        "0,0",
+        "0,3",
+        "83,2"
+      ],
+      "source_line": "ETN-o                 Etten                    10kV      Capaciteitstekort         2026 2026 2026             1,5   12,0    19,3     0,0       0,3     83,2   ETN-i1        Opdracht   2028   Zie bovenstaande"
+    },
+    "GT-a": {
+      "page": 100,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "67,9",
+        "68,3",
+        "68,5",
+        "59,8",
+        "66,9",
+        "71,6"
+      ],
+      "source_line": "GT-a                  Geertruidenberg          10kV      Capaciteitstekort         2026 2026 2026             67,9 68,3     68,5     59,8      66,9    71,6   GT-i2         Studie     2030   HS-veld + HS/MS-"
+    },
+    "GT-o": {
+      "page": 100,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2033",
+        "2029",
+        "n.v.t",
+        "0,4",
+        "0,9",
+        "n.v.t",
+        "0,0",
+        "9,0"
+      ],
+      "source_line": "GT-o                  Geertruidenberg          10kV      Capaciteitstekort         n.v.t. 2033 2029           n.v.t 0,4     0,9      n.v.t     0,0     9,0    GT-i2         Studie     2030   Zie bovenstaande"
+    },
+    "HMO-a": {
+      "page": 100,
+      "scenario_values_GB_KM_EV": [
+        "0",
+        "2026",
+        "2026",
+        "2026",
+        "1,4",
+        "1,4",
+        "1,4",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "HMO-a                 Helmond Oost             10/20kV 0                           2026 2026 2026             1,4   1,4     1,4      0,0       0,0     0,0    HMO-i1        Studie     2032   Zie onderstaande"
+    },
+    "HMO-o": {
+      "page": 100,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2035",
+        "n.v.t",
+        "n.v.t",
+        "7,4",
+        "n.v.t",
+        "n.v.t",
+        "7,4"
+      ],
+      "source_line": "HMO-o                 Helmond Oost             10/20kV Capaciteitstekort           n.v.t. n.v.t. 2035         n.v.t n.v.t   7,4      n.v.t     n.v.t   7,4    HMO-i1        Studie     2032   HS-veld + HS/MS-"
+    },
+    "HMZ-a": {
+      "page": 100,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "31,7",
+        "32,1",
+        "33,8",
+        "78,2",
+        "94,7",
+        "116,4"
+      ],
+      "source_line": "HMZ-a                 Helmond Zuid*            10kV      Capaciteitstekort         2026 2026 2026             31,7 32,1     33,8     78,2      94,7    116,4 HMZ-i1*        Studie     2029   HS-veld + HS/MS-"
+    },
+    "HMZ-o": {
+      "page": 101,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "5,2",
+        "15,7",
+        "20,1",
+        "1,5",
+        "70,5",
+        "163,7"
+      ],
+      "source_line": "HMZ-o                 Helmond Zuid*            10kV      Capaciteitstekort         2026 2026 2026             5,2   15,7    20,1     1,5       70,5    163,7 HMZ-i1*        Studie       2029   Zie bovenstaande"
+    },
+    "HPS-a": {
+      "page": 101,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "9,4",
+        "10,8",
+        "12,4",
+        "34,1",
+        "42,8",
+        "57,4"
+      ],
+      "source_line": "HPS-a                 Haps                     10kV      Capaciteitstekort         2026 2026 2026             9,4   10,8    12,4     34,1      42,8    57,4   HPS-i1        Opdracht     2028   HS/MS-transformator"
+    },
+    "HPS-o": {
+      "page": 101,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "2,3",
+        "8,0",
+        "14,0",
+        "39,1",
+        "96,9",
+        "175,0"
+      ],
+      "source_line": "HPS-o                 Haps                     10kV      Capaciteitstekort         2026 2026 2026             2,3   8,0     14,0     39,1      96,9    175,0 HPS-i1         Opdracht     2028   Zie bovenstaande"
+    },
+    "HPT-a": {
+      "page": 101,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "33,5",
+        "34,7",
+        "36,1",
+        "57,9",
+        "65,7",
+        "84,2"
+      ],
+      "source_line": "HPT-a                 Hapert*                  10kV      Capaciteitstekort         2026 2026 2026             33,5 34,7     36,1     57,9      65,7    84,2   HPT-i1*       Opdracht     2026   HS-veld + HS/MS-"
+    },
+    "HPT-o": {
+      "page": 101,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "39,0",
+        "49,2",
+        "76,4",
+        "168,0",
+        "279,6",
+        "391,2"
+      ],
+      "source_line": "HPT-o                 Hapert*                  10kV      Capaciteitstekort         2026 2026 2026             39,0 49,2     76,4     168,0     279,6   391,2 HPT-i1*        Opdracht     2026   HS-veld + HS/MS-"
+    },
+    "HTN-a": {
+      "page": 101,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "18,1",
+        "19,2",
+        "20,6",
+        "90,3",
+        "107,6",
+        "120,0"
+      ],
+      "source_line": "HTN-a                 s-Hertogenbosch          10kV      Capaciteitstekort         2026 2026 2026             18,1 19,2     20,6     90,3      107,6   120,0 HTN-i1         Opdracht     2028   HS/MS-transformator"
+    },
+    "HTN-o": {
+      "page": 101,
+      "scenario_values_GB_KM_EV": [
+        "2034",
+        "2029",
+        "2027",
+        "0,2",
+        "4,1",
+        "2,5",
+        "0,0",
+        "30,1",
+        "133,3"
+      ],
+      "source_line": "HTN-o                 s-Hertogenbosch          10kV      Capaciteitstekort         2034 2029 2027             0,2   4,1     2,5      0,0       30,1    133,3 HTN-i1         Opdracht     2028   Zie bovenstaande"
+    },
+    "HTW-a": {
+      "page": 102,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "8,7",
+        "9,3",
+        "9,8",
+        "21,3",
+        "28,9",
+        "39,5"
+      ],
+      "source_line": "HTW-a                 s-Hertogenbosch          10kV      Capaciteitstekort MS      2026 2026 2026             8,7   9,3     9,8      21,3      28,9    39,5   HTW-i1        Studie     2032   HS-veld + HS/MS-"
+    },
+    "HTW-o": {
+      "page": 102,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2030",
+        "2028",
+        "n.v.t",
+        "2,0",
+        "0,9",
+        "n.v.t",
+        "20,9",
+        "63,2"
+      ],
+      "source_line": "HTW-o                 s-Hertogenbosch          10kV      Capaciteitstekort MS      n.v.t. 2030 2028           n.v.t 2,0     0,9      n.v.t     20,9    63,2   HTW-i1        Studie     2032   Zie bovenstaande"
+    },
+    "MDK-a": {
+      "page": 102,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "65,8",
+        "66,1",
+        "66,2",
+        "17,0",
+        "38,0",
+        "62,2"
+      ],
+      "source_line": "MDK-a                 Moerdijk                 10kV      Capaciteitstekort MS      2026 2026 2026             65,8 66,1     66,2     17,0      38,0    62,2   MDK-i1        Opdracht   2027   MS-schakelinstallatie"
+    },
+    "MDK-o": {
+      "page": 102,
+      "scenario_values_GB_KM_EV": [
+        "2034",
+        "2027",
+        "2026",
+        "1,7",
+        "0,4",
+        "3,6",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "MDK-o                 Moerdijk                 10kV      Capaciteitstekort MS      2034 2027 2026             1,7   0,4     3,6      0,0       0,0     0,0    MDK-i1        Opdracht   2027   Zie bovenstaande"
+    },
+    "MZ-a": {
+      "page": 102,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "38,5",
+        "39,6",
+        "40,7",
+        "26,7",
+        "38,5",
+        "49,6"
+      ],
+      "source_line": "MZ-a                  Maarheeze                10kV      Capaciteitstekort         2026 2026 2026             38,5 39,6     40,7     26,7      38,5    49,6   MZ-i1         Opdracht   2028   HS-veld + HS/MS-"
+    },
+    "MZ-o": {
+      "page": 102,
+      "scenario_values_GB_KM_EV": [
+        "2035",
+        "2028",
+        "2027",
+        "1,0",
+        "2,0",
+        "4,8",
+        "0,0",
+        "23,3",
+        "111,2"
+      ],
+      "source_line": "MZ-o                  Maarheeze                10kV      Capaciteitstekort         2035 2028 2027             1,0   2,0     4,8      0,0       23,3    111,2 MZ-i1          Opdracht   2028   Zie bovenstaande"
+    },
+    "OS-a": {
+      "page": 102,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "13,9",
+        "15,4",
+        "17,0",
+        "52,6",
+        "67,8",
+        "94,8"
+      ],
+      "source_line": "OS-a                  Oss                      10kV      Capaciteitstekort         2026 2026 2026             13,9 15,4     17,0     52,6      67,8    94,8   OS-i1         Studie     2030   HS-veld + HS/MS-"
+    },
+    "OS-o": {
+      "page": 102,
+      "scenario_values_GB_KM_EV": [
+        "2033",
+        "2027",
+        "2026",
+        "1,1",
+        "0,3",
+        "1,2",
+        "9,4",
+        "88,0",
+        "177,8"
+      ],
+      "source_line": "OS-o                  Oss                      10kV      Capaciteitstekort         2033 2027 2026             1,1   0,3     1,2      9,4       88,0    177,8 OS-i1          Studie     2030   Zie bovenstaande"
+    },
+    "OTD-a": {
+      "page": 102,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "53,5",
+        "54,0",
+        "55,0",
+        "90,9",
+        "102,4",
+        "118,2"
+      ],
+      "source_line": "OTD-a                 Oosteind                 10kV      Capaciteitstekort         2026 2026 2026             53,5 54,0     55,0     90,9      102,4   118,2 OTD-i1         Studie     2031   HS-veld + HS/MS-"
+    },
+    "OTD-o": {
+      "page": 102,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2032",
+        "2029",
+        "n.v.t",
+        "1,2",
+        "5,8",
+        "n.v.t",
+        "16,1",
+        "73,8"
+      ],
+      "source_line": "OTD-o                 Oosteind                 10kV      Capaciteitstekort         n.v.t. 2032 2029           n.v.t 1,2     5,8      n.v.t     16,1    73,8   OTD-i1        Studie     2031   Zie bovenstaande"
+    },
+    "PCH-a": {
+      "page": 103,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "15,9",
+        "16,8",
+        "17,9",
+        "30,7",
+        "34,8",
+        "43,0"
+      ],
+      "source_line": "PCH-a                 Princenhage*             10kV      Capaciteitstekort         2026 2026 2026             15,9 16,8     17,9     30,7      34,8    43,0   PCH-i1*       Studie       2031     HS/MS-transformator"
+    },
+    "PCH-o": {
+      "page": 103,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2036",
+        "2032",
+        "n.v.t",
+        "1,2",
+        "3,3",
+        "n.v.t",
+        "0,0",
+        "19,7"
+      ],
+      "source_line": "PCH-o                 Princenhage*             10kV      Capaciteitstekort         n.v.t. 2036 2032           n.v.t 1,2     3,3      n.v.t     0,0     19,7   PCH-i1*       Studie       2031     Zie bovenstaande"
+    },
+    "RSD-a": {
+      "page": 103,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "49,9",
+        "50,0",
+        "50,1",
+        "40,8",
+        "52,4",
+        "84,1"
+      ],
+      "source_line": "RSD-a                 Roosendaal               10kV      Capaciteitstekort         2026 2026 2026             49,9 50,0     50,1     40,8      52,4    84,1   RSD-i1        Studie       2029     HS-veld + HS/MS-"
+    },
+    "RSD-o": {
+      "page": 103,
+      "scenario_values_GB_KM_EV": [
+        "2033",
+        "2027",
+        "2026",
+        "0,2",
+        "0,9",
+        "0,3",
+        "0,0",
+        "0,0",
+        "19,8"
+      ],
+      "source_line": "RSD-o                 Roosendaal               10kV      Capaciteitstekort         2033 2027 2026             0,2   0,9     0,3      0,0       0,0     19,8   RSD-i1        Studie       2029     Zie bovenstaande"
+    },
+    "TBC-a": {
+      "page": 103,
+      "scenario_values_GB_KM_EV": [
+        "2035",
+        "2034",
+        "2034",
+        "2,4",
+        "2,2",
+        "0,5",
+        "2,4",
+        "5,2",
+        "3,0"
+      ],
+      "source_line": "TBC-a                 Tilburg Centrum          10kV      Capaciteitstekort         2035 2034 2034             2,4   2,2     0,5      2,4       5,2     3,0    TBC-i1        Studie       n.n.b.   MS-net omzwaaien"
+    },
+    "TBC-o": {
+      "page": 103,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2036",
+        "2032",
+        "n.v.t",
+        "1,1",
+        "7,3",
+        "n.v.t",
+        "0,0",
+        "29,9"
+      ],
+      "source_line": "TBC-o                 Tilburg Centrum          10kV      Capaciteitstekort         n.v.t. 2036 2032           n.v.t 1,1     7,3      n.v.t     0,0     29,9   TBC-i1        Studie       n.n.b.   Zie bovenstaande"
+    },
+    "TBN-a": {
+      "page": 103,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "19,6",
+        "20,2",
+        "21,6",
+        "68,2",
+        "80,3",
+        "102,7"
+      ],
+      "source_line": "TBN-a                 Tilburg Noord*           10kV      Capaciteitstekort         2026 2026 2026             19,6 20,2     21,6     68,2      80,3    102,7 TBN-i1*        Opdracht     2029     HS-veld + HS/MS-"
+    },
+    "TBN-o": {
+      "page": 103,
+      "scenario_values_GB_KM_EV": [
+        "2030",
+        "2026",
+        "2026",
+        "1,6",
+        "1,1",
+        "8,4",
+        "0,0",
+        "37,4",
+        "115,6"
+      ],
+      "source_line": "TBN-o                 Tilburg Noord*           10kV      Capaciteitstekort         2030 2026 2026             1,6   1,1     8,4      0,0       37,4    115,6 TBN-i1*        Opdracht     2029     Zie bovenstaande"
+    },
+    "TBW-a": {
+      "page": 103,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "12,6",
+        "12,6",
+        "12,6",
+        "2,2",
+        "6,9",
+        "17,8"
+      ],
+      "source_line": "TBW-a                 Tilburg West*            10kV      Capaciteitstekort         2026 2026 2026             12,6 12,6     12,6     2,2       6,9     17,8   TBW-i2*       Studie       2030     HS-veld + HS/MS-"
+    },
+    "TBW-o": {
+      "page": 103,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2037",
+        "2031",
+        "n.v.t",
+        "2,5",
+        "3,9",
+        "n.v.t",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "TBW-o                 Tilburg West*            10/20kV Capaciteitstekort           n.v.t. 2037 2031           n.v.t 2,5     3,9      n.v.t     0,0     0,0    TBW-i2*       Studie       2030     Zie bovenstaande"
+    },
+    "TBZ-a": {
+      "page": 104,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "8,8",
+        "10,8",
+        "12,7",
+        "61,5",
+        "76,6",
+        "84,3"
+      ],
+      "source_line": "TBZ-a                 Tilburg Zuid*               10kV      Capaciteitstekort         2026 2026 2026             8,8   10,8    12,7     61,5      76,6    84,3   TBZ-i1*       Opdracht     2027   HS-veld + HS/MS-"
+    },
+    "TBZ-o": {
+      "page": 104,
+      "scenario_values_GB_KM_EV": [
+        "2035",
+        "2028",
+        "2027",
+        "0,9",
+        "5,5",
+        "10,4",
+        "0,0",
+        "44,8",
+        "118,9"
+      ],
+      "source_line": "TBZ-o                 Tilburg Zuid*               10kV      Capaciteitstekort         2035 2028 2027             0,9   5,5     10,4     0,0       44,8    118,9 TBZ-i1*        Opdracht     2027   Zie bovenstaande"
+    },
+    "UD-a": {
+      "page": 104,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "19,5",
+        "20,1",
+        "21,5",
+        "60,5",
+        "75,6",
+        "105,8"
+      ],
+      "source_line": "UD-a                  Uden                        10kV      Capaciteitstekort         2026 2026 2026             19,5 20,1     21,5     60,5      75,6    105,8 UD-i1          Opdracht     2031   HS-veld + HS/MS-"
+    },
+    "UD-o": {
+      "page": 104,
+      "scenario_values_GB_KM_EV": [
+        "2027",
+        "2026",
+        "2026",
+        "13,8",
+        "17,5",
+        "39,6",
+        "68,1",
+        "146,4",
+        "258,2"
+      ],
+      "source_line": "UD-o                  Uden                        10kV      Capaciteitstekort         2027 2026 2026             13,8 17,5     39,6     68,1      146,4   258,2 UD-i1          Opdracht     2031   Zie bovenstaande"
+    },
+    "WDT-a": {
+      "page": 104,
+      "scenario_values_GB_KM_EV": [
+        "2034",
+        "2034",
+        "2036",
+        "1,8",
+        "2,0",
+        "1,3",
+        "0,0",
+        "0,2",
+        "0,0"
+      ],
+      "source_line": "WDT-a                 Woensdrecht                 10kV      Tekort MS velden          2034 2034 2036             1,8   2,0     1,3      0,0       0,2     0,0    WDT-i1        Opdracht     2027   HS-veld + HS/MS-"
+    },
+    "WDT-o": {
+      "page": 104,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2032",
+        "2029",
+        "n.v.t",
+        "0,9",
+        "3,0",
+        "n.v.t",
+        "16,8",
+        "63,0"
+      ],
+      "source_line": "WDT-o                 Woensdrecht                 10kV      Tekort MS velden          n.v.t. 2032 2029           n.v.t 0,9     3,0      n.v.t     16,8    63,0   WDT-i1        Opdracht     2027   Zie bovenstaande"
+    },
+    "WW-a": {
+      "page": 104,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "10,0",
+        "11,7",
+        "13,7",
+        "31,5",
+        "75,5",
+        "117,2"
+      ],
+      "source_line": "WW-a                  Waalwijk                    10kV      Capaciteitstekort         2026 2026 2026             10,0 11,7     13,7     31,5      75,5    117,2 WW-i1          Studie       2030   HS-veld + HS/MS-"
+    },
+    "WW-o": {
+      "page": 104,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "1,9",
+        "4,8",
+        "7,1",
+        "0,0",
+        "0,0",
+        "97,7"
+      ],
+      "source_line": "WW-o                  Waalwijk                    10kV      Capaciteitstekort         2026 2026 2026             1,9   4,8     7,1      0,0       0,0     97,7   WW-i1         Studie       2030   Zie bovenstaande"
+    },
+    "BEEK-a": {
+      "page": 105,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "4,3",
+        "4,3",
+        "4,3",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "BEEK-a                 Beek                 10kV       Capaciteitstekort         2026        2026     2026     4,3      4,3       4,3    0,0           0,0     0,0    BEEK-i1       Opdracht   2025    HS/MS-"
+    },
+    "BEEK-o": {
+      "page": 105,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2040",
+        "2033",
+        "n.v.t",
+        "0,8",
+        "3,1",
+        "n.v.t",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "BEEK-o                 Beek                 10kV       Capaciteitstekort         n.v.t.      2040     2033     n.v.t    0,8       3,1    n.v.t         0,0     0,0    BEEK-i1       Opdracht   2025    Zie bovenstaande"
+    },
+    "BELF-a": {
+      "page": 105,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "0,8",
+        "0,8",
+        "1,3",
+        "0,0",
+        "4,4",
+        "20,8"
+      ],
+      "source_line": "BELF-a                 Belfeld              10kV       Capaciteitstekort         2026        2026     2026     0,8      0,8       1,3    0,0           4,4     20,8   BELF-i1       Studie     2032    HS-veld + HS/MS-"
+    },
+    "BELF-o": {
+      "page": 105,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2030",
+        "2029",
+        "n.v.t",
+        "0,4",
+        "14,8",
+        "n.v.t",
+        "28,4",
+        "84,4"
+      ],
+      "source_line": "BELF-o                 Belfeld              10kV       Capaciteitstekort         n.v.t.      2030     2029     n.v.t    0,4       14,8   n.v.t         28,4    84,4   BELF-i1       Studie     2032    Zie bovenstaande"
+    },
+    "BLER-a": {
+      "page": 105,
+      "scenario_values_GB_KM_EV": [
+        "2028",
+        "2028",
+        "2027",
+        "0,1",
+        "2,3",
+        "1,2",
+        "25,8",
+        "26,8",
+        "38,4"
+      ],
+      "source_line": "BLER-a                 Blerick*             10kV       Capaciteitstekort         2028        2028     2027     0,1      2,3       1,2    25,8          26,8    38,4   BLER-i1*      Studie     2033    HS-veld + HS/MS-"
+    },
+    "BLER-o": {
+      "page": 105,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2035",
+        "2031",
+        "n.v.t",
+        "1,5",
+        "9,7",
+        "n.v.t",
+        "1,5",
+        "69,7"
+      ],
+      "source_line": "BLER-o                 Blerick*             10kV       Capaciteitstekort         n.v.t.      2035     2031     n.v.t    1,5       9,7    n.v.t         1,5     69,7   BLER-i1*      Studie     2033    Zie bovenstaande"
+    },
+    "BOEK-a": {
+      "page": 105,
+      "scenario_values_GB_KM_EV": [
+        "2028",
+        "2027",
+        "2026",
+        "1,8",
+        "5,3",
+        "5,4",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "BOEK-a                 Boekend              10kV       Capaciteitstekort         2028        2027     2026     1,8      5,3       5,4    0,0           0,0     0,0    BOEK-i1       Studie     2033    HS-veld + HS/MS-"
+    },
+    "BOEK-o": {
+      "page": 105,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2038",
+        "n.v.t",
+        "n.v.t",
+        "0,4",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "BOEK-o                 Boekend              10kV       Geen                      n.v.t.      n.v.t.   2038     n.v.t    n.v.t     0,4    n.v.t         n.v.t   0,0    BOEK-i1       Studie     2033    HS-veld + HS/MS-"
+    },
+    "BORN-a": {
+      "page": 105,
+      "scenario_values_GB_KM_EV": [
+        "2030",
+        "2028",
+        "2027",
+        "0,8",
+        "0,7",
+        "0,1",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "BORN-a                 Born                 10kV       Capaciteitstekort         2030        2028     2027     0,8      0,7       0,1    0,0           0,0     0,0    BORN-i1       Studie     2030    MS-"
+    },
+    "BORN-o": {
+      "page": 105,
+      "scenario_values_GB_KM_EV": [
+        "2033",
+        "2028",
+        "2027",
+        "0,2",
+        "3,2",
+        "5,2",
+        "0,0",
+        "0,0",
+        "21,1"
+      ],
+      "source_line": "BORN-o                 Born                 10kV       Capaciteitstekort MS      2033        2028     2027     0,2      3,2       5,2    0,0           0,0     21,1   BORN-i1       Studie     2030    MS-"
+    },
+    "BOSP-a": {
+      "page": 106,
+      "scenario_values_GB_KM_EV": [
+        "2039",
+        "n.v.t.",
+        "n.v.t",
+        "1,4",
+        "n.v.t",
+        "n.v.t",
+        "0,0",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "BOSP-a                 Maastricht West      10kV       Geen                      2039        n.v.t.   n.v.t     1,4      n.v.t     n.v.t   0,0           n.v.t   n.v.t   NB-MSTW-i1 Studie        2034   Nieuw HS/MS-station"
+    },
+    "BOSP-o": {
+      "page": 106,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2037",
+        "n.v.t",
+        "n.v.t",
+        "2,5",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "BOSP-o                 Maastricht West      10kV       Capaciteitstekort         n.v.t.      n.v.t.   2037      n.v.t    n.v.t     2,5     n.v.t         n.v.t   0,0     NB-MSTW-i1 Studie        2034   Nieuw HS/MS-station"
+    },
+    "BUGG-a": {
+      "page": 106,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "117,5",
+        "119,2",
+        "120,9",
+        "150,9",
+        "151,9",
+        "155,6"
+      ],
+      "source_line": "BUGG-a                 Buggenum*            10kV       Capaciteitstekort         2026        2026     2026      117,5    119,2     120,9   150,9         151,9   155,6   BUGG-i1*      Opdracht   2026   HS-veld + HS/MS-"
+    },
+    "BUGG-o": {
+      "page": 106,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2034",
+        "n.v.t",
+        "n.v.t",
+        "0,8",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "BUGG-o                 Buggenum*            10kV       Capaciteitstekort         n.v.t.      n.v.t.   2034      n.v.t    n.v.t     0,8     n.v.t         n.v.t   0,0     BUGG-i1*      Opdracht   2026   HS-veld + HS/MS-"
+    },
+    "CALF-a": {
+      "page": 106,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "CALF-a                 Californië           20kV       Tekort MS velden          n.v.t.      n.v.t.   n.v.t     n.v.t    n.v.t     n.v.t   n.v.t         n.v.t   n.v.t   CALF-i1       Studie     2034   HS-veld + HS/MS-"
+    },
+    "CALF-o": {
+      "page": 106,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "CALF-o                 Californië           20kV       Tekort MS velden          n.v.t.      n.v.t.   n.v.t     n.v.t    n.v.t     n.v.t   n.v.t         n.v.t   n.v.t   CALF-i1       Studie     2034   HS-veld + HS/MS-"
+    },
+    "GENN-a": {
+      "page": 106,
+      "scenario_values_GB_KM_EV": [
+        "2033",
+        "2032",
+        "2030",
+        "0,8",
+        "1,0",
+        "0,4",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "GENN-a                 Gennip               10kV       Capaciteitstekort         2033        2032     2030      0,8      1,0       0,4     0,0           0,0     0,0     GENN-i1       Studie     2034   HS/MS-"
+    },
+    "GENN-o": {
+      "page": 106,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2034",
+        "2029",
+        "n.v.t",
+        "0,8",
+        "0,9",
+        "n.v.t",
+        "0,0",
+        "2,7"
+      ],
+      "source_line": "GENN-o                 Gennip               10kV       Capaciteitstekort         n.v.t.      2034     2029      n.v.t    0,8       0,9     n.v.t         0,0     2,7     GENN-i1       Studie     2034   HS/MS-"
+    },
+    "HEER-a": {
+      "page": 106,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "15,6",
+        "15,6",
+        "16,2",
+        "33,3",
+        "32,2",
+        "36,6"
+      ],
+      "source_line": "HEER-a                 Heer                 10kV       Capaciteitstekort         2026        2026     2026      15,6     15,6      16,2    33,3          32,2    36,6    HEER-i1       Opdracht   2028   TS/MS-transformator"
+    },
+    "HEER-o": {
+      "page": 106,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2034",
+        "2030",
+        "n.v.t",
+        "0,9",
+        "4,6",
+        "n.v.t",
+        "3,3",
+        "26,8"
+      ],
+      "source_line": "HEER-o                 Heer                 10kV       Capaciteitstekort         n.v.t.      2034     2030      n.v.t    0,9       4,6     n.v.t         3,3     26,8    HEER-i1       Opdracht   2028   TS/MS-transformator"
+    },
+    "HELD-a": {
+      "page": 107,
+      "scenario_values_GB_KM_EV": [
+        "2038",
+        "2036",
+        "2035",
+        "1,3",
+        "3,1",
+        "4,8",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "HELD-a                Helden                10kV      Capaciteitstekort         2038        2036     2035      1,3      3,1       4,8     0,0           0,0     0,0     HELD-i1       Studie     2030    HS-veld + HS/MS-"
+    },
+    "HELD-o": {
+      "page": 107,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2029",
+        "2027",
+        "n.v.t",
+        "0,9",
+        "0,3",
+        "n.v.t",
+        "12,4",
+        "76,2"
+      ],
+      "source_line": "HELD-o                Helden                10kV      Capaciteitstekort         n.v.t.      2029     2027      n.v.t    0,9       0,3     n.v.t         12,4    76,2    HELD-i1       Studie     2030    HS-veld + HS/MS-"
+    },
+    "HRST-a": {
+      "page": 107,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "23,2",
+        "26,8",
+        "30,7",
+        "33,8",
+        "45,5",
+        "67,2"
+      ],
+      "source_line": "HRST-a                Horst*                10kV      Capaciteitstekort         2026        2026     2026      23,2     26,8      30,7    33,8          45,5    67,2    HRST-i1*      Studie     2030    HS-veld + HS/MS-"
+    },
+    "HRST-o": {
+      "page": 107,
+      "scenario_values_GB_KM_EV": [
+        "2034",
+        "2029",
+        "2028",
+        "3,1",
+        "3,7",
+        "18,9",
+        "6,7",
+        "66,4",
+        "163,0"
+      ],
+      "source_line": "HRST-o                Horst*                10kV      Capaciteitstekort         2034        2029     2028      3,1      3,7       18,9    6,7           66,4    163,0   HRST-i1*      Studie     2030    HS-veld + HS/MS-"
+    },
+    "HUSK-a": {
+      "page": 107,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "1,1",
+        "2,6",
+        "4,4",
+        "26,2",
+        "30,3",
+        "31,6"
+      ],
+      "source_line": "HUSK-a                Beersdal              10kV      Capaciteitstekort         2026        2026     2026      1,1      2,6       4,4     26,2          30,3    31,6    NB-BSDL-i1    Studie     2032    Nieuw HS/MS-station"
+    },
+    "HUSK-o": {
+      "page": 107,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2037",
+        "n.v.t",
+        "n.v.t",
+        "3,3",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "HUSK-o                Beersdal              10kV      Capaciteitstekort         n.v.t.      n.v.t.   2037      n.v.t    n.v.t     3,3     n.v.t         n.v.t   0,0     NB-BSDL-i1    Studie     2032    Nieuw HS/MS-station"
+    },
+    "KELP-a": {
+      "page": 107,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t",
+        "n.v.t"
+      ],
+      "source_line": "KELP-a                Kelpen                10kV      Capaciteitstekort         n.v.t.      n.v.t.   n.v.t     n.v.t    n.v.t     n.v.t   n.v.t         n.v.t   n.v.t   KELP-i2       Studie     2033    HS/MS-"
+    },
+    "KELP-o": {
+      "page": 107,
+      "scenario_values_GB_KM_EV": [
+        "2040",
+        "2032",
+        "2029",
+        "1,0",
+        "1,8",
+        "3,0",
+        "0,0",
+        "9,7",
+        "29,1"
+      ],
+      "source_line": "KELP-o                Kelpen                10kV      Capaciteitstekort         2040        2032     2029      1,0      1,8       3,0     0,0           9,7     29,1    KELP-i2       Studie     2033    HS/MS-"
+    },
+    "LIMM-a": {
+      "page": 107,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "9,1",
+        "9,7",
+        "10,3",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "LIMM-a                Limmel*               10/50kV Capaciteitstekort           2026        2026     2026      9,1      9,7       10,3    0,0           0,0     0,0     LIMM-i1*      Opdracht   2027    HS-veld + HS/MS-"
+    },
+    "LIMM-o": {
+      "page": 107,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2033",
+        "n.v.t",
+        "n.v.t",
+        "1,1",
+        "n.v.t",
+        "n.v.t",
+        "0,0"
+      ],
+      "source_line": "LIMM-o                Limmel*               10/50kV Capaciteitstekort           n.v.t.      n.v.t.   2033      n.v.t    n.v.t     1,1     n.v.t         n.v.t   0,0     LIMM-i1*      Opdracht   2027    HS-veld + HS/MS-"
+    },
+    "LUTT-a": {
+      "page": 108,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "5,8",
+        "8,2",
+        "11,1",
+        "36,9",
+        "47,8",
+        "55,3"
+      ],
+      "source_line": "LUTT-a                 Lutterade            10kV       Capaciteitstekort MS      2026        2026     2026      5,8      8,2     11,1    36,9          47,8   55,3    LUTT-i2       Studie     2027    MS-"
+    },
+    "LUTT-o": {
+      "page": 108,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2030",
+        "2028",
+        "n.v.t",
+        "1,7",
+        "3,0",
+        "n.v.t",
+        "0,0",
+        "34,3"
+      ],
+      "source_line": "LUTT-o                 Lutterade            10kV       Capaciteitstekort MS      n.v.t.      2030     2028      n.v.t    1,7     3,0     n.v.t         0,0    34,3    LUTT-i2       Studie     2027    MS-"
+    },
+    "MLBK-a": {
+      "page": 108,
+      "scenario_values_GB_KM_EV": [
+        "2028",
+        "2027",
+        "2027",
+        "0,3",
+        "0,1",
+        "0,5",
+        "16,2",
+        "17,2",
+        "14,9"
+      ],
+      "source_line": "MLBK-a                 Maalbroek            10kV       Capaciteitstekort         2028        2027     2027      0,3      0,1     0,5     16,2          17,2   14,9    MLBK-i1       Opdracht   2026    HS/MS-"
+    },
+    "MLBK-o": {
+      "page": 108,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2036",
+        "2030",
+        "n.v.t",
+        "3,1",
+        "7,6",
+        "n.v.t",
+        "0,0",
+        "59,5"
+      ],
+      "source_line": "MLBK-o                 Maalbroek            10kV       Capaciteitstekort         n.v.t.      2036     2030      n.v.t    3,1     7,6     n.v.t         0,0    59,5    MLBK-i1       Opdracht   2026    HS/MS-"
+    },
+    "MRUM-a": {
+      "page": 108,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2036",
+        "2033",
+        "n.v.t",
+        "0,4",
+        "1,2",
+        "n.v.t",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "MRUM-a                 Merum*               10kV       Capaciteitstekort         n.v.t.      2036     2033      n.v.t    0,4     1,2     n.v.t         0,0    0,0     MRUM-i2*      Studie     2033    HS-veld + HS/MS-"
+    },
+    "MRUM-o": {
+      "page": 108,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "n.v.t",
+        "n.v.t",
+        "0,0",
+        "n.v.t",
+        "n.v.t",
+        "0,0",
+        "n.v.t"
+      ],
+      "source_line": "MRUM-o                 Merum*               10kV       Capaciteitstekort         n.v.t.      n.v.t.   n.v.t     n.v.t    0,0     n.v.t   n.v.t         0,0    n.v.t   MRUM-i2*      Studie     2033    HS-veld + HS/MS-"
+    },
+    "MSBT-a": {
+      "page": 108,
+      "scenario_values_GB_KM_EV": [
+        "2029",
+        "2028",
+        "2027",
+        "0,6",
+        "0,5",
+        "0,0",
+        "3,8",
+        "10,5",
+        "20,4"
+      ],
+      "source_line": "MSBT-a                 Maasbracht           10kV       Capaciteitstekort         2029        2028     2027      0,6      0,5     0,0     3,8           10,5   20,4    MSBT-i1       Opdracht   2028    HS/MS-"
+    },
+    "MSBT-o": {
+      "page": 109,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "1,2",
+        "20,4",
+        "33,1",
+        "58,8",
+        "115,5",
+        "184,8"
+      ],
+      "source_line": "MSBT-o                 Maasbracht            10kV       Capaciteitstekort         2026        2026     2026     1,2      20,4     33,1   58,8          115,5   184,8   MSBT-i1       Opdracht   2028   HS/MS-"
+    },
+    "NEDW-a": {
+      "page": 109,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "9,5",
+        "11,0",
+        "12,5",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "NEDW-a                 Nederweert*           10kV       Capaciteitstekort         2026        2026     2026     9,5      11,0     12,5   0,0           0,0     0,0     NEDW-i2*      Studie     2029   HS/MS-"
+    },
+    "NEDW-o": {
+      "page": 109,
+      "scenario_values_GB_KM_EV": [
+        "2031",
+        "2026",
+        "2026",
+        "1,9",
+        "2,3",
+        "8,7",
+        "0,0",
+        "17,6",
+        "90,0"
+      ],
+      "source_line": "NEDW-o                 Nederweert*           10kV       Capaciteitstekort         2031        2026     2026     1,9      2,3      8,7    0,0           17,6    90,0    NEDW-i2*      Studie     2029   HS/MS-"
+    },
+    "RMND-a": {
+      "page": 109,
+      "scenario_values_GB_KM_EV": [
+        "2036",
+        "2035",
+        "2036",
+        "0,7",
+        "1,4",
+        "1,1",
+        "0,0",
+        "1,4",
+        "0,0"
+      ],
+      "source_line": "RMND-a                 Roermond              10kV       Capaciteitstekort         2036        2035     2036     0,7      1,4      1,1    0,0           1,4     0,0     RMND-i1       Studie     2034   HS/MS-"
+    },
+    "RMND-o": {
+      "page": 109,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2038",
+        "n.v.t",
+        "0,0",
+        "1,3",
+        "n.v.t",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "RMND-o                 Roermond              10kV       Capaciteitstekort         n.v.t.      n.v.t.   2038     n.v.t    0,0      1,3    n.v.t         0,0     0,0     RMND-i1       Studie     2034   HS/MS-"
+    },
+    "SBRN-a": {
+      "page": 109,
+      "scenario_values_GB_KM_EV": [
+        "2036",
+        "2035",
+        "2034",
+        "3,6",
+        "3,0",
+        "0,1",
+        "0,0",
+        "0,0",
+        "0,3"
+      ],
+      "source_line": "SBRN-a                 Schoonbron*           10kV       Capaciteitstekort         2036        2035     2034     3,6      3,0      0,1    0,0           0,0     0,3     SBRN-i2*      Studie     2032   HS-veld + HS/MS-"
+    },
+    "SBRN-o": {
+      "page": 109,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2032",
+        "2029",
+        "n.v.t",
+        "1,1",
+        "5,8",
+        "n.v.t",
+        "7,5",
+        "46,2"
+      ],
+      "source_line": "SBRN-o                 Schoonbron*           10kV       Capaciteitstekort         n.v.t.      2032     2029     n.v.t    1,1      5,8    n.v.t         7,5     46,2    SBRN-i2*      Studie     2032   HS-veld + HS/MS-"
+    },
+    "TERW-a": {
+      "page": 109,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "10,9",
+        "12,8",
+        "17,8",
+        "52,2",
+        "64,2",
+        "70,7"
+      ],
+      "source_line": "TERW-a                 Terwinselen           10kV       Capaciteitstekort         2026        2026     2026     10,9     12,8     17,8   52,2          64,2    70,7    TERW-i1       Studie     2029   HS-veld + HS/MS-"
+    },
+    "TERW-o": {
+      "page": 109,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2035",
+        "2030",
+        "n.v.t",
+        "0,4",
+        "2,9",
+        "n.v.t",
+        "0,0",
+        "47,5"
+      ],
+      "source_line": "TERW-o                 Terwinselen           10kV       Capaciteitstekort         n.v.t.      2035     2030     n.v.t    0,4      2,9    n.v.t         0,0     47,5    TERW-i1       Studie     2029   HS-veld + HS/MS-"
+    },
+    "TRBK-a": {
+      "page": 109,
+      "scenario_values_GB_KM_EV": [
+        "2027",
+        "2026",
+        "2026",
+        "2,3",
+        "0,7",
+        "2,0",
+        "28,1",
+        "34,8",
+        "40,2"
+      ],
+      "source_line": "TRBK-a                 Treebeek*             10kV       Capaciteitstekort         2027        2026     2026     2,3      0,7      2,0    28,1          34,8    40,2    TRBK-i1*      Studie     2028   HS/MS-"
+    },
+    "TRBK-o": {
+      "page": 110,
+      "scenario_values_GB_KM_EV": [
+        "2036",
+        "2028",
+        "2027",
+        "0,4",
+        "2,6",
+        "6,0",
+        "0,0",
+        "36,4",
+        "79,7"
+      ],
+      "source_line": "TRBK-o                 Treebeek*            10kV       Capaciteitstekort         2036        2028     2027     0,4      2,6      6,0    0,0           36,4    79,7    TRBK-i1*      Studie   2028   HS/MS-"
+    },
+    "VENR-a": {
+      "page": 110,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "9,9",
+        "11,0",
+        "12,1",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "VENR-a                 Venray*              10kV       Capaciteitstekort         2026        2026     2026     9,9      11,0     12,1   0,0           0,0     0,0     VENR-i2*      Studie   2029   HS/MS-"
+    },
+    "VENR-o": {
+      "page": 110,
+      "scenario_values_GB_KM_EV": [
+        "2026",
+        "2026",
+        "2026",
+        "12,5",
+        "28,6",
+        "42,0",
+        "58,9",
+        "173,4",
+        "373,3"
+      ],
+      "source_line": "VENR-o                 Venray*              10kV       Capaciteitstekort         2026        2026     2026     12,5     28,6     42,0   58,9          173,4   373,3   VENR-i2*      Studie   2029   HS/MS-"
+    },
+    "WRTH-a": {
+      "page": 110,
+      "scenario_values_GB_KM_EV": [
+        "2036",
+        "2034",
+        "2031",
+        "0,4",
+        "0,8",
+        "0,2",
+        "0,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "WRTH-a                 Weertheide*          10kV       Capaciteitstekort         2036        2034     2031     0,4      0,8      0,2    0,0           0,0     0,0     WRTH-i1*      Studie   2031   HS-veld + HS/MS-"
+    },
+    "WRTH-o": {
+      "page": 110,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "2038",
+        "2032",
+        "n.v.t",
+        "3,7",
+        "2,0",
+        "n.v.t",
+        "0,0",
+        "20,9"
+      ],
+      "source_line": "WRTH-o                 Weertheide*          10kV       Capaciteitstekort         n.v.t.      2038     2032     n.v.t    3,7      2,0    n.v.t         0,0     20,9    WRTH-i1*      Studie   2031   HS-veld + HS/MS-"
+    },
+    "WVV-a": {
+      "page": 110,
+      "scenario_values_GB_KM_EV": [
+        "2034",
+        "2040",
+        "2036",
+        "1,3",
+        "0,2",
+        "0,4",
+        "3,0",
+        "0,0",
+        "0,0"
+      ],
+      "source_line": "WVV-a                  Witte Vrouwenveld    10kV       Capaciteitstekort         2034        2040     2036     1,3      0,2      0,4    3,0           0,0     0,0     WVV-i1        Studie   2034   TS/MS-transformator"
+    },
+    "WVV-o": {
+      "page": 110,
+      "scenario_values_GB_KM_EV": [
+        "n.v.t.",
+        "n.v.t.",
+        "2035",
+        "n.v.t",
+        "0,0",
+        "0,4",
+        "n.v.t",
+        "0,0",
+        "0,4"
+      ],
+      "source_line": "WVV-o                  Witte Vrouwenveld    10kV       Capaciteitstekort         n.v.t.      n.v.t.   2035     n.v.t    0,0      0,4    n.v.t         0,0     0,4     WVV-i1        Studie   2034   TS/MS-transformator"
+    }
+  },
+  "flex": {
+    "EHAVM-a": {
+      "page": 134,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "EHAVM-o": {
+      "page": 134,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "EHAVO-a": {
+      "page": 134,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "EHAVO-o": {
+      "page": 134,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "GNBH-a": {
+      "page": 134,
+      "2026": 439,
+      "2030": 0,
+      "2035": 0
+    },
+    "GNBH-o": {
+      "page": 134,
+      "2026": 172,
+      "2030": 0,
+      "2035": 0
+    },
+    "GNBS-a": {
+      "page": 134,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "GNBS-o": {
+      "page": 134,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "GNHK-a": {
+      "page": 134,
+      "2026": 218,
+      "2030": 1499,
+      "2035": 0
+    },
+    "GNHK-o": {
+      "page": 134,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "GNHU-a": {
+      "page": 134,
+      "2026": 0,
+      "2030": 17,
+      "2035": 0
+    },
+    "GNHU-o": {
+      "page": 134,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "KWD-a": {
+      "page": 134,
+      "2026": 206,
+      "2030": 0,
+      "2035": 0
+    },
+    "KWD-o": {
+      "page": 134,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "MEE-a": {
+      "page": 134,
+      "2026": 0,
+      "2030": 177,
+      "2035": 0
+    },
+    "MEE-o": {
+      "page": 134,
+      "2026": 0,
+      "2030": 416,
+      "2035": 0
+    },
+    "SKN-a": {
+      "page": 134,
+      "2026": 15696,
+      "2030": 0,
+      "2035": 0
+    },
+    "SKN-o": {
+      "page": 134,
+      "2026": 20,
+      "2030": 0,
+      "2035": 0
+    },
+    "VDM-a": {
+      "page": 134,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "VDM-o": {
+      "page": 134,
+      "2026": 157,
+      "2030": 0,
+      "2035": 0
+    },
+    "VVL10-a": {
+      "page": 134,
+      "2026": 22257,
+      "2030": 99154,
+      "2035": 0
+    },
+    "VVL10-o": {
+      "page": 134,
+      "2026": 0,
+      "2030": 25,
+      "2035": 0
+    },
+    "VVL20-a": {
+      "page": 134,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "VVL20-o": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "WEW-a": {
+      "page": 135,
+      "2026": 1055,
+      "2030": 1055,
+      "2035": 0
+    },
+    "WEW-o": {
+      "page": 135,
+      "2026": 0,
+      "2030": 33,
+      "2035": 0
+    },
+    "WS-a": {
+      "page": 135,
+      "2026": 0,
+      "2030": 396,
+      "2035": 0
+    },
+    "WS-o": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "WSMR-a": {
+      "page": 135,
+      "2026": 2739,
+      "2030": 0,
+      "2035": 0
+    },
+    "WSMR-o": {
+      "page": 135,
+      "2026": 47,
+      "2030": 0,
+      "2035": 0
+    },
+    "BGMR-a": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "BGMR-o": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "BL-a": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "BL-o": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "CVD-a": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "CVD-o": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "EMW-a": {
+      "page": 135,
+      "2026": 227,
+      "2030": 228,
+      "2035": 0
+    },
+    "EMW-o": {
+      "page": 135,
+      "2026": 63,
+      "2030": 800,
+      "2035": 0
+    },
+    "GLTK-a": {
+      "page": 135,
+      "2026": 40,
+      "2030": 0,
+      "2035": 0
+    },
+    "GLTK-o": {
+      "page": 135,
+      "2026": 382,
+      "2030": 0,
+      "2035": 0
+    },
+    "HGV-a": {
+      "page": 135,
+      "2026": 145,
+      "2030": 0,
+      "2035": 0
+    },
+    "HGV-o": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "KZVZ-a": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "KZVZ-o": {
+      "page": 135,
+      "2026": 58,
+      "2030": 895,
+      "2035": 0
+    },
+    "MAK-a": {
+      "page": 135,
+      "2026": 37,
+      "2030": 1692,
+      "2035": 1
+    },
+    "MAK-o": {
+      "page": 135,
+      "2026": 0,
+      "2030": 84,
+      "2035": 94
+    },
+    "MP-a": {
+      "page": 135,
+      "2026": 7790,
+      "2030": 0,
+      "2035": 0
+    },
+    "MP-o": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "MSKZ-a": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "MSKZ-o": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "VO-a": {
+      "page": 135,
+      "2026": 2593,
+      "2030": 7372,
+      "2035": 0
+    },
+    "VO-o": {
+      "page": 135,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ZYV-a": {
+      "page": 135,
+      "2026": 366,
+      "2030": 0,
+      "2035": 0
+    },
+    "ZYV-o": {
+      "page": 135,
+      "2026": 220,
+      "2030": 0,
+      "2035": 0
+    },
+    "AMLM-a": {
+      "page": 136,
+      "2026": 415,
+      "2030": 1115,
+      "2035": 0
+    },
+    "AMLM-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "AMLU-a": {
+      "page": 136,
+      "2026": 29627,
+      "2030": 0,
+      "2035": 0
+    },
+    "AMLU-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "DDV-a": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "DDV-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "DVTB-a": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 32
+    },
+    "DVTB-o": {
+      "page": 136,
+      "2026": 105,
+      "2030": 0,
+      "2035": 1562
+    },
+    "DVTP-a": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "DVTP-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ESDH-a": {
+      "page": 136,
+      "2026": 406,
+      "2030": 1267,
+      "2035": 0
+    },
+    "ESDH-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ESDM-a": {
+      "page": 136,
+      "2026": 118,
+      "2030": 3746,
+      "2035": 0
+    },
+    "ESDM-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ESDV-a": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ESDV-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ESDW-a": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ESDW-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "GO-a": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "GO-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "HBG-a": {
+      "page": 136,
+      "2026": 0,
+      "2030": 23,
+      "2035": 0
+    },
+    "HBG-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "HDB-a": {
+      "page": 136,
+      "2026": 2361,
+      "2030": 0,
+      "2035": 0
+    },
+    "HDB-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "HGLB-a": {
+      "page": 136,
+      "2026": 798,
+      "2030": 0,
+      "2035": 0
+    },
+    "HGLB-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "HGLW-a": {
+      "page": 136,
+      "2026": 86,
+      "2030": 0,
+      "2035": 0
+    },
+    "HGLW-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ISM-a": {
+      "page": 136,
+      "2026": 63,
+      "2030": 112,
+      "2035": 0
+    },
+    "ISM-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "KP-a": {
+      "page": 136,
+      "2026": 44,
+      "2030": 669,
+      "2035": 0
+    },
+    "KP-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "LS-a": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "LS-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "NVD-a": {
+      "page": 136,
+      "2026": 2,
+      "2030": 0,
+      "2035": 0
+    },
+    "NVD-o": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ODZ-a": {
+      "page": 136,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ODZ-o": {
+      "page": 136,
+      "2026": 16,
+      "2030": 0,
+      "2035": 0
+    },
+    "OL-a": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "OL-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "OMD-a": {
+      "page": 137,
+      "2026": 8958,
+      "2030": 0,
+      "2035": 0
+    },
+    "OMD-o": {
+      "page": 137,
+      "2026": 23,
+      "2030": 0,
+      "2035": 0
+    },
+    "RS-a": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "RS-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "RT-a": {
+      "page": 137,
+      "2026": 378,
+      "2030": 0,
+      "2035": 0
+    },
+    "RT-o": {
+      "page": 137,
+      "2026": 367,
+      "2030": 0,
+      "2035": 0
+    },
+    "SW-a": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "SW-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "TBG-a": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "TBG-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "VH-a": {
+      "page": 137,
+      "2026": 1,
+      "2030": 0,
+      "2035": 0
+    },
+    "VH-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "VLH-a": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "VLH-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ZLF-a": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ZLF-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ZLH-a": {
+      "page": 137,
+      "2026": 2099,
+      "2030": 13274,
+      "2035": 0
+    },
+    "ZLH-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ZLW-a": {
+      "page": 137,
+      "2026": 1726,
+      "2030": 4161,
+      "2035": 0
+    },
+    "ZLW-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ZS-a": {
+      "page": 137,
+      "2026": 0,
+      "2030": 58,
+      "2035": 0
+    },
+    "ZS-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ARI-a": {
+      "page": 137,
+      "2026": 176,
+      "2030": 7303,
+      "2035": 0
+    },
+    "ARI-o": {
+      "page": 137,
+      "2026": 1013,
+      "2030": 7024,
+      "2035": 0
+    },
+    "BBS-a": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "BBS-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "BD-a": {
+      "page": 137,
+      "2026": 10566,
+      "2030": 0,
+      "2035": 0
+    },
+    "BD-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "BOZ-a": {
+      "page": 137,
+      "2026": 16519,
+      "2030": 40527,
+      "2035": 0
+    },
+    "BOZ-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "BT-a": {
+      "page": 137,
+      "2026": 650,
+      "2030": 0,
+      "2035": 0
+    },
+    "BT-o": {
+      "page": 137,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "BXT-a": {
+      "page": 137,
+      "2026": 2284,
+      "2030": 4953,
+      "2035": 0
+    },
+    "BXT-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 84,
+      "2035": 0
+    },
+    "CU-a": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "CU-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "DTO-a": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "DTO-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "EHVN-a": {
+      "page": 138,
+      "2026": 19481,
+      "2030": 0,
+      "2035": 0
+    },
+    "EHVN-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "EHVO-a": {
+      "page": 138,
+      "2026": 956,
+      "2030": 8830,
+      "2035": 0
+    },
+    "EHVO-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "EHVW-a": {
+      "page": 138,
+      "2026": 6434,
+      "2030": 17234,
+      "2035": 0
+    },
+    "EHVW-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "EHVZ-a": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "EHVZ-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ERD-a": {
+      "page": 138,
+      "2026": 4252,
+      "2030": 0,
+      "2035": 0
+    },
+    "ERD-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "ETN-a": {
+      "page": 138,
+      "2026": 2781,
+      "2030": 0,
+      "2035": 0
+    },
+    "ETN-o": {
+      "page": 138,
+      "2026": 105,
+      "2030": 0,
+      "2035": 0
+    },
+    "GT-a": {
+      "page": 138,
+      "2026": 66976,
+      "2030": 80695,
+      "2035": 0
+    },
+    "GT-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "HMO-a": {
+      "page": 138,
+      "2026": 7,
+      "2030": 7,
+      "2035": 0
+    },
+    "HMO-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "HMZ-a": {
+      "page": 138,
+      "2026": 7974,
+      "2030": 0,
+      "2035": 0
+    },
+    "HMZ-o": {
+      "page": 138,
+      "2026": 317,
+      "2030": 0,
+      "2035": 0
+    },
+    "HPS-a": {
+      "page": 138,
+      "2026": 1180,
+      "2030": 0,
+      "2035": 0
+    },
+    "HPS-o": {
+      "page": 138,
+      "2026": 98,
+      "2030": 0,
+      "2035": 0
+    },
+    "HPT-a": {
+      "page": 138,
+      "2026": 437,
+      "2030": 0,
+      "2035": 0
+    },
+    "HPT-o": {
+      "page": 138,
+      "2026": 2502,
+      "2030": 5353,
+      "2035": 39273
+    },
+    "HTN-a": {
+      "page": 138,
+      "2026": 2765,
+      "2030": 0,
+      "2035": 0
+    },
+    "HTN-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "HTW-a": {
+      "page": 138,
+      "2026": 60,
+      "2030": 60,
+      "2035": 0
+    },
+    "HTW-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 2,
+      "2035": 0
+    },
+    "MDK-a": {
+      "page": 138,
+      "2026": 124516,
+      "2030": 0,
+      "2035": 0
+    },
+    "MDK-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "MZ-a": {
+      "page": 138,
+      "2026": 23111,
+      "2030": 0,
+      "2035": 0
+    },
+    "MZ-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "OS-a": {
+      "page": 138,
+      "2026": 3164,
+      "2030": 16922,
+      "2035": 0
+    },
+    "OS-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 895,
+      "2035": 0
+    },
+    "OTD-a": {
+      "page": 138,
+      "2026": 61478,
+      "2030": 79257,
+      "2035": 0
+    },
+    "OTD-o": {
+      "page": 138,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "PCH-a": {
+      "page": 138,
+      "2026": 445,
+      "2030": 3624,
+      "2035": 0
+    },
+    "PCH-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "RSD-a": {
+      "page": 139,
+      "2026": 61687,
+      "2030": 0,
+      "2035": 0
+    },
+    "RSD-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "TBC-a": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "TBC-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "TBN-a": {
+      "page": 139,
+      "2026": 1755,
+      "2030": 0,
+      "2035": 0
+    },
+    "TBN-o": {
+      "page": 139,
+      "2026": 3,
+      "2030": 0,
+      "2035": 0
+    },
+    "TBW-a": {
+      "page": 139,
+      "2026": 1398,
+      "2030": 7438,
+      "2035": 0
+    },
+    "TBW-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "TBZ-a": {
+      "page": 139,
+      "2026": 924,
+      "2030": 0,
+      "2035": 0
+    },
+    "TBZ-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "UD-a": {
+      "page": 139,
+      "2026": 6098,
+      "2030": 16774,
+      "2035": 0
+    },
+    "UD-o": {
+      "page": 139,
+      "2026": 444,
+      "2030": 18739,
+      "2035": 0
+    },
+    "WDT-a": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "WDT-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "WW-a": {
+      "page": 139,
+      "2026": 2126,
+      "2030": 21293,
+      "2035": 0
+    },
+    "WW-o": {
+      "page": 139,
+      "2026": 56,
+      "2030": 1476,
+      "2035": 0
+    },
+    "BEEK-a": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "BEEK-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "BELF-a": {
+      "page": 139,
+      "2026": 1,
+      "2030": 22,
+      "2035": 0
+    },
+    "BELF-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 2,
+      "2035": 0
+    },
+    "BLER-a": {
+      "page": 139,
+      "2026": 0,
+      "2030": 169,
+      "2035": 0
+    },
+    "BLER-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 2
+    },
+    "BOEK-a": {
+      "page": 139,
+      "2026": 0,
+      "2030": 1310,
+      "2035": 0
+    },
+    "BOEK-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "BORN-a": {
+      "page": 139,
+      "2026": 0,
+      "2030": 47,
+      "2035": 0
+    },
+    "BORN-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 2242,
+      "2035": 0
+    },
+    "BOSP-a": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "BOSP-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "BUGG-a": {
+      "page": 139,
+      "2026": 36309,
+      "2030": 0,
+      "2035": 0
+    },
+    "BUGG-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "CALF-a": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "CALF-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "GENN-a": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "GENN-o": {
+      "page": 139,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "HEER-a": {
+      "page": 140,
+      "2026": 160,
+      "2030": 0,
+      "2035": 0
+    },
+    "HEER-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "HELD-a": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "HELD-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 23,
+      "2035": 0
+    },
+    "HRST-a": {
+      "page": 140,
+      "2026": 11585,
+      "2030": 24251,
+      "2035": 0
+    },
+    "HRST-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 331,
+      "2035": 0
+    },
+    "HUSK-a": {
+      "page": 140,
+      "2026": 8,
+      "2030": 665,
+      "2035": 0
+    },
+    "HUSK-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "KELP-a": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "KELP-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "LIMM-a": {
+      "page": 140,
+      "2026": 1705,
+      "2030": 0,
+      "2035": 0
+    },
+    "LIMM-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "LUTT-a": {
+      "page": 140,
+      "2026": 457,
+      "2030": 0,
+      "2035": 0
+    },
+    "LUTT-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "MLBK-a": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "MLBK-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "MRUM-a": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "MRUM-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "MSBT-a": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "MSBT-o": {
+      "page": 140,
+      "2026": 1144,
+      "2030": 0,
+      "2035": 0
+    },
+    "NEDW-a": {
+      "page": 140,
+      "2026": 1003,
+      "2030": 0,
+      "2035": 0
+    },
+    "NEDW-o": {
+      "page": 140,
+      "2026": 12,
+      "2030": 0,
+      "2035": 0
+    },
+    "RMND-a": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "RMND-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "SBRN-a": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "SBRN-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "TERW-a": {
+      "page": 140,
+      "2026": 2505,
+      "2030": 0,
+      "2035": 0
+    },
+    "TERW-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "TRBK-a": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 488
+    },
+    "TRBK-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 427
+    },
+    "VENR-a": {
+      "page": 140,
+      "2026": 1357,
+      "2030": 0,
+      "2035": 0
+    },
+    "VENR-o": {
+      "page": 140,
+      "2026": 2881,
+      "2030": 0,
+      "2035": 48313
+    },
+    "WRTH-a": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "WRTH-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "WVV-a": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    },
+    "WVV-o": {
+      "page": 140,
+      "2026": 0,
+      "2030": 0,
+      "2035": 0
+    }
+  },
+  "scarcity": {
+    "EHAVM-a": {
+      "page": 125,
+      "enexis": "Fase 0",
+      "tennet": "Fase 1"
+    },
+    "EHAVM-o": {
+      "page": 125,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 2 met CM"
+    },
+    "EHAVO-a": {
+      "page": 125,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 0"
+    },
+    "EHAVO-o": {
+      "page": 125,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 1"
+    },
+    "GNBH-a": {
+      "page": 125,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "GNBH-o": {
+      "page": 125,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "GNBS-a": {
+      "page": 125,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "GNBS-o": {
+      "page": 125,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "GNHK-a": {
+      "page": 125,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "GNHK-o": {
+      "page": 125,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "GNHU-a": {
+      "page": 125,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "GNHU-o": {
+      "page": 125,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "KWD-a": {
+      "page": 125,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "KWD-o": {
+      "page": 125,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "MEE-a": {
+      "page": 125,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 0"
+    },
+    "MEE-o": {
+      "page": 125,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 1"
+    },
+    "SKN-a": {
+      "page": 125,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "SKN-o": {
+      "page": 125,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 1"
+    },
+    "VDM-a": {
+      "page": 125,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "VDM-o": {
+      "page": 125,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 1"
+    },
+    "VVL10-a": {
+      "page": 125,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "VVL10-o": {
+      "page": 125,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "WEW-a": {
+      "page": 125,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 0"
+    },
+    "WEW-o": {
+      "page": 125,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 1"
+    },
+    "WS-a": {
+      "page": 125,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "WSMR-a": {
+      "page": 125,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "WSMR-o": {
+      "page": 125,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "WS-o": {
+      "page": 125,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 1"
+    },
+    "BGMR-a": {
+      "page": 126,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 2 met CM"
+    },
+    "BGMR-o": {
+      "page": 126,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 1"
+    },
+    "BL-a": {
+      "page": 126,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BL-o": {
+      "page": 126,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 1"
+    },
+    "CVD-a": {
+      "page": 126,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "CVD-o": {
+      "page": 126,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "EMW-a": {
+      "page": 126,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "EMW-o": {
+      "page": 126,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 1"
+    },
+    "GLTK-a": {
+      "page": 126,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "GLTK-o": {
+      "page": 126,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HGV-a": {
+      "page": 126,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "HGV-o": {
+      "page": 126,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 1"
+    },
+    "KZVZ-a": {
+      "page": 126,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "KZVZ-o": {
+      "page": 126,
+      "enexis": "Fase 0",
+      "tennet": "Fase 1"
+    },
+    "MAK-a": {
+      "page": 126,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "MAK-o": {
+      "page": 126,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 1"
+    },
+    "MP-a": {
+      "page": 126,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "MP-o": {
+      "page": 126,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "MSKZ-a": {
+      "page": 126,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "MSKZ-o": {
+      "page": 126,
+      "enexis": "Fase 0",
+      "tennet": "Fase 1"
+    },
+    "VO-a": {
+      "page": 126,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "VO-o": {
+      "page": 126,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 1"
+    },
+    "ZYV-a": {
+      "page": 126,
+      "enexis": "Fase 2 zonder CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "ZYV-o": {
+      "page": 126,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 1"
+    },
+    "AMLM-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "AMLM-o": {
+      "page": 127,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "AMLU-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "AMLU-o": {
+      "page": 127,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "DDV-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "DDV-o": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "DVTB-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "DVTB-o": {
+      "page": 127,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "DVTP-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "DVTP-o": {
+      "page": 127,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "ESDH-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "ESDH-o": {
+      "page": 127,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "ESDM-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "ESDM-o": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "ESDV-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "ESDV-o": {
+      "page": 127,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "ESDW-a": {
+      "page": 127,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "ESDW-o": {
+      "page": 127,
+      "enexis": "Fase 2 zonder CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "GO-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "GO-o": {
+      "page": 127,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "HBG-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HBG-o": {
+      "page": 127,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "HDB-a": {
+      "page": 127,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 2 met CM"
+    },
+    "HDB-o": {
+      "page": 127,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "HGLB-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HGLB-o": {
+      "page": 127,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "HGLW-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HGLW-o": {
+      "page": 127,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "ISM-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "ISM-o": {
+      "page": 127,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "KP-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "KP-o": {
+      "page": 127,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "LS-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "LS-o": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "NVD-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "NVD-o": {
+      "page": 127,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "ODZ-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "ODZ-o": {
+      "page": 127,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "OL-a": {
+      "page": 127,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "OL-o": {
+      "page": 128,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "OMD-a": {
+      "page": 128,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "OMD-o": {
+      "page": 128,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "RS-a": {
+      "page": 128,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "RS-o": {
+      "page": 128,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "RT-a": {
+      "page": 128,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "RT-o": {
+      "page": 128,
+      "enexis": "Fase 2 zonder CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "SW-a": {
+      "page": 128,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "SW-o": {
+      "page": 128,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "TBG-a": {
+      "page": 128,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "TBG-o": {
+      "page": 128,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "VH-a": {
+      "page": 128,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 2 met CM"
+    },
+    "VH-o": {
+      "page": 128,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "VLH-a": {
+      "page": 128,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "VLH-o": {
+      "page": 128,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "ZLF-a": {
+      "page": 128,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "ZLF-o": {
+      "page": 128,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "ZLH-a": {
+      "page": 128,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "ZLH-o": {
+      "page": 128,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "ZLW-a": {
+      "page": 128,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "ZLW-o": {
+      "page": 128,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "ZS-a": {
+      "page": 128,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "ZS-o": {
+      "page": 128,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "ARI-a": {
+      "page": 129,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "ARI-o": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BBS-a": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BBS-o": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BD-a": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BD-o": {
+      "page": 129,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "BOZ-a": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BOZ-o": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BT-a": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BT-o": {
+      "page": 129,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "BXT-a": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BXT-o": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "CU-a": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "CU-o": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "DTO-a": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "DTO-o": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "EHVN-a": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "EHVN-o": {
+      "page": 129,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 2 met CM"
+    },
+    "EHVO-a": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "EHVO-o": {
+      "page": 129,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 2 met CM"
+    },
+    "EHVW-a": {
+      "page": 129,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 2 met CM"
+    },
+    "EHVW-o": {
+      "page": 129,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "EHVZ-a": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "EHVZ-o": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "ERD-a": {
+      "page": 129,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "ERD-o": {
+      "page": 129,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "ETN-a": {
+      "page": 129,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "ETN-o": {
+      "page": 129,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "GT-a": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "GT-o": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HMO-a": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HMO-o": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HMZ-a": {
+      "page": 129,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "HMZ-o": {
+      "page": 129,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "HPS-a": {
+      "page": 129,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "HPS-o": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HPT-a": {
+      "page": 129,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "HPT-o": {
+      "page": 129,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "HTN-a": {
+      "page": 129,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HTN-o": {
+      "page": 130,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "HTW-a": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HTW-o": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "MDK-a": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "MDK-o": {
+      "page": 130,
+      "enexis": "Fase 2 zonder CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "MZ-a": {
+      "page": 130,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "MZ-o": {
+      "page": 130,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "OS-a": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "OS-o": {
+      "page": 130,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "OTD-a": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "OTD-o": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "PCH-a": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "PCH-o": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "RSD-a": {
+      "page": 130,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "RSD-o": {
+      "page": 130,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 2 met CM"
+    },
+    "TBC-a": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "TBC-o": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "TBN-a": {
+      "page": 130,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "TBN-o": {
+      "page": 130,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "TBW-a": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "TBW-o": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "TBZ-a": {
+      "page": 130,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "TBZ-o": {
+      "page": 130,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "UD-a": {
+      "page": 130,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "UD-o": {
+      "page": 130,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "WDT-a": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "WDT-o": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "WW-a": {
+      "page": 130,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "WW-o": {
+      "page": 130,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BEEK-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BEEK-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BELF-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BELF-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BLER-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BLER-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BOEK-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BOEK-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BORN-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BORN-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BOSP-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BOSP-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BUGG-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "BUGG-o": {
+      "page": 131,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "CALF-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "CALF-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "GENN-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "GENN-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HEER-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HEER-o": {
+      "page": 131,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 2 met CM"
+    },
+    "HELD-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HELD-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HRST-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HRST-o": {
+      "page": 131,
+      "enexis": "Fase 1",
+      "tennet": "Fase 2 met CM"
+    },
+    "HUSK-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "HUSK-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "KELP-a": {
+      "page": 131,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "KELP-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "LIMM-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "LIMM-o": {
+      "page": 131,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "LUTT-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "LUTT-o": {
+      "page": 131,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "MLBK-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "MLBK-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "MRUM-a": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "MRUM-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "MSBT-a": {
+      "page": 131,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "MSBT-o": {
+      "page": 131,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "NEDW-a": {
+      "page": 131,
+      "enexis": "Fase 1a",
+      "tennet": "Fase 2 met CM"
+    },
+    "NEDW-o": {
+      "page": 132,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "RMND-a": {
+      "page": 132,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "RMND-o": {
+      "page": 132,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "SBRN-a": {
+      "page": 132,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "SBRN-o": {
+      "page": 132,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "TERW-a": {
+      "page": 132,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "TERW-o": {
+      "page": 132,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "TRBK-a": {
+      "page": 132,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "TRBK-o": {
+      "page": 132,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "VENR-a": {
+      "page": 132,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "VENR-o": {
+      "page": 132,
+      "enexis": "Fase 2 met CM",
+      "tennet": "Fase 2 met CM"
+    },
+    "WRTH-a": {
+      "page": 132,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "WRTH-o": {
+      "page": 132,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "WVV-a": {
+      "page": 132,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    },
+    "WVV-o": {
+      "page": 132,
+      "enexis": "Fase 0",
+      "tennet": "Fase 2 met CM"
+    }
+  }
+}

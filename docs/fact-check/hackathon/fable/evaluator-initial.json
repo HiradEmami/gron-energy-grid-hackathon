@@ -1,0 +1,224 @@
+{
+  "reviewer": "evaluator",
+  "panel": "fable",
+  "model": "claude-fable-5-1",
+  "effort": "high",
+  "model_configuration": "Claude Fable 5.1 (claude-fable-5-1) in Claude Code, high reasoning effort, solo evaluator; no subagents were used and no other reviewer votes were invented.",
+  "review_date": "2026-10-30",
+  "ballot_stage": "independent_initial_frozen",
+  "assumptions": [
+    "Assumed 3-4 experts combining energy/grid and web/data skills.",
+    "30-hour hackathon.",
+    "Public or explicitly synthetic data.",
+    "Possible hackathon-specific data is a bonus, not a prerequisite.",
+    "No privileged telemetry, hardware deployment or guaranteed pilot.",
+    "Existing-work eligibility and detailed submission requirements remain unverified.",
+    "Unlike the Astra initial ballots, this initial ballot already uses the final expert-team assumptions, so any difference between this and the final ballot reflects cross-review only.",
+    "The bounded MVPs in REVIEW_BRIEF.md are assessed, not the original inflated claims; confidence is certainty in the recommendation, including opposition, not winning probability."
+  ],
+  "independence_disclosure": "Written before opening FINAL_REPORT.md, the Astra critic/skeptic/judge ballots and reports, the review fields in data files, or the Argon coordinator ballot. Two incidental exposures while sizing files are disclosed: the Astra review_meta.top_pick value (WIN-03) and the first ~1,500 bytes of docs/fact-check/hackathon/argon/coordinator-initial.json (its WIN-01 ballot and top pick). Neither was used as evidence; the WIN-01 and WIN-03 placements here were reasoned from the brief, claims.md, requirements.md, engineering.md and the station matrix.",
+  "evidence_consulted": [
+    "docs/fact-check/hackathon/REVIEW_BRIEF.md",
+    "docs/fact-check/hackathon/requirements.md",
+    "docs/fact-check/hackathon/claims.md",
+    "docs/fact-check/engineering.md",
+    "data/powerup_winning_ideas.json (concept fields only; review and scores fields excluded)",
+    "data/enexis_hs_ms_stations_ip2026_matrix.csv",
+    "src/powerup_drenthe_assets.py (DON_CORE_STATION_CODES)"
+  ],
+  "top_pick": "WIN-01",
+  "runner_up": "WIN-03",
+  "ballots": [
+    {
+      "id": "WIN-01",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 1,
+      "reason": "Closest fit to the only confirmed public Track 5 question (which measures deserve attention first). The Enexis IP2026 itself documents an execution-capacity gap (458 of 888 required neighbourhood plans feasible in 2026-2028), so a budget-constrained sequencing explainer over published DON station records addresses a real, public constraint. Only the crew-hour parameters must be authored; investment IDs, status, planned measures, TenneT scarcity phase and joint IBN years are public.",
+      "blocker": "No public technician-hour or crew-capacity data per work package, so the ordering is illustrative; the demo must also stay visibly separate from statutory connection prioritisation of customer requests.",
+      "vote_change_test": "If the Track 5 detail revealed at kickoff concerns customer connection prioritisation rather than operator work sequencing, or mentors state that no execution-capacity context (even the published aggregate gap) may be used, drop to conditional and swap ranks with WIN-03.",
+      "assessments": {
+        "problem_fit": 5,
+        "technical_clarity": 4,
+        "demo_value": 4,
+        "distinctiveness": 4,
+        "design_value": 3,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-03",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 2,
+      "reason": "A self-contained quarter-hour model with four synthetic profiles, a collective cap, limited shifting and a transparent allocation example is fully buildable in 30 hours and yields physically meaningful before/after peaks within its stated assumptions. Group transport contracts and business-park energy hubs are the main practical lever for economic activity under congestion, which matches Track 3 directly.",
+      "blocker": "Applicability of a group contract depends on a shared distribution station, compliant metering and participant agreements that synthetic profiles cannot show; several energy-hub calculators already exist, so distinctiveness is low.",
+      "vote_change_test": "If the Track 3 detail excludes collective business-park capacity, or Enexis mentors state that group contracts do not apply to the typical Drenthe park topology, reduce to conditional and rank below WIN-07.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 4,
+        "distinctiveness": 2,
+        "design_value": 3,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-07",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 3,
+      "reason": "An hourly heat-dispatch model with restricted charging windows, storage losses and backup fuel is a tractable expert build that speaks to industrial electrification under a limited connection, a concrete Track 3 problem for Drenthe's process industry around Emmen and Coevorden. Cost per delivered heat unit is the right comparison basis and is checkable.",
+      "blocker": "No public industrial steam-demand profile; storage cost and efficiency inputs come from vendor claims, so outputs are input-driven and must be shown as sensitivities rather than conclusions.",
+      "vote_change_test": "If no normalised industrial heat-profile shape can be sourced publicly or from mentors, or the like-for-like delivered-heat cost comparison cannot be finished in time, move to conditional and rank below WIN-10.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 2,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-10",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 4,
+      "build_feasibility": 4,
+      "rank": 4,
+      "reason": "Public KNMI hourly weather and public dwelling archetypes make this the most reproducible energy-balance demonstration; comparing all-electric and hybrid heating peaks under a cold spell is relevant to Track 1 and to low-voltage congestion. Its value is a transparent explorer with sensitivities, not a new finding.",
+      "blocker": "The headline conclusion that hybrid heating lowers cold-snap electric peaks is already established in sector studies, so usefulness depends entirely on clarity and sensitivity presentation; no transformer or network inference is allowed.",
+      "vote_change_test": "If KNMI data and a public archetype cannot be wired in within the first six hours, or Track 1 turns out to concern high-voltage infrastructure rather than demand-side futures, drop below WIN-02.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 3,
+        "distinctiveness": 2,
+        "design_value": 2,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-02",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 4,
+      "build_feasibility": 4,
+      "rank": 5,
+      "reason": "Natura 2000, national nature network and landscape layers are public through PDOK and provincial services, so a two-or-three corridor overlap comparison with a missing-evidence checklist is buildable and fits Track 4. The value is early route screening and a transparent list of what a real route study still needs; it is not permitting.",
+      "blocker": "Overlap length is a thin indicator; without soil, land-rights or existing-cable layers the comparison stays schematic, and a GIS-capable team member is required.",
+      "vote_change_test": "If a public route study (for example a published 110 or 220 kV corridor assessment) can serve as a real baseline, raise to rank 3 or 4; if protected-area layers cannot be loaded for an offline demo, drop to conditional.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 3,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 4,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-04",
+      "vote": "conditional",
+      "confidence": 3,
+      "evidence_readiness": 5,
+      "build_feasibility": 5,
+      "rank": 6,
+      "reason": "Inputs are verified public planning records already reconciled field-by-field against the IP2026 PDF, so evidence readiness is the highest of the ten, but evidence cards plus follow-up questions form a data explorer rather than a decision aid. Credible mainly as a component feeding WIN-01, not as the whole 30 hours.",
+      "blocker": "Low demonstration value on its own; it largely restates public Enexis material and this repository's existing atlas, so existing-work eligibility matters more here than elsewhere.",
+      "vote_change_test": "If paired with a decision layer, or the Track 2 detail explicitly asks for a station-level evidence base, raise to support; if reuse of existing repository work is prohibited, the hours would mostly rebuild what exists, so move to oppose.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 4,
+        "demo_value": 2,
+        "distinctiveness": 2,
+        "design_value": 3,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-09",
+      "vote": "conditional",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 3,
+      "rank": 7,
+      "reason": "A browser comparison of siting alternatives with resident comments is visually strong and fits the people dimension of Track 4, but with illustrative dimensions and no acoustic, cooling or clearance substance it is a mock-up with a comment form. Public 3D building and height data could ground one real site if a 3D-capable member is on the team.",
+      "blocker": "No real site constraints or acoustic and thermal basis, and the exportable consultation record carries no procedural weight.",
+      "vote_change_test": "If a public 3D model of a real planned Drenthe station site can be used and the team has a 3D developer, raise to support at rank 5; otherwise keep conditional.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 2,
+        "demo_value": 4,
+        "distinctiveness": 3,
+        "design_value": 5,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-08",
+      "vote": "oppose",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 5,
+      "rank": 8,
+      "reason": "Request-readiness and duplicate flagging is a genuine queue-hygiene theme, but there is no public data path, operators already run such processes internally, and a synthetic record workflow with flags has little jury or partner value compared with the alternatives. Software delivery is easy; the opportunity cost is the problem.",
+      "blocker": "All value depends on confidential queue records that cannot be used, and the demo cannot show any capacity effect.",
+      "vote_change_test": "If the organiser supplies an anonymised or synthetic queue dataset with realistic duplicate structure for Track 2, raise to conditional.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 3,
+        "demo_value": 2,
+        "distinctiveness": 3,
+        "design_value": 2,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-06",
+      "vote": "oppose",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 5,
+      "rank": 9,
+      "reason": "Distinguishing voltage, phase-imbalance and thermal constraints is sound engineering pedagogy, but a synthetic worksheet without any measurement feed produces a training aid rather than a demonstration that answers Track 5 for a jury.",
+      "blocker": "No public per-phase low-voltage measurements; the outcome is a checklist, not a tool.",
+      "vote_change_test": "If the Track 5 detail is explicitly about low-voltage neighbourhood measures and mentors provide anonymised per-phase measurements, raise to conditional.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 3,
+        "demo_value": 2,
+        "distinctiveness": 2,
+        "design_value": 2,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-05",
+      "vote": "oppose",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 10,
+      "reason": "A two-or-three cell steady-state toy with control rules and a communication-loss case is buildable but abstract; it demonstrates neither stability nor capacity and has no Drenthe data anchor, so it is the weakest use of an expert team's 30 hours.",
+      "blocker": "No link to a public dataset or an operator decision; educational value only.",
+      "vote_change_test": "If the Track 1 detail explicitly asks for future system-architecture concepts such as energy cells and the jury includes system-design staff, raise to conditional.",
+      "assessments": {
+        "problem_fit": 2,
+        "technical_clarity": 3,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 4
+      }
+    }
+  ],
+  "assessment_addendum": "Ranks weigh four things in order: fit to the confirmed public track question, whether the essential demonstration inputs are public or honestly synthetic, what a province or operator jury could actually do with the output, and opportunity cost against the other nine. WIN-01 and WIN-03 are close; WIN-01 leads on problem fit and public-data anchoring, WIN-03 on buildability. The six assessment dimensions are subjective 1-5 ordinals for the optional preference index and are not jury scores."
+}

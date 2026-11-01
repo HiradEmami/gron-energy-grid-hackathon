@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+<title data-i18n="dk.demo.title">DON-Kompas · solution draft</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  #packages input[type=text] { min-width: 150px; }
+  #packages input[type=number] { width: 80px; }
+  .timeline { position: relative; display: flex; height: 38px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); margin: 10px 0 26px; }
+  .timeline .seg { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 13px; min-width: 2px; white-space: nowrap; overflow: hidden; }
+  .timeline .now { position: absolute; top: -6px; bottom: -6px; width: 3px; background: var(--ink); }
+  .timeline .now span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: 12px; white-space: nowrap; color: var(--ink); }
+  .bar { display: inline-block; height: 10px; border-radius: 3px; vertical-align: middle; }
+  .bar.s { background: var(--c3); } .bar.r { background: var(--c2); }
+  tr.chosen td { font-weight: 700; } tr.infeasible td { color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topbar">
+    <span class="eyebrow" data-i18n="dk.demo.eyebrow">PowerUp Drenthe 2026 · Track 5 · Solution draft</span>
+    <span><a href="presentation.html" data-i18n="common.presentation">Presentation</a> · <a href="../index.html" data-i18n="common.allDrafts">All three drafts</a> <span data-lang-switch></span></span>
+  </div>
+  <h1>DON-Kompas</h1>
+  <p class="lead" data-i18n="dk.demo.lead">Which small set of work packages should a planning team investigate first, within a crew-hours budget? DON-Kompas checks every combination, respects prerequisites and open conditions, and shows exactly which preference would change the answer.</p>
+  <p class="legend"><span><span class="badge authored" data-i18n="common.badge.authored">Authored</span> <span data-i18n="dk.demo.legend.authored">example input you can edit</span></span><span><span class="badge official" data-i18n="dk.demo.badge.published">Published</span> <span data-i18n="dk.demo.legend.published">planning context from the Enexis investment plan</span></span></p>
+
+  <section class="card" aria-labelledby="h-packages">
+    <h2 id="h-packages"><span data-i18n="dk.demo.h.packages">1. Work packages</span> <span class="badge authored" data-i18n="common.badge.authored">Authored</span></h2>
+    <p class="note" data-i18n="dk.demo.packagesNote">Crew hours are planning effort, not hackathon time. Scores are 0–10 preferences, not euros, MW or legal priority. “Requires” lists packages that must be in the same set; an open condition keeps a package out unless you assume it resolved.</p>
+    <div class="table-scroll"><table id="packages"></table></div>
+    <div class="actions"><button class="ghost" id="add" type="button" data-i18n="dk.demo.add">Add a package</button><button class="ghost" id="reset" type="button" data-i18n="dk.demo.reset">Reset to the example</button></div>
+    <div id="errors" class="warn-box" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-lens">
+    <h2 id="h-lens" data-i18n="dk.demo.h.lens">2. Planning lens</h2>
+    <div class="grid controls">
+      <div><label for="budget"><span data-i18n="dk.demo.budgetLabel">Crew-hours budget:</span> <output id="budget-out"></output></label><input id="budget" type="range" min="0" max="200" step="1" value="60"></div>
+      <div><label for="weight"><span data-i18n="dk.demo.weightLabel">Weight on societal value:</span> <output id="weight-out"></output></label><input id="weight" type="range" min="0" max="100" step="1" value="65"><span class="note" data-i18n="dk.demo.weightNote">The rest of the weight goes to readiness.</span></div>
+      <div><label><input id="open" type="checkbox"> <span data-i18n="dk.demo.openLabel">Assume open conditions are resolved</span></label><span class="note" data-i18n="dk.demo.openNote">Recorded in the export when ticked.</span></div>
+    </div>
+  </section>
+
+  <div id="results">
+    <section class="grid two">
+      <div class="card"><h2 data-i18n="dk.demo.h.selected">Investigate first</h2><div id="selected"></div></div>
+      <div class="card"><h2 data-i18n="dk.demo.h.runnerUp">Runner-up</h2><div id="runner-up"></div></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-change">
+      <h2 id="h-change" data-i18n="dk.demo.h.change">3. What would change the choice</h2>
+      <p class="note" data-i18n="dk.demo.changeNote">With this budget and these packages, the best set depends only on the weight. Each band shows which set wins across the full range; the line marks your current weight.</p>
+      <div id="timeline" class="timeline" role="img"></div>
+      <p id="segments"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-all">
+      <h2 id="h-all" data-i18n="dk.demo.h.all">4. Every combination</h2>
+      <p id="all-summary"></p>
+      <details class="more"><summary data-i18n="dk.demo.allToggle">Show all combinations with their scores and exclusion reasons</summary><div class="table-scroll"><table id="all"></table></div></details>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-context">
+    <h2 id="h-context"><span data-i18n="dk.demo.h.context">5. Published planning context</span> <span class="badge official" data-i18n="dk.demo.badge.published">Published</span></h2>
+    <p class="note" data-i18n="dk.demo.contextNote">Station records from Enexis's investment plan 2026 for Drenthe and Overijssel. They describe planning, not the crew hours, benefits or dependencies of any work package.</p>
+    <div class="grid controls">
+      <div><label for="province" data-i18n="dk.demo.province">Province</label><select id="province"><option value="" data-i18n="dk.demo.provinceAll">Drenthe and Overijssel</option><option>Drenthe</option><option>Overijssel</option></select></div>
+      <div><label for="search" data-i18n="dk.demo.search">Search station or measure</label><input id="search" type="search" placeholder="for example Hoogeveen" data-i18n-attr="placeholder:dk.demo.searchPlaceholder"></div>
+    </div>
+    <div class="table-scroll"><table id="stations"></table></div>
+  </section>
+
+  <section class="grid two">
+    <div class="card"><h2 data-i18n="common.checks">Checks</h2><ul id="checks" class="checks"></ul></div>
+    <div class="card"><h2 data-i18n="common.assumptions">Assumptions and limits</h2>
+      <ul class="plain">
+        <li data-i18n="dk.demo.assume.1">Packages, crew hours, scores and prerequisites are authored examples, confirmed only inside this demo. Replace them with operator-owned estimates.</li>
+        <li data-i18n="dk.demo.assume.2">The score is a weighted sum of two preferences. The result is exact for this model; it says nothing about whether the model or a real regional plan is complete.</li>
+        <li data-i18n="dk.demo.assume.3">No statutory connection-priority category is assigned or overridden.</li>
+        <li data-i18n="dk.demo.assume.4">No home equivalents, physical MW, avoided losses or faster delivery are claimed.</li>
+        <li data-i18n="dk.demo.assume.5">Station locations and planning records do not prove electrical connections or project ownership.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="export-md" type="button" data-i18n="dk.demo.exportMd">Export the decision brief (Markdown)</button>
+    <button id="export-json" class="ghost" type="button" data-i18n="dk.demo.exportJson">Export inputs and results (JSON)</button>
+    <a class="button ghost" href="presentation.html" data-i18n="common.openPresentation">Open the presentation</a>
+  </div>
+  <footer class="sources" id="sources"></footer>
+</main>
+<script src="../shared/i18n.js"></script>
+<script src="../shared/chart.js"></script>
+<script src="strings.js"></script>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -57,11 +57,11 @@
   <g class="f-sans">
     <text x="24" y="27" class="t-kicker">Figure 19 • Medium-Voltage Upgrade &amp; SiC Power Electronics</text>
     <text x="24" y="49" class="t-title">Quadratic 10 kV → 20 kV Impedance Physics &amp; Back-to-Back SiC Soft Open Points (SOP)</text>
-    <text x="24" y="68" class="t-sub">Combining copper cross-section voltage upgrades (-75% loss) with solid-state inter-pocket power routing</text>
+    <text x="24" y="68" class="t-sub">Idealized equal-power/resistance comparison and research concept; equipment upgrades and site validation remain necessary</text>
     <line x1="24" y1="80" x2="1136" y2="80" stroke="#e2e8f0" stroke-width="1"/>
     <rect x="28" y="96" width="536" height="440" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
     <text x="46" y="119" class="t-kicker">PER-TREE NOMINAL VOLTAGE SCALING (Z_base = V_nom² / S_base)</text>
-    <text x="46" y="139" class="t-h2">Why Upgrading 10 kV → 20 kV Cuts I²R Losses by 75% (4×)</text>
+    <text x="46" y="139" class="t-h2">Equal-Power Idealization: 20 kV Gives One-Quarter I²R Loss</text>
     <rect x="46" y="164" width="500" height="132" rx="8" fill="#f8fafc" stroke="#dc2626" stroke-width="1.5"/>
     <text x="62" y="187" class="t-lbl" fill="#dc2626">Legacy 10 kV MS-T Feeder (240Al, I_max = 410 A)</text>
     <text x="62" y="209" class="t-xs f-mono" font-weight="800" fill="#0f172a">Z_base = (10 kV)² / 10 MVA = 10.0 Ω</text>
@@ -89,13 +89,13 @@
     <rect x="912" y="216" width="96" height="106" rx="6" fill="#1d4ed8"/><text x="960" y="260" text-anchor="middle" class="t-xs f-mono" fill="#fff">SiC VSC 2</text><text x="960" y="278" text-anchor="middle" class="t-xs f-mono" fill="#bfdbfe">-P_set, +Q₂</text>
     <rect x="1026" y="226" width="74" height="86" rx="6" fill="#1e293b" stroke="#fbbf24"/><text x="1063" y="262" text-anchor="middle" class="t-xs f-mono" fill="#fde68a">Pocket B</text><text x="1063" y="280" text-anchor="middle" class="t-xs f-mono" fill="#fff">10/20kV ∠δ₂</text>
     <text x="856" y="200" text-anchor="middle" class="t-xs f-mono" fill="#34d399">5–10 MVA Skid • Zero Loop Current • Zero Fault-Current Contribution Across DC Link</text>
-    <text x="856" y="352" text-anchor="middle" class="t-xs f-mono" fill="#cbd5e1">Independent Reactive Voltage Support Q₁, Q₂ at Both Feeder Terminals (98.4% SiC Efficiency)</text>
+    <text x="856" y="352" text-anchor="middle" class="t-xs f-mono" fill="#cbd5e1">Independent Reactive Support Q₁, Q₂: Schematic Converter Concept</text>
     <rect x="598" y="388" width="516" height="132" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-    <text x="614" y="418" class="t-xs" fill="#1e293b">• Bypasses ANSI 25 phase-angle mismatch (Δδ up to ±30°) between adjacent 110/150 kV TenneT pockets.</text>
-    <text x="614" y="448" class="t-xs" fill="#1e293b">• Couples heterogeneous 10 kV and 20 kV rings directly via isolated medium-frequency DC stage.</text>
-    <text x="614" y="478" class="t-xs" fill="#1e293b">• Unlocks +20% to +35% bidirectional MS feeder hosting capacity in months without 10 km trenching.</text>
+    <text x="614" y="418" class="t-xs" fill="#1e293b">• A controlled converter link requires validated voltage, isolation and protection design.</text>
+    <text x="614" y="448" class="t-xs" fill="#1e293b">• Interfaces between voltage levels require suitable equipment; this diagram is conceptual.</text>
+    <text x="614" y="478" class="t-xs" fill="#1e293b">• No universal hosting-capacity increase, delivery time or excavation saving is established.</text>
     <line x1="24" y1="554" x2="1136" y2="554" stroke="#e2e8f0" stroke-width="1"/>
-    <text x="24" y="574" class="t-foot">Sources: Enexis Standaard Bouwstenen MS-T/MS-D, CIRED/IEEE SiC MV-SOP Benchmarks &amp; src/enexis_graph_topology_pipeline.py.</text>
+    <text x="24" y="574" class="t-foot">Model: repository assumed cable ratings and elementary I²R scaling; SOP performance is not a verified site result.</text>
     <text x="1136" y="574" text-anchor="end" class="t-foot f-mono">Enexis Grid Congestion Research • v2.2</text>
   </g>
 </svg>

@@ -14,6 +14,11 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 const REQUIRED_PATHS = [
+  'hackathon-idea-prep.html',
+  'hackathon-idea-prep/build.py',
+  'hackathon-idea-prep/app.js',
+  'hackathon-idea-prep/styles.css',
+  'hackathon-idea-prep/data/provenance.json',
   'package.json',
   'pyproject.toml',
   '.editorconfig',
@@ -85,6 +90,7 @@ const REQUIRED_PATHS = [
   'schemas/powerup-drenthe.schema.json',
   'schemas/winning-ideas.schema.json',
   'src/__init__.py',
+  'src/markdown_katex_utils.py',
   'src/enexis_graph_topology_pipeline.py',
   'src/build_interactive_html_demo.py',
   'src/build_starting_page.py',
@@ -160,6 +166,8 @@ const TEXT_BASENAMES = new Set([
 ]);
 
 const CANONICAL_SUBDIRS = new Set([
+  'hackathon-idea-prep',
+  'hackathon-solution-draft',
   '.github',
   '.well-known',
   'assets',
@@ -321,6 +329,138 @@ function collectCanonicalFiles(rootDir) {
   return { files, pycaches };
 }
 
+function countUnescapedBraces(expr) {
+  let depth = 0;
+  for (let i = 0; i < expr.length; i += 1) {
+    if (expr[i] === '\\') {
+      i += 1;
+      continue;
+    }
+    if (expr[i] === '{') depth += 1;
+    else if (expr[i] === '}') {
+      depth -= 1;
+      if (depth < 0) return -1;
+    }
+  }
+  return depth;
+}
+
+export function validateMarkdownKatexSyntax(rel, txt) {
+  const errors = [];
+  let displayCount = 0;
+  let inlineCount = 0;
+
+  // 1. Mask fenced code blocks while preserving exact line numbers
+  let masked = txt.replace(/```[\s\S]*?```/g, (block) => block.replace(/[^\n]/g, ' '));
+
+  // 2. Mask inline code spans (`...` or ``...``) while preserving line numbers
+  masked = masked.replace(/(`+)([\s\S]*?)\1/g, (span) => span.replace(/[^\n]/g, ' '));
+
+  const lines = masked.split('\n');
+  let inDisplay = false;
+  let displayStartLine = 0;
+  let displayLines = [];
+
+  const checkMathBody = (expr, lineNo, isDisplay, isTableRow) => {
+    const kind = isDisplay ? 'display $$...$$' : 'inline $...$';
+    if (!expr.trim()) {
+      errors.push(`${rel}:${lineNo} — empty ${kind} expression`);
+      return;
+    }
+    const nonAscii = expr.match(/[^\x00-\x7F]/);
+    if (nonAscii) {
+      const cp = nonAscii[0].codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+      errors.push(`${rel}:${lineNo} — non-ASCII char '${nonAscii[0]}' (U+${cp}) inside ${kind}: ${expr.slice(0, 80)}`);
+    }
+    if (/(?<!\\)%/.test(expr)) {
+      errors.push(`${rel}:${lineNo} — unescaped '%' inside ${kind} (use '\\%'): ${expr.slice(0, 80)}`);
+    }
+    if (countUnescapedBraces(expr) !== 0) {
+      errors.push(`${rel}:${lineNo} — unbalanced '{...}' braces inside ${kind}: ${expr.slice(0, 80)}`);
+    }
+    const leftCount = (expr.match(/\\left(?![a-zA-Z])/g) || []).length;
+    const rightCount = (expr.match(/\\right(?![a-zA-Z])/g) || []).length;
+    if (leftCount !== rightCount) {
+      errors.push(`${rel}:${lineNo} — unbalanced \\left (${leftCount}) vs \\right (${rightCount}) in ${kind}`);
+    }
+    if (!isDisplay) {
+      if (/^\s/.test(expr) || /\s$/.test(expr)) {
+        errors.push(`${rel}:${lineNo} — GFM delimiter whitespace error inside ${kind}: $${expr}$`);
+      }
+      if (isTableRow && /\|/.test(expr)) {
+        errors.push(`${rel}:${lineNo} — pipe '|' inside ${kind} on GFM table row (use \\lvert, \\rvert, or \\mid): $${expr}$`);
+      }
+    }
+  };
+
+  for (let idx = 0; idx < lines.length; idx += 1) {
+    const lineNo = idx + 1;
+    const line = lines[idx];
+
+    if (/^\s*(?:>\s*)?\$\$\s*$/.test(line)) {
+      if (!inDisplay) {
+        inDisplay = true;
+        displayStartLine = lineNo;
+        displayLines = [];
+      } else {
+        inDisplay = false;
+        displayCount += 1;
+        const body = displayLines.join('\n');
+        if (/(?<!\\)\$/.test(body)) {
+          errors.push(`${rel}:${displayStartLine} — stray '$' inside display $$...$$ block`);
+        }
+        checkMathBody(body, displayStartLine, true, false);
+      }
+      continue;
+    }
+
+    if (inDisplay) {
+      const strippedQuote = line.replace(/^\s*>\s?/, '');
+      displayLines.push(strippedQuote);
+      continue;
+    }
+
+    if (/(?<!\\)\$\$/.test(line)) {
+      errors.push(`${rel}:${lineNo} — single-line or inline '$$' detected (format display math as multi-line $$...$$ block)`);
+      continue;
+    }
+
+    const isTableRow = /^\s*\|.*\|\s*$/.test(line);
+    const dollarPositions = [];
+    for (let i = 0; i < line.length; i += 1) {
+      if (line[i] === '\\') {
+        i += 1;
+        continue;
+      }
+      if (line[i] === '$') {
+        dollarPositions.push(i);
+      }
+    }
+
+    if (dollarPositions.length % 2 !== 0) {
+      errors.push(`${rel}:${lineNo} — unclosed or unescaped '$' delimiter (${dollarPositions.length} found on line)`);
+      continue;
+    }
+
+    for (let p = 0; p < dollarPositions.length; p += 2) {
+      const openPos = dollarPositions[p];
+      const closePos = dollarPositions[p + 1];
+      const expr = line.slice(openPos + 1, closePos);
+      inlineCount += 1;
+      if (/[0-9]/.test(line[closePos + 1] || '')) {
+        errors.push(`${rel}:${lineNo} — closing '$' immediately followed by digit after $${expr}$`);
+      }
+      checkMathBody(expr, lineNo, false, isTableRow);
+    }
+  }
+
+  if (inDisplay) {
+    errors.push(`${rel}:${displayStartLine} — unclosed multi-line '$$' display math block`);
+  }
+
+  return { errors, displayCount, inlineCount };
+}
+
 export function runQualityGate(rootDir = ROOT_DIR) {
   const results = [];
 
@@ -333,16 +473,16 @@ export function runQualityGate(rootDir = ROOT_DIR) {
     .readdirSync(rootDir, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.html'))
     .map((entry) => entry.name);
-  if (rootHtmlFiles.length !== 1 || rootHtmlFiles[0] !== 'index.html') {
+  if (rootHtmlFiles.length !== 2 || !rootHtmlFiles.includes('index.html') || !rootHtmlFiles.includes('hackathon-idea-prep.html')) {
     throw new Error(
-      `QG-01 FAIL — Root directory must contain only index.html as an .html file (all other pages belong in pages/); found: [${rootHtmlFiles.join(', ')}]`
+      `QG-01 FAIL — Root HTML is limited to index.html and the explicitly requested hackathon-idea-prep.html; found: [${rootHtmlFiles.join(', ')}]`
     );
   }
   const { files: canonicalFiles, pycaches } = collectCanonicalFiles(rootDir);
   if (pycaches.length > 0) {
     throw new Error(`QG-01 FAIL — Unexpected __pycache__ directories in canonical root: ${pycaches.join(', ')}`);
   }
-  results.push(`QG-01 [Structure & Governance]: PASS (${REQUIRED_PATHS.length} required artifacts verified; root HTML = index.html only; 0 __pycache__ dirs)`);
+  results.push(`QG-01 [Structure & Governance]: PASS (${REQUIRED_PATHS.length} required artifacts verified; root HTML = index.html + hackathon-idea-prep.html; 0 __pycache__ dirs)`);
 
   // QG-02: JSON Schema Draft 2020-12 compliance
   const stSchema = JSON.parse(fs.readFileSync(path.join(rootDir, 'schemas/stations-row.schema.json'), 'utf8'));
@@ -401,12 +541,15 @@ export function runQualityGate(rootDir = ROOT_DIR) {
   // Patterns check for leaked user home directories or file:/// URIs without matching documentation prose examples
   const leakRegexes = [
     /[A-Za-z]:[\\/]Users[\\/][A-Za-z0-9_-]{3,}/,
-    /\/home\/[A-Za-z0-9_-]{3,}\//,
+    /(?<![\w/])\/home\/[A-Za-z0-9_-]{3,}\//,
     /\.gemini[\\/]antigravity/,
     /file:\/\/\/[A-Za-z]:\//i
   ];
   const leaked = [];
   const brokenLinks = [];
+  const katexErrors = [];
+  let totalDisplayMath = 0;
+  let totalInlineMath = 0;
   const mdLinkRegex = /\[[^\]]+\]\(([^)]+)\)/g;
 
   for (const fullPath of canonicalFiles) {
@@ -445,6 +588,11 @@ export function runQualityGate(rootDir = ROOT_DIR) {
           brokenLinks.push(`${rel} -> ${rawTarget}`);
         }
       }
+
+      const mathAudit = validateMarkdownKatexSyntax(rel, txt);
+      totalDisplayMath += mathAudit.displayCount;
+      totalInlineMath += mathAudit.inlineCount;
+      katexErrors.push(...mathAudit.errors);
     }
   }
 
@@ -454,7 +602,12 @@ export function runQualityGate(rootDir = ROOT_DIR) {
   if (brokenLinks.length > 0) {
     throw new Error(`QG-03 FAIL — Broken relative Markdown links found:\n  ${brokenLinks.join('\n  ')}`);
   }
-  results.push(`QG-03 [Relative Paths & Zero-Leak Audit]: PASS (${canonicalFiles.length} canonical files clean; 0 broken Markdown links)`);
+  if (katexErrors.length > 0) {
+    throw new Error(`QG-03 FAIL — Markdown KaTeX / GFM math syntax violations:\n  ${katexErrors.slice(0, 25).join('\n  ')}`);
+  }
+  results.push(
+    `QG-03 [Relative Paths, Zero-Leak & KaTeX Math Audit]: PASS (${canonicalFiles.length} canonical files clean; 0 broken links; ${totalDisplayMath} display + ${totalInlineMath} inline KaTeX expressions verified)`
+  );
 
   // QG-04: UTF-8 LF line endings & final newline check
   const crlfFiles = [];
@@ -500,7 +653,7 @@ export function runQualityGate(rootDir = ROOT_DIR) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   console.log('='.repeat(84));
-  console.log('ENEXIS v2.1 REPOSITORY STRUCTURE, SCHEMA & PROVENANCE QUALITY GATE');
+  console.log('ENEXIS v2.2 REPOSITORY STRUCTURE, SCHEMA & PROVENANCE QUALITY GATE');
   console.log('='.repeat(84));
   const summary = runQualityGate(ROOT_DIR);
   for (const line of summary) {

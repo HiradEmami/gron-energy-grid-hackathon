@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-30",
+  "build": "passed",
+  "quality_gate": "passed",
+  "quality_gate_categories": 12,
+  "python_tests": { "passed": 24, "skipped": 1, "skip_reason": "Optional whole-project live URL reachability sweep; distinct from substantive primary-source review." },
+  "node_tests": { "passed": 19, "failed": 0 },
+  "ledger_groups": 76,
+  "primary_table_fields_reconciled": 1900,
+  "reconciliation_mismatches": 0,
+  "inherited_scarcity_ids": ["VVL20-a", "VVL20-o"],
+  "browser_checks": {
+    "ui_readability_review.js": { "cases": 32, "failures": 0, "widths": [1440, 390, 768, 320] },
+    "ui_component_polish_review.js": { "table_cases": 20, "theme_cases": 4, "failures": 0 },
+    "ui_atlas_navigation_review.js": { "topics": 10, "metrics": 6, "widths": 6, "failures": 0 }
+  },
+  "pdf_text_regression_volumes": 7,
+  "pdf_visual_samples": ["01:4", "03:14", "04:4", "07:7", "07:13"],
+  "scope": "Selected substantive evidence and software/rendering checks; not certification of every atomic claim or operational model."
+}

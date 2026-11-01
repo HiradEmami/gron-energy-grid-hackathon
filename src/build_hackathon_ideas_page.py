@@ -1,6 +1,6 @@
 """
-Deterministic Compiler for the Standalone PowerUp Drenthe 2026 Winning Hackathon Ideas
-Lab, Jury Win-Probability Simulator & 30-Hour Blueprint Inspector:
+Deterministic Compiler for the Standalone PowerUp Drenthe 2026 Hackathon Ideas
+Lab, Reviewer Preference Simulator & 30-Hour Blueprint Inspector:
   - `pages/hackathon_winning_ideas.html`
   - `data/powerup_winning_ideas.json`
 
@@ -13,6 +13,8 @@ Maintains 100% parity with all suite invariants:
 """
 
 from __future__ import annotations
+
+from html_readability import readable_page
 
 import json
 import sys
@@ -37,9 +39,9 @@ from html_standalone_delight_runtime import (  # noqa: E402
 
 IDEAS_SHORTCUT_CARDS_HTML = r"""
         <div class="subcard">
-          <div class="font-bold mb-2">Winning Ideas Lab, Jury Weights &amp; Blueprints</div>
+          <div class="font-bold mb-2">Hackathon Ideas Lab, Preference Weights &amp; Blueprints</div>
           <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Filter by Track (All / TRK-01..05)</span><span><kbd>0</kbd> / <kbd>1</kbd>&ndash;<kbd>5</kbd></span></div>
-          <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Cycle Prize / Strategy Preset</span><span><kbd>P</kbd></span></div>
+          <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Cycle Comparison Preset</span><span><kbd>P</kbd></span></div>
           <div class="flex justify-between" style="padding:5px 0; border-bottom:1px solid var(--border);"><span>Cycle Blueprint Inspector Tab</span><span><kbd>B</kbd></span></div>
           <div class="flex justify-between" style="padding:5px 0;"><span>Next / Previous Ranked Idea</span><span><kbd>J</kbd> / <kbd>K</kbd></span></div>
         </div>
@@ -74,7 +76,7 @@ IDEAS_RUNTIME_JS = r"""
     });
 
     const ideasState = {
-      selectedIdeaId: 'WIN-02',
+      selectedIdeaId: IDEAS_DATA.review_meta.top_pick,
       trackFilter: 'ALL',
       presetId: 'overall_winner',
       blueprintTab: 'arch',
@@ -84,7 +86,7 @@ IDEAS_RUNTIME_JS = r"""
       wMvp: 14,
       wBlue: 8,
       activeSkills: ['SKILL_DATA_GIS', 'SKILL_POWER_MATH', 'SKILL_UI_3D'],
-      checkedIds: ['CHK-01', 'CHK-03', 'CHK-04']
+      checkedIds: []
     };
 
     const surpriseBag = new ShuffleBag(IDEAS_DATA.winning_ideas.length);
@@ -149,7 +151,7 @@ IDEAS_RUNTIME_JS = r"""
         window.__enexisSyncPrefs(found.id, currentLangMode);
       }
       if (delightCtrl) {
-        delightCtrl.syncFaviconAndTitle(found.swatch, 'Winning Hackathon Ideas (' + ideasState.selectedIdeaId + ') \u2014 PowerUp Drenthe 2026');
+        delightCtrl.syncFaviconAndTitle(found.swatch, 'Hackathon Ideas (' + ideasState.selectedIdeaId + ') \u2014 PowerUp Drenthe 2026');
       }
       syncUrlState();
       if (!silent && !bootHydrating) {
@@ -172,6 +174,7 @@ IDEAS_RUNTIME_JS = r"""
       const valid = ['nl', 'en', 'en-nl'];
       currentLangMode = valid.includes(mode) ? mode : 'en-nl';
       document.documentElement.setAttribute('data-lang-mode', currentLangMode);
+    document.documentElement.setAttribute('lang', currentLangMode === 'nl' ? 'nl' : 'en');
       const dict = IDEAS_I18N[currentLangMode] || IDEAS_I18N['en-nl'];
 
       ['nl', 'en', 'en-nl'].forEach(m => {
@@ -203,7 +206,7 @@ IDEAS_RUNTIME_JS = r"""
       if (!silent && !bootHydrating) {
         showRichToast({
           title: currentLangMode === 'nl' ? 'Taal: Nederlands (NL)' : (currentLangMode === 'en' ? 'Language: English (EN)' : 'Mode: EN + NL Grid Terms'),
-          detail: '10 Winning Ideas, 30h Sprints & 120s Storyboards localized',
+          detail: '10 Hackathon Ideas, 30h Sprints & practice pitches localized',
           swatchColor: '#10b981',
           badge: currentLangMode.toUpperCase()
         });
@@ -217,7 +220,7 @@ IDEAS_RUNTIME_JS = r"""
     }
 
     /* ------------------------------------------------------------------ */
-    /*  Jury Win-Probability & Team-Synergy Scoring Engine                */
+    /*  Reviewer Preference & Team-Synergy Scoring Engine                */
     /* ------------------------------------------------------------------ */
     function computeRankedIdeas(applyTrackFilter) {
       const wSum = Math.max(1, ideasState.wKnelpunt + ideasState.wArch + ideasState.wImpact + ideasState.wMvp + ideasState.wBlue);
@@ -245,7 +248,7 @@ IDEAS_RUNTIME_JS = r"""
         const skillFitPct = Math.round((matchedSkills / Math.max(1, idea.ideal_skills.length)) * 100);
         const synergyDelta = ((skillFitPct / 100) - 0.5) * 2.2;
 
-        const winScore = Number(M.clamp(60, 99.8, base + synergyDelta).toFixed(1));
+        const winScore = Number(M.clamp(0, 100, base + synergyDelta).toFixed(1));
         return {
           ...idea,
           winScore,
@@ -304,21 +307,88 @@ IDEAS_RUNTIME_JS = r"""
         const sl = document.getElementById(slId);
         if (sl) sl.value = String(val);
         const sp = document.getElementById(valId);
-        if (sp) sp.textContent = val + '%';
+        if (sp) sp.textContent = val + ' weight';
       });
     }
 
     /* ------------------------------------------------------------------ */
     /*  Renderers: Presets, Skills, SVG Quadrant, Ranked Cards, Blueprint */
     /* ------------------------------------------------------------------ */
+    function panelVoteText(idea) {
+      const r = idea.review;
+      return 'Astra panel (3 reviewers): ' + r.votes.support + ' support / ' + r.votes.conditional + ' conditional / ' + r.votes.oppose + ' oppose; confidence ' + r.confidence.min + '–' + r.confidence.max + '/5';
+    }
+
+    function argonVoteText(idea) {
+      const a = idea.review_argon;
+      return 'Argon panel (4 reviewers): ' + a.votes.support + ' support / ' + a.votes.conditional + ' conditional / ' + a.votes.oppose + ' oppose; confidence ' + a.confidence.min + '–' + a.confidence.max + '/5; rank ' + a.group_rank;
+    }
+
+    function fableVoteText(idea) {
+      const f = idea.review_fable;
+      const b = f.ballots[0];
+      return 'Fable panel (1 reviewer, solo): ' + b.vote + '; confidence ' + b.confidence + '/5; rank ' + f.group_rank;
+    }
+
+    function renderArgonPanelReview() {
+      const host = document.getElementById('ideas-panel-votes-argon');
+      if (!host) return;
+      host.innerHTML = [...IDEAS_DATA.winning_ideas].sort((a, b) => a.review_argon.group_rank - b.review_argon.group_rank).map(idea => {
+        const a = idea.review_argon;
+        const cells = ['coordinator', 'critic', 'skeptic', 'judge'].map(role => {
+          const b = a.ballots.find(v => v.reviewer === role);
+          return '<td>' + escapeHtml(b.vote) + '<br><span class="text-xs">confidence ' + b.confidence + '/5 · rank ' + b.rank + ' · initial ' + escapeHtml(String(b.initial_vote)) + ' #' + b.initial_rank + '</span></td>';
+        }).join('');
+        return '<tr><td>' + a.group_rank + '</td><th scope="row"><button type="button" class="btn-chip" data-action="select-win-idea" data-idea-id="' + idea.id + '">' + escapeHtml(idea.id + ' · ' + pickLangField(idea, 'title')) + '</button></th>' +
+          cells + '<td>' + a.evidence_readiness + '/5</td><td>' + a.build_feasibility + '/5</td><td>' + idea.review.group_rank + '</td></tr>';
+      }).join('');
+    }
+
+    function renderFablePanelReview() {
+      const host = document.getElementById('ideas-panel-votes-fable');
+      if (host) {
+        host.innerHTML = [...IDEAS_DATA.winning_ideas].sort((a, b) => a.review_fable.group_rank - b.review_fable.group_rank).map(idea => {
+          const f = idea.review_fable;
+          const b = f.ballots[0];
+          return '<tr><td>' + f.group_rank + '</td><th scope="row"><button type="button" class="btn-chip" data-action="select-win-idea" data-idea-id="' + idea.id + '">' + escapeHtml(idea.id + ' · ' + pickLangField(idea, 'title')) + '</button></th>' +
+            '<td>' + escapeHtml(b.vote) + '<br><span class="text-xs">confidence ' + b.confidence + '/5 · initial ' + escapeHtml(String(b.initial_vote)) + ' rank ' + b.initial_rank + '</span></td>' +
+            '<td>' + f.evidence_readiness + '/5</td><td>' + f.build_feasibility + '/5</td><td>' + idea.review.group_rank + '</td></tr>';
+        }).join('');
+      }
+      const picks = document.getElementById('ideas-panel-picks');
+      if (picks) {
+        const p = IDEAS_DATA.review_panels;
+        picks.innerHTML = '<span class="ideas-pill blue">' + escapeHtml(p.astra.label + ' (' + p.astra.reviewer_count + ' reviewers): ' + p.astra.top_pick) + '</span>' +
+          '<span class="ideas-pill violet">' + escapeHtml(p.argon.label + ' (' + p.argon.reviewer_count + ' reviewers): ' + p.argon.top_pick) + '</span>' +
+          '<span class="ideas-pill emerald">' + escapeHtml(p.fable.label + ' (' + p.fable.reviewer_count + ' reviewer, solo): ' + p.fable.top_pick) + '</span>' +
+          '<span class="ideas-pill">' + escapeHtml(p.pooling) + '</span>';
+      }
+    }
+
+    function renderPanelReview() {
+      renderArgonPanelReview();
+      renderFablePanelReview();
+      const host = document.getElementById('ideas-panel-votes');
+      if (!host) return;
+      host.innerHTML = [...IDEAS_DATA.winning_ideas].sort((a, b) => a.review.group_rank - b.review.group_rank).map(idea => {
+        const r = idea.review;
+        const cells = ['critic', 'skeptic', 'judge'].map(role => {
+          const b = r.ballots.find(v => v.reviewer === role);
+          return '<td>' + escapeHtml(b.vote) + '<br><span class="text-xs">confidence ' + b.confidence + '/5 · rank ' + b.rank + '</span></td>';
+        }).join('');
+        return '<tr><td>' + r.group_rank + '</td><th scope="row"><button type="button" class="btn-chip" data-action="select-win-idea" data-idea-id="' + idea.id + '">' + escapeHtml(idea.id + ' · ' + pickLangField(idea, 'title')) + '</button></th>' + cells + '<td>' + r.evidence_readiness + '/5</td><td>' + r.build_feasibility + '/5</td></tr>';
+      }).join('');
+    }
+
     function renderControlsAndHero(allRanked) {
       const top1 = allRanked[0] || IDEAS_DATA.winning_ideas[0];
+      const panelPick = IDEAS_DATA.winning_ideas.find(i => i.id === IDEAS_DATA.review_meta.top_pick);
       const kpiPick = document.getElementById('ideas-kpi-top-pick');
-      if (kpiPick) kpiPick.textContent = top1.id + ' (' + top1.track_id + ')';
+      if (kpiPick) kpiPick.textContent = panelPick.id + ' (' + panelPick.track_id + ')';
       const kpiScore = document.getElementById('ideas-kpi-top-score');
-      if (kpiScore) kpiScore.textContent = top1.winScore.toFixed(1) + ' / 100';
+      if (kpiScore) kpiScore.textContent = panelPick.review.votes.support + ' / 3 support';
       const kpiBlue = document.getElementById('ideas-kpi-blue-ocean');
-      if (kpiBlue) kpiBlue.textContent = 'TRK-04 (2 Slots)';
+      if (kpiBlue) kpiBlue.textContent = panelPick.review.confidence.median + ' / 5';
       const kpiChk = document.getElementById('ideas-kpi-ready-pct');
       const pct = Math.round((ideasState.checkedIds.length / IDEAS_DATA.submission_checklist.length) * 100);
       if (kpiChk) kpiChk.textContent = pct + '% (' + ideasState.checkedIds.length + '/8)';
@@ -326,7 +396,7 @@ IDEAS_RUNTIME_JS = r"""
       const tel = document.getElementById('ideas-hover-telemetry');
       const selObj = allRanked.find(i => i.id === ideasState.selectedIdeaId) || top1;
       if (tel && selObj) {
-        tel.textContent = selObj.id + ' \u2022 ' + selObj.track_id + ' \u2022 Score ' + selObj.winScore.toFixed(1) + ' \u2022 B/C ' + selObj.metrics.bc_ratio + 'x';
+        tel.textContent = selObj.id + ' \u2022 Preference index ' + selObj.winScore.toFixed(1) + ' / 100 \u2022 Astra rank ' + selObj.review.group_rank + ' \u2022 Argon rank ' + selObj.review_argon.group_rank + ' \u2022 Fable rank ' + selObj.review_fable.group_rank;
       }
 
       // Preset chips
@@ -354,11 +424,11 @@ IDEAS_RUNTIME_JS = r"""
       if (trkHost) {
         const items = [
           { id: 'ALL', lbl: currentLangMode === 'nl' ? 'Alle 5 Tracks (10)' : 'All 5 Tracks (10)' },
-          { id: 'TRK-01', lbl: 'TRK-01 NBNL 2050 (2)' },
-          { id: 'TRK-02', lbl: 'TRK-02 TenneT Map (2)' },
+          { id: 'TRK-01', lbl: 'TRK-01 Future system (2)' },
+          { id: 'TRK-02', lbl: 'TRK-02 Grid insight (2)' },
           { id: 'TRK-03', lbl: 'TRK-03 Bedrijventerrein (2)' },
-          { id: 'TRK-04', lbl: 'TRK-04 Natuur [Blue Ocean] (2)' },
-          { id: 'TRK-05', lbl: 'TRK-05 RENDO+Enexis (2)' }
+          { id: 'TRK-04', lbl: 'TRK-04 Nature (2)' },
+          { id: 'TRK-05', lbl: 'TRK-05 Prioritization (2)' }
         ];
         trkHost.innerHTML = items.map(t => {
           const act = ideasState.trackFilter === t.id;
@@ -371,79 +441,30 @@ IDEAS_RUNTIME_JS = r"""
     function renderQuadrantSvg(visibleRanked, allRanked) {
       const svg = document.getElementById('ideas-quadrant-svg');
       if (!svg) return;
-      const W = 540;
-      const H = 430;
-      const padL = 54;
-      const padR = 26;
-      const padT = 34;
-      const padB = 46;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
-      const xMin = 85;
-      const xMax = 99;
-      const yMin = 84;
-      const yMax = 100;
-
-      const mapX = (v) => padL + ((M.clamp(xMin, xMax, v) - xMin) / (xMax - xMin)) * plotW;
-      const mapY = (v) => padT + plotH - ((M.clamp(yMin, yMax, v) - yMin) / (yMax - yMin)) * plotH;
-
-      const midX = mapX(91.5);
-      const midY = mapY(92.5);
       const visibleIds = new Set(visibleRanked.map(i => i.id));
-
-      const parts = [];
-      // Prime Finale Lock Quadrant shading (top-right)
-      parts.push('<rect x="' + midX.toFixed(1) + '" y="' + padT + '" width="' + (padL + plotW - midX).toFixed(1) + '" height="' + (midY - padT).toFixed(1) + '" rx="8" fill="rgba(16,185,129,0.09)" stroke="rgba(16,185,129,0.28)" stroke-dasharray="4 3" />');
-      parts.push('<text x="' + (padL + plotW - 8) + '" y="' + (padT + 16) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="#059669">' +
-        (currentLangMode === 'nl' ? 'SWEET-SPOT: FINALE & €1K LOCK' : 'PRIME FINALE & €1K SWEET-SPOT') + '</text>');
-
-      // Grid lines
-      [86, 89, 92, 95, 98].forEach(xv => {
-        const x = mapX(xv).toFixed(1);
-        parts.push('<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (padT + plotH) + '" stroke="rgba(148,163,184,0.22)" stroke-width="1" />');
-        parts.push('<text x="' + x + '" y="' + (padT + plotH + 16) + '" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.72">' + xv + '</text>');
+      const x0 = 74, plotW = 390, top = 60, rowH = 32;
+      const parts = ['<desc>Subjective preference index and median build-feasibility assessment multiplied by 20. Not winning probabilities. ' + escapeHtml(IDEAS_DATA.review_meta.assumptions) + '</desc>'];
+      parts.push('<text x="74" y="18" font-size="11" fill="currentColor">Color: preference · Grey: build feasibility (1–5 × 20)</text>');
+      [0, 20, 40, 60, 80, 100].forEach(value => {
+        const x = x0 + value / 100 * plotW;
+        parts.push('<line x1="' + x + '" y1="44" x2="' + x + '" y2="382" stroke="currentColor" opacity="0.12" />');
+        parts.push('<text x="' + x + '" y="37" text-anchor="middle" font-size="10" fill="currentColor">' + value + '</text>');
       });
-      [86, 90, 94, 98].forEach(yv => {
-        const y = mapY(yv).toFixed(1);
-        parts.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (padL + plotW) + '" y2="' + y + '" stroke="rgba(148,163,184,0.22)" stroke-width="1" />');
-        parts.push('<text x="' + (padL - 8) + '" y="' + (Number(y) + 3.5) + '" text-anchor="end" font-size="10" fill="currentColor" opacity="0.72">' + yv + '</text>');
-      });
-
-      // Axes & titles
-      parts.push('<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (padL + plotW) + '" y2="' + (padT + plotH) + '" stroke="rgba(100,116,139,0.55)" stroke-width="1.4" />');
-      parts.push('<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (padT + plotH) + '" stroke="rgba(100,116,139,0.55)" stroke-width="1.4" />');
-      parts.push('<text x="' + (padL + plotW / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" opacity="0.85">' +
-        (currentLangMode === 'nl' ? '30-Uurs Werkend MVP Haalbaarheid (Score ->)' : '30-Hour Working Prototype Feasibility (Score ->)') + '</text>');
-      parts.push('<text x="15" y="' + (padT + plotH / 2).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" opacity="0.85" transform="rotate(-90 15 ' + (padT + plotH / 2).toFixed(1) + ')">' +
-        (currentLangMode === 'nl' ? 'Gewogen Jury Winst-Score (->)' : 'Weighted Jury Win Score (->)') + '</text>');
-
-      // Plot nodes
-      allRanked.forEach((idea, idx) => {
-        const x = mapX(idea.scores.mvp_30h + (idx % 2 === 0 ? 0.25 : -0.25));
-        const y = mapY(idea.winScore);
+      allRanked.forEach((idea, index) => {
+        const y = top + index * rowH;
         const col = TRACK_COLORS[idea.track_id] || '#2563eb';
-        const isSel = idea.id === ideasState.selectedIdeaId;
-        const isVis = visibleIds.has(idea.id);
-        const r = Math.max(8, Math.min(14, 6.5 + idea.metrics.bc_ratio * 0.65));
-        const op = isVis ? (isSel ? '1' : '0.9') : '0.2';
-
-        parts.push('<g class="clickable-node" style="cursor:pointer;" opacity="' + op + '" data-action="select-win-idea" data-idea-id="' + idea.id + '" data-copy-key="idea:' + idea.id + '">');
-        if (isSel) {
-          parts.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (r + 6).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="2.4" stroke-dasharray="3 2" />');
-        }
-        if (idea.is_blue_ocean) {
-          parts.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (r + 3).toFixed(1) + '" fill="none" stroke="#10b981" stroke-width="1.6" />');
-        }
-        parts.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + col + '" stroke="#ffffff" stroke-width="1.8" />');
-        parts.push('<text x="' + x.toFixed(1) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">' + idea.id.replace('WIN-', '') + '</text>');
-        const lblX = x > W - 110 ? (x - r - 5) : (x + r + 5);
-        const anchor = x > W - 110 ? 'end' : 'start';
-        parts.push('<text x="' + lblX.toFixed(1) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="' + anchor + '" font-size="9.5" font-weight="700" fill="currentColor">' +
-          idea.id + ' (' + idea.winScore.toFixed(1) + ')</text>');
-        parts.push('</g>');
+        const selected = idea.id === ideasState.selectedIdeaId;
+        const opacity = visibleIds.has(idea.id) ? 1 : 0.25;
+        parts.push('<g class="clickable-node" style="cursor:pointer" opacity="' + opacity + '" data-action="select-win-idea" data-idea-id="' + idea.id + '" data-copy-key="idea:' + idea.id + '">');
+        parts.push('<title>' + escapeHtml(idea.id + ': preference ' + idea.winScore + '/100; feasibility ' + idea.review.build_feasibility + '/5. ' + panelVoteText(idea) + ' ' + argonVoteText(idea) + ' ' + fableVoteText(idea)) + '</title>');
+        if (selected) parts.push('<rect x="4" y="' + (y - 6) + '" width="526" height="29" rx="5" fill="none" stroke="' + col + '" stroke-width="1.5" />');
+        parts.push('<text x="64" y="' + (y + 10) + '" text-anchor="end" font-size="11" font-weight="700" fill="currentColor">' + idea.id + '</text>');
+        parts.push('<rect x="' + x0 + '" y="' + y + '" width="' + (idea.winScore / 100 * plotW).toFixed(1) + '" height="9" rx="2" fill="' + col + '" />');
+        parts.push('<rect x="' + x0 + '" y="' + (y + 12) + '" width="' + (idea.scores.mvp_30h / 100 * plotW).toFixed(1) + '" height="5" rx="2" fill="currentColor" opacity="0.3" />');
+        parts.push('<text x="475" y="' + (y + 10) + '" font-size="11" fill="currentColor">' + idea.winScore.toFixed(1) + '</text></g>');
       });
-
+      parts.push('<text x="74" y="411" font-size="11" fill="currentColor">Preference order changes with your weights; group votes stay fixed.</text>');
+      svg.setAttribute('aria-label', 'All ten ideas: subjective preference and build feasibility');
       svg.innerHTML = parts.join('');
     }
 
@@ -458,7 +479,7 @@ IDEAS_RUNTIME_JS = r"""
           '<span class="ideas-pill" style="font-size:0.66rem; padding:0.12rem 0.45rem;">' + escapeHtml(PRIZE_LABELS[pt] || pt) + '</span>'
         ).join('');
         const blueTag = idea.is_blue_ocean
-          ? '<span class="ideas-pill emerald" style="font-size:0.66rem; padding:0.12rem 0.48rem;">BLUE OCEAN</span>'
+          ? '<span class="ideas-pill emerald" style="font-size:0.66rem; padding:0.12rem 0.48rem;">DISTINCTIVENESS</span>'
           : '';
 
         return '<div class="idea-rank-card' + (isSel ? ' selected' : '') + '" role="button" tabindex="0" ' +
@@ -468,14 +489,16 @@ IDEAS_RUNTIME_JS = r"""
               '<span class="ideas-pill" style="border-color:' + col + '; color:' + col + ';">#' + (idx + 1) + ' &bull; ' + idea.id + ' &bull; ' + idea.track_id + '</span>' +
               blueTag + prizeBadges +
             '</div>' +
-            '<span class="idea-score-badge">' + idea.winScore.toFixed(1) + ' / 100</span>' +
+            '<span class="idea-score-badge">' + idea.winScore.toFixed(1) + ' / 100 preference</span>' +
           '</div>' +
           '<div class="idea-rank-title">' + escapeHtml(pickLangField(idea, 'title')) + '</div>' +
           '<p class="idea-rank-tagline">' + escapeHtml(pickLangField(idea, 'tagline')) + '</p>' +
           '<div class="idea-metrics-strip">' +
             '<span>' + escapeHtml(idea.metrics.mw_or_hosting_gain) + '</span>' +
             '<span>' + escapeHtml(idea.metrics.lead_time_saved) + '</span>' +
-            '<span>B/C ' + idea.metrics.bc_ratio.toFixed(1) + 'x</span>' +
+            '<span>' + escapeHtml(panelVoteText(idea)) + '</span>' +
+            '<span>' + escapeHtml(argonVoteText(idea)) + '</span>' +
+            '<span>' + escapeHtml(fableVoteText(idea)) + '</span>' +
             '<span>Team Fit ' + idea.skillFitPct + '%</span>' +
           '</div>' +
         '</div>';
@@ -487,20 +510,20 @@ IDEAS_RUNTIME_JS = r"""
       const cy = 145;
       const maxR = 96;
       const axes = [
-        { lbl: 'JURY-01 Knelpunt', val: idea.scores.knelpunt, avg: 95 },
-        { lbl: 'JURY-02 Arch', val: idea.scores.architecture, avg: 94 },
-        { lbl: 'JURY-03 Impact', val: idea.scores.impact, avg: 95 },
-        { lbl: '30h MVP', val: idea.scores.mvp_30h, avg: 92 },
-        { lbl: 'Blue Ocean / UX', val: Math.round((idea.scores.blue_ocean + idea.scores.design_ux) / 2), avg: 89 }
+        { lbl: 'Problem fit', val: idea.scores.knelpunt },
+        { lbl: 'Clarity', val: idea.scores.architecture },
+        { lbl: 'Demo value', val: idea.scores.impact },
+        { lbl: '30h MVP', val: idea.scores.mvp_30h },
+        { lbl: 'Distinctiveness', val: idea.scores.blue_ocean }
       ];
 
       const pt = (idx, score) => {
         const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / axes.length;
-        const norm = M.clamp(0.2, 1.0, (score - 60) / 40);
+        const norm = M.clamp(0, 1.0, score / 100);
         return [cx + Math.cos(ang) * maxR * norm, cy + Math.sin(ang) * maxR * norm];
       };
 
-      const rings = [70, 80, 90, 100].map(level => {
+      const rings = [20, 40, 60, 80, 100].map(level => {
         const pts = axes.map((_, i) => pt(i, level).map(n => n.toFixed(1)).join(',')).join(' ');
         return '<polygon points="' + pts + '" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1" />';
       }).join('');
@@ -514,13 +537,11 @@ IDEAS_RUNTIME_JS = r"""
           '<text x="' + lx.toFixed(1) + '" y="' + (ly + 3).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">' + escapeHtml(ax.lbl) + ' (' + ax.val + ')</text>';
       }).join('');
 
-      const avgPoly = axes.map((ax, i) => pt(i, ax.avg).map(n => n.toFixed(1)).join(',')).join(' ');
       const ideaPoly = axes.map((ax, i) => pt(i, ax.val).map(n => n.toFixed(1)).join(',')).join(' ');
       const col = TRACK_COLORS[idea.track_id] || '#2563eb';
 
-      return '<svg id="ideas-radar-svg" viewBox="0 0 310 290" role="img" aria-label="5-Axis Jury Calibration Radar for ' + idea.id + '">' +
+      return '<svg id="ideas-radar-svg" viewBox="0 0 310 290" role="img" aria-label="5-Axis Reviewer Assessment for ' + idea.id + '">' +
         rings + spokes +
-        '<polygon points="' + avgPoly + '" fill="rgba(148,163,184,0.14)" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3" />' +
         '<polygon points="' + ideaPoly + '" fill="rgba(37,99,235,0.2)" stroke="' + col + '" stroke-width="2.4" />' +
         axes.map((ax, i) => {
           const [px, py] = pt(i, ax.val);
@@ -538,10 +559,10 @@ IDEAS_RUNTIME_JS = r"""
       const dict = IDEAS_I18N[currentLangMode] || IDEAS_I18N['en-nl'];
       const col = TRACK_COLORS[idea.track_id] || '#2563eb';
       const tabs = [
-        { id: 'arch', lbl: dict.tab_arch || 'Architecture & Jury Radar' },
+        { id: 'arch', lbl: dict.tab_arch || 'Architecture & reviewer assessments' },
         { id: 'sprint', lbl: dict.tab_sprint || '30-Hour Build Plan' },
-        { id: 'video', lbl: dict.tab_video || '120s .MP4 Pitch Storyboard' },
-        { id: 'qa', lbl: dict.tab_qa || '4-Min Live Jury Q&A Defense' }
+        { id: 'video', lbl: dict.tab_video || 'Optional 2-minute practice pitch' },
+        { id: 'qa', lbl: dict.tab_qa || 'Practice questions' }
       ];
 
       let bodyHtml = '';
@@ -549,31 +570,31 @@ IDEAS_RUNTIME_JS = r"""
         bodyHtml = '<div class="blueprint-grid-2">' +
           '<div>' +
             '<div class="blueprint-pillar-card">' +
-              '<h4>JURY-01 &bull; ' + (currentLangMode === 'nl' ? 'Specifiek Fysiek & Ruimtelijk Knelpunt' : 'Specific Grid & Spatial Bottleneck Addressed') + '</h4>' +
+              '<h4>Problem &bull; ' + (currentLangMode === 'nl' ? 'Specifiek Fysiek & Ruimtelijk Knelpunt' : 'Specific Grid & Spatial Bottleneck Addressed') + '</h4>' +
               '<p>' + escapeHtml(pickLangField(idea, 'knelpunt')) + '</p>' +
             '</div>' +
             '<div class="blueprint-pillar-card">' +
-              '<h4>JURY-02 &bull; ' + (currentLangMode === 'nl' ? 'Systeemarchitectuur, Data & Energiewet 2026' : 'Technical, Data-Flow & Energiewet 2026 Architecture') + '</h4>' +
+              '<h4>Method &bull; ' + (currentLangMode === 'nl' ? 'Demo-architectuur en invoer' : 'Demonstration architecture and inputs') + '</h4>' +
               '<p>' + escapeHtml(pickLangField(idea, 'architecture')) + '</p>' +
             '</div>' +
             '<div class="blueprint-pillar-card">' +
-              '<h4>JURY-03 &bull; ' + (currentLangMode === 'nl' ? 'Gekwantificeerde MW, €/kW & Schaalbaarheid' : 'Quantified MW, €/kW & 12-Province Scalability') + '</h4>' +
+              '<h4>Demo result &bull; ' + (currentLangMode === 'nl' ? 'Wat de demonstratie aantoont' : 'What the demonstration establishes') + '</h4>' +
               '<p>' + escapeHtml(pickLangField(idea, 'impact')) + '</p>' +
             '</div>' +
             '<div class="blueprint-pillar-card" style="border-color:#10b981;">' +
-              '<h4 style="color:#059669;">' + (currentLangMode === 'nl' ? 'Waarom Dit Concept De Jury Wint T.o.v. Concurrenten' : 'Strategic Edge: Why Jurors Pick This Over Track Rivals') + '</h4>' +
+              '<h4 style="color:#059669;">' + (currentLangMode === 'nl' ? 'Voorgestelde onderscheidende punten — redactionele inschatting' : 'Proposed distinguishing features — editorial assessment') + '</h4>' +
               '<p>' + escapeHtml(pickLangField(idea, 'why_it_wins')) + '</p>' +
             '</div>' +
           '</div>' +
           '<div>' +
             '<div class="ideas-svg-frame mb-3">' +
-              '<div class="text-xs font-bold mb-1 text-center">5-Axis Jury Scorecard vs. Cohort Baseline</div>' +
+              '<div class="text-xs font-bold mb-1 text-center">Median reviewer assessments (1–5 × 20); subjective, not probability</div>' +
               buildRadarSvg(idea) +
             '</div>' +
             '<div class="ideas-subbox">' +
-              '<div class="ideas-subbox-title"><span>Anchor Stations &amp; Pilot</span><span>B/C ' + idea.metrics.bc_ratio.toFixed(1) + 'x</span></div>' +
-              '<div class="text-xs mb-2"><strong>Stations:</strong> ' + escapeHtml(idea.metrics.anchor_stations) + '</div>' +
-              '<div class="text-xs mb-2"><strong>Pilot Horizon:</strong> ' + escapeHtml(idea.metrics.pilot_horizon) + '</div>' +
+              '<div class="ideas-subbox-title"><span>Inputs &amp; deployment limits</span><span>Benefit/cost not estimated</span></div>' +
+              '<div class="text-xs mb-2"><strong>Context:</strong> ' + escapeHtml(idea.metrics.anchor_stations) + '</div>' +
+              '<div class="text-xs mb-2"><strong>Deployment:</strong> ' + escapeHtml(idea.metrics.pilot_horizon) + '</div>' +
               '<div class="text-xs mb-2"><strong>Track Brief:</strong> <a href="powerup_drenthe.html?track=' + idea.track_id + '">Inspect ' + idea.track_id + ' (' + escapeHtml(idea.owner) + ') &rarr;</a></div>' +
               '<div class="flex flex-wrap gap-1 mt-2">' +
                 idea.repo_accelerators.map(acc => '<a class="btn-chip" href="' + escapeHtml(acc.href) + '">' + escapeHtml(acc.label) + ' &nearr;</a>').join('') +
@@ -592,7 +613,7 @@ IDEAS_RUNTIME_JS = r"""
           ).join('') +
         '</div>' +
         '<div class="ideas-subbox">' +
-          '<div class="ideas-subbox-title"><span>Ready-Made Repo Datasets &amp; Solvers (Start at Hour 0 with 68% Built!)</span></div>' +
+          '<div class="ideas-subbox-title"><span>Available Repo Datasets &amp; Demonstration Models</span></div>' +
           '<div class="flex flex-wrap gap-2">' +
             idea.repo_accelerators.map(acc => '<a class="btn-chip active" href="' + escapeHtml(acc.href) + '">' + escapeHtml(acc.label) + ' &nearr;</a>').join('') +
           '</div>' +
@@ -601,7 +622,7 @@ IDEAS_RUNTIME_JS = r"""
         bodyHtml = '<div class="storyboard-grid">' +
           idea.video_storyboard_120s.map(sc =>
             '<div class="step-card">' +
-              '<div class="step-card-kicker">.MP4 Timecode &bull; ' + escapeHtml(sc.timecode) + '</div>' +
+              '<div class="step-card-kicker">Practice segment &bull; ' + escapeHtml(sc.timecode) + '</div>' +
               '<h4>' + escapeHtml(sc.scene) + '</h4>' +
               '<p>' + escapeHtml(pickLangField(sc, 'script')) + '</p>' +
             '</div>'
@@ -611,9 +632,9 @@ IDEAS_RUNTIME_JS = r"""
         bodyHtml = '<div class="qa-grid">' +
           idea.jury_qa_defense.map((qa, idx) =>
             '<div class="step-card">' +
-              '<div class="step-card-kicker">Live Finale Q&amp;A #' + (idx + 1) + ' (4-Min Microsoft Teams Defense)</div>' +
+              '<div class="step-card-kicker">Practice question #' + (idx + 1) + '</div>' +
               '<h4>&ldquo;' + escapeHtml(pickLangField(qa, 'question')) + '&rdquo;</h4>' +
-              '<p><strong>Winning Quantitative Answer:</strong> ' + escapeHtml(pickLangField(qa, 'answer')) + '</p>' +
+              '<p><strong>Evidence-bounded answer:</strong> ' + escapeHtml(pickLangField(qa, 'answer')) + '</p>' +
             '</div>'
           ).join('') +
         '</div>';
@@ -625,7 +646,7 @@ IDEAS_RUNTIME_JS = r"""
             '<div class="ideas-kicker-row">' +
               '<span class="ideas-pill" style="border-color:' + col + '; color:' + col + ';">Rank #' + idea.globalRank + ' &bull; ' + idea.id + ' &bull; ' + idea.track_id + '</span>' +
               '<span class="ideas-pill blue">' + escapeHtml(idea.owner) + '</span>' +
-              (idea.is_blue_ocean ? '<span class="ideas-pill emerald">Blue-Ocean Track Advantage</span>' : '') +
+              (idea.is_blue_ocean ? '<span class="ideas-pill emerald">Distinctiveness assessment</span>' : '') +
             '</div>' +
             '<h3 style="font-size:1.28rem; font-weight:800; margin:0 0 0.28rem;">' + escapeHtml(pickLangField(idea, 'title')) + '</h3>' +
             '<p class="text-sm" style="margin:0; opacity:0.84;">' + escapeHtml(pickLangField(idea, 'tagline')) + '</p>' +
@@ -635,6 +656,9 @@ IDEAS_RUNTIME_JS = r"""
             '<div class="text-xs opacity:0.75;">' + escapeHtml(idea.metrics.mw_or_hosting_gain) + ' &bull; ' + escapeHtml(idea.metrics.lead_time_saved) + '</div>' +
           '</div>' +
         '</div>' +
+        '<div class="ideas-subbox mb-3"><strong>' + escapeHtml(panelVoteText(idea)) + '</strong><p>' + escapeHtml(idea.review.ballots.map(b => b.reviewer + ': ' + b.vote + ' (confidence ' + b.confidence + '/5). ' + b.blocker).join(' ')) + '</p></div>' +
+        '<div class="ideas-subbox mb-3"><strong>' + escapeHtml(argonVoteText(idea)) + '</strong><p>' + escapeHtml(idea.review_argon.ballots.map(b => b.reviewer + ': ' + b.vote + ' (confidence ' + b.confidence + '/5, rank ' + b.rank + '; initial ' + b.initial_vote + ', rank ' + b.initial_rank + '). ' + b.blocker).join(' ')) + '</p></div>' +
+        '<div class="ideas-subbox mb-3"><strong>' + escapeHtml(fableVoteText(idea)) + '</strong><p>' + escapeHtml(idea.review_fable.ballots.map(b => b.reviewer + ' (initial ' + b.initial_vote + ', rank ' + b.initial_rank + '): ' + b.reason + ' Blocker: ' + b.blocker).join(' ')) + '</p></div>' +
         '<div class="blueprint-tabs" role="tablist">' +
           tabs.map(t => {
             const act = ideasState.blueprintTab === t.id;
@@ -652,7 +676,7 @@ IDEAS_RUNTIME_JS = r"""
       const done = checkedSet.size;
       const pct = Math.round((done / total) * 100);
       if (badge) {
-        badge.textContent = done + ' / ' + total + ' Verified (' + pct + '%)';
+        badge.textContent = done + ' / ' + total + ' self-checked (' + pct + '%)';
       }
       if (!host) return;
       host.innerHTML = IDEAS_DATA.submission_checklist.map(item => {
@@ -680,6 +704,7 @@ IDEAS_RUNTIME_JS = r"""
       renderRankedCards(visibleRanked);
       renderBlueprintInspector(allRanked);
       renderChecklist();
+      renderPanelReview();
       return visibleRanked;
     }
 
@@ -709,7 +734,7 @@ IDEAS_RUNTIME_JS = r"""
       const rec = ranked.find(r => r.id === key);
       if (!rec) return null;
       const title = rec.id + ' (' + rec.track_id + ', Score ' + rec.winScore.toFixed(1) + ')';
-      const summary = pickLangField(rec, 'title') + ' — ' + pickLangField(rec, 'tagline') + ' [' + rec.metrics.mw_or_hosting_gain + ', B/C ' + rec.metrics.bc_ratio + 'x]';
+      const summary = pickLangField(rec, 'title') + ' — ' + pickLangField(rec, 'tagline') + ' [' + rec.metrics.mw_or_hosting_gain + '; ' + panelVoteText(rec) + '; ' + argonVoteText(rec) + '; ' + fableVoteText(rec) + ']' ;
       if (isAlt) return { fmt: 'JSON Blueprint', title, text: JSON.stringify(rec, null, 2), swatch: '#38bdf8' };
       if (isShift) return { fmt: 'Markdown Pitch', title, text: '- **' + title + '**: ' + summary, swatch: '#a855f7' };
       return { fmt: 'Summary', title, text: summary, swatch: '#10b981' };
@@ -731,7 +756,7 @@ IDEAS_RUNTIME_JS = r"""
             badge: '#' + idea.globalRank + ' ' + idea.id,
             badgeClass: idea.is_blue_ocean ? 'badge-emerald' : 'badge-blue',
             title: pickLangField(idea, 'title'),
-            meta: idea.track_id + ' \u2022 Score ' + idea.winScore.toFixed(1) + ' \u2022 B/C ' + idea.metrics.bc_ratio + 'x'
+            meta: idea.track_id + ' \u2022 Score ' + idea.winScore.toFixed(1) + ' \u2022 ' + panelVoteText(idea) + ' \u2022 ' + argonVoteText(idea) + ' \u2022 ' + fableVoteText(idea)
           });
         }
       });
@@ -752,34 +777,31 @@ IDEAS_RUNTIME_JS = r"""
       const stem = 'powerup_winning_ideas_' + (scope === 'active' ? ideasState.selectedIdeaId.toLowerCase() : 'top10');
 
       if (fmt === 'csv') {
-        const hdr = 'rank,id,track_id,owner,is_blue_ocean,win_score,mvp_30h,bc_ratio,mw_or_hosting_gain,lead_time_saved,title';
-        const rows = items.map(i =>
-          [
-            i.globalRank,
-            i.id,
-            i.track_id,
-            '"' + i.owner + '"',
-            i.is_blue_ocean,
-            i.winScore,
-            i.scores.mvp_30h,
-            i.metrics.bc_ratio,
-            '"' + i.metrics.mw_or_hosting_gain + '"',
-            '"' + i.metrics.lead_time_saved + '"',
-            '"' + pickLangField(i, 'title').replace(/"/g, '""') + '"'
-          ].join(',')
-        );
+        const hdr = 'preference_rank,id,track_id,preference_index,astra_group_rank,astra_support,astra_conditional,astra_oppose,astra_confidence_min,astra_confidence_max,argon_group_rank,argon_support,argon_conditional,argon_oppose,argon_confidence_min,argon_confidence_max,argon_coordinator_vote,argon_critic_vote,argon_skeptic_vote,argon_judge_vote,fable_rank,fable_vote,fable_confidence,title,review_scope,limitations';
+        const quote = v => '"' + String(v).replace(/"/g, '""') + '"';
+        const argonRoleVote = (a, role) => {
+          const found = a.ballots.find(b => b.reviewer === role);
+          return found ? (found.vote + ' (' + found.confidence + '/5, rank ' + found.rank + ')') : '';
+        };
+        const rows = items.map(i => [i.globalRank, i.id, i.track_id, i.winScore, i.review.group_rank, i.review.votes.support, i.review.votes.conditional, i.review.votes.oppose, i.review.confidence.min, i.review.confidence.max, i.review_argon.group_rank, i.review_argon.votes.support, i.review_argon.votes.conditional, i.review_argon.votes.oppose, i.review_argon.confidence.min, i.review_argon.confidence.max, argonRoleVote(i.review_argon, 'coordinator'), argonRoleVote(i.review_argon, 'critic'), argonRoleVote(i.review_argon, 'skeptic'), argonRoleVote(i.review_argon, 'judge'), i.review_fable.group_rank, i.review_fable.ballots[0].vote, i.review_fable.ballots[0].confidence, pickLangField(i, 'title'), IDEAS_DATA.review_meta.assumptions, IDEAS_DATA.review_meta.confidence_scale + ' ' + IDEAS_DATA.review_meta.limitations + ' ' + IDEAS_DATA.review_panels.argon.limitations + ' ' + IDEAS_DATA.review_panels.fable.limitations].map(quote).join(','));
         return { filename: stem + '.csv', mime: 'text/csv;charset=utf-8', content: [hdr, ...rows].join('\n') };
       }
       if (fmt === 'md') {
         const body = items.map(i =>
           '## #' + i.globalRank + ' ' + i.id + ' (' + i.track_id + ' — Score ' + i.winScore.toFixed(1) + '/100)\n' +
           '**' + pickLangField(i, 'title') + '**\n\n' +
-          '- **Bottleneck (JURY-01):** ' + pickLangField(i, 'knelpunt') + '\n' +
-          '- **Architecture (JURY-02):** ' + pickLangField(i, 'architecture') + '\n' +
-          '- **Impact (JURY-03):** ' + pickLangField(i, 'impact') + '\n' +
-          '- **Why It Wins:** ' + pickLangField(i, 'why_it_wins') + '\n'
+          '- **Problem:** ' + pickLangField(i, 'knelpunt') + '\n' +
+          '- **Method:** ' + pickLangField(i, 'architecture') + '\n' +
+          '- **Demo result:** ' + pickLangField(i, 'impact') + '\n' +
+          '- **Group vote:** ' + panelVoteText(i) + '\n' +
+          '- **Argon panel:** ' + argonVoteText(i) + '\n' +
+          '- **Separate panel:** ' + fableVoteText(i) + '\n' +
+          '- **Distinctive value:** ' + pickLangField(i, 'why_it_wins') + '\n' +
+          i.review.ballots.map(b => '- **Astra ' + b.reviewer + ':** ' + b.vote + ' (' + b.confidence + '/5). ' + b.reason + ' Blocker: ' + b.blocker + '\n').join('') +
+          i.review_argon.ballots.map(b => '- **Argon ' + b.reviewer + ':** ' + b.vote + ' (' + b.confidence + '/5; rank ' + b.rank + '; initial ' + b.initial_vote + ', rank ' + b.initial_rank + '). ' + b.reason + ' Blocker: ' + b.blocker + '\n').join('') +
+          i.review_fable.ballots.map(b => '- **Fable ' + b.reviewer + ':** ' + b.vote + ' (' + b.confidence + '/5; initial ' + b.initial_vote + ', rank ' + b.initial_rank + '). ' + b.reason + ' Blocker: ' + b.blocker + '\n').join('')
         ).join('\n');
-        return { filename: stem + '.md', mime: 'text/markdown;charset=utf-8', content: '# PowerUp Drenthe 2026 — Winning Hackathon Blueprints\n\n' + body };
+        return { filename: stem + '.md', mime: 'text/markdown;charset=utf-8', content: '# PowerUp Drenthe 2026 — Bounded Hackathon Proposals\n\n' + IDEAS_DATA.review_meta.assumptions + '\n\n' + IDEAS_DATA.review_meta.confidence_scale + ' ' + IDEAS_DATA.review_meta.limitations + '\n\n' + IDEAS_DATA.review_panels.pooling + ' ' + IDEAS_DATA.review_panels.argon.limitations + ' ' + IDEAS_DATA.review_panels.fable.limitations + '\n\n' + body };
       }
       if (fmt === 'css') {
         return {
@@ -802,7 +824,7 @@ IDEAS_RUNTIME_JS = r"""
           filename: stem + '_pitch_card.html',
           mime: 'text/html;charset=utf-8',
           content: '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>' + escapeHtml(top.id) + ' Pitch Brief</title></head><body><h1>' +
-            escapeHtml(pickLangField(top, 'title')) + '</h1><p>' + escapeHtml(pickLangField(top, 'tagline')) + '</p></body></html>'
+            escapeHtml(pickLangField(top, 'title')) + '</h1><p>' + escapeHtml(pickLangField(top, 'tagline')) + '</p><p>' + escapeHtml(panelVoteText(top)) + '</p><p>' + escapeHtml(argonVoteText(top)) + '</p><p>' + escapeHtml(fableVoteText(top)) + '</p><p>' + escapeHtml(IDEAS_DATA.review_meta.assumptions + ' ' + IDEAS_DATA.review_meta.confidence_scale + ' ' + IDEAS_DATA.review_meta.limitations + ' ' + IDEAS_DATA.review_panels.pooling + ' ' + IDEAS_DATA.review_panels.argon.limitations + ' ' + IDEAS_DATA.review_panels.fable.limitations) + '</p></body></html>'
         };
       }
       return {
@@ -810,6 +832,8 @@ IDEAS_RUNTIME_JS = r"""
         mime: 'application/json;charset=utf-8',
         content: JSON.stringify({
           dataset: IDEAS_DATA.dataset_id,
+          review_meta: IDEAS_DATA.review_meta,
+          review_panels: IDEAS_DATA.review_panels,
           state: { ...ideasState, theme: currentStudioTheme, lang: currentLangMode },
           ranked_ideas: items
         }, null, 2)
@@ -836,7 +860,7 @@ IDEAS_RUNTIME_JS = r"""
         return {
           ok: true,
           reason: 'Imported ' + filename,
-          detail: 'Restored ' + ideasState.selectedIdeaId + ' & jury weights',
+          detail: 'Restored ' + ideasState.selectedIdeaId + ' & preference weights',
           undoAction: () => {
             Object.assign(ideasState, prev);
             renderAllIdeasViews();
@@ -852,9 +876,9 @@ IDEAS_RUNTIME_JS = r"""
       selectWinningIdea(idea.id, false);
       showRichToast({
         title: idea.id + ' (' + idea.track_id + '): ' + pickLangField(idea, 'title'),
-        detail: idea.metrics.mw_or_hosting_gain + ' \u2022 B/C ' + idea.metrics.bc_ratio + 'x',
+        detail: idea.metrics.mw_or_hosting_gain + ' \u2022 ' + panelVoteText(idea),
         swatchColor: TRACK_COLORS[idea.track_id] || '#10b981',
-        badge: idea.is_blue_ocean ? 'BLUE OCEAN' : 'IDEA'
+        badge: idea.is_blue_ocean ? 'DISTINCTIVENESS' : 'IDEA'
       });
       return idea.id;
     }
@@ -863,7 +887,7 @@ IDEAS_RUNTIME_JS = r"""
     /*  Initialize Delight Controller, Listeners & Console API            */
     /* ------------------------------------------------------------------ */
     delightCtrl = createStandaloneDelightController({
-      appName: 'PowerUp Drenthe Winning Ideas Lab v1.0',
+      appName: 'PowerUp Drenthe Hackathon Ideas Lab v1.0',
       themeBtnId: 'theme-toggle-btn',
       diagBtnId: 'ideas-diag-switch',
       getTheme: () => currentStudioTheme,
@@ -883,7 +907,7 @@ IDEAS_RUNTIME_JS = r"""
         ideasState.activeSkills = ['SKILL_DATA_GIS', 'SKILL_POWER_MATH', 'SKILL_UI_3D'];
         applyStrategyPreset('overall_winner', true);
         if (!silent) {
-          showRichToast({ title: 'Jury Weights & Track Filter Reset', detail: 'Restored all 10 concepts & Overall Winner rubric', swatchColor: '#10b981', badge: 'RESET' });
+          showRichToast({ title: 'Preference Weights & Track Filter Reset', detail: 'Restored all 10 concepts & Overall Winner rubric', swatchColor: '#10b981', badge: 'RESET' });
         }
       },
       generateExportPayload: generateIdeasExport,
@@ -1107,7 +1131,7 @@ def build_hackathon_ideas_page() -> Path:
 
     modals_html = build_standalone_modals_html(
         IDEAS_SHORTCUT_CARDS_HTML,
-        scope_active_label="Scope: Selected Winning Idea Blueprint (30h Sprint, 120s Script & Q&A)",
+        scope_active_label="Scope: Selected Winning Idea Blueprint (30h demo plan, practice pitch & questions)",
         scope_all_label="Scope: All 10 Ranked Hackathon Concepts Across Tracks 1–5",
     )
 
@@ -1120,7 +1144,7 @@ def build_hackathon_ideas_page() -> Path:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Winning Hackathon Ideas Lab &amp; Jury Simulator — PowerUp Drenthe 2026 (v1.0)</title>
+  <title>Hackathon Ideas Lab &amp; Concept Comparison — PowerUp Drenthe 2026 (v1.0)</title>
   {HEAD_DELIGHT_TAGS_SUBPAGE}
   <style>{INLINE_CSS}\n{STANDALONE_EXTRA_DELIGHT_CSS}\n{IDEAS_CSS}</style>
 </head>
@@ -1129,11 +1153,11 @@ def build_hackathon_ideas_page() -> Path:
 <div id="sr-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
 <div class="topbar-shell">
-  <div class="utility-bar" role="region" aria-label="Winning Hackathon Ideas Lab Navigation, Omnibox &amp; Export Controls">
+  <div class="utility-bar" role="region" aria-label="Hackathon Ideas Lab Navigation, Omnibox &amp; Export Controls">
     <div class="flex flex-wrap items-center gap-2">
       <a href="start.html" class="topbar-brand" style="text-decoration:none; color:inherit;" title="Open Project Starting Portal (pages/start.html)">
         <span class="topbar-mark" aria-hidden="true">WI</span>
-        <span>Winning Ideas Lab</span>
+        <span>Hackathon Ideas Lab</span>
         <span class="topbar-sub">&bull; PowerUp &apos;26</span>
       </a>
       <a href="powerup_drenthe.html" class="btn-chip active">PowerUp 5-Track Hub</a>
@@ -1151,9 +1175,9 @@ def build_hackathon_ideas_page() -> Path:
       </svg>
       <label for="global-quick-search" class="sr-only">Search across all 10 winning hackathon ideas, stations &amp; tracks</label>
       <input id="global-quick-search" type="text" class="omnibox-input" autocomplete="off"
-             placeholder="Search WIN-01..10, Blue Ocean, RENDO, e-HDD, GTO, MVDC, PTDF..." />
+             placeholder="Search WIN-01..10, planning, profiles, nature, heat..." />
       <span class="omnibox-kbd"><kbd>/</kbd></span>
-      <div id="omnibox-popover" class="omnibox-popover hidden" role="listbox" aria-label="Winning Ideas Search Results"></div>
+      <div id="omnibox-popover" class="omnibox-popover hidden" role="listbox" aria-label="Hackathon Ideas Search Results"></div>
     </div>
 
     <div class="utility-actions">
@@ -1162,7 +1186,7 @@ def build_hackathon_ideas_page() -> Path:
         <button type="button" id="lang-btn-en" class="lang-btn" tabindex="-1" data-action="set-lang-mode" data-lang="en" aria-pressed="false" title="Full International English (Shortcut: L)">EN</button>
         <button type="button" id="lang-btn-en-nl" class="lang-btn active" tabindex="0" data-action="set-lang-mode" data-lang="en-nl" aria-pressed="true" title="English Prose + Preserved Dutch Terms (Shortcut: L)">EN+NL</button>
       </div>
-      <button type="button" id="surprise-me-btn" class="btn-chip" data-action="surprise-me" title="Inspect a random Winning Blueprint (Shortcut: R)">Random</button>
+      <button type="button" id="surprise-me-btn" class="btn-chip" data-action="surprise-me" title="Inspect a random Demo Blueprint (Shortcut: R)">Random</button>
       <button type="button" id="export-studio-btn" class="btn-chip" data-action="open-export-studio" title="Open 6-Format Export &amp; Scenario Import Studio (Shortcut: E)">
         <span id="export-sync-pulse" class="sync-pulse-dot hidden" aria-hidden="true"></span>
         Export
@@ -1184,13 +1208,13 @@ def build_hackathon_ideas_page() -> Path:
   <!-- SECTION JUMP BAR -->
   <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
     <div class="hero-doc-strip" data-roving-group="ideas-jumps" style="margin:0;">
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="0" data-action="scroll-ideas-sec" data-target="ideas-sec-hero">1. Winning Strategy</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-ideas-sec" data-target="ideas-sec-sim">2. Jury Simulator &amp; Top-10</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-ideas-sec" data-target="ideas-sec-blueprint">3. 30h Blueprint &amp; 120s Script</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-ideas-sec" data-target="ideas-sec-checklist">4. Friday 16:00 Checklist</button>
+      <button type="button" class="hero-doc-pill" data-roving-item tabindex="0" data-action="scroll-ideas-sec" data-target="ideas-sec-hero">1. Group Review</button>
+      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-ideas-sec" data-target="ideas-sec-sim">2. Concept Comparison &amp; Top-10</button>
+      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-ideas-sec" data-target="ideas-sec-blueprint">3. 30h demo plan &amp; practice pitch</button>
+      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-ideas-sec" data-target="ideas-sec-checklist">4. Preparation checklist</button>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-      <span id="ideas-hover-telemetry" class="coord-telemetry-pill">WIN-02 &bull; TRK-04 &bull; Blue-Ocean Lock</span>
+      <span id="ideas-hover-telemetry" class="coord-telemetry-pill">WIN-02 &bull; TRK-04 &bull; Bounded proposal</span>
       <a href="../data/powerup_winning_ideas.json" target="_blank" rel="noopener noreferrer" class="btn-chip">Ideas JSON &nearr;</a>
       <a href="powerup_drenthe.html" class="btn-chip active">DON-Regio Map &amp; Tracks &rarr;</a>
     </div>
@@ -1203,38 +1227,37 @@ def build_hackathon_ideas_page() -> Path:
     <div class="ideas-hero-grid">
       <div>
         <div class="ideas-kicker-row">
-          <span class="ideas-pill emerald" data-i18n="hero_kicker">Winning Ideas Lab &amp; Jury Simulator &bull; PowerUp Drenthe (12 &amp; 13 Nov 2026)</span>
-          <span class="ideas-pill blue">2 Elite Concepts &times; 5 Tracks = 10 Blueprints</span>
-          <span class="ideas-pill amber">€3,250 Cash + DSO Pilot Adoption</span>
+          <span class="ideas-pill emerald" data-i18n="hero_kicker">Hackathon Ideas Lab &amp; Concept Comparison &bull; PowerUp Drenthe (12 &amp; 13 Nov 2026)</span>
+          <span class="ideas-pill blue">10 bounded software demonstrations</span>
+          <span class="ideas-pill amber">€3,250 advertised prize pool</span>
         </div>
-        <h1 data-i18n="hero_title">10 Highest-Win-Probability Hackathon Ideas &amp; Executable 30-Hour Blueprints</h1>
+        <h1 data-i18n="hero_title">10 Reviewed Hackathon Ideas &amp; Bounded Demo Plans</h1>
         <p class="ideas-hero-sub" data-i18n="hero_sub">
-          Calibrated directly against the 3 official PowerUp Drenthe jury pillars (Bottleneck Specificity, Technical/Legal Architecture,
-          Quantified MW Impact), 30-hour working MVP feasibility, and Blue-Ocean track competition across all 5 Challenge Tracks.
+          Three Astra ultra reviewers and, in a separate panel, one solo Claude Fable 5.1 evaluator assessed ten bounded demonstrations for an expert team using public data. Compare their votes, inspect the evidence limits, then explore your own preferences. Confirm existing-work eligibility and submission rules with the organizer.
         </p>
         <div class="ideas-cta-strip">
           <a href="#ideas-sec-blueprint" class="btn-chip active" data-action="scroll-ideas-sec" data-target="ideas-sec-blueprint">Inspect Selected 30h Blueprint &darr;</a>
-          <a href="powerup_drenthe.html#pu-sec-don" class="btn-chip">Open Live Track 5 DON-Regio Map &nearr;</a>
+          <a href="powerup_drenthe.html#pu-sec-don" class="btn-chip">Open Illustrative DON Planning Map &nearr;</a>
           <a href="../docs/reading_series/03_Regional_GIS_Congestion_Atlas_5_Provinces_119_Stations.pdf" class="btn-chip">Vol 03 Drenthe Atlas PDF &nearr;</a>
         </div>
       </div>
 
-      <div class="ideas-kpi-grid" aria-label="Live Jury Strategy KPIs">
+      <div class="ideas-kpi-grid" aria-label="Group recommendation and preparation">
         <div class="ideas-kpi-card">
           <span class="ideas-kpi-val" id="ideas-kpi-top-pick">WIN-01 (TRK-05)</span>
-          <span class="ideas-kpi-lbl">Current #1 Ranked Concept (Under Active Rubric)</span>
+          <span class="ideas-kpi-lbl">Astra panel (3 reviewers) recommendation · fixed across preference changes</span>
         </div>
         <div class="ideas-kpi-card">
-          <span class="ideas-kpi-val" id="ideas-kpi-top-score">96.8 / 100</span>
-          <span class="ideas-kpi-lbl">Weighted Jury &amp; Team-Synergy Win Score</span>
+          <span class="ideas-kpi-val" id="ideas-kpi-top-score">Review pending</span>
+          <span class="ideas-kpi-lbl">Astra reviewer support for the bounded MVP</span>
         </div>
         <div class="ideas-kpi-card">
-          <span class="ideas-kpi-val" id="ideas-kpi-blue-ocean">TRK-04 (2 Slots)</span>
-          <span class="ideas-kpi-lbl">Highest Finale-Qualification Odds (Blue Ocean)</span>
+          <span class="ideas-kpi-val" id="ideas-kpi-blue-ocean">Review pending</span>
+          <span class="ideas-kpi-lbl">Astra median confidence in this recommendation</span>
         </div>
         <div class="ideas-kpi-card">
-          <span class="ideas-kpi-val" id="ideas-kpi-ready-pct">38% (3/8)</span>
-          <span class="ideas-kpi-lbl">Friday 16:00 .MP4 Submission Readiness</span>
+          <span class="ideas-kpi-val" id="ideas-kpi-ready-pct">0% (0/8)</span>
+          <span class="ideas-kpi-lbl">Your preparation checklist</span>
         </div>
       </div>
     </div>
@@ -1243,40 +1266,73 @@ def build_hackathon_ideas_page() -> Path:
   <!-- =====================================================================
        SECTION 01: INTERACTIVE JURY SIMULATOR, QUADRANT & TOP-10 LEADERBOARD
        ===================================================================== -->
-  <section id="ideas-sec-sim" class="ideas-section" data-scroll-reveal aria-label="Interactive Jury Win-Probability Simulator">
+
+  <section id="ideas-sec-panel" class="ideas-section" aria-labelledby="ideas-panel-heading">
+    <div class="ideas-sec-head"><div>
+      <h2 id="ideas-panel-heading">The group vote</h2>
+      <p>Separate panels, never pooled.</p>
+      <ul class="ideas-panel-list">
+        <li><strong>Astra panel: 3 reviewers</strong> (GPT-6 Astra ultra critic, skeptic and judge) first assessed all ten ideas independently, then challenged each other's reasoning.</li>
+        <li><strong>Argon panel: 4 reviewers</strong> (Antigravity Argon High coordinator plus critic, skeptic and judge subagents) froze four independent initial ballots before reading any Astra score or peer recommendation, then cross-reviewed the Astra and Argon ballots against primary sources and issued final ballots.</li>
+        <li><strong>Fable panel: 1 reviewer</strong> (Claude Fable 5.1 solo evaluator, no subagents) separately froze an initial ballot and issued a post-cross-review final ballot.</li>
+      </ul>
+      <p>Final votes in all panels reflect your expert-team clarification: an assumed 3–4 people combining energy/grid and web/data skills, 30 hours, public or synthetic data. Unknown hackathon datasets are a possible bonus; no hardware deployment is assumed.</p>
+      <p>Confidence is certainty in a recommendation, including opposition: 1 tentative, 3 moderate, 5 very high. It is not the chance of winning, and confidence never weights a vote. Model instances are not independent human experts, final ballots follow cross-review, and agreement within or across panels establishes no fact.</p>
+      <div id="ideas-panel-picks" class="ideas-chip-row mb-3"></div>
+    </div></div>
+    <h3>Astra panel (3 reviewers)</h3>
+    <div class="ideas-vote-table"><table><caption>Fixed Astra group ranking: lowest sum of three ranks; ties use support count, then ID. Evidence and feasibility show median 1–5 assessments.</caption>
+      <thead><tr><th scope="col">Group rank</th><th scope="col">Bounded idea</th><th scope="col">Critic</th><th scope="col">Skeptic</th><th scope="col">Judge</th><th scope="col">Evidence</th><th scope="col">30h feasibility</th></tr></thead>
+      <tbody id="ideas-panel-votes"></tbody>
+    </table></div>
+    <h3>Argon panel (4 reviewers)</h3>
+    <div class="ideas-vote-table"><table><caption>Argon panel ranking: the same rank-sum rule applied within the four Argon reviewers only (lowest sum of four unique ranks; ties use support count, then ID; no confidence weighting). The Astra group rank column is shown for comparison only and is never pooled.</caption>
+      <thead><tr><th scope="col">Argon rank</th><th scope="col">Bounded idea</th><th scope="col">Coordinator</th><th scope="col">Critic</th><th scope="col">Skeptic</th><th scope="col">Judge</th><th scope="col">Evidence</th><th scope="col">30h feasibility</th><th scope="col">Astra group rank</th></tr></thead>
+      <tbody id="ideas-panel-votes-argon"></tbody>
+    </table></div>
+    <h3>Fable panel (1 reviewer, solo)</h3>
+    <div class="ideas-vote-table"><table><caption>Fable panel ranking: the same rank-sum rule applied within this panel only; with one reviewer the sum equals that reviewer's rank. The Astra group rank column is for comparison and is not pooled.</caption>
+      <thead><tr><th scope="col">Fable rank</th><th scope="col">Bounded idea</th><th scope="col">Evaluator (final · initial)</th><th scope="col">Evidence</th><th scope="col">30h feasibility</th><th scope="col">Astra group rank</th></tr></thead>
+      <tbody id="ideas-panel-votes-fable"></tbody>
+    </table></div>
+    <p><a href="../docs/fact-check/hackathon/FINAL_REPORT.md">Astra evidence, disagreements and recommendation</a> · <a href="../data/hackathon_review_votes.json">Astra ballots and method (JSON)</a> · <a href="../docs/fact-check/hackathon/argon/FINAL_REPORT.md">Argon 4-reviewer report and Astra comparison</a> · <a href="../data/hackathon_review_votes_argon.json">Argon ballots and method (JSON)</a> · <a href="../docs/fact-check/hackathon/fable/PANEL_REPORT.md">Fable panel report and comparison with Astra</a> · <a href="../data/hackathon_review_votes_fable.json">Fable ballot and method (JSON)</a></p>
+  </section>
+
+  <section id="ideas-sec-sim" class="ideas-section" data-scroll-reveal aria-label="Interactive Reviewer Preference Simulator">
     <div class="ideas-sec-head">
       <div>
-        <h2 data-i18n="sec_sim_title">1. Interactive Jury Win-Probability Simulator, Prize Presets &amp; Team Matchmaker</h2>
-        <p data-i18n="sec_sim_sub">Tune jury weights, target prize category, and your team&apos;s skill mix to re-rank all 10 concepts in real time.</p>
+        <h2 data-i18n="sec_sim_title">1. Interactive Reviewer Preference Simulator, Prize Presets &amp; Team Matchmaker</h2>
+        <p data-i18n="sec_sim_sub">Tune preference weights, target prize category, and your team&apos;s skill mix to re-rank all 10 concepts in real time.</p>
       </div>
       <span class="ideas-pill violet">Shortcuts: <kbd>P</kbd> Preset &bull; <kbd>1</kbd>&ndash;<kbd>5</kbd> Track &bull; <kbd>J</kbd>/<kbd>K</kbd> Navigate</span>
     </div>
 
+    <p>Optional preference index: median reviewer assessments (1–5 × 20), normalized by your weights. Student/design presets blend 15%/20% of those assessments; skill matching adds at most ±1.1 points. This index does not alter the group ranking above.</p>
     <div class="ideas-controls-grid">
       <div class="ideas-subbox">
-        <div class="ideas-subbox-title"><span data-i18n="lbl_presets">Target Prize / Strategy Preset</span></div>
+        <div class="ideas-subbox-title"><span data-i18n="lbl_presets">Comparison preset</span></div>
         <div id="ideas-preset-chips" class="ideas-chip-row mb-3"></div>
 
-        <div class="ideas-subbox-title"><span data-i18n="lbl_skills">Your Team Strengths (Synergy Boost)</span></div>
+        <div class="ideas-subbox-title"><span data-i18n="lbl_skills">Team skills (small preference adjustment)</span></div>
         <div id="ideas-skill-chips" class="ideas-chip-row mb-3"></div>
 
-        <div class="ideas-subbox-title"><span data-i18n="lbl_tracks">Filter by Official Challenge Track</span></div>
+        <div class="ideas-subbox-title"><span data-i18n="lbl_tracks">Filter by broad public track</span></div>
         <div id="ideas-track-chips" class="ideas-chip-row"></div>
       </div>
 
       <div class="ideas-subbox">
-        <div class="ideas-subbox-title"><span data-i18n="lbl_weights">Live Jury &amp; Execution Weights</span></div>
+        <div class="ideas-subbox-title"><span data-i18n="lbl_weights">Your comparison weights</span></div>
         <div class="ideas-sliders-list">
           <div class="ideas-slider-item">
-            <label for="ideas-sl-knelpunt"><span>JURY-01: Knelpunt Specificity</span><span id="ideas-val-knelpunt" class="mono">26%</span></label>
+            <label for="ideas-sl-knelpunt"><span>Problem fit</span><span id="ideas-val-knelpunt" class="mono">26%</span></label>
             <input id="ideas-sl-knelpunt" type="range" min="0" max="100" step="2" value="26" />
           </div>
           <div class="ideas-slider-item">
-            <label for="ideas-sl-arch"><span>JURY-02: Tech &amp; Energiewet</span><span id="ideas-val-arch" class="mono">26%</span></label>
+            <label for="ideas-sl-arch"><span>Technical clarity</span><span id="ideas-val-arch" class="mono">26%</span></label>
             <input id="ideas-sl-arch" type="range" min="0" max="100" step="2" value="26" />
           </div>
           <div class="ideas-slider-item">
-            <label for="ideas-sl-impact"><span>JURY-03: MW &amp; Social Impact</span><span id="ideas-val-impact" class="mono">26%</span></label>
+            <label for="ideas-sl-impact"><span>Demonstration value</span><span id="ideas-val-impact" class="mono">26%</span></label>
             <input id="ideas-sl-impact" type="range" min="0" max="100" step="2" value="26" />
           </div>
           <div class="ideas-slider-item">
@@ -1284,7 +1340,7 @@ def build_hackathon_ideas_page() -> Path:
             <input id="ideas-sl-mvp" type="range" min="0" max="100" step="2" value="14" />
           </div>
           <div class="ideas-slider-item">
-            <label for="ideas-sl-blue"><span>Edge: Blue-Ocean Track Odds</span><span id="ideas-val-blue" class="mono">8%</span></label>
+            <label for="ideas-sl-blue"><span>Distinctiveness</span><span id="ideas-val-blue" class="mono">8%</span></label>
             <input id="ideas-sl-blue" type="range" min="0" max="100" step="2" value="8" />
           </div>
         </div>
@@ -1294,23 +1350,23 @@ def build_hackathon_ideas_page() -> Path:
     <div class="ideas-arena-grid">
       <div class="ideas-svg-frame">
         <div class="flex justify-between items-center mb-1 text-xs">
-          <strong>Win Score vs. 30-Hour MVP Buildability Matrix</strong>
-          <span style="opacity:0.72;">Bubble Size = Benefit/Cost Ratio &bull; Green Ring = Blue Ocean</span>
+          <strong>Preference and 30-hour build feasibility</strong>
+          <span style="opacity:0.72;">Separate rows · subjective assessment scale</span>
         </div>
-        <svg id="ideas-quadrant-svg" viewBox="0 0 540 430" role="img" aria-label="Interactive Win Probability vs 30-Hour Feasibility Quadrant Plot"></svg>
+        <svg id="ideas-quadrant-svg" viewBox="0 0 540 430" role="img" aria-label="Preference and 30-Hour Feasibility Comparison"></svg>
       </div>
 
-      <div id="ideas-ranked-list" class="ideas-rank-list" aria-label="Live Ranked Winning Hackathon Ideas"></div>
+      <div id="ideas-ranked-list" class="ideas-rank-list" aria-label="Live Ranked Hackathon Ideas"></div>
     </div>
   </section>
 
   <!-- =====================================================================
        SECTION 02: DEEP-DIVE BLUEPRINT INSPECTOR (ARCH / SPRINT / VIDEO / QA)
        ===================================================================== -->
-  <section id="ideas-sec-blueprint" class="ideas-section" data-scroll-reveal aria-label="Deep-Dive Winning Blueprint Inspector">
+  <section id="ideas-sec-blueprint" class="ideas-section" data-scroll-reveal aria-label="Deep-Dive Demo Blueprint Inspector">
     <div class="ideas-sec-head">
       <div>
-        <h2 data-i18n="sec_blueprint_title">2. Deep-Dive Winning Blueprint: Architecture, 30h Sprint, 120s Video &amp; Jury Q&amp;A</h2>
+        <h2 data-i18n="sec_blueprint_title">2. Deep-Dive Demo Blueprint: Architecture, 30h Sprint, Practice Pitch &amp; Questions</h2>
         <p data-i18n="sec_blueprint_sub">Select any concept in the quadrant plot or leaderboard to inspect its build plan, video script, and Q&amp;A defense.</p>
       </div>
       <span class="ideas-pill blue">Cycle Tab: <kbd>B</kbd></span>
@@ -1320,15 +1376,15 @@ def build_hackathon_ideas_page() -> Path:
   </section>
 
   <!-- =====================================================================
-       SECTION 03: FRIDAY 16:00 SUBMISSION & FINALE READINESS CHECKLIST
+       SECTION 03: OPTIONAL PREPARATION CHECKLIST
        ===================================================================== -->
-  <section id="ideas-sec-checklist" class="ideas-section" data-scroll-reveal aria-label="Friday 16:00 Pitch Submission Checklist">
+  <section id="ideas-sec-checklist" class="ideas-section" data-scroll-reveal aria-label="Optional preparation checklist">
     <div class="ideas-sec-head">
       <div>
-        <h2 data-i18n="sec_check_title">3. Friday 16:00 Submission &amp; Finale Readiness Checklist (HackPack v0.8)</h2>
-        <p data-i18n="sec_check_sub">Verify all 8 mandatory HackPack &amp; jury requirements before the Friday 13 Nov 16:00 CET upload freeze.</p>
+        <h2 data-i18n="sec_check_title">3. Optional preparation checklist</h2>
+        <p data-i18n="sec_check_sub">Eight suggested preparation steps. Confirm eligibility, schedule and required submission format with the organizer.</p>
       </div>
-      <span id="ideas-checklist-badge" class="ideas-pill emerald">3 / 8 Verified (38%)</span>
+      <span id="ideas-checklist-badge" class="ideas-pill emerald">0 / 8 self-checked</span>
     </div>
 
     <div id="ideas-checklist-grid" class="checklist-grid"></div>
@@ -1343,7 +1399,7 @@ def build_hackathon_ideas_page() -> Path:
     <a href="grid_congestion_nl.html">Congestion &amp; Top-5</a> &bull;
     <a href="energy_market_nl.html">NL Energy Market &amp; EDSN</a> &bull;
     <a href="grid_congestion_3d.html">3D Substation Twin</a> &bull;
-    <a href="../data/powerup_winning_ideas.json">Download Winning Ideas JSON</a>
+    <a href="../data/powerup_winning_ideas.json">Download Hackathon Ideas JSON</a>
   </footer>
 </main>
 
@@ -1363,7 +1419,7 @@ def build_hackathon_ideas_page() -> Path:
 
     html_out = base_dir / "pages" / "hackathon_winning_ideas.html"
     html_out.parent.mkdir(parents=True, exist_ok=True)
-    html_out.write_text(html_content, encoding="utf-8", newline="\n")
+    html_out.write_text(readable_page(html_content), encoding="utf-8", newline="\n")
     print(f"Successfully generated {html_out} ({html_out.stat().st_size:,} bytes) & {json_out.name}")
     return html_out
 

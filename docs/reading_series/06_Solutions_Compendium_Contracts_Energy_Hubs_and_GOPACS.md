@@ -4,30 +4,31 @@
 > **Scope:** Regime-Matched Triage, 6-Country Benchmarks, MCDA Top-5 Portfolio, TDTR/Blokstroom, GTO Energy Hubs, GOPACS & All 33 Interventions  
 > **Matching Print Edition:** [`06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.pdf`](./06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.pdf) • **Interactive Companions:** [Congestion & Top-5 (`pages/grid_congestion_nl.html`)](../../pages/grid_congestion_nl.html) • [PowerUp Drenthe (`pages/powerup_drenthe.html`)](../../pages/powerup_drenthe.html) • [Main Atlas Tab 06 (`index.html`)](../../index.html) • [3D Twin (`pages/grid_congestion_3d.html`)](../../pages/grid_congestion_3d.html) • [Solutions Doc (`docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md`)](../../docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md)  
 > **Series Navigation:** [← Vol 05](./05_Network_Topology_AC_DistFlow_and_Power_Electronics.md) | [README Index](../../README.md) | [Vol 07 →](./07_Data_Governance_65_Column_Schema_Audit_and_Glossary.md)
+> **Evidence review (30 October 2026):** [Findings and limitations](../fact-check/FINAL_REPORT.md). Source observations, study estimates and authored scenarios are different evidence classes. Postcode percentages and unsourced market-share estimates remain unverified; simulations are not field results.
 
 
 ---
 
 ## 1. Strategic Triage Principle: Matching Interventions to Station $H_{\text{eq}}$ Regimes
 
-Because **`84%` of major joint TenneT–Enexis HV/MS substation expansions commission in `2030–2035+`**, bridging the `2026–2032` scarcity decade requires deploying the right portfolio of **contractual, market, cooperative, power-electronic, and multi-carrier remedies** matched strictly to each substation's physical bottleneck type:
+Scheduled reinforcement can leave a period requiring contractual and operational measures. The appropriate portfolio depends on the physical constraint and chronological operating profiles; annual equivalent-hour ratios alone cannot select storage duration or prove feasibility.
 
 | Bottleneck Regime | Physical Signature (`Bijlage 10.2 / 10.6`) | What Fails (Anti-Pattern) | High-Yield Solution Stack |
 | :--- | :--- | :--- | :--- |
-| **Switchgear Bay Shortage** (`12` stations) | `Tekort MS velden` (`0 MWh` flex usability) | `GOPACS` redispatch or `TDTR` alone cannot create physical breaker cells | Standardized **Prefab `HS/MS` Skid Bays (`TRL-02`)**, **Cable Pooling (`Art. 3.109`)**, **`GTO` behind existing bays** |
-| **Regime A: Needle-Peak** (`H_eq < 50 h/yr`, `18` stn) | Sharp `2–4 h` winter or solar spikes | Spending €20M on standalone copper for `<40 h/yr` | **`TDTR` (`85%` hours, `SOL-05`)**, **`GOPACS IDCONS` (`SOL-04`)**, mild-weather **`IEC 60076-7 DTR` (`SOL-12`)** |
-| **Regime B: Diurnal Cyclic** (`50–400 h/yr`, `36` stn) | Daily evening/solar peaks with night valleys | Uncoordinated dynamic-tariff batteries | **Enexis `Blokstroom` (`00:00–06:00`, `SOL-06`)**, **`GTO` Hubs + `4h BESS` (`SOL-07`)**, **`ZonBalans` (`TRL-03`)** |
-| **Regime C: Chronic Structural** (`>400 h/yr`, `12` stn = `78.8%` MWh) | Sustained multi-day deficit (`Moerdijk`, `Roosendaal`) | `4-hour` lithium `BESS` saturates on Day 1 and cannot recharge overnight | **`AMvB Spitsstrook` (`N-1` `~1,300 MW`, `SOL-11`)**, **`GOTORK` clawbacks (`SOL-09`)**, **Bivalent Gas/`Hynetwork` $\text{H}_2$ (`TRL-07`, `RND-08`)** |
+| **Switchgear Bay Shortage** (`12` stations) | `Tekort MS velden`; physical bay constraint | `GOPACS` redispatch or `TDTR` alone cannot create physical breaker cells | Standardized **Prefab `HS/MS` Skid Bays (`TRL-02`)**, **Eligible cable pooling**, **`GTO` behind existing bays** |
+| **Low equivalent-hours band** ($H_{\text{eq}} < 50\text{ h/yr}$) | Low annual-energy-to-deficit ratio; chronology unknown | Inferring event length from annual totals | Investigate load profiles and contractual flexibility |
+| **Middle equivalent-hours band** (`50–400 h/yr`) | Intermediate ratio; daily cycles not established | Assuming four-hour storage fits without a dispatch study | Evaluate storage, flexible contracts and group control using time series |
+| **High equivalent-hours band** (`>400 h/yr`, `12` records = `78.8%` demand MWh) | Concentrated annual energy requirement; not proof of continuous congestion | Inferring no overnight recharge or a universal flexibility limit | Compare reinforcement and flexibility with matched investment and load scenarios |
 
 ---
 
 ## 2. Regulatory & Contractual Remedies Unlocking Trapped Grid Headroom
 
-Four deployed statutory and contractual instruments convert static `24/7` `GTV` reservations into dynamic, high-utilization grid access right now:
-1. **ACM Time-Bound Transport Rights (`TDTR`, `SOL-05`):** Guarantees firm capacity for **`≥85%` of annual hours (`≥7,446 h/yr`)** with up to `50–65%` tariff discount (`~9.1 GW` national non-firm contract pipeline).
-2. **Enexis `Blokstroom` Night-Valley Contract (`SOL-06`):** Grants firm `GTV` strictly between **`00:00` and `06:00`** with up to **`75%` capacity-tariff discount**—unlocking immediate overnight depot charging for e-trucks, cold-storage blast freezers, and industrial batch autoclaves.
-3. **ACM `GOTORK` ("Use-It-Or-Lose-It") & Societal Prioritization (`SOL-09`, `SOL-10`):** Reclaims hoarded industrial `GTV` (*spookcapaciteit*) and reserves an explicit **`~195 MW` Enexis societal priority pool** for hospitals, schools, water boards, and housing grids.
-4. **Statutory `AMvB Spitsstrook op het Net` (`SOL-11`):** Allows TenneT and DSOs to temporarily load the redundant `N-1` reserve transformer during peak windows—guarded by automated fast load/battery tripping—unlocking **`~1,300 MW` of immediate national bridge capacity**.
+Transport products and congestion-management mechanisms have different eligibility and network conditions. They can improve utilization in suitable cases, but do not automatically create immediate access for every applicant:
+1. **Time-duration transport rights (TDTR):** The TenneT product offers capacity during at least 85% of annual hours under its conditions. It is distinct from regional time-block products; a universal 50–65% discount or verified 9.1 GW deployed pipeline is not established here.
+2. **Enexis Blokstroom (TBTR):** A time-block product for eligible night use, subject to local availability and the contract. The advertised 75% reduction concerns the contracted-power component, not the whole bill, and does not guarantee immediate access.
+3. **GOTORK and prioritization:** Enexis reports over 26 MW of unused contracted rights reduced in its 2025 pilot. This is not necessarily equal physical network relief. Separately, staged release of formerly reserved small-user capacity began in October 2026; the cited announcement does not establish 195 MW, 2,500 completed allocations or a universal priority entitlement.
+4. **Reserve-capacity operation:** Exemptions and controlled use of redundancy depend on applicable rules, contingencies and protection design. They do not authorize arbitrary transformer overload; the former universal immediate 1,300 MW gain is not established here.
 
 ![Figure 21 — Unlocking Trapped Grid Headroom: TDTR, Enexis Blokstroom, GOTORK & AMvB Spitsstrook](../../assets/figures/fig21_flexible_contracts_blokstroom_tdtr_spitsstrook.svg)
 
@@ -37,12 +38,12 @@ Four deployed statutory and contractual instruments convert static `24/7` `GTV` 
 
 On Dutch business parks (*bedrijventerreinen*) and wholesale congestion corridors, two flagship architectures coordinate multi-party flexibility without destabilizing national `50.00 Hz` frequency:
 
-- ***Groepstransportovereenkomst (`GTO`)* Smart Energy Hubs (`SOL-07`):** Multiple neighbouring `>3×80 A` enterprises pool their individual `GTV` allocations into a single collective contractual envelope managed by a real-time Energy Management System (`EMS`), shared `BESS`, and **`MLOEA` (`TRL-08`)** multi-supplier virtual `EAN` sub-allocation. At **Pannenweg II (Nederweert, Station Weert)**—Enexis's first regular `GTO`—**`14` firms fit `1,600 kW` of summed individual peaks inside a `493 kW` collective `GTV` (`3.25×` simultaneity compression, `-69%` grid reservation)**, replicated at **Kempisch Bedrijvenpark Hapert (`18` firms)**, **Hessenpoort Zwolle (`CEURZ`, `14.7 MW` cap)**, and **XL Businesspark Almelo (`7` firms)**, supported by **`€165M` RVO *Energiehubs* + `€62M` *Flex-e*** grants!
-- **GOPACS Intraday Congestion Spreads (`IDCONS`, `SOL-04`):** Rather than operating an isolated local flex market that would distort TenneT's national balance, GOPACS links **ETPA** and **EPEX SPOT** continuous intraday orderbooks with `EAN-18` geographic tags. Every downward demand/export bid inside a congested Enexis pocket is simultaneously paired with an equal upward bid outside the pocket ($\Delta \text{ACE} = 0.0\text{ MW}$), with TSO+DSO topological screening paying only the net congestion spread!
+- ***Groepstransportovereenkomst (`GTO`)* Smart Energy Hubs (`SOL-07`):** A group agreement can coordinate participants within an agreed transport envelope, subject to the operator's conditions. Enexis reported its first regular agreement with **14 Pannenweg firms on 26 November 2025** and explicitly stated that it creates no extra physical grid capacity. The former `1,600/493 kW` ratio is not substantiated by that release and is withdrawn as a field result. The 18-company Kempisch Bedrijvenpark agreement is a separate pilot. Eligibility for RVO support requires an application and does not establish an award.
+- **GOPACS redispatch:** Location-dependent counteractions are coordinated with market participants. Paired volumes target energy balance, but do not by themselves guarantee zero losses, zero imbalance for each BRP or suitability at every network location.
 
 ![Figure 22 — GTO Cooperative Smart Energy Hubs & GOPACS Balance-Neutral IDCONS Redispatch](../../assets/figures/fig22_gto_energy_hub_and_gopacs_idcons_architecture.svg)
 
-![Figure 23 — Stratified Solutions Catalog: 12 Deployed at Scale, 12 Field Pilots & 9 R&D Leads](../../assets/figures/fig23_33_solutions_triage_matrix_roadmap.svg)
+![Figure 23 — Catalog: 12 Products and Measures, 12 Pilot Reports and 9 Research Leads](../../assets/figures/fig23_33_solutions_triage_matrix_roadmap.svg)
 
 ---
 
@@ -50,8 +51,12 @@ On Dutch business parks (*bedrijventerreinen*) and wholesale congestion corridor
 
 To synthesize our `33`-intervention catalog with global best practices—mirroring the interactive portfolio simulator in [`pages/grid_congestion_nl.html`](../../pages/grid_congestion_nl.html) and [`docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md`](../../docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md)—we benchmarked **six international jurisdictions**, scored **`12` remedies already attempted in the Netherlands** (`PROVEN` / `MIXED` / `FAILED`), and ranked the **Top-5 integrated Dutch action packages** across a `100`-point Multi-Criteria Decision Analysis (`MCDA`: Capacity `30` • Speed `25` • Cost `20` • NL Legal/Grid Fit `15` • Societal Equity `10`):
 
+$$
+S_{\text{MCDA},i} = s_{i,\text{cap}}^{(30)} + s_{i,\text{spd}}^{(25)} + s_{i,\text{cost}}^{(20)} + s_{i,\text{fit}}^{(15)} + s_{i,\text{eq}}^{(10)} \in [0, 100]
+$$
+
 > [!IMPORTANT]
-> **Hard Physics Guardrail (`≤52%` Non-Copper Peak Ceiling):** Even if every contractual, tariff, and battery-steering package (`TOP-01` .. `TOP-04`) is deployed simultaneously at `100%` execution, non-copper flexibility physically caps at **`≤52%` peak congestion relief** because **`12` chronic Enexis substations (`H_eq > 400 h/yr`, up to `1,884 h/yr` at `Moerdijk`)** hold **`78.79%`** of all annual MWh energy deficit. Flexibility (`TOP-01` .. `TOP-04`) buys indispensable `2026–2031` survival headroom; modular physical reinforcement + `10 → 20 kV` uprating + `T < -2 °C` hybrid frost cutover (`TOP-05`) remains mandatory to cure baseload scarcity.
+> **Scenario assumption, not a physical ceiling:** The interactive portfolio model uses an authored **52% non-copper relief cap** to limit its illustrative outputs. Neither the annual MWh concentration nor equivalent congestion hours derive that percentage. Real achievable relief requires chronological network and dispatch studies, and overlapping measures must not be counted twice. MCDA weights and rankings are editorial judgements, not measured effectiveness.
 
 ![Figure 28 — 6-Country International Benchmarks & 5-Criteria MCDA Top-5 Dutch Solutions Portfolio](../../assets/figures/fig28_international_benchmarks_and_mcda_top5.svg)
 
@@ -59,275 +64,275 @@ To synthesize our `33`-intervention catalog with global best practices—mirrori
 
 | Jurisdiction | NL Fit Tier | Benchmark Mechanism | Key Dutch Advantage (`Pro`) | Recommended NL Adoption Verdict |
 | :--- | :---: | :--- | :--- | :--- |
-| **Germany (DE)** | `HIGH FIT` | **§14a EnWG 'Steuern statt Sperren' (4.2 kW LV Dimming Guarantee) + Redispatch 2.0** | Legally bans DSOs from refusing residential EV/HP/BESS connections in exchange for emergency dimming down to a 4.2 kW minimum floor with €110–€190/yr grid-fee rebates — directly transferable to cure Utrecht/Enexis kleinverbruik freezes. | Adopt §14a 4.2 kW 'Connect & Dim' right immediately under the 2026 Energiewet; avoid bureaucratic Redispatch 2.0 settlement overhead. ([Ref](https://www.bundesnetzagentur.de/EN/Home/home_node.html)) |
-| **Australia (SA / ARENA)** | `HIGH FIT` | **SA Power Networks 'Flexible Exports' — IEEE 2030.5 Dynamic Operating Envelopes (DOE)** | Replaces 1.5 kW static export caps with 5-minute feeder-aware 1.5–10 kW limits, delivering >98% uncurtailed annual rooftop PV yield on rural radial grids remarkably similar to Drenthe, Groningen, and Overijssel. | High transferability for NL's 29.4 GWp solar fleet and post-2027 home batteries when paired with local P(U) droop. ([Ref](https://arena.gov.au/)) |
-| **United Kingdom (NESO / Ofgem)** | `HIGH FIT` | **TMO4+ 'First-Ready, First-Connected' Gate 1 / Gate 2 Queue Purge** | Replaces First-Come-First-Served (FCFS) with strict Gate 2 land-rights, permitting, and strategic alignment gates — directly able to purge NL's >70 GW speculative BESS queue (>87% duplicate vs. 8.6 GW 2030 need). | Essential to clear phantom HV/MV reservations, provided readiness milestones are codified directly under the 2026 Energiewet. ([Ref](https://www.neso.energy/)) |
-| **Belgium — Flanders (Fluvius)** | `MODERATE-HIGH FIT` | **Measured 15-Minute Monthly Peak Tariff (Capaciteitstarief, 2.5 kW Floor)** | Replaces NL's flat 3x25 A connection fee (~€410/yr whether peaking at 1 kW or 17 kW!) with smart-meter kW-peak billing, immediately rewarding HEMS load-spreading across ~9M small connections. | Adopt as a Time-of-Use Peak Tariff (ACM 2028 trajectory) rather than Flanders' time-blind 24/7 peak charge. ([Ref](https://www.fluvius.be/nl/factuur-en-tarieven/capaciteitstarief)) |
-| **Sweden & Norway (Svenska kraftnät)** | `SELECTIVE FIT` | **SE1–SE4 Wholesale Bidding-Zone Split + Local DSO Flex Markets (sthlmflex / Effektmarknad)** | Exposes structural North-South transmission bottlenecks via locational wholesale prices, preventing northern wind surpluses from triggering negative-EPEX e-boiler stampedes in congested southern pockets. | Bidding-zone split is too slow for pre-2030 relief; use GOPACS + locational TDTR network tariffs instead. ([Ref](https://www.svk.se/en/)) |
-| **United States (PJM / ERCOT / FERC)** | `PARTIAL FIT` | **5-Minute Nodal LMP + ERCOT 'Connect & Manage' + FERC Order 2023 Financial Readiness Deposits** | FERC Order 2023 refundable readiness deposits + cluster studies eliminate speculative serial queues, while ERCOT Connect & Manage connects BESS/renewables in <2 years via automated real-time curtailment. | Import FERC-style financial queue deposits & cluster studies + PTDF-signed BESS siting; reject retail nodal LMP. ([Ref](https://www.eia.gov/)) |
+| **Germany (DE)** | `HIGH FIT` | **§14a EnWG 'Steuern statt Sperren' (4.2 kW LV Dimming Guarantee) + Redispatch 2.0** | Eligible controllable LV devices can receive connection protection in exchange for temporary load limitation and reduced network fees. | Explore a Dutch adaptation after network, legal and consumer-impact assessment. ([Ref](https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/artikel.html)) |
+| **Australia (SA / ARENA)** | `HIGH FIT` | **SA Power Networks 'Flexible Exports' — IEEE 2030.5 Dynamic Operating Envelopes (DOE)** | Dynamic export limits can make more use of spare network capacity; SAPN reports 98.1% average duration of full export against agreed limits in 2025. | Evaluate dynamic export envelopes with local fail-safe controls and measured energy outcomes. ([Ref](https://www.sapowernetworks.com.au/public/download/?id=336294)) |
+| **United Kingdom (NESO / Ofgem)** | `HIGH FIT` | **TMO 4+ 'First-Ready, First-Connected' Gate 1 / Gate 2 Queue Purge** | NESO assessed readiness and strategic alignment and announced 283 GW generation/storage in its prioritised pipeline in December 2025. | Consider transparent readiness milestones; assess legal protection and proportionality before transfer. ([Ref](https://www.neso.energy/neso-implements-electricity-grid-connection-reforms-unlock-investment-great-britain)) |
+| **Belgium — Flanders (Fluvius)** | `MODERATE-HIGH FIT` | **Measured 15-Minute Monthly Peak Tariff (Capaciteitstarief, 2.5 kW Floor)** | Measured quarter-hour monthly peaks create an incentive to reduce an individual customer's peak demand. | Compare designs using distributional and network-impact analysis; no automatic transfer result is assumed. ([Ref](https://www.fluvius.be/nl/factuur-en-tarieven/capaciteitstarief)) |
+| **Sweden (Svenska kraftnät)** | `SELECTIVE FIT` | **SE 1–SE 4 Wholesale Bidding-Zone Split + Local DSO Flex Markets (sthlmflex / Effektmarknad)** | Sweden's four bidding areas reflect transmission constraints and have operated since November 2011. | Study bidding zones and local flexibility as different instruments with different geographic scopes. ([Ref](https://www.svk.se/4ab5cd/siteassets/om-oss/organisation/finansiell-information/en-version/annual_report_2011.pdf)) |
+| **United States (PJM / ERCOT / FERC)** | `PARTIAL FIT` | **FERC Order 2023 Cluster Studies and Readiness Requirements** | FERC Order 2023 introduced cluster studies and financial/readiness requirements intended to reduce generator interconnection backlogs. | Assess readiness and coordinated studies for Dutch applicability without assuming identical market arrangements. ([Ref](https://ferc.gov/explainer-interconnection-final-rule)) |
 
 ### 5-Criteria MCDA Top-5 Ranked Solutions Portfolio for the Netherlands (`/100`)
 
 | Rank & ID | Score (`Cap/Spd/Cost/Fit/Eq`) | Integrated Action Package | Why Ranked in Top 5 | Concrete Dutch Rollout Path (`2026–2032`) |
 | :--- | :---: | :--- | :--- | :--- |
-| **`#1 TOP-01`** | **`92/100`** (`28/23/19/14/8`) | **Mandatory Gate-2 Queue Purge + Default ATR85/Blokstroom + Automated GTV Sub-Leasing** | Highest immediate GW-per-euro lever in NL: strips >50% phantom BESS/pre-FID queue bloat, unlocks ~9.1 GW TSO ATR85 off-peak headroom, and monetizes 2,986 MW of idle GTV without digging a single trench. | Codify Gate-2 readiness deposits under Energiewet 2026 (Q1 2027), make ATR85/Blokstroom default for new BESS/ZES depots, and launch busbar GTV sub-leasing on GOPACS/EDSN. |
-| **`#2 TOP-02`** | **`89/100`** (`25/23/17/14/10`) | **Statutory 'Connect & Steer' LV Right (4.2 kW Floor + Local P(U) Droop + EDSN Envelopes)** | Highest societal & housing equity impact: ends kleinverbruik connection freezes (>180k NL / >85k Enexis homes), prevents the 2027 10:45 saldering battery cliff (<=248.8 V), and blocks VPP onbalans overloads. | Mandate autonomous P(U)/Q(U) droop in ACM Netcode before 1 Jan 2027, enact German-style §14a 4.2 kW dimming rights with tariff rebates, and broadcast 15-min EDSN transformer envelopes. |
-| **`#3 TOP-03`** | **`86/100`** (`26/20/16/15/9`) | **Standardized <1 s Hardware-Interlocked GTO 2.0 Energy Hubs & Signed-PTDF Grid Boosters** | Proven Dutch industrial workhorse (53.9% GTV reduction at Pannenweg/Kempisch) supercharged with national contract templates and DSO-dispatched BESS+STATCOM boosters for N-1 and FGU MVAr relief. | Roll out NBNL standard GTO liability contracts + RVO Flex-e co-funding across 250+ business parks, and procure 4h grid-forming BESS+STATCOM boosters at top 30 N-1/MVAr substations. |
-| **`#4 TOP-04`** | **`83/100`** (`22/22/19/13/7`) | **Closed-Loop AC DistFlow Ring Automation (SOP/Synchro-Check) + DTR & 50–70% Spitsstrook** | Extracts maximum physics headroom from existing cables in 6–24 months: cuts MV peak loading 112.8% -> 67.5% (-53% losses), adds +10–30% HV DTR ampacity, and clears 100% of peaky Opwek queues (<101 h). | Upgrade 10/20 kV ring tie-switches with remote SCADA + ANSI-25 synchro-check (and SiC SOPs on TSO-coupled borders), and mandate 60% AC/DC sizing for new SDE++ solar. |
-| **`#5 TOP-05`** | **`80/100`** (`29/12/14/15/10`) | **Time-of-Use Peak Network Tariffs + Prefab 10->20 kV Buildout & T < -2°C Hybrid Thermal Shield** | Only structural cure for the irreducible 60%–75% physical deficit (incl. 12 chronic >400 h stations = 78.8% of Enexis MWh), while T < -2°C hybrid gas cutover prevents 156.2°C Dunkelflaute burnouts. | Enact ACM 2028 time-differentiated peak tariffs, fast-track Versnellingswet modular HV/MV stations + 10->20 kV uprating (4x MVA), and incentivize bivalent hybrid heat/steam backup. |
+| **`#1 TOP-01`** | **`92/100`** (`28/23/19/14/8`) | **Readiness review and flexible transport contracts** | Editorial priority for administrative speed and low capital requirements. No measured $> 50\%$ queue purge, 9.1 GW release or 2,986 MW gain is assumed. | Proposed: assess lawful readiness milestones, flexible access and local deliverability. |
+| **`#2 TOP-02`** | **`89/100`** (`25/23/17/14/10`) | **Controllable devices and local export limits** | Editorial priority for small-user access; German and Australian examples motivate investigation but do not prove Dutch connection freezes can be ended. | Proposed: evaluate legal scope, minimum service, controls and representative feeder pilots. |
+| **`#3 TOP-03`** | **`86/100`** (`26/20/16/15/9`) | **Group transport contracts and local flexibility** | Editorial priority based on documented Dutch hub agreements. 53.9% capacity compression and universal battery contingency benefits are not verified outcomes. | Proposed: standardise workable contracts and test response against measured local constraints. |
+| **`#4 TOP-04`** | **`83/100`** (`22/22/19/13/7`) | **Network operation, switching and dynamic rating** | Editorial priority for use of existing infrastructure. Repository ring improvements are illustrative; they do not prove all solar queues clear within 101 hours. | Proposed: validate network models, protection, communication and site-specific investment cases. |
+| **`#5 TOP-05`** | **`80/100`** (`29/12/14/15/10`) | **Reinforcement, tariff design and hybrid heating** | Editorial priority for structural capacity and coordinated demand. No universal 60–75% irreducible deficit or 52% non-copper limit is established. | Proposed: coordinate reinforcement and heating pilots; household volume/time tariffs target 2029, regional large-user tariffs 2028. |
 
-### Empirical Scorecard of 12 Interventions Already Attempted in the Netherlands
+### Editorial Assessment of 12 Dutch Interventions — Evidence Scope Varies
 
-| ID | Verdict | Dutch Policy / Technical Intervention (`Scale KPI`) | Empirical Lesson Learned (`2022–2026`) |
+| ID | Verdict | Dutch Policy / Technical Intervention (`Scale KPI`) | Source-Based Context and Editorial Interpretation |
 | :--- | :---: | :--- | :--- |
-| **`NLT-01`** | `WORKED` | **Collective Groepstransportovereenkomst (GTO) Industrial Energy Hubs** (`53.9% GTV compression • 18->130 hubs`) | High-impact industrial unlock (45%–54% peak diversity gain), but bespoke legal liability negotiations must be standardized into plug-and-play templates. |
-| **`NLT-02`** | `WORKED` | **Non-Firm Off-Peak Contracts: TenneT ATR85 (TDTR) & Enexis Blokstroom (TBTR)** (`~9.1 GW TSO ATR85 + DSO Blokstroom`) | Ideal for ZES truck depots, cold storage, and BESS, provided local RTU/CLS hardware enforces zero export/import during the 15% peak hours. |
-| **`NLT-03`** | `WORKED` | **AMvB Cable Pooling & Spitsstrook (50%–70% AC/DC Solar Overplanting)** (`~1.3 GW PV Spitsstrook • 100% Opwek <=101 h`) | Because 100% of Enexis Opwek stations have H_eq <= 100.7 h (median 20.7 h), clipping peak solar loses <3% MWh while freeing 30%–50% MW. |
-| **`NLT-04`** | `WORKED` | **Dynamic Thermal Line Rating (DTR) & Standardized Modular Substations (FUN)** (`+10–30% DTR ampacity • -35% build time`) | Crucial physical foundation, though DTR loses margin during windless -10°C Dunkelflaute nights when heat-pump peaks are highest. |
-| **`NLT-05`** | `MIXED` | **ACM GOTORK Unused GTV Clawback & Dynamic Reserve Buffer Release** (`2,986 MW GOTORK pool • 195 MW Oct '26`) | Meaningful relief, but reclaimed MW are non-fungible across Ik''-split busbars, and trimming statistical buffers raised winter-watch stations from 22 to 27. |
-| **`NLT-06`** | `MIXED` | **GOPACS Intraday Congestion Redispatch & 2026 MVAr Reactive Pilot** (`TSO+DSO live platform • Thin MS depth`) | Strong coordination architecture, but radial MS pockets often have <=2 flexible bidders, causing thin liquidity and inc-dec gaming concerns. |
-| **`NLT-07`** | `MIXED` | **Mandatory Congestion Management Participation (>1 MW / >60 MW)** (`78.8% Enexis MWh on 12 >400 h stations`) | Works on 54 peaky stations (<400 h), but physically fails on 12 chronic baseload stations (up to 1,884 h at Moerdijk) holding 78.79% of MWh. |
-| **`NLT-08`** | `MIXED` | **Netbewust Laden (Public AC EV Throttling) & RVO Flex-e Subsidies** (`30–55% public EV shave • €62M+ Flex-e`) | Helpful local shave, yet leaves private driveway wallboxes, 2.18M unregistered reversible airco's, and ZES truck depots untouched. |
-| **`NLT-09`** | `FAILED` | **2024 ACM Societal Prioriteringskader (Struck Down by CBb Court)** (`Annulled by CBb (Mar 2025)`) | Cost ~12 months of regulatory delay for schools, hospitals, and grid-relieving assets before ACM's repaired 2025/2026 code took effect. |
-| **`NLT-10`** | `FAILED` | **Prolonged 100% Retail Net-Metering (Salderingsregeling Through Dec 2026)** (`29.4 GWp PV • 2027 10:45 SoC cliff`) | Abrupt 1 Jan 2027 repeal without mandatory P(U) inverter droop will fill greedy home batteries by 10:45 AM and trigger a 257.1 V noon step cliff. |
-| **`NLT-11`** | `FAILED` | **Zero-Deposit FCFS Queueing + Flat Annual Household Connection Tariffs** (`>70 GW speculative BESS + flat 3x25 A`) | Allocating scarce public infrastructure by free timestamp and time-blind annual fees guarantees phantom scarcity and synchronized evening peaks. |
-| **`NLT-12`** | `FAILED` | **Grid-Blind VPP Imbalance (Onbalans) & Negative-EPEX E-Boiler Herding** (`272.8 V LV surge + TenneT ACE swings`) | National price signals without local DSO operating envelopes turn flexible assets from congestion cures into 272.8 V / 217% GTO amplifiers. |
+| **`NLT-01`** | `PROMISING` | **Collective Groepstransportovereenkomst (GTO) Industrial Energy Hubs** (18-company agreement, May 2024) | Potential depends on measured load diversity and contracts; 53.9% compression and sub-second control were not established by this source. |
+| **`NLT-02`** | `PROMISING` | **Non-Firm Off-Peak Contracts: TenneT ATR 85 (TDTR) & Enexis Blokstroom (TBTR)** (85% annual-hour transport right) | Availability depends on network and contract terms; the code does not itself substantiate 9.1 GW national potential. |
+| **`NLT-03`** | `PROMISING` | **AMvB Cable Pooling & Spitsstrook (50%–70% AC/DC Solar Overplanting)** (Project-specific clipping and pooling) | Equivalent full-load hours do not prove chronological duration or a universal $< 3\%$ energy loss; calculate from actual time series. |
+| **`NLT-04`** | `PROMISING` | **Dynamic Thermal Line Rating (DTR) & Standardized Modular Substations (FUN)** (Engineering and construction options) | Capacity and construction-time gains are site-specific; the repository has not verified universal 10–30% and 35% figures. |
+| **`NLT-05`** | `CONDITIONAL` | **ACM GOTORK Unused GTV Clawback & Dynamic Reserve Buffer Release** (Conditional rights/reserve release) | Contract reductions and physical capacity are different; do not count unreconciled national MW as already available. |
+| **`NLT-06`** | `CONDITIONAL` | **GOPACS Intraday Congestion Redispatch & 2026 MVAr Reactive Pilot** (Location-specific congestion management) | Market-based flexibility needs deliverable response at the constrained network location. |
+| **`NLT-07`** | `CONDITIONAL` | **Mandatory Congestion Management Participation ($> 1\text{ MW}$ / $> 60\text{ MW}$)** (Participation subject to code conditions) | A 400-equivalent-hour threshold does not establish that participation fails at every classified station. |
+| **`NLT-08`** | `CONDITIONAL` | **Netbewust Laden (Public AC EV Throttling) & RVO Flex-e Subsidies** (Grid-aware charging and Flex-e) | National 30–55% peak reductions and € 62 M awarded grants are not verified by the cited pilot page. |
+| **`NLT-09`** | `CONCERNS` | **2024 ACM Societal Prioriteringskader (Struck Down by CBb Court)** (Replacement effective 31-Dec-2025) | Do not claim a 12-month cessation of priority handling: the earlier framework's effects continued during the transition. |
+| **`NLT-10`** | `CONCERNS` | **Prolonged 100% Retail Net-Metering (Salderingsregeling Through Dec 2026)** (Retail incentives: policy versus scenario) | A 10:45 battery saturation or 257.1 Vnoon surge is a repository scenario, not an observed nationwide consequence. |
+| **`NLT-11`** | `CONCERNS` | **Zero-Deposit FCFS Queueing + Flat Annual Household Connection Tariffs** (Queue design and tariff incentives) | Application MW exceeding modeled system need does not prove duplicate or fraudulent applications. |
+| **`NLT-12`** | `CONCERNS` | **Grid-Blind VPP Imbalance (Onbalans) & Negative-EPEX E-Boiler Herding** (Local constraints need coordination) | 272.8 Vand 95% coincidence are repository scenario inputs/results, not national measurements. |
 
 ---
 
-## 5. Tier 1 Catalog — 12 Solutions Deployed at Scale (`SOL-01` .. `SOL-12`)
+## 5. Tier 1 Catalog — 12 Reported Products and Measures; Availability Varies (`SOL-01` .. `SOL-12`)
 
 ### `SOL-01` — FUN Program (Flexibel Uitnutten Net — Dynamic & Non-Firm Capacity Release)
-- **Domain & Voltage Scope:** `Grid Operations & Capacity Release` • **Active Window:** `2025 – H1 2026 (Reported 2026-07-30)`
+- **Domain & Voltage Scope:** Grid Operations & Capacity Release • **Source / Scenario Date:** `2025 – H1 2026 (Reported 2026-07-30)`
 - **Engineering / Market Mechanism:** Strategic Enexis KPI combining probabilistic load-diversity analysis, dynamic thermal headroom, and non-firm/time-bound contracts to issue transport capacity ahead of multi-year copper/transformer buildouts.
-- **Quantified Impact:** 542 MW extra capacity unlocked in FY 2025 + 219 MW unlocked in H1 2026 (on top of 1,150 MVA physical HS/MS additions in H1 2026).
+- **Effect and Evidence Scope:** Enexis reports 542 MW FUN capacity in 2025 and 219 MW in H1 2026. The separate 1,150 MVA H1 gross-realization KPI is not directly additive to MW or attributable solely to FUN.
 - **Target Enexis Bottleneck:** HS/MS Primary Substations & MS-T rings across all 5 provinces
-- **Authoritative Source:** [Enexis Holding N.V. Halfjaarbericht 2026 — Doelstellingen en prestaties](https://publicaties.enexis.nl/halfjaarbericht/doelstellingen-en-prestaties)
+- **Source or Background Reference:** [Enexis Holding N.V. Halfjaarbericht 2026 — Doelstellingen en prestaties](https://publicaties.enexis.nl/halfjaarbericht/doelstellingen-en-prestaties)
 
-### `SOL-02` — TDTR 'Blokstroom' Night-Block Transport Right (00:00–06:00, ACM/UIT/619367)
-- **Domain & Voltage Scope:** `Contracts & Tariffs` • **Active Window:** `Codebesluit 2024-07-11 / Active Enexis Product 2025–2026`
-- **Engineering / Market Mechanism:** Time-bound firm transport contract granting grootverbruikers guaranteed night-window grid capacity between 00:00 and 06:00 with a 75% discount (credit line) on contracted kW GTV charges (t/24 = 6/24 = 25% billed).
-- **Quantified Impact:** Immediate queue bypass for night-shift industrial processes, e-truck depot charging, and thermal/battery charging; 75% GTV tariff reduction.
-- **Target Enexis Bottleneck:** Grootverbruik (>3x80A) Afname waiting queue (11,128 requests)
-- **Authoritative Source:** [Enexis Alternatieve Transportrechten: Blokstroom & ACM/UIT/619367](https://www.enexis.nl/zakelijk/netcapaciteit/flexibiliteitsoplossingen/blokstroom)
+### `SOL-02` — TBTR 'Blokstroom' Night-Block Transport Right (00:00–06:00)
+- **Domain & Voltage Scope:** Contracts & Tariffs • **Source / Scenario Date:** `Codebesluit 2024-07-11 / Active Enexis Product 2025–2026`
+- **Engineering / Market Mechanism:** Enexis time-block transport product for contracted capacity from 00:00 to 06:00, subject to local availability and agreement. A 75% credit applies to the contracted-power tariff component, not the complete bill.
+- **Effect and Evidence Scope:** May accommodate suitable night-time processes, depot charging or storage within the contracted window; neither immediate queue bypass nor capacity for every applicant is guaranteed.
+- **Target Enexis Bottleneck:** Grootverbruik ($> 3\times 80\text{ A}$) Afname waiting queue (11,128 requests)
+- **Source or Background Reference:** [Enexis Alternatieve Transportrechten: Blokstroom & ACM/UIT/619367](https://www.enexis.nl/zakelijk/netcapaciteit/flexibiliteitsoplossingen/blokstroom)
 
 ### `SOL-03` — Groepstransportovereenkomst (GTO, ACM/UIT/636594) & Industrial Smart Energy Hubs
-- **Domain & Voltage Scope:** `Contracts & Energy Hubs` • **Active Window:** `2025-11-26 (1st Regular GTO) – 2026`
-- **Engineering / Market Mechanism:** Allows multiple grootverbruikers on the same MS ring/HS-MS station to pool individual GTV ceilings into one shared collective cap managed by a local EMS, BESS, and behind-the-meter balancing.
-- **Quantified Impact:** Pannenweg II Nederweert (Enexis's 1st official regular GTO, 26 Nov 2025): 14 firms run ~1,600 kW combined peak within a 493 kW collective GTV (~69% peak diversity gain); replicated at KBP Hapert (18 firms), Hessenpoort Zwolle (14.7 MW cap + 20 MW BESS), and XL Businesspark Twente.
+- **Domain & Voltage Scope:** Contracts & Energy Hubs • **Source / Scenario Date:** `2025-11-26 (1st Regular GTO) – 2026`
+- **Engineering / Market Mechanism:** A GTO lets an eligible group share a collective transport envelope, with enforceable monitoring and control. The permissible grouping and network constraints require operator assessment.
+- **Effect and Evidence Scope:** Enexis signed its first GTO with 14 EHP-P firms at Pannenweg II on 26 November 2025. The release gives no 1,600/493 kW ratio, universal compression percentage or extra physical grid capacity.
 - **Target Enexis Bottleneck:** Business parks (bedrijventerreinen) on congested MS-T/MS-D feeders
-- **Authoritative Source:** [Enexis Groep: Eerste GTO met 14 bedrijven op Bedrijvenpark Pannenweg](https://www.enexisgroep.nl/nieuws/enexis-sluit-eerste-groepstransportovereenkomst-met-14-bedrijven-op-bedrijvenpark-pannenweg-mijlpaal-voor-slim-en-duurzaam-stroomverbruik/)
+- **Source or Background Reference:** [Enexis Groep: Eerste GTO met 14 bedrijven op Bedrijvenpark Pannenweg](https://www.enexisgroep.nl/nieuws/enexis-sluit-eerste-groepstransportovereenkomst-met-14-bedrijven-op-bedrijvenpark-pannenweg-mijlpaal-voor-slim-en-duurzaam-stroomverbruik/)
 
 ### `SOL-04` — AMvB 'Spitsstrook' Exemption (Vrijstelling enkelvoudige storingsreserve voor Opwek)
-- **Domain & Voltage Scope:** `Grid Operations & Regulation` • **Active Window:** `IP 2026 Peildatum 2026-01-01 / Published 2026-04-23`
+- **Domain & Voltage Scope:** Grid Operations & Regulation • **Source / Scenario Date:** `IP 2026 Peildatum 2026-01-01 / Published 2026-04-23`
 - **Engineering / Market Mechanism:** Statutory exemption allowing DSOs/TSO to load redundant N-1 reserve HS/MS transformers with curtailable renewable solar/wind feed-in under automated trip protection during contingencies.
-- **Quantified Impact:** Unlocks ~1,300 MW of additional renewable feed-in (Opwek) hosting capacity across Enexis HS/MS substations without waiting for new transformers.
+- **Effect and Evidence Scope:** Conditional use of reserve capacity can increase renewable feed-in opportunities. The cited plan contextualizes the measure; a universal 1,300 MW delivered effect is not established here.
 - **Target Enexis Bottleneck:** HS/MS Substation Opwek bottlenecks (Groningen, Drenthe, Noord-Brabant, Limburg)
-- **Authoritative Source:** [Enexis Definitief Investeringsplan 2026-2035 (Section 3.2.1, p. 23)](https://edge-www.enexis.nl/v1/media/edge/images/project/enexisnl/enexisnl/over-ons-pdf/enexis-netbeheer-investeringsplan-2026-definitief.pdf)
+- **Source or Background Reference:** [Enexis Definitief Investeringsplan 2026-2035 (Section 3.2.1, p. 23)](https://edge-www.enexis.nl/v1/media/edge/images/project/enexisnl/enexisnl/over-ons-pdf/enexis-netbeheer-investeringsplan-2026-definitief.pdf)
 
 ### `SOL-05` — GOPACS Intraday Congestion Spreads (IDCONS), CSC & MLOEA Coupling
-- **Domain & Voltage Scope:** `GOPACS & Market Redispatch` • **Active Window:** `Upgraded 2026-09-24 through 2026-10-21`
+- **Domain & Voltage Scope:** GOPACS & Market Redispatch • **Source / Scenario Date:** `Upgraded 2026-09-24 through 2026-10-21`
 - **Engineering / Market Mechanism:** Joint TSO-DSO congestion platform matching upward/downward intraday location-tagged bids (IDCONS) and activating Capaciteitssturingscontracten (CSC). Upgraded in Oct 2026 to link CSC, TDTR, and VVTR contracts directly with MLOEA (multiple suppliers on one connection).
-- **Quantified Impact:** Coordinates 596,385 MWh/yr theoretical 2026 flex volume across Enexis without triggering TenneT/Enexis counter-activations; enables dedicated flex-CSP metering via MLOEA.
+- **Effect and Evidence Scope:** GOPACS coordinates eligible redispatch and contract activations. Enexis’s 596,385 MWh 2026 planning flex need is not a GOPACS procurement commitment or achieved delivered volume.
 - **Target Enexis Bottleneck:** 115 TenneT Fase 2 + 36 Enexis scarcity HS/MS stations
-- **Authoritative Source:** [GOPACS Product Release Notes (Sept–Oct 2026: CSC, TDTR/VVTR & MLOEA)](https://www.gopacs.eu/product-release-notes/)
+- **Source or Background Reference:** [GOPACS Product Release Notes (Sept–Oct 2026: CSC, TDTR/VVTR & MLOEA)](https://www.gopacs.eu/product-release-notes/)
 
-### `SOL-06` — Expanded Multi-Asset Cable Pooling (Energiewet Art. 3.109, >100 kVA)
-- **Domain & Voltage Scope:** `Contracts & Tariffs` • **Active Window:** `Effective 2026-01-01`
-- **Engineering / Market Mechanism:** Statutory expansion effective 1 Jan 2026 allowing up to 4 legal entities (wind, solar PV, BESS, and industrial demand >100 kVA) to share a single physical grid connection, anti-correlating feed-in and load peaks.
-- **Quantified Impact:** Eliminates duplicate MS feeder bays and cuts net peak GTV requirement by co-locating solar/wind with industrial load or storage.
-- **Target Enexis Bottleneck:** MS-T / HS connections with low single-asset load factor (<25%)
-- **Authoritative Source:** [Enexis Flexibiliteitsoplossingen (Cable Pooling & GTO) & Energiewet Art. 3.109](https://www.enexis.nl/zakelijk/netcapaciteit/flexibiliteitsoplossingen/groepstransportovereenkomst)
+### `SOL-06` — Multi-Asset Cable Pooling and Shared Connection Concepts
+- **Domain & Voltage Scope:** Contracts & Tariffs • **Source / Scenario Date:** `Effective 2026-01-01`
+- **Engineering / Market Mechanism:** Eligible assets may share a physical connection under applicable agreements and code conditions. Check the current legal form, participant eligibility, metering and network capacity for each project.
+- **Effect and Evidence Scope:** Co-location may reduce connection requirements where profiles complement each other; neither peak reduction nor elimination of feeder bays is automatic.
+- **Target Enexis Bottleneck:** MS-T / HS connections with low single-asset load factor ($< 25\%$)
+- **Source or Background Reference:** [Enexis flexibility products — group transport context; cable pooling requires its own applicable terms](https://www.enexis.nl/zakelijk/netcapaciteit/flexibiliteitsoplossingen/groepstransportovereenkomst)
 
-### `SOL-07` — 10 kV -> 20 kV Distribution Uprating & Modular 'Bouwsteen' Substations
-- **Domain & Voltage Scope:** `Grid Hardware & Reinforcements` • **Active Window:** `2026–2035 Plan (Published 2026-04-23)`
-- **Engineering / Market Mechanism:** Phased conversion of legacy 10 kV networks to 20 kV (doubling MVA transfer per cable and cutting I^2R losses by 75% for equal MVA) paired with standardized modular HS/MS station designs sized to the high 'Eigen Vermogen (EV)' scenario out to 2040.
-- **Quantified Impact:** EUR 6.91B feasible CAPEX (2026-2028) / >EUR 22B (2026-2035): 130 HS/MS station expansions + 42 greenfield HS/MS stations, cutting Tabel 6.5 post-investment Afname deficit from 1,267 MW (2026) to 288 MW (2035).
+### `SOL-07` — $10\text{ kV} \to 20\text{ kV}$ Distribution Uprating & Modular 'Bouwsteen' Substations
+- **Domain & Voltage Scope:** Grid Hardware & Reinforcements • **Source / Scenario Date:** `2026–2035 Plan (Published 2026-04-23)`
+- **Engineering / Market Mechanism:** Voltage uprating and modular stations are reinforcement options. For equal apparent power, resistance and power factor, doubling voltage halves current and quarters conductor $I^2R$ loss; insulation, equipment and protection must also permit uprating.
+- **Effect and Evidence Scope:** The IP2026 investment program forecasts lower residual demand deficits after planned construction. Its portfolio totals are planning quantities, not benefits caused solely by 10-to-20 kV conversion.
 - **Target Enexis Bottleneck:** All 5 provinces (HS/MS, MS-T/MS-D 48,400 km, LS 69,400 km)
-- **Authoritative Source:** [Enexis Definitief Investeringsplan 2026-2035 (Chapters 4, 6 & 8)](https://edge-www.enexis.nl/v1/media/edge/images/project/enexisnl/enexisnl/over-ons-pdf/enexis-netbeheer-investeringsplan-2026-definitief.pdf)
+- **Source or Background Reference:** [Enexis Definitief Investeringsplan 2026-2035 (Chapters 4, 6 & 8)](https://edge-www.enexis.nl/v1/media/edge/images/project/enexisnl/enexisnl/over-ons-pdf/enexis-netbeheer-investeringsplan-2026-definitief.pdf)
 
-### `SOL-08` — Societal Prioritization (ACM/UIT/652233), 195 MW Buffer Release & 'Eerder aanvragen'
-- **Domain & Voltage Scope:** `Regulation & Queue Governance` • **Active Window:** `2026-10-01 ('Eerder aanvragen') & 2026-10-19 (195 MW Release)`
-- **Engineering / Market Mechanism:** Replaces pure first-come-first-served allocation with 3 priority tiers (Cat 1 Congestieverzachters, Cat 2 Veiligheid, Cat 3 Basisbehoeften incl. housing/schools) and bundles municipal permits early ('Eerder aanvragen').
-- **Quantified Impact:** 195 MW demand capacity released on 19 Oct 2026 across 101 of 120 HS/MS stations to clear ~2,500 queued Cat 2 & Cat 3 societal projects.
+### `SOL-08` — Societal Prioritization and Municipal 'Eerder aanvragen'
+- **Domain & Voltage Scope:** Regulation & Queue Governance • **Source / Scenario Date:** `2026-10-01 (earlier applications); staged capacity release from October 2026`
+- **Engineering / Market Mechanism:** The repaired priority framework distinguishes congestion relievers, safety and basic needs, subject to eligibility. Municipal earlier applications support planning up to ten years ahead; they do not guarantee capacity.
+- **Effect and Evidence Scope:** October 2026 map: phased allocation of up to 195 MW for about 2,500 priority applications (south up to 97 MW/1,200; north up to 98 MW/1,300). These are planned maxima, not completed allocations. The former 101-station count is unsupported. Source: https://www.enexisgroep.nl/media/arahmaos/landkaart-vrijgave-capaciteit-v1.pdf
 - **Target Enexis Bottleneck:** Merged kleinverbruik/grootverbruik societal waiting queue (>85,000 blocked homes)
-- **Authoritative Source:** [Enexis: Ruimte vrij op het stroomnet voor klanten op de wachtlijst (195 MW)](https://www.enexis.nl/nieuws/2026/10/ruimte-vrij-op-het-stroomnet-voor-klanten-op-de-wachtlijst)
+- **Source or Background Reference:** [Enexis — Ruimte vrij op het stroomnet voor klanten op de wachtlijst](https://www.enexis.nl/nieuws/2026/10/ruimte-vrij-op-het-stroomnet-voor-klanten-op-de-wachtlijst)
 
-### `SOL-09` — ACM 'GOTORK' Hoarded-Capacity Reclamation (Use-It-Or-Lose-It, ACM/UIT/612014)
-- **Domain & Voltage Scope:** `Regulation & Queue Governance` • **Active Window:** `Codebesluit 2024-04-16 / Enexis Enforcement Nov 2024 – 2026`
-- **Engineering / Market Mechanism:** Enforces Netcode Elektriciteit Art. 7.13 (Stcrt. 2024, 13531), empowering Enexis and TenneT in designated congestion zones to unilaterally scale back unused firm GTV (>50% or >=1 MW on MS/HS; >=10 MW on EHV/HV over 12 months) after a 2-month customer substantiation window.
-- **Quantified Impact:** In Enexis's 2025 operational pilot (Jaarverslag 2025), 14 large commercial customers were notified and 6 had hoarded GTV scaled back, reclaiming >26,000 kW (>26 MW) of 'spookcongestie' capacity for queue reallocation.
+### `SOL-09` — ACM 'GOTORK' Unused Transport Rights Procedure
+- **Domain & Voltage Scope:** Regulation & Queue Governance • **Source / Scenario Date:** `Codebesluit 2024-04-16 / Enexis Enforcement Nov 2024 – 2026`
+- **Engineering / Market Mechanism:** The GOTORK procedure can reduce unused contracted capacity in congested areas subject to usage thresholds, notice, consultation and reasonable prospective-use safeguards; it is not automatic confiscation of idle rights.
+- **Effect and Evidence Scope:** Enexis reports approaching 14 customers in its 2025 pilot; six reductions released over 26 MW of contracted rights. Reduction of rights is not necessarily an equal increase in physical network capacity.
 - **Target Enexis Bottleneck:** Underutilized Grootverbruik GTV allocations across congested MS/HS substations
-- **Authoritative Source:** [ACM Codebesluit GOTORK (ACM/UIT/612014) & Enexis Jaarverslag 2025](https://www.acm.nl/nl/publicaties/codebesluit-niet-gebruikte-transportrechten-gotork)
+- **Source or Background Reference:** [ACM Codebesluit GOTORK (ACM/UIT/612014) & Enexis Jaarverslag 2025](https://www.acm.nl/nl/publicaties/codebesluit-niet-gebruikte-transportrechten-gotork)
 
-### `SOL-10` — Enexis 'ZonBalans' (<=1,750 kVA), 'Congestieneutrale Batterij' (>1 MW) & Mandatory RTI
-- **Domain & Voltage Scope:** `Contracts & Grid Operations` • **Active Window:** `Active Enexis Operational Products (2025–2026)`
-- **Engineering / Market Mechanism:** Operational Enexis flexibility suite bypassing multi-year waitlists: (1) ZonBalans lets queued commercial PV (<=1,750 kVA) export power outside irradiance (W/m2) peaks; (2) Congestieneutrale batterij (>1 MW) pairs an ATO with a mandatory CSC prohibiting peak-coincident cycling; (3) mandatory Realtime Interface (RTI) hardware caps >1 MW Opwek via Enexis DMS.
-- **Quantified Impact:** Unlocks up to 70% of annual solar PV export immediately for queued commercial roofs/parks while guaranteeing zero peak exacerbation from >1 MW BESS and generation connections.
+### `SOL-10` — Enexis 'ZonBalans', Congestion-Neutral Batteries and RTI
+- **Domain & Voltage Scope:** Contracts & Grid Operations • **Source / Scenario Date:** `Active Enexis Operational Products (2025–2026)`
+- **Engineering / Market Mechanism:** Product-specific transport restrictions and interfaces can align generation or battery operation with local constraints. Eligibility, offered windows and control requirements must be checked against current Enexis terms.
+- **Effect and Evidence Scope:** Potential access depends on the local network and contract. The cited page does not establish a universal 70% export entitlement or an unconditional zero-congestion guarantee for batteries.
 - **Target Enexis Bottleneck:** 4–10 yr commercial Opwek & BESS queues on saturated MS feeders and HS/MS stations
-- **Authoritative Source:** [Enexis Zakelijk Flexibiliteitsoplossingen: ZonBalans, Congestieneutrale Batterij & RTI](https://www.enexis.nl/zakelijk/netcapaciteit/flexibiliteitsoplossingen/zonbalans)
+- **Source or Background Reference:** [Enexis Zakelijk Flexibiliteitsoplossingen: ZonBalans, Congestieneutrale Batterij & RTI](https://www.enexis.nl/zakelijk/netcapaciteit/flexibiliteitsoplossingen/zonbalans)
 
-### `SOL-11` — TenneT 9.1 GW TDTR (ATR85), 'MaxLimit' (+10–20%) & Cat-1 'Sequoia' BESS (200 MW / 800 MWh)
-- **Domain & Voltage Scope:** `TSO–DSO Upstream Relief` • **Active Window:** `Apr 2025 (9.1 GW TDTR) – Apr/Jun 2026 (966 MW & Sequoia)`
-- **Engineering / Market Mechanism:** Attacks the upstream TenneT blockage affecting 115 of 119 Enexis HS/MS stations via: (1) 9.1 GW off-peak HV TDTR (>=85% firm hours = 7,446 h/yr, kWgecontracteerd = EUR 0, ~50–65% tariff discount); (2) MaxLimit thermal recalibration (+10–20% across 113–1,200 HV links) + DLR (up to +30%); and (3) NL's 1st ACM Cat-1 Congestieverzachter BESS (Sequoia 200 MW / 800 MWh in Oosterhout on Geertruidenberg 150 kV).
-- **Quantified Impact:** Unlocked 966 MW HV feed-in in Noord-Brabant & Limburg (14 Apr 2026), 200 MW (80 MW Enexis) + >605 MW pipeline in West-Brabant, 130 MW in Limburg, and 236 MW immediate + 350 MW (2027) in Groningen/Drenthe + 118 MW off-peak in West-Overijssel.
+### `SOL-11` — Upstream TenneT Flexibility and Staged Capacity Release
+- **Domain & Voltage Scope:** TSO–DSO Upstream Relief • **Source / Scenario Date:** `Apr 2025 (9.1 GW TDTR) – Apr/Jun 2026 (966 MW & Sequoia)`
+- **Engineering / Market Mechanism:** Time-duration transport rights, operational limits and appropriately contracted storage may improve upstream network utilization. Quantified headroom requires the relevant network study and contract.
+- **Effect and Evidence Scope:** The April 2026 Enexis announcement comprised 70 MW in Limburg and 264 MW in Brabant immediately, plus 632 MW conditional on a station expected at end-2026; customer offers were expected later. It was not 966 MW already delivered in April.
 - **Target Enexis Bottleneck:** 115 TenneT Fase 2 met CM upstream-locked HS/MS substations across all 5 provinces
-- **Authoritative Source:** [Enexis & TenneT: Bijna 1.000 MW transportcapaciteit vrijgegeven in Brabant en Limburg](https://www.enexis.nl/nieuws/2026/04/bijna-1000-megawatt-transportcapaciteit-vrijgegeven)
+- **Source or Background Reference:** [Enexis & TenneT: Bijna 1.000 MW transportcapaciteit vrijgegeven in Brabant en Limburg](https://www.enexis.nl/nieuws/2026/04/bijna-1000-megawatt-transportcapaciteit-vrijgegeven)
 
-### `SOL-12` — RVO 'Flex-e' (EUR 28.98M), 'EHUB' (EUR 9.6M / EUR 166M Program) & 'SPRILA' (EUR 122.5M)
-- **Domain & Voltage Scope:** `Subsidies & Hub Co-Financing` • **Active Window:** `May–Oct 2026 (Flex-e) & 2026-10-01 to 2027-05-01 (EHUB)`
-- **Engineering / Market Mechanism:** National RVO grants financing customer-side congestion hardware & GTO hubs: Flex-e (Titel 4.12 RNES) funds 50% of scans/studies and 40% (up to EUR 300k) of BTM BESS, EMS, and e-boiler thermal buffers; EHUB (opened 1 Oct 2026) funds up to 70% of >=3-firm GTO hub studies alongside the EUR 166M Stimuleringsprogramma Energiehubs; SPRILA 2026 dedicates EUR 45M to commercial depot buffer batteries (EUR 60–85/kWh).
-- **Quantified Impact:** Flex-e hardware realization tier (EUR 16.15M) reached 220% subscription (EUR 35.48M applications) by 15 Oct 2026, directly co-financing peak-shaving assets for grootverbruikers in Afname congestion areas toward 500 national hubs.
-- **Target Enexis Bottleneck:** CAPEX barrier for Grootverbruikers (>3x80A), GTO Energy Hubs & e-truck depots
-- **Authoritative Source:** [RVO Subsidieregelingen Flex-e (Stcrt. 2026, 25389), EHUB & Stimuleringsprogramma Energiehubs](https://www.rvo.nl/subsidies-financiering/flex-e)
+### `SOL-12` — RVO Flex-e and Energy-Hub / Charging Support Programs
+- **Domain & Voltage Scope:** Subsidies & Hub Co-Financing • **Source / Scenario Date:** `May–Oct 2026 (Flex-e) & 2026-10-01 to 2027-05-01 (EHUB)`
+- **Engineering / Market Mechanism:** Flex-e supports eligible scans, feasibility studies and flexibility measures. Other hub and charging programs have separate eligibility, budgets and application windows; participation is not a grant award.
+- **Effect and Evidence Scope:** The 2026 Flex-e measures tier offered 40% support, normally EUR 25,000–300,000 per project, with a EUR 16.15M budget. About EUR 35.48M granted plus pending by mid-October is subscription, not all awarded or installed capacity.
+- **Target Enexis Bottleneck:** CAPEX barrier for Grootverbruikers ($> 3\times 80\text{ A}$), GTO Energy Hubs & e-truck depots
+- **Source or Background Reference:** [RVO Subsidieregelingen Flex-e (Stcrt. 2026, 25389), EHUB & Stimuleringsprogramma Energiehubs](https://www.rvo.nl/subsidies-financiering/flex-e)
 
-## 6. Tier 2 Catalog — 12 Active Field Trials & Regulatory Pilots (`TRL-01` .. `TRL-12`)
+## 6. Tier 2 Catalog — 12 Pilot and Development Reports; Status Varies (`TRL-01` .. `TRL-12`)
 
 ### `TRL-01` — NO-GIZMOS Smart Neighborhood Home Batteries (Ansen, Drenthe)
-- **Domain & Voltage Scope:** `BTM EV, Heat Pump & Home Battery` • **Active Window:** `2024 – 2026 Pilot & Evaluation Report`
+- **Domain & Voltage Scope:** BTM EV, Heat Pump & Home Battery • **Source / Scenario Date:** `2024 – 2026 Pilot & Evaluation Report`
 - **Engineering / Market Mechanism:** Enexis field trial in village Ansen (Drenthe) operating 9 smart batteries (iwell) across 8 households and the village hall (dorpshuis) steered via CGI Energy Islands software to actively damp local MS/LS solar and evening peaks instead of amplifying market-price spikes.
-- **Quantified Impact:** Empirically tests collective LV voltage stabilization and MS/LS transformer peak shaving across a rural Drenthe feeder.
+- **Effect and Evidence Scope:** The Ansen pilot uses nine batteries across eight homes and the village hall. Enexis reports a local average 5% MV peak reduction; this is not a national performance guarantee.
 - **Target Enexis Bottleneck:** Rural MS/LS E-ruimtes & 400 V LV feeders with high PV/heat-pump penetration
-- **Authoritative Source:** [Enexis Innovatieproject NO-GIZMOS: Slimme thuisbatterijen in Ansen (Drenthe)](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/no-gizmos)
+- **Source or Background Reference:** [Enexis Innovatieproject NO-GIZMOS: Slimme thuisbatterijen in Ansen (Drenthe)](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/no-gizmos)
 
 ### `TRL-02` — HomeWizard Plug-in Home Battery ('Stekkerbatterij') Grid-Aware Pilot in Limburg
-- **Domain & Voltage Scope:** `BTM EV, Heat Pump & Home Battery` • **Active Window:** `Launched Aug 2026 (Reg. cutoff 2026-10-01; runs into 2027)`
-- **Engineering / Market Mechanism:** Joint Enexis & HomeWizard province-wide research pilot in Limburg testing plug-and-play socket home batteries configured with 'slim laden' grid-aware charging/discharging schedules rather than uncoordinated all-day cycling.
-- **Quantified Impact:** Quantifies whether consumer plug-in batteries reduce or exacerbate LV feeder peaks in high-solar Limburg neighborhoods (registration open until 1 Oct 2026; running into 2027).
+- **Domain & Voltage Scope:** BTM EV, Heat Pump & Home Battery • **Source / Scenario Date:** `Launched Aug 2026 (Reg. cutoff 2026-10-01; runs into 2027)`
+- **Engineering / Market Mechanism:** Enexis and HomeWizard investigate plug-in home batteries in Limburg. HomeWizard and user settings control operation; Enexis says it does not directly control participants’ batteries.
+- **Effect and Evidence Scope:** The page describes research into local peak effects and registration through 1 October 2026. It reports no voltage ceiling, annual-yield loss or verified 2027 completion date.
 - **Target Enexis Bottleneck:** Limburg 400 V LV residential feeders with dense rooftop PV
-- **Authoritative Source:** [Enexis Innovatieproject: Impact van plug-in thuisbatterijen onderzoeken met HomeWizard](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/homewizard)
+- **Source or Background Reference:** [Enexis Innovatieproject: Impact van plug-in thuisbatterijen onderzoeken met HomeWizard](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/homewizard)
 
 ### `TRL-03` — Pilot 'Dim een beetje mee!' Residential Solar PV Curtailment (Zonnedimmer)
-- **Domain & Voltage Scope:** `BTM EV, Heat Pump & Home Battery` • **Active Window:** `Completed Enexis Pilot (Evaluated 2025–2026)`
-- **Engineering / Market Mechanism:** Completed Enexis & Zonnedimmer pilot paying households per curtailed kWh to automatically dim residential rooftop solar inverters during spring/summer midday LV overvoltage/overload events, with live compensation tracking in the Zonnedimmer app.
-- **Quantified Impact:** Prevents automatic MS/LS neighborhood substation trip-outs and inverter overvoltage (>253 V) disconnects during peak spring/summer irradiance.
+- **Domain & Voltage Scope:** BTM EV, Heat Pump & Home Battery • **Source / Scenario Date:** `Completed Enexis Pilot (Evaluated 2025–2026)`
+- **Engineering / Market Mechanism:** The completed 20 May–30 June 2025 pilot remotely dimmed participating solar inverters after Enexis calls in selected Helmond/Waalwijk neighborhoods and compensated curtailed kWh.
+- **Effect and Evidence Scope:** Enexis expanded targeted Zonnedimmer invitations in 2026. The pilot supports remote curtailment feasibility, not a measured avoided-outage count, 248.8 V ceiling or autonomous $P(U)$ control result.
 - **Target Enexis Bottleneck:** 39,150 MS/LS E-ruimtes & 400 V solar-saturated street cables
-- **Authoritative Source:** [Enexis Innovatieproject Zonnedimmer: Pilot 'Dim een beetje mee!'](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/zonnedimmer)
+- **Source or Background Reference:** [Enexis Innovatieproject Zonnedimmer: Pilot 'Dim een beetje mee!'](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/zonnedimmer)
 
 ### `TRL-04` — Netbewust Thuisladen & Publiek Laden (NBL) + GOPACS Integration
-- **Domain & Voltage Scope:** `BTM EV, Heat Pump & Home Battery` • **Active Window:** `Winter 2025 Pilot -> GOPACS Live Support 2026-09-24`
-- **Engineering / Market Mechanism:** Multi-DSO & CPO pilots (Enexis, Liander, ElaadNL, ANWB, Vattenfall, Eneco eMobility) throttling residential and public EV charging during the 16:00–21:00 winter peak. On 24 Sept 2026, GOPACS officially enabled live dispatch of Netbewust Publiek Laden.
-- **Quantified Impact:** Cuts evening EV charging peak load by up to ~50% during 16:00–21:00 with negligible morning state-of-charge impact; now scalable via GOPACS.
+- **Domain & Voltage Scope:** BTM EV, Heat Pump & Home Battery • **Source / Scenario Date:** `Winter 2025 Pilot -> GOPACS Live Support 2026-09-24`
+- **Engineering / Market Mechanism:** Netbewust thuisladen tests shifting home EV charging away from winter evening peaks. Public charging and GOPACS controllable-device features are separate initiatives and should not be treated as the same measured deployment.
+- **Effect and Evidence Scope:** Enexis reports up to 68% lower evening consumption for a fixed-tariff household subgroup in its pilot; effects depend on participants and controls, and are not a universal charging-peak reduction.
 - **Target Enexis Bottleneck:** 27 critical winter-peak HS/MS stations & urban LV charging feeders
-- **Authoritative Source:** [Enexis Innovatieproject: Netbewust thuisladen & NBNL/GOPACS NBL](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/netbewust-thuisladen)
+- **Source or Background Reference:** [Enexis Innovatieproject: Netbewust thuisladen & NBNL/GOPACS NBL](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/netbewust-thuisladen)
 
 ### `TRL-05` — Multi-Supplier BTM Device Steering & Hybrid Heat Pump Switch-Over
-- **Domain & Voltage Scope:** `BTM EV, Heat Pump & Home Battery` • **Active Window:** `Active 2025–2026 Winter Seasons`
-- **Engineering / Market Mechanism:** Joint DSO initiative with Essent, Eneco, Vattenfall, Zonneplan, and Frank Energie (plus hybrid heat pump OEMs Quatt, Intergas, Remeha, Greenchoice) shifting EVs, batteries, and switching hybrid heat pumps temporarily to gas during 07:00–10:00 and 16:00–21:00 winter peaks.
-- **Quantified Impact:** Early evaluations demonstrate 10% to 25% evening electrical peak reduction on residential feeders from smart hybrid heat pump bivalent control without indoor comfort loss.
+- **Domain & Voltage Scope:** BTM EV, Heat Pump & Home Battery • **Source / Scenario Date:** `Active 2025–2026 Winter Seasons`
+- **Engineering / Market Mechanism:** Enexis describes voluntary cooperation with energy suppliers on flexible household devices in selected areas. Device availability and enrollment vary by supplier and initiative.
+- **Effect and Evidence Scope:** The supplier-cooperation page does not establish a universal peak-reduction percentage. Dalen’s separate 10–25% result belongs to its specific heat-pump pilot (TRL-11).
 - **Target Enexis Bottleneck:** Winter evening LV/MS residential heating peaks (incl. Noord-Brabant)
-- **Authoritative Source:** [Enexis: Samenwerken met energieleveranciers om meer ruimte te maken op het stroomnet](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/samenwerken-met-energieleveranciers)
+- **Source or Background Reference:** [Enexis: Samenwerken met energieleveranciers om meer ruimte te maken op het stroomnet](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/samenwerken-met-energieleveranciers)
 
-### `TRL-06` — BuurtNet App + Free P1 Smart-Meter Dongle Neighborhood Forecasting
-- **Domain & Voltage Scope:** `BTM EV, Heat Pump & Home Battery` • **Active Window:** `Phase 2 Pilot: Dec 2025 – Apr 2026`
-- **Engineering / Market Mechanism:** Provides households in congested neighborhoods with a rolling 48-hour local grid loading forecast, personal appliance-timing advice (avoiding 07:00–10:00 & 16:00–21:00), and collective neighborhood challenges via a free P1 smart-meter dongle.
-- **Quantified Impact:** Behavioral + P1-automated peak relief on overloaded neighborhood transformers ahead of physical Buurtaanpak cable replacement.
+### `TRL-06` — BuurtNet App and Loaned P1 Dongle for Neighborhood Advice
+- **Domain & Voltage Scope:** BTM EV, Heat Pump & Home Battery • **Source / Scenario Date:** `Phase 2 Pilot: Dec 2025 – Apr 2026`
+- **Engineering / Market Mechanism:** The developing BuurtNet service offers 48-hour local advice and household insights. Pilot participants can borrow a dongle without charge; this is not free ownership.
+- **Effect and Evidence Scope:** The pilot investigates behavioral changes and local grid awareness; a guaranteed transformer-capacity gain is not established.
 - **Target Enexis Bottleneck:** Congested LS neighborhoods awaiting Buurtaanpak reinforcement
-- **Authoritative Source:** [Enexis Innovatieproject: Pilot BuurtNet](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/buurtnet)
+- **Source or Background Reference:** [Enexis Innovatieproject: Pilot BuurtNet](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/buurtnet)
 
-### `TRL-07` — LV-NExT Challenge & Open-Hardware 'Rooibot' Robotic Cable Extractor
-- **Domain & Voltage Scope:** `Grid Hardware & Robotics` • **Active Window:** `Sept 2025 – 2026 Open-Hardware Release`
-- **Engineering / Market Mechanism:** Enexis developed the 'Rooibot' mini-excavator robotic attachment (shared openly with the sector) to grip, cut, and extract heavy underground cables ergonomically, alongside the joint Enexis/Alliander/Stedin LV-NExT Challenge (Sept 2025) for plug-and-play compact MS/LS stations.
-- **Quantified Impact:** Directly attacks technician scarcity and physical installation bottlenecks responsible for Enexis's 51.6% Buurtaanpak execution rate (458 executed vs. 888 needed neighborhoods in 2026-2028).
+### `TRL-07` — LV-NExT Challenge and 'Rooibot' Cable-Extraction Prototype
+- **Domain & Voltage Scope:** Grid Hardware & Robotics • **Source / Scenario Date:** `Sept 2025 – 2026 Open-Hardware Release`
+- **Engineering / Market Mechanism:** Enexis shares information on a tested cable-extraction prototype for further development, testing and certification. Open innovation does not establish an open-source hardware/software license.
+- **Effect and Evidence Scope:** Potential ergonomic and delivery benefits remain subject to deployment. The 458/888 neighborhood planning comparison is a feasibility plan, not an executed-neighborhood rate caused by this prototype.
 - **Target Enexis Bottleneck:** Technician shortage & 69,400 km LS / 48,400 km MS cable replacement rate
-- **Authoritative Source:** [Enexis Innovatieproject: Slimmer kabels rooien met de Rooibot](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/rooibot)
+- **Source or Background Reference:** [Enexis Innovatieproject: Slimmer kabels rooien met de Rooibot](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/rooibot)
 
 ### `TRL-08` — GOPACS Active Reactive Power ('Blindvermogen') Pilot & Joule4Joule Neighborhood Storage
-- **Domain & Voltage Scope:** `GOPACS & Multi-Carrier Storage` • **Active Window:** `2025-04-28 (GOPACS Q-Pilot) – 2026`
-- **Engineering / Market Mechanism:** GOPACS pilot (announced 28 April 2025) compensating industrial/distributed assets for active reactive-power (Q) injection/absorption to improve cos(phi) and free apparent MVA capacity, paired with Enexis's Joule4Joule electricity + thermal water-basin neighborhood storage pilot.
-- **Quantified Impact:** Reduces reactive current |I| = sqrt(P^2+Q^2)/V on inductive heat-pump/motor feeders and shifts seasonal/diurnal solar surpluses into neighborhood heat buffers.
+- **Domain & Voltage Scope:** GOPACS & Multi-Carrier Storage • **Source / Scenario Date:** `2025-04-28 (GOPACS Q-Pilot) – 2026`
+- **Engineering / Market Mechanism:** Research lead combining reactive-power services with electricity/heat storage concepts. Source access and project-specific operating evidence remain incomplete; no integrated deployment is established here.
+- **Effect and Evidence Scope:** Reactive support can change current and voltage subject to network conditions. The cited pilot does not establish a measured seasonal-storage benefit or guaranteed additional MW.
 - **Target Enexis Bottleneck:** Inductive MS feeders with poor power factor & all-electric districts
-- **Authoritative Source:** [GOPACS Pilot compensatie blindvermogen & Enexis Joule4Joule](https://www.gopacs.eu/nieuws/pilot-blindvermogen/)
+- **Source or Background Reference:** [GOPACS Pilot compensatie blindvermogen & Enexis Joule4Joule](https://www.gopacs.eu/nieuws/pilot-blindvermogen/)
 
-### `TRL-09` — Prefab 'Transportverdeelstations' (10->120/yr), 'Grijze Weide' & Prysmian Plug-In MV Connectors
-- **Domain & Voltage Scope:** `Execution & Modular Build` • **Active Window:** `Jan 2025 – H1 2026 Rollout`
-- **Engineering / Market Mechanism:** Industrialized construction alliance closing Enexis's EUR 514M maakbaarheidsgat: standardized prefab MV transport distribution stations (800 in 8 yrs), 'grijze weide' outside-the-fence buildouts (Kelpen-Oler 85->200 MVA), DSO-challenge winner Prysmian flexible plug-in MV connectors, EUR 8.5B+ 8–12 yr contractor alliances, 2,700 transformers/yr tender, and the 9,000 m2 Best refurbishment hub.
-- **Quantified Impact:** Scales MV transport station output 10x–12x (10 -> 100–120/yr, -12 months build time), cuts transformer-house MV hookup time by 50% (2 days -> 1 day), and doubled H1 2026 physical additions (1,150 MVA vs. 520 MVA in H1 2025, +121%).
+### `TRL-09` — Prefab Transport Distribution Stations and Standardized Construction
+- **Domain & Voltage Scope:** Execution & Modular Build • **Source / Scenario Date:** `Jan 2025 – H1 2026 Rollout`
+- **Engineering / Market Mechanism:** Enexis announced a standardized construction approach and plans for 800 transport distribution stations over eight years. Other connector, tender and refurbishment initiatives need their own evidence.
+- **Effect and Evidence Scope:** The stated goal is 100–120 stations annually versus roughly ten previously, with up to a year shorter construction. These are targets; H1 2026 gross MVA realization does not prove causality or the target annual rate.
 - **Target Enexis Bottleneck:** Technician & civil execution bottleneck across MS transport stations and 39,150 E-ruimtes
-- **Authoritative Source:** [Enexis Groep: Nieuwe bouwmethode versnelt transportverdeelstations van 10 naar 120 per jaar](https://www.enexisgroep.nl/nieuws/nieuwe-bouwmethode-enexis-zorgt-voor-grote-versnelling-in-bouwtijd-van-transportverdeelstations/)
+- **Source or Background Reference:** [Enexis Groep: Nieuwe bouwmethode versnelt transportverdeelstations van 10 naar 120 per jaar](https://www.enexisgroep.nl/nieuws/nieuwe-bouwmethode-enexis-zorgt-voor-grote-versnelling-in-bouwtijd-van-transportverdeelstations/)
 
-### `TRL-10` — Mobile MV Frost-Peak Battery (Oudleusen, 1.27 MVA / 1.69 MWh) & >30,000 Digitized E-ruimtes
-- **Domain & Voltage Scope:** `Grid Hardware & Telemetry` • **Active Window:** `2025-11-26 (Oudleusen BESS) & FY 2025 Telemetry Rollout`
-- **Engineering / Market Mechanism:** Deploys 4 containerized mobile MV battery units (318 kVA / 422 kWh each = 1,272 kVA / 1,688 kWh) in Oudleusen (Overijssel) to shave <=2 C winter frost peaks on Station Ommen Dante (OMD-a), paired with digital telemetry across >30,000 of Enexis's ~39,150 transformer stations and >100% dynamic dubbelrail MV loading.
-- **Quantified Impact:** Prevents winter load-shedding on rural MV feeders while >30,000 digitized stations enabled Enexis in Groningen (2025) to withdraw blanket HV station congestion and isolate scarcity strictly to specific MS-T sections.
+### `TRL-10` — Mobile Winter-Peak Battery in Oudleusen (1.272 MVA / 1.688 MWh)
+- **Domain & Voltage Scope:** Grid Hardware & Telemetry • **Source / Scenario Date:** `2025-11-26 (Oudleusen BESS) & FY 2025 Telemetry Rollout`
+- **Engineering / Market Mechanism:** Enexis announced four temporary battery containers in Oudleusen, each 318 kVA and 422 kWh, for expected winter peak relief.
+- **Effect and Evidence Scope:** The installation was intended to reduce preventive outages. The announcement is not a completed-winter effectiveness study or evidence of a four-hour N-1 reserve, STATCOM or signed-PTDF control outcome.
 - **Target Enexis Bottleneck:** Winter frost-peak MV pockets (Station Ommen Dante) & unmonitored MS/LS substations
-- **Authoritative Source:** [Enexis Groep: Mobiele batterij in Oudleusen (1,27 MVA) & Jaarverslag 2025 Dynamisch Systeembeheer](https://www.enexisgroep.nl/nieuws/enexis-plaatst-mobiele-batterij-in-oudleusen-om-winterse-stroompieken-op-te-vangen/)
+- **Source or Background Reference:** [Enexis Groep: Mobiele batterij in Oudleusen (1,27 MVA) & Jaarverslag 2025 Dynamisch Systeembeheer](https://www.enexisgroep.nl/nieuws/enexis-plaatst-mobiele-batterij-in-oudleusen-om-winterse-stroompieken-op-te-vangen/)
 
-### `TRL-11` — Pilot 'DACS-HW' Hybrid Heat Pump Steering (Dalen, Drenthe) & 'Joule4Joule' 4-District Storage
-- **Domain & Voltage Scope:** `BTM Heat & Multi-Carrier Storage` • **Active Window:** `2025-04-09 (Joule4Joule MOOI) & 2025-11-27 (DACS-HW Dalen Results)`
-- **Engineering / Market Mechanism:** In Dalen (Drenthe), Enexis, TU Eindhoven, Intergas, Enablemi, and Inversable centrally steered 100 household hybrid heat pumps (~40% neighborhood participation) with a resident comfort opt-out button; in parallel, Enexis leads the RVO MOOI Joule4Joule consortium building 4 neighborhood electricity + thermal water-basin storage pilots.
-- **Quantified Impact:** DACS-HW empirically achieved a 10% to 25% reduction in the evening LV electricity peak with zero comfort loss, while Joule4Joule stores daytime rooftop PV locally ('salderen naar de wijkopslag').
+### `TRL-11` — DACS-HW Hybrid Heat-Pump Pilot in Dalen
+- **Domain & Voltage Scope:** BTM Heat & Multi-Carrier Storage • **Source / Scenario Date:** `2025-04-09 (Joule4Joule MOOI) & 2025-11-27 (DACS-HW Dalen Results)`
+- **Engineering / Market Mechanism:** The consortium centrally steered 100 hybrid heat pumps in Dalen, with approximately 40% neighborhood participation and residents able to opt out for comfort.
+- **Effect and Evidence Scope:** Enexis reports 10–25% evening-peak reduction for this neighborhood and test setup, with comfort preserved. It does not report the repository’s synthetic thermal temperatures, a 72-hour frost test or proved transformer-burnout prevention.
 - **Target Enexis Bottleneck:** Winter LV heating peaks & summer PV backfeed across residential neighborhoods
-- **Authoritative Source:** [Enexis Groep: Pilot DACS-HW in Dalen (100 hybride warmtepompen) & Innovatieproject Joule4Joule](https://www.enexisgroep.nl/nieuws/slimme-aansturing-van-hybride-warmtepompen-biedt-oplossing-tegen-netcongestie-op-het-laagspanningsnet-pilot-dacs-hw-in-dalen-toont-het-potentieel-aan/)
+- **Source or Background Reference:** [Enexis Groep — DACS-HW pilot Dalen results, 27 November 2025](https://www.enexisgroep.nl/nieuws/slimme-aansturing-van-hybride-warmtepompen-biedt-oplossing-tegen-netcongestie-op-het-laagspanningsnet-pilot-dacs-hw-in-dalen-toont-het-potentieel-aan/)
 
-### `TRL-12` — Enexis 'Groengasboosters' (Eursinge, Tilburg, Mill — 139 Mm3/yr) & Smart DBS Pressure Stations
-- **Domain & Voltage Scope:** `Multi-Carrier Green Gas Relief` • **Active Window:** `2024 – Aug 2026 (Eursinge, Tilburg, Mill & DBS Pilot)`
-- **Engineering / Market Mechanism:** Containerized compressors transferring excess summer biomethane from Enexis's regional gas rings into Gasunie's high-pressure national grid (NL's 1st commissioned at Eursinge/Wijster Drenthe, expanded 2025–2026 to Tilburg & Mill Noord-Brabant toward ~20 boosters by 2030), paired with 2 smart pressure-monitoring stations (DBS) automating feed-in priority.
-- **Quantified Impact:** Saves ~2 million m3/yr (~20 GWh_th/yr) of green gas per booster from curtailment; Enexis's grid already injects 139 Mm3/yr in 2025 (41.4% of all Dutch green gas = ~1.36 TWh_th/yr), supplying renewable fuel for bivalent winter peak-shaving.
+### `TRL-12` — Enexis 'Groengasboosters' (Eursinge, Tilburg, Mill — $139\text{ Mm}^3/\text{yr}$) & Smart DBS Pressure Stations
+- **Domain & Voltage Scope:** Multi-Carrier Green Gas Relief • **Source / Scenario Date:** `2024 – Aug 2026 (Eursinge, Tilburg, Mill & DBS Pilot)`
+- **Engineering / Market Mechanism:** Gas boosters can move local biomethane into higher-pressure networks when regional acceptance is constrained. Specific locations, availability and future expansion require project records.
+- **Effect and Evidence Scope:** Enexis reports $139\text{ million m}^3$ green-gas injection in 2025. This annual total does not establish dedicated winter backup, savings per booster or the asserted national share.
 - **Target Enexis Bottleneck:** Rural biomethane curtailment & winter molecular backup for hybrid industrial/residential heating
-- **Authoritative Source:** [Enexis Innovatieproject: Groen gas booster & Jaarverslag 2025 (139 Mm3 groengas)](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/groen-gas-booster)
+- **Source or Background Reference:** [Enexis Innovatieproject: Groen gas booster & Jaarverslag 2025 ($139\text{ Mm}^3$ groengas)](https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties/groen-gas-booster)
 
-## 7. Tier 3 Catalog — 9 Quantitative Engineering & Multi-Carrier R&D Leads (`RND-01` .. `RND-09`)
+## 7. Tier 3 Catalog — 9 Research Proposals; Benefits Not Established (`RND-01` .. `RND-09`)
 
-### `RND-01` — SCADA-Automated Dynamic 'Netopeningen' Radial Topology Optimization (MISOCP)
-- **Domain & Voltage Scope:** `Algorithmic & Multi-Carrier R&D` • **Active Window:** `v2.0 Validated Physics Lead (2026)`
-- **Engineering / Market Mechanism:** Replaces static seasonal normally-open ring switches (netopeningen) with day-ahead/intraday Mixed-Integer Second-Order Cone Programming (MISOCP) radial spanning-forest reconfiguration across adjacent HS/MS voedingsgebieden using remote-controlled RMUs.
-- **Quantified Impact:** Validated on our exact AC DistFlow Zwolle ZLH <-> ZLF 10 kV ring benchmark (Tab 2): shifting open switch E_TIE_4_5 -> E_RING_2_3 cuts peak feeder loading from 112.8% to 67.5%, cuts I^2R losses by -53.4% (204.0 -> 95.0 kW), and lifts min voltage from 0.9586 to 0.9813 p.u.
+### `RND-01` — Research: Dynamic Normally Open Point Reconfiguration
+- **Domain & Voltage Scope:** Algorithmic & Multi-Carrier R&D • **Source / Scenario Date:** `Authored synthetic benchmark (2026)`
+- **Engineering / Market Mechanism:** Research proposal for remotely controlled radial reconfiguration, subject to upstream capacity, protection, switching and voltage constraints. The repository evaluates a small candidate sweep, not an implemented MISOCP control system.
+- **Effect and Evidence Scope:** Synthetic 7.30 km benchmark: 112.8% to 67.5% peak loading and 204.0 to 95.0 kW losses under authored inputs. It is not actual Zwolle feeder data, a TNO field result or a deployable switching instruction.
 - **Target Enexis Bottleneck:** Asymmetrically loaded adjacent HS/MS stations (e.g., ZLH/ZLF, EHVW/EHVN, HTN/OS)
-- **Authoritative Source:** [Enexis Open Asset Data (Liggingsgegevens) & Exact AC DistFlow Pipeline](https://www.enexis.nl/over-ons/waar-staan-wij-voor/open-data)
+- **Source or Background Reference:** [Repository synthetic branch-flow benchmark; Enexis open-data portal is background only](https://www.enexis.nl/over-ons/waar-staan-wij-voor/open-data)
 
-### `RND-02` — KNMI-Coupled IEC 60076-7 Dynamic Transformer Rating (DTR) on Winter Watchlist Stations
-- **Domain & Voltage Scope:** `Algorithmic & Multi-Carrier R&D` • **Active Window:** `v2.0 Engineering Lead (2026)`
-- **Engineering / Market Mechanism:** Couples high-resolution KNMI ambient temperature/wind forecasts with IEC 60076-7 two-time-constant top-oil (tau_oil ~ 150-210 min) and winding hot-spot differential equations to safely exploit cold winter air (-5 to +5 C vs. 20 C rated) during 2-4 hour evening peaks.
-- **Quantified Impact:** Potential +12% to +20% cyclic winter evening MVA emergency/non-firm transfer headroom across Enexis's 27 critical winter watchlist stations while bounding Arrhenius insulation aging V_aging(t) <= 1.0.
+### `RND-02` — Research: Weather-Informed Dynamic Transformer Rating
+- **Domain & Voltage Scope:** Algorithmic & Multi-Carrier R&D • **Source / Scenario Date:** `v2.0 Engineering Lead (2026)`
+- **Engineering / Market Mechanism:** Proposal to combine weather observations with calibrated transformer thermal models. The current repository uses assumed temperature and load profiles and does not ingest KNMI weather or field telemetry.
+- **Effect and Evidence Scope:** No site-specific MVA headroom or safe aging bound is established. Equipment parameters, enclosure effects, loading history and contingency requirements need validation.
 - **Target Enexis Bottleneck:** 27 critical winter-peak HS/MS watchlist stations (e.g., 's-Hertogenbosch Noord)
-- **Authoritative Source:** [KNMI Open Data Platform + Enexis Update Netcapaciteit September 2026](https://dataplatform.knmi.nl/)
+- **Source or Background Reference:** [KNMI Open Data Platform + Enexis Update Netcapaciteit September 2026](https://dataplatform.knmi.nl/)
 
 ### `RND-03` — Signed-PTDF 'Congestieverzachter' BESS Siting with Anti-Gaming SoC Envelopes
-- **Domain & Voltage Scope:** `Algorithmic & Multi-Carrier R&D` • **Active Window:** `v2.0 Optimization Lead (2026)`
-- **Engineering / Market Mechanism:** Sites Category 1 priority BESS (ACM/UIT/652233) at MS busbars maximizing directional flow relief sgn(P_0)*PTDF_e,v, bound by automated SCADA State-of-Charge envelopes that pre-empty/pre-charge ahead of forecasted station peaks so wholesale EPEX arbitrage cannot worsen local congestion.
-- **Quantified Impact:** Directly targets the 4 stations driving 52.8% of Enexis's 2026 flex volume: Moerdijk (124,516 MWh), Geertruidenberg (66,976 MWh), Roosendaal (61,687 MWh), and Oosteind (61,478 MWh), plus Vierverlaten 10 (99,154 MWh in 2030).
+- **Domain & Voltage Scope:** Algorithmic & Multi-Carrier R&D • **Source / Scenario Date:** `v2.0 Optimization Lead (2026)`
+- **Engineering / Market Mechanism:** Research proposal to locate and dispatch storage using directional network sensitivities and state-of-charge constraints. Eligibility for priority and actual congestion relief require operator assessment.
+- **Effect and Evidence Scope:** The four listed Brabant stations account for about 52.8% of combined theoretical 2026 flex MWh. This concentration does not establish achievable storage relief or chronological charging opportunities.
 - **Target Enexis Bottleneck:** Top Bijlage 10.6 MWh flexibility stations & ACM Category 1 fast-track queue
-- **Authoritative Source:** [ACM Codebesluit Prioriteringsruimte 2025 (ACM/UIT/652233) & Enexis IP 2026 Bijlage 10.6](https://www.acm.nl/nl/publicaties/codebesluit-prioriteringsruimte-transportverzoeken-2025)
+- **Source or Background Reference:** [ACM Codebesluit Prioriteringsruimte 2025 (ACM/UIT/652233) & Enexis IP 2026 Bijlage 10.6](https://www.acm.nl/nl/publicaties/codebesluit-prioriteringsruimte-transportverzoeken-2025)
 
 ### `RND-04` — Industrial 'Blokstroom' + High-Pressure Steam / PCM Thermal Accumulators
-- **Domain & Voltage Scope:** `Algorithmic & Multi-Carrier R&D` • **Active Window:** `v2.0 Multi-Carrier Lead (2026)`
-- **Engineering / Market Mechanism:** Couples SDE++ industrial electrode boilers (15-50 MW) with Ruths pressurized-water steam accumulators or phase-change thermal salt/ceramic bricks charged at 3-4x nominal rate during the 00:00–06:00 Blokstroom window (75% GTV discount) + midday solar troughs, discharging 24/7 process heat at zero daytime electrical MW.
-- **Quantified Impact:** Converts +880 MW of Enexis_MS_Primary (+785 MW pure Enexis MS + +95 MW Enexis/RENDO corridor) agro-food/paper/manufacturing batch heat demand from peak-coincident load into off-peak valley filling (note: Ruths steam accumulators buffer <=1.5 h transients; 18 h daytime bridging requires high-density solid sensible/PCM storage or bivalent hybrid gas).
+- **Domain & Voltage Scope:** Algorithmic & Multi-Carrier R&D • **Source / Scenario Date:** `v2.0 Multi-Carrier Lead (2026)`
+- **Engineering / Market Mechanism:** Research proposal to combine suitable industrial electric heating with thermal storage and available off-peak transport windows. Charge power, usable heat capacity, losses and process continuity must be sized together.
+- **Effect and Evidence Scope:** The authored +880 MW MS-domain cluster estimate is not verified flexible heat demand. No universal 18-hour bridge, zero daytime demand or fixed steam-accumulator duration is established.
 - **Target Enexis Bottleneck:** Agro-food, dairy, starch & paper clusters on Enexis 10/20 kV MS-T feeders
-- **Authoritative Source:** [PBL/TNO MIDDEN Industrial Decarbonisation Database & RVO SDE++](https://www.pbl.nl/en/middenweb)
+- **Source or Background Reference:** [PBL/TNO MIDDEN Industrial Decarbonisation Database & RVO SDE++](https://www.pbl.nl/en/middenweb)
 
-### `RND-05` — Privacy-Preserving Bayesian / GNN LV State Estimation Across 39,150 E-ruimtes
-- **Domain & Voltage Scope:** `Algorithmic & Multi-Carrier R&D` • **Active Window:** `v2.0 Data-Science Lead (2026)`
-- **Engineering / Market Mechanism:** Fuses Enexis LS-capaciteitskaart, Liggingsgegevens cable R/X parameters, CBS 10/20-regel postcode aggregates, and KNMI irradiance/temperature into a physics-informed Graph Neural Network / Gaussian Process state estimator to predict unmeasured 400 V street phase unbalance and EN 50160 voltage bounds.
-- **Quantified Impact:** Targets predictive Buurtaanpak prioritization across the 430 deferred LV neighborhoods (888 needed vs. 458 executable in 2026-2028) while strictly respecting Dutch 10/20-regel privacy law.
+### `RND-05` — Research: LV State Estimation from Available Network and Weather Data
+- **Domain & Voltage Scope:** Algorithmic & Multi-Carrier R&D • **Source / Scenario Date:** `v2.0 Data-Science Lead (2026)`
+- **Engineering / Market Mechanism:** Proposal to combine permissioned network data, aggregated consumption and weather with state estimation. These inputs and a trained validated model are not implemented by the illustrative repository figures.
+- **Effect and Evidence Scope:** Potential prioritization benefit is unquantified. The 430-neighborhood planning difference is not a measured deployment backlog; aggregation rules alone do not certify privacy compliance.
 - **Target Enexis Bottleneck:** 39,150 MS/LS transformer houses & 69,400 km unmetered 400 V LV street cables
-- **Authoritative Source:** [Energiedatawijzer Open Energy Portal (10/20-regel) & Enexis Open Data](https://energiedatawijzer.nl/)
+- **Source or Background Reference:** [Enexis open-data and energy-data portals — potential inputs; dataset-specific access and privacy assessment required](https://energiedatawijzer.nl/)
 
 ### `RND-06` — ACM Time-Differentiated Network Tariffs (GV 2028 & KV 2029) with Randomized EMS Anti-Rebound
-- **Domain & Voltage Scope:** `Tariff Design & Anti-Rebound Control` • **Active Window:** `ACM Draft Decisions Published 2026-10-08 (Target Entry: 2028 GV / 2029 KV)`
-- **Engineering / Market Mechanism:** Implements ACM's 8 Oct 2026 draft code decisions replacing flat 3x25A residential fees (~1/3 fixed + ~2/3 volume/ToU EUR/kWh with 17:00–22:00 winter peak, ACM/24/193312 for 2029) and time-blind regional kWmax charges (ACM/UIT/674739 for 2028), augmented with randomized EV/BESS start-time dithering to eliminate 22:00 step-boundary rebound spikes.
-- **Quantified Impact:** ACM/Berenschot & CE Delft (240472) project ~10% household peak reduction (~1.0 GW nationally), freeing distribution room to connect ~700,000 additional homes (with ~60% of households paying less) plus ~5% industrial peak shift.
+- **Domain & Voltage Scope:** Tariff Design & Anti-Rebound Control • **Source / Scenario Date:** `ACM Draft Decisions Published 2026-10-08 (Target Entry: 2028 GV / 2029 KV)`
+- **Engineering / Market Mechanism:** Research proposal linked to ACM’s October 2026 tariff consultation: regional large users targeted for 2028 and small users for 2029. Randomized device start times are an additional proposed control measure, not a proved elimination of rebound.
+- **Effect and Evidence Scope:** Published expected household peak effects are modeling estimates, not observed connections. A universal industrial reduction or achieved 700,000-home capacity release is not established.
 - **Target Enexis Bottleneck:** Coincident 17:00–22:00 residential LV winter peaks & time-blind industrial kWmax tariffs
-- **Authoritative Source:** [ACM Ontwerp-codebesluiten Tijdsafhankelijke Nettarieven Klein- & Grootverbruik (8 okt 2026)](https://www.acm.nl/nl/publicaties/acm-publiceert-voorstel-voor-tijdsafhankelijke-nettarieven-voor-huishoudens-die-ruimte-op-het-elektriciteitsnet-moeten-vergroten)
+- **Source or Background Reference:** [ACM Ontwerp-codebesluiten Tijdsafhankelijke Nettarieven Klein- & Grootverbruik (8 okt 2026)](https://www.acm.nl/nl/publicaties/acm-publiceert-voorstel-voor-tijdsafhankelijke-nettarieven-voor-huishoudens-die-ruimte-op-het-elektriciteitsnet-moeten-vergroten)
 
 ### `RND-07` — On-Load Regulated Distribution Transformers (RDT / LV OLTC) + 4-Leg Active Phase Balancers
-- **Domain & Voltage Scope:** `LV Power Electronics & Voltage Control` • **Active Window:** `v2.1 LV Hardware Lead (Phase to Phase / TNO-2025-R11978, Feb 2026)`
-- **Engineering / Market Mechanism:** Replaces fixed-tap MV/LV transformers in voltage-constrained E-ruimtes with vacuum-switched on-load RDTs (+/-8–10% in 9 steps, ~15 switches/day) decoupling 400 V cables from 10/20 kV swings, paired with mid-feeder 4-leg SiC active phase balancers eliminating neutral-shift dV_N = Z_N(I_a+I_b+I_c) where EN 50160 (207–253 V) binds at just 45–65% thermal ampacity.
-- **Quantified Impact:** Unlocks +40% to +90% PV/Opwek & +35% to +75% EV/HP Afname hosting capacity via RDT alone — and +75% to +120% combined with phase balancing (-60% to -85% neutral I_N^2*R_N losses) at 15–30% CAPEX and zero street excavation across 430 deferred Buurtaanpak neighborhoods (TNO-2025-R11978: EUR 4.5B–24.5B national grid CAPEX savings).
-- **Target Enexis Bottleneck:** 430 deferred Buurtaanpak LV neighborhoods & long rural 400 V feeders (>350 m)
-- **Authoritative Source:** [Phase to Phase Regelbare Distributietrafo & TNO-2025-R11978 Decentrale Energiesystemen](https://www.phasetophase.nl/kennis-over-netten/ontwerpen-en-bedrijfsvoering/regelbare-distributietrafo/)
+- **Domain & Voltage Scope:** LV Power Electronics & Voltage Control • **Source / Scenario Date:** `v2.1 LV Hardware Lead (Phase to Phase / TNO-2025-R11978, Feb 2026)`
+- **Engineering / Market Mechanism:** Research proposal for regulated distribution transformers and phase balancing on voltage-constrained feeders. Ratings, tap steps, protection and neutral-current effects depend on equipment and site conditions.
+- **Effect and Evidence Scope:** No universal +75–120% hosting-capacity gain, fixed CAPEX fraction or zero-excavation installation time is established. Broad TNO investment-potential estimates do not validate this hardware design.
+- **Target Enexis Bottleneck:** Voltage-constrained LV feeders; the 430-neighborhood planning difference is not an executed backlog count
+- **Source or Background Reference:** [Phase to Phase — regulated distribution transformers (technical background)](https://www.phasetophase.nl/kennis-over-netten/ontwerpen-en-bedrijfsvoering/regelbare-distributietrafo/)
 
-### `RND-08` — MV Soft Open Points (Back-to-Back SiC VSC at Netopeningen) & NPR 9090 Bipolar +/-350/700V DC Hubs
-- **Domain & Voltage Scope:** `MV Power Electronics & DC Microgrids` • **Active Window:** `v2.1 Power-Electronics Lead (TU Delft Green Village / NEN NPR 9090, 2025–2026)`
-- **Engineering / Market Mechanism:** Upgrades mechanical MS netopeningen (RND-01) to 1–5 MVA back-to-back SiC converters transferring continuous active P across asynchronous TenneT 110/150 kV phase angles (d_A != d_B) while injecting independent dual-bus STATCOM Q and blocking fault currents in <2 ms, paired with NPR 9090 bipolar +/-350/700 V DC business-park microgrids directly linking PV, BESS, and EV/MCS chargers.
-- **Quantified Impact:** SiC SOP sized at 10–20% of feeder MVA unlocks +30% to +70% MVA feeder hosting capacity and cuts I^2R losses by 15–35%; bipolar DC microgrids eliminate DC-AC-DC stages (-8% to -10% energy loss) and save up to 50–75% copper on lighting/industrial corridors.
+### `RND-08` — MV Soft Open Points (Back-to-Back SiC VSC at Netopeningen) & NPR 9090 Bipolar $\pm 350/700\text{ V}$ DC Hubs
+- **Domain & Voltage Scope:** MV Power Electronics & DC Microgrids • **Source / Scenario Date:** `v2.1 Power-Electronics Lead (TU Delft Green Village / NEN NPR 9090, 2025–2026)`
+- **Engineering / Market Mechanism:** Research proposal for controlled power-electronic links and DC hubs joining compatible generation, storage and loads. Converter rating, isolation, fault response, protection and grid interfaces require detailed design.
+- **Effect and Evidence Scope:** Hosting-capacity, conversion-loss and copper savings are site-dependent and unverified here. The Green Village background does not establish the former universal percentage ranges.
 - **Target Enexis Bottleneck:** 48,400 km 10/20 kV MS rings across asynchronous HS/MS pockets & 31,400 km OV lighting cables
-- **Authoritative Source:** [TU Delft The Green Village DC Opportunities (+/-350/700 V DC & Nieuw Reijerwaard)](https://thegreenvillage.tudelftcampus.nl/projecten/dc-opportunities)
+- **Source or Background Reference:** [TU Delft The Green Village DC Opportunities — project background, not validation of repository percentages](https://thegreenvillage.tudelftcampus.nl/projecten/dc-opportunities)
 
 ### `RND-09` — Bivalent Hybrid Electrification (Groengas / Hynetwork) & Heavy-Duty E-Truck 'Charging Energy Hubs'
-- **Domain & Voltage Scope:** `Multi-Carrier & Heavy E-Freight` • **Active Window:** `v2.1 Multi-Carrier & E-Logistics Lead (ElaadNL Jan 2026 & Hynetwork Sept 2026)`
-- **Engineering / Market Mechanism:** Two high-leverage peak-shaving architectures: (1) sizing industrial e-boilers/MVR heat pumps to 25–45% of peak thermal load (85–95% annual MWh_th electrified under TDTR >=85% firm hours) while covering the 150–400 h/yr winter cold tail via Enexis groengas (139 Mm3/yr) or Gasunie Hynetwork/HyStock (960 GWh Zuidwending); and (2) steering 16:00 e-truck arrivals + MCS fast-charging behind local PV/BESS + 00:00–06:00 Blokstroom.
-- **Quantified Impact:** Bivalent hybrid sizing eliminates 55% to 80% of incremental industrial electrical GTV (MW); ElaadNL (28 Jan 2026) proves Charging Energy Hubs cut peak-hour grid loading by nearly 60% (57% peak shift, +55% local PV/wind match) across ~500 prime Dutch business parks (75% of 17–20 TWh/yr freight load).
-- **Target Enexis Bottleneck:** +880 MW Enexis_MS_Primary (+785 MW pure Enexis MS + +95 MW Enexis/RENDO) industrial heat pipeline & Brabant/Limburg/Overijssel A67/A2/A58/A1 logistics parks
-- **Authoritative Source:** [ElaadNL Charging Energy Hubs (28 jan 2026) & Gasunie Hynetwork / HyStock](https://elaad.nl/onderzoek-combineren-van-logistieke-laadvraag-met-lokale-opwek-en-opslag-heeft-potentie/)
+- **Domain & Voltage Scope:** Multi-Carrier & Heavy E-Freight • **Source / Scenario Date:** `v2.1 Multi-Carrier & E-Logistics Lead (ElaadNL Jan 2026 & Hynetwork Sept 2026)`
+- **Engineering / Market Mechanism:** Research proposal to size hybrid industrial heat against its load-duration curve and coordinate freight charging with local generation, storage and transport windows. An 85%-of-hours right does not imply 85–95% annual heat electrification.
+- **Effect and Evidence Scope:** ElaadNL’s January 2026 simulations indicate nearly 60% peak-hour reduction potential and identify about 500 promising locations; these are not measured deployments. No universal 55–80% industrial GTV reduction is established.
+- **Target Enexis Bottleneck:** Potential industrial heat and freight-charging constraints; the repository MS-domain MW allocation remains an authored estimate.
+- **Source or Background Reference:** [ElaadNL Charging Energy Hubs (28 jan 2026) & Gasunie Hynetwork / HyStock](https://elaad.nl/onderzoek-combineren-van-logistieke-laadvraag-met-lokale-opwek-en-opslag-heeft-potentie/)

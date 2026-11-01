@@ -1,0 +1,357 @@
+{
+  "reviewer": "skeptic",
+  "model": "gpt-6-astra",
+  "effort": "ultra",
+  "review_date": "2026-10-30",
+  "frozen_at_utc": "2026-10-30T16:39:12Z",
+  "status": "final_after_cross_challenge_and_expert_team_steering",
+  "assumptions": [
+    "Recommend one bounded MVP from REVIEW_BRIEF.md for three or four experts collectively covering energy/grid engineering and web/data delivery, 30 hours, public data and the existing repository; this follows user steering after the initial ballot.",
+    "No privileged telemetry, hardware deployment, guaranteed operator contact or prearranged pilot is available. Unspecified hackathon-specific data may be a bonus but is not a dependency. Synthetic inputs remain allowed where the bounded brief permits them.",
+    "An initial ballot was formed without reading another critic, skeptic or judge ballot or report. The shared requirements.md and claims.md first-pass evidence was read.",
+    "Original broad claims are evaluated separately; their invalidity is not an automatic veto of the reduced MVP.",
+    "Confidence is certainty in this recommendation, not prize odds, measured accuracy or independent human expertise. All numeric assessments are ordinal judgments.",
+    "Existing-work eligibility, detailed kickoff tasks, submission specifications and student-prize composition remain unverified common conditions; support is not an eligibility determination.",
+    "Feasibility includes input preparation, explanation, integration and a credible demonstration, rather than coding time alone.",
+    "A sensitivity or failure scenario must be capable of reversing an attractive result. Hand-picked synthetic profiles cannot validate real-world benefit.",
+    "The frozen initial ballot used a web/data team. This final ballot was made after reading critic-initial.json, critic.md, judge-initial.json, judge-assessments.json and judge.md; rankings were reconsidered rather than mechanically averaged.",
+    "Expertise improves the feasibility of validating small illustrative models; it does not supply missing field evidence, contract access or demonstrated adoption. Six subjective design assessments retain their original anchors; student_fit remains educational accessibility, not prize eligibility."
+  ],
+  "ballots": [
+    {
+      "id": "WIN-01",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 1,
+      "reason": "Three to five illustrative work packages permit a transparent, exhaustively checkable budget/dependency comparison with a useful explanation export. This directly fits the public question about which measures deserve attention first. Public planning records provide context without pretending to supply actual crew hours or societal benefit.",
+      "blocker": "Its practical value collapses if an attractive ranking is merely the consequence of hidden normalization, invented dependencies or an unquestioned set of weights. A precise optimum over invented inputs is still an illustration. Published context must not merge Wijster, a TenneT/Enexis project, with RENDO Riegmeer as one jointly owned project.",
+      "vote_change_test": "Enumerate all subsets of five packages; demonstrate budget compliance, an upstream prerequisite and a change in ordering when weights or crew hours vary. Downgrade if a plausible range produces unexplained reversals or if the export labels the result an operator recommendation. Preserve that project distinction in any real-world context example.",
+      "assessments": {
+        "problem_fit": 5,
+        "technical_clarity": 5,
+        "demo_value": 4,
+        "distinctiveness": 3,
+        "design_value": 4,
+        "student_fit": 5
+      }
+    },
+    {
+      "id": "WIN-02",
+      "vote": "conditional",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 4,
+      "rank": 7,
+      "reason": "A small corridor comparison can use genuine public geography and expose missing evidence. PDOK publishes an unauthenticated Natura 2000 API, and Drenthe publishes NNN maps. This is more substantive than an arbitrary green score, but the public layers need careful version and status handling.",
+      "blocker": "Protected-area polygons do not encode every relevant ecological effect or permit condition. The provincial site distinguishes NNN 2024 from a draft 2026 map; the PDOK service can contain final and draft boundaries. A clean-looking corridor could therefore mislead.",
+      "vote_change_test": "Within the first two hours, load and archive the actual chosen layer subset with date, designation status and coordinate system; reproduce two manually checked intersections. Upgrade to support if the checklist clearly preserves off-map effects and unresolved site evidence; downgrade if the team must repair data services all sprint.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 4,
+        "distinctiveness": 3,
+        "design_value": 4,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-03",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 2,
+      "reason": "Four synthetic profiles provide a clear cap, energy and allocation decision loop grounded in the documented purpose of a GTO discussion. The expert team can credibly demonstrate a shared-limit breach, a response and a participant-level tradeoff. This moves ahead of the visual consultation tool and evidence cards while retaining the same synthetic-data limitations.",
+      "blocker": "Complementarity can be manufactured by profile selection. A cost allocation that sums correctly need not be acceptable to participants or leave each participant better off; aggregate cap compliance also does not establish internal network feasibility.",
+      "vote_change_test": "Add synchronized peaks, forecast error and an expensive participant; show cap breaches or curtailed demand, total energy balance, allocation sum and each participant's baseline comparison. Downgrade if sharing always looks beneficial by construction.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 5,
+        "demo_value": 4,
+        "distinctiveness": 2,
+        "design_value": 4,
+        "student_fit": 5
+      }
+    },
+    {
+      "id": "WIN-04",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 5,
+      "reason": "The repository already has accessible station records, and sampled HGV/ZLH values can be checked against the final Enexis investment plan. Source-linked evidence cards with explicit missing inputs are a credible, useful 30-hour result and a strong fallback if more ambitious workflows fail. It remains a strong supported fallback; the expert team makes the higher-ranked analytical decisions more credible, while this card still needs a useful next-investigation task beyond the existing viewer.",
+      "blocker": "A cleaner data viewer has limited distinctiveness. The card must help a user identify the next evidence needed rather than quietly revive automatic measure selection from annual summaries; zero recorded flexibility need and absent data need distinct handling.",
+      "vote_change_test": "Have an unfamiliar reader explain what is known, what is unknown and which measurement would change the next investigation for three contrasting stations. Downgrade if they infer dispatch timing, battery suitability or available connection capacity from the card alone.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 5,
+        "demo_value": 3,
+        "distinctiveness": 2,
+        "design_value": 4,
+        "student_fit": 5
+      }
+    },
+    {
+      "id": "WIN-05",
+      "vote": "conditional",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 9,
+      "reason": "The expert-team assumption removes my initial skills-based reason to prefer against a tiny educational control model. A hand-checkable two- or three-cell comparison is a plausible 30-hour result. The exact question and message-loss behavior still need definition, so this remains a lower-ranked conditional choice rather than an architecture validation.",
+      "blocker": "Communication loss remains tautological if no policy actually depends on communications. The demonstration must specify controller update rules, limits and lost or stale messages; it cannot infer unmodeled stability or protection from a static flow result.",
+      "vote_change_test": "Upgrade to support if the expert team first hand-checks balance, saturation and controller updates in a tiny case, then exposes a real advantage and disadvantage of local and centralized policies under explicit message loss. Downgrade if the loss toggle only turns an animation off.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 2,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 2
+      }
+    },
+    {
+      "id": "WIN-06",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 5,
+      "rank": 6,
+      "reason": "The expert energy/grid and web/data team can credibly prepare and verify a small per-phase example plus a measurement-first worksheet in 30 hours. This makes the bounded triage lesson a supported choice, provided mixed constraints and insufficient evidence are legitimate outcomes. No public smart-meter feed is needed.",
+      "blocker": "Voltage, phase imbalance and thermal limits can coexist. Expertise does not make sparse observations uniquely diagnostic, and the worksheet must not collapse uncertainty into one equipment recommendation.",
+      "vote_change_test": "Retain support after checking balanced, unbalanced and mixed-constraint cases plus an insufficient-data case. Downgrade if the explanation cannot identify which additional measurement distinguishes competing causes.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 3,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-07",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 4,
+      "reason": "An expert team can implement and hand-check the bounded heat/storage/fuel balance within 30 hours. Equal available hours with different temporal arrangements produce an informative comparison of backup and unmet heat. This merits support and a higher rank without assuming a real contract, fuel supply or plant design.",
+      "blocker": "Storage power, energy, losses, conversion efficiency and end-of-period state all matter. A model can invent cheap heat by giving storage free initial energy, ignoring charging limits or treating annual availability as the actual schedule.",
+      "vote_change_test": "Retain support only if clustered versus dispersed unavailability with equal available hours produces auditable balances, power/energy limits, losses and initial/final state accounting. Downgrade if a hand-calculated short case fails or the apparent advantage depends on unpriced initial energy.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 4,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-08",
+      "vote": "conditional",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 5,
+      "rank": 10,
+      "reason": "A synthetic request-readiness workflow is straightforward to deliver and can preserve provenance and human review. Its administrative value is plausible, but public aggregate data cannot establish which evidence fields actually change a queue operator's work. It moves to last by relative opportunity cost as the expert team makes the engineering demonstrations more attainable; this is not evidence that the administrative concept is impossible.",
+      "blocker": "The central dependency is a justified workflow, not data for drawing the screens. If completeness rules are invented, the demo may just be a generic form checklist. The name also invites a ghost-capacity inference excluded by the brief.",
+      "vote_change_test": "Map each required field to a public request process or explicit design assumption, then use an ambiguous multi-site application and a legitimate staged project to show why flags are not adverse decisions. Upgrade if an accessible target-user review identifies a real avoided handoff; no confidential queue access is needed for that test.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 5,
+        "demo_value": 3,
+        "distinctiveness": 2,
+        "design_value": 4,
+        "student_fit": 5
+      }
+    },
+    {
+      "id": "WIN-09",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 3,
+      "reason": "Comparing two or three illustrative siting designs, recording concerns and exporting an accurate consultation summary is a complete, understandable user task well matched to web skills. It has strong demonstration and design value without requiring a sound model, validated clearances or a permitting promise. Its support is unchanged; WIN-03 now ranks ahead because the expert team strengthens the directly documented cap-and-allocation decision. There is no empirical evidence here that visual consultation produces greater real impact.",
+      "blocker": "An attractive rendering can suppress rather than expose disagreement. Showing only cosmetic variations around an assumed acceptable site can misrepresent participation; a vote tally is not representative public consent.",
+      "vote_change_test": "Test the flow with opposing resident concerns; retain objections, a reject-all or unresolved response, illustrative dimensions and a traceable concern-to-response record in the export. Downgrade if its only outcome is selection of the prettiest option or a fabricated consensus.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 5,
+        "demo_value": 5,
+        "distinctiveness": 3,
+        "design_value": 5,
+        "student_fit": 5
+      }
+    },
+    {
+      "id": "WIN-10",
+      "vote": "conditional",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 8,
+      "reason": "The expert team makes a correctly balanced hourly heating comparison straightforward, but expertise does not resolve its generic decision framing. I retain conditional rather than oppose: an equal-heat switching or break-even threshold is attainable within the existing scope, yet must be chosen and demonstrated to justify this over the higher-ranked profile and heat tools.",
+      "blocker": "Equal electrical peaks are not equal comfort or useful heat. Free or unlimited backup fuel can make hybrid operation look unconditionally preferable, while curtailed heat can make electric demand look artificially small.",
+      "vote_change_test": "Keep delivered heat or unmet-heat accounting comparable; include low-COP conditions, finite backup power, fuel price/emissions assumptions and a reversed cost outcome. Upgrade if a short hand calculation agrees and the interface visibly distinguishes electrical power, heat and fuel energy.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 4,
+        "distinctiveness": 2,
+        "design_value": 3,
+        "student_fit": 4
+      }
+    }
+  ],
+  "top_pick": "WIN-01",
+  "runner_up": "WIN-03",
+  "finalized_at_utc": "2026-10-30T16:45:24Z",
+  "revision_summary": [
+    "User steering changed the final team from web/data developers to experts collectively covering energy/grid and web/data; public-data, time, hardware and access limits remain unchanged.",
+    "WIN-05 oppose to conditional, WIN-06 and WIN-07 conditional to support. Build feasibility rises for WIN-05, WIN-06, WIN-07 and WIN-10. Confidence and evidence-readiness values are unchanged.",
+    "Cross-challenge strengthened WIN-03 relative to WIN-09 and WIN-04. WIN-01 remains the first choice; the order is an individual judgment, not the rank-sum aggregation.",
+    "WIN-08 and WIN-10 stay conditional despite the judge opposition. Their task-definition tests fit the allowed scope, but weakly established product value keeps both low-ranked.",
+    "The NNN date discrepancy is preserved in the appended report: gazette notice says 28 October, the province NNN webpage says 29 October; neither proves adoption. Primary PDF confirms the Wijster/Riegmeer project distinction."
+  ],
+  "changes": [
+    {
+      "id": "WIN-01",
+      "changes": {},
+      "confidence_change": "unchanged",
+      "evidence_readiness_change": "unchanged"
+    },
+    {
+      "id": "WIN-02",
+      "changes": {
+        "rank": {
+          "initial": 5,
+          "final": 7
+        }
+      },
+      "confidence_change": "unchanged",
+      "evidence_readiness_change": "unchanged"
+    },
+    {
+      "id": "WIN-03",
+      "changes": {
+        "rank": {
+          "initial": 4,
+          "final": 2
+        }
+      },
+      "confidence_change": "unchanged",
+      "evidence_readiness_change": "unchanged"
+    },
+    {
+      "id": "WIN-04",
+      "changes": {
+        "rank": {
+          "initial": 3,
+          "final": 5
+        }
+      },
+      "confidence_change": "unchanged",
+      "evidence_readiness_change": "unchanged"
+    },
+    {
+      "id": "WIN-05",
+      "changes": {
+        "vote": {
+          "initial": "oppose",
+          "final": "conditional"
+        },
+        "build_feasibility": {
+          "initial": 3,
+          "final": 4
+        },
+        "rank": {
+          "initial": 10,
+          "final": 9
+        }
+      },
+      "confidence_change": "unchanged",
+      "evidence_readiness_change": "unchanged"
+    },
+    {
+      "id": "WIN-06",
+      "changes": {
+        "vote": {
+          "initial": "conditional",
+          "final": "support"
+        },
+        "build_feasibility": {
+          "initial": 4,
+          "final": 5
+        },
+        "rank": {
+          "initial": 8,
+          "final": 6
+        }
+      },
+      "confidence_change": "unchanged",
+      "evidence_readiness_change": "unchanged"
+    },
+    {
+      "id": "WIN-07",
+      "changes": {
+        "vote": {
+          "initial": "conditional",
+          "final": "support"
+        },
+        "build_feasibility": {
+          "initial": 4,
+          "final": 5
+        },
+        "rank": {
+          "initial": 6,
+          "final": 4
+        }
+      },
+      "confidence_change": "unchanged",
+      "evidence_readiness_change": "unchanged"
+    },
+    {
+      "id": "WIN-08",
+      "changes": {
+        "rank": {
+          "initial": 9,
+          "final": 10
+        }
+      },
+      "confidence_change": "unchanged",
+      "evidence_readiness_change": "unchanged"
+    },
+    {
+      "id": "WIN-09",
+      "changes": {
+        "rank": {
+          "initial": 2,
+          "final": 3
+        }
+      },
+      "confidence_change": "unchanged",
+      "evidence_readiness_change": "unchanged"
+    },
+    {
+      "id": "WIN-10",
+      "changes": {
+        "build_feasibility": {
+          "initial": 4,
+          "final": 5
+        },
+        "rank": {
+          "initial": 7,
+          "final": 8
+        }
+      },
+      "confidence_change": "unchanged",
+      "evidence_readiness_change": "unchanged"
+    }
+  ]
+}

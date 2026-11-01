@@ -44,6 +44,7 @@
         "enexis_2026_flex_need_mwh"
       ],
       "properties": {
+        "evidence_note": { "type": "string", "minLength": 20 },
         "annual_macro_damage_eur_bn_min": { "type": "number", "minimum": 5, "maximum": 50 },
         "annual_macro_damage_eur_bn_max": { "type": "number", "minimum": 10, "maximum": 100 },
         "gross_unserved_cost_eur_per_mwh": { "type": "number", "minimum": 500, "maximum": 10000 },
@@ -168,8 +169,10 @@
       "maxItems": 28,
       "items": {
         "type": "object",
-        "required": ["id", "category", "date", "metric", "claim", "claim_nl", "source_title", "url"],
+        "required": ["id", "category", "date", "metric", "claim", "claim_nl", "source_title", "url", "evidence_status", "evidence_note"],
         "properties": {
+          "evidence_status": { "type": "string", "minLength": 3 },
+          "evidence_note": { "type": "string", "minLength": 10 },
           "id": { "type": "string", "pattern": "^CNG-[0-9]{2}$" },
           "category": { "enum": ["Physics & Queues", "Economic Damage", "Dutch Policy & Pilots", "International Benchmarks", "Frontier Innovation"] },
           "date": { "type": "string", "minLength": 4 },

@@ -12,6 +12,9 @@ zero inline event handlers.
 
 from __future__ import annotations
 
+from html_readability import readable_page
+from link_policy import SOURCE_LINK_JS
+
 import json
 from pathlib import Path
 
@@ -35,6 +38,7 @@ from html_standalone_delight_runtime import (
     STANDALONE_EXTRA_DELIGHT_CSS,
     build_standalone_modals_html,
 )
+from markdown_katex_utils import katexify_md
 
 STANDALONE_EXTRA_I18N = {
     "en-nl": {
@@ -43,7 +47,7 @@ STANDALONE_EXTRA_I18N = {
         "saNavJson": "JSON Data \u2197",
         "saLivePill": "Energiewet 2026 \u2022 Allocatie 2.0 (May 2026) \u2022 CBS 132 TWh",
         "saSuperKicker": "Standalone Institutional Reference \u2022 Dutch Electricity & Gas Value Chain",
-        "saHeroTitle": "The Dutch Energy Industry: Unbundling, EDSN Clearinghouse, Grid Operators, Suppliers, Producers & Market Shares",
+        "saHeroTitle": "How the Dutch energy market works",
         "saHeroLeadHtml": (
             "A self-contained engineering and institutional guide to how electricity and gas are generated, transported, metered, traded, "
             "and settled across the Netherlands under the unified <strong>1 January 2026 <em>Energiewet</em></strong>. Explore the statutory "
@@ -69,7 +73,7 @@ STANDALONE_EXTRA_I18N = {
         "saNavJson": "JSON-Dataset \u2197",
         "saLivePill": "Energiewet 2026 \u2022 Allocatie 2.0 (mei 2026) \u2022 CBS 132 TWh",
         "saSuperKicker": "Zelfstandig Institutioneel Naslagwerk \u2022 Nederlandse Elektriciteits- & Gasketen",
-        "saHeroTitle": "De Nederlandse Energiesector: Splitsingswet, EDSN-Dataknooppunt, Netbeheerders, Leveranciers, Producenten & Marktaandelen",
+        "saHeroTitle": "Zo werkt de Nederlandse energiesector",
         "saHeroLeadHtml": (
             "Een compleet technisch en institutioneel overzicht van hoe elektriciteit en gas in Nederland worden opgewekt, getransporteerd, "
             "bemeten, verhandeld en per kwartier verrekend onder de <strong>Energiewet (1 januari 2026)</strong>. Bekijk de wettelijke scheiding "
@@ -94,7 +98,7 @@ STANDALONE_EXTRA_I18N = {
         "saNavJson": "JSON Data \u2197",
         "saLivePill": "2026 Energy Act \u2022 Allocation 2.0 (May 2026) \u2022 CBS 132 TWh",
         "saSuperKicker": "Standalone Institutional Reference \u2022 Dutch Electricity & Gas Value Chain",
-        "saHeroTitle": "The Dutch Energy Industry: Unbundling, EDSN Clearinghouse, Grid Operators, Suppliers, Producers & Market Shares",
+        "saHeroTitle": "How the Dutch energy market works",
         "saHeroLeadHtml": (
             "A self-contained engineering and institutional guide to how electricity and gas are generated, transported, metered, traded, "
             "and settled across the Netherlands under the unified <strong>1 January 2026 Dutch Energy Act</strong>. Explore the statutory "
@@ -118,32 +122,33 @@ STANDALONE_EXTRA_I18N = {
 
 def build_markdown_monograph() -> str:
     """Compile deterministic companion Markdown monograph for `docs/Dutch_Energy_Industry_and_Market_Structure.md`."""
+    kt = lambda s: katexify_md(s, escape_pipes_for_table=True)
     dso_rows = "\n".join(
-        f"| **{d['name']}** | {d['connections_m']:.2f} M | **{d['share_pct']:.1f}%** | {d['provinces']} |"
+        f"| **{d['name']}** | {d['connections_m']:.2f} M | **{d['share_pct']:.1f}%** | {kt(d['provinces'])} |"
         for d in DSO_MARKET_SHARE
     )
     sup_rows = "\n".join(
-        f"| **{s['name']}** | {s['brands']} | **{s['share_pct']:.1f}%** | {s['customers_est']} | {s['hq_owner']} |"
+        f"| **{s['name']}** | {kt(s['brands'])} | **{s['share_pct']:.1f}%** | {kt(s['customers_est'])} | {kt(s['hq_owner'])} |"
         for s in SUPPLIER_MARKET_SHARE
     )
     mod_rows = "\n".join(
-        f"| **{m['label_ennl']}** | **{m['pct']:.1f}%** |"
+        f"| **{kt(m['label_ennl'])}** | **{m['pct']:.1f}%** |"
         for m in CONTRACT_MODALITY_SHARE
     )
     mix_rows = "\n".join(
-        f"| **{g['source_ennl']}** | **{g['share_pct']:.1f}%** | {g['twh']:.1f} TWh |"
+        f"| **{kt(g['source_ennl'])}** | **{g['share_pct']:.1f}%** | {g['twh']:.1f} TWh |"
         for g in GENERATION_MIX_2025
     )
     prod_rows = "\n".join(
-        f"| **{p['name']}** | **{p['share_pct']:.1f}%** | {p['assets']} |"
+        f"| **{kt(p['name'])}** | **{p['share_pct']:.1f}%** | {kt(p['assets'])} |"
         for p in PRODUCER_FLEET_SHARE
     )
     edsn_rows = "\n".join(
-        f"| **`{p['code']}`** | {p['badge']} | **{p['title_ennl']}** — {p['body_ennl']} |"
+        f"| **`{p['code']}`** | {kt(p['badge'])} | **{kt(p['title_ennl'])}** — {kt(p['body_ennl'])} |"
         for p in EDSN_PLATFORMS
     )
     ent_rows = "\n".join(
-        f"| `{m['id']}` | **{m['name']}** | {m['role']} | {m['ownership']} | **{m['share_metric']}** | {m['congestion_role']} | [Official Portal]({m['url']}) |"
+        f"| `{m['id']}` | **{m['name']}** | {kt(m['role'])} | {kt(m['ownership'])} | **{kt(m['share_metric'])}** | {kt(m['congestion_role'])} | [Official Portal]({m['url']}) |"
         for m in MARKET_ENTITIES
     )
 
@@ -323,7 +328,7 @@ MARKET_SHORTCUT_CARDS_HTML = r"""
         </div>
 """
 
-MARKET_PAGE_RUNTIME_JS = r"""
+MARKET_PAGE_RUNTIME_JS = SOURCE_LINK_JS + r"""
     const MARKET_ENTITIES = deepFreezeDataset(__RAW_MARKET_ENTITIES__);
     const EDSN_PLATFORMS = deepFreezeDataset(__RAW_EDSN_PLATFORMS__);
     const DSO_MARKET_SHARE = deepFreezeDataset(__RAW_DSO_SHARE__);
@@ -742,7 +747,7 @@ MARKET_PAGE_RUNTIME_JS = r"""
             '<td class="text-xs">' + escapeHtml(cg) + '</td>' +
             '<td class="text-xs">' +
               '<div class="flex flex-wrap items-center gap-1">' +
-                '<a href="' + m.url + '" target="_blank" rel="noopener noreferrer" class="btn-chip" style="padding:3px 7px; font-size:11px;">' + srcLbl + ' &nearr;</a>' +
+                sourceLink(m.url, srcLbl, 'class="btn-chip" style="padding:3px 7px; font-size:11px;"') +
                 '<button type="button" class="copy-chip" data-copy-kind="market" data-copy-key="' + idx + '" title="Click: Summary \u2022 Shift+Click: Markdown Row \u2022 Alt+Click: JSON">' + escapeHtml(copyLbl) + '</button>' +
               '</div>' +
             '</td>' +
@@ -1457,7 +1462,11 @@ def build_energy_market_page() -> None:
     </div>
     <div class="hero-backdrop-grid" aria-hidden="true"></div>
     <div style="position:relative; z-index:1;">
-      <div class="hero-status-bar flex flex-wrap items-center justify-between gap-2">
+
+      <div class="hero-super-kicker" data-i18n="saSuperKicker">Standalone Institutional Reference &bull; Dutch Electricity &amp; Gas Value Chain</div>
+      <h1 class="hero-display-title" style="max-width:34ch;" data-i18n="saHeroTitle">How the Dutch energy market works</h1>
+<p class="lead-copy hero-lead"><span class="ui-en">Follow electricity from generation to your connection. See who runs the grid, who supplies energy, and how market data is shared.</span><span class="ui-nl">Volg elektriciteit van opwek tot aansluiting. Ontdek wie het net beheert, wie energie levert en hoe marktgegevens worden gedeeld.</span></p>
+<details class="reading-details"><summary><span class="ui-en">Market structure &amp; regulatory context</span><span class="ui-nl">Marktstructuur &amp; regelgeving</span></summary><div class="hero-status-bar flex flex-wrap items-center justify-between gap-2">
         <span class="hero-live-pill">
           <span class="hero-live-dot" aria-hidden="true"></span>
           <span data-i18n="saLivePill">Energiewet 2026 &bull; Allocatie 2.0 (May 2026) &bull; CBS 132 TWh</span>
@@ -1467,12 +1476,9 @@ def build_energy_market_page() -> None:
           <a href="../docs/Dutch_Energy_Industry_and_Market_Structure.md" target="_blank" rel="noopener noreferrer" class="btn-chip" data-i18n="saNavMonograph">Markdown Monograph &nearr;</a>
           <a href="../data/nl_energy_market_and_edsn.json" target="_blank" rel="noopener noreferrer" class="btn-chip" data-i18n="saNavJson">JSON Data &nearr;</a>
         </div>
-      </div>
-      <div class="hero-super-kicker" data-i18n="saSuperKicker">Standalone Institutional Reference &bull; Dutch Electricity &amp; Gas Value Chain</div>
-      <h1 class="hero-display-title" style="max-width:34ch;" data-i18n="saHeroTitle">The Dutch Energy Industry: Unbundling, EDSN Clearinghouse, Grid Operators, Suppliers, Producers &amp; Market Shares</h1>
-      <p class="lead-copy hero-lead" style="max-width:96ch;" data-i18n-html="saHeroLeadHtml">
+      </div>      <p class="lead-copy hero-lead" style="max-width:96ch;" data-i18n-html="saHeroLeadHtml">
         A self-contained engineering and institutional guide to how electricity and gas are generated, transported, metered, traded, and settled across the Netherlands under the unified <strong>1 January 2026 <em>Energiewet</em></strong>. Explore the statutory split between <strong>100% public grid operators (<em>Netbeheerders</em>: TenneT, GTS &amp; 6 regional DSOs)</strong> and <strong>commercial market parties (~58 ACM-licensed <em>energieleveranciers</em>, <em>PV</em> balance responsible parties, and power producers)</strong>, alongside <strong>EDSN / MFFBAS</strong> (operating <em>C-AR</em> and 15-minute <em>Allocatie 2.0</em> across &gt;16.4M EANs) and audited market-share distributions.
-      </p>
+      </p></details>
       <div class="hero-doc-strip mt-3" data-roving-group="hero-jumps">
         <button type="button" class="hero-doc-pill" data-roving-item tabindex="0" data-action="scroll-sec" data-target="sec-arch" data-i18n="saJumpChains">1. Value Chain &amp; Unbundling</button>
         <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-sec" data-target="sec-edsn" data-i18n="saJumpEdsn">2. EDSN &amp; Allocatie 2.0</button>
@@ -1511,7 +1517,7 @@ def build_energy_market_page() -> None:
 
     html_out = base_dir / "pages" / "energy_market_nl.html"
     html_out.parent.mkdir(parents=True, exist_ok=True)
-    html_out.write_text(html_content, encoding="utf-8", newline="\n")
+    html_out.write_text(readable_page(html_content), encoding="utf-8", newline="\n")
 
     md_out = base_dir / "docs" / "Dutch_Energy_Industry_and_Market_Structure.md"
     md_out.write_text(build_markdown_monograph(), encoding="utf-8", newline="\n")

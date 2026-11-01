@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+<title data-i18n="mp.solutionDraft">MaatregelPaspoort · solution draft</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  .status { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .status.value { background: var(--official-bg); color: var(--official-ink); }
+  .status.zero { background: var(--authored-bg); color: var(--authored-ink); }
+  .status.none { background: var(--accent-soft); color: var(--accent); }
+  .status.missing { background: var(--warn-soft); color: var(--warn); }
+  .field-desc { display: none; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .show-desc .field-desc { display: block; }
+  td.value { font-weight: 600; text-align: start; }
+  .picks button { margin-inline-end: 6px; }
+  #checklist input[type=text] { min-width: 180px; }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topbar">
+    <span class="eyebrow" data-i18n="mp.demo.eyebrow">PowerUp Drenthe 2026 · Track 2 · Solution draft</span>
+    <span><span data-lang-switch></span> <a href="presentation.html" data-i18n="common.presentation">Presentation</a> · <a href="../index.html" data-i18n="common.allDrafts">All three drafts</a></span>
+  </div>
+  <h1>MaatregelPaspoort</h1>
+  <p class="lead" data-i18n="mp.demo.lead">An evidence passport for each Enexis HS/MS station: what the public investment plan says, what it cannot tell you, and the specific information to request before anyone recommends a measure.</p>
+
+  <section class="card" aria-labelledby="h-pick">
+    <h2 id="h-pick" data-i18n="mp.demo.pick">1. Choose a station</h2>
+    <div class="grid controls">
+      <div><label for="province" data-i18n="mp.demo.province">Province</label><select id="province"><option value="" data-i18n="mp.demo.allProvinces">All five provinces</option></select></div>
+      <div><label for="search" data-i18n="mp.demo.search">Search name or ID</label><input id="search" type="search" placeholder="for example Emmen or HGV" data-i18n-attr="placeholder:mp.demo.searchPlaceholder"></div>
+      <div><label for="station" data-i18n="mp.demo.station">Station</label><select id="station"></select></div>
+    </div>
+    <p class="picks note"><span data-i18n="mp.demo.examples">Examples from the prep guide:</span> <button class="ghost" type="button" data-pick="HGV">Hoogeveen (HGV)</button><button class="ghost" type="button" data-pick="ZLH">Zwolle Hessenweg (ZLH)</button><button class="ghost" type="button" data-pick="MSKZ">MSKZ</button></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-card">
+    <h2 id="h-card"><span data-i18n="mp.demo.cardHeading">2. Evidence card:</span> <bdi id="card-title"></bdi></h2>
+    <p class="note"><span data-i18n="mp.demo.cardNote">Every value is shown exactly as published in the reconciled station table, with its unit and source locator.</span> <label style="display:inline"><input type="checkbox" id="show-desc"> <span data-i18n="mp.demo.showDesc">Show field definitions</span></label></p>
+    <div id="card"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-warn">
+    <h2 id="h-warn" data-i18n="mp.demo.warnHeading">3. Read before you interpret</h2>
+    <ul id="warnings" class="plain"></ul>
+  </section>
+
+  <section class="card chart" aria-labelledby="h-counter">
+    <h2 id="h-counter" data-i18n="mp.demo.counterHeading">4. The tempting inference: one annual total, two very different years</h2>
+    <p class="note" data-i18n="mp.demo.counterNote">The same annual energy and the same power can come from many short events or one long one. Storage that covers one pattern can be far too small for the other. Event spacing below is illustrative.</p>
+    <div class="grid controls">
+      <div><label for="mwh" data-i18n="mp.demo.mwh">Annual energy, MWh</label><input id="mwh" type="number" min="1" step="1" value="1000"></div>
+      <div><label for="mw" data-i18n="mp.demo.mw">Power, MW</label><input id="mw" type="number" min="0.1" step="0.1" value="1"></div>
+      <div><label for="short" data-i18n="mp.demo.short">Length of each short event, hours</label><input id="short" type="number" min="0.25" step="0.25" value="4"></div>
+      <div><button class="ghost" id="use-station" type="button" data-i18n="mp.demo.useStation">Use this station's numbers</button></div>
+    </div>
+    <svg id="counter-chart"></svg>
+    <div class="table-scroll"><table id="counter-table"></table></div>
+    <p id="counter-note" class="note"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-brief">
+    <h2 id="h-brief" data-i18n="mp.demo.briefHeading">5. Investigation brief</h2>
+    <p class="note" data-i18n="mp.demo.briefNote">Mark each item as requested, already in hand or not needed. Ticking an item records its status; it does not mean the data exists or has been obtained.</p>
+    <div class="table-scroll"><table id="checklist"></table></div>
+    <div class="grid controls" style="margin-top:10px">
+      <div><label for="new-item" data-i18n="mp.demo.addItem">Add an item</label><input id="new-item" type="text" placeholder="Information to request" data-i18n-attr="placeholder:mp.demo.addItemPlaceholder"></div>
+      <div><label for="new-owner" data-i18n="mp.demo.owner">Who holds it</label><input id="new-owner" type="text" placeholder="for example Network operator" data-i18n-attr="placeholder:mp.demo.ownerPlaceholder"></div>
+      <div><button class="ghost" id="add-item" type="button" data-i18n="mp.demo.add">Add</button></div>
+    </div>
+    <label for="notes" style="margin-top:12px" data-i18n="mp.demo.notes">Notes for the brief</label><textarea id="notes" rows="3" placeholder="Context, questions for the operator, decisions waiting on this evidence" data-i18n-attr="placeholder:mp.demo.notesPlaceholder"></textarea>
+    <div class="actions"><button id="export-md" type="button" data-i18n="mp.demo.exportMd">Export the brief (Markdown)</button><button id="export-json" class="ghost" type="button" data-i18n="mp.demo.exportJson">Export the brief (JSON)</button><a class="button ghost" href="presentation.html" data-i18n="common.openPresentation">Open the presentation</a></div>
+  </section>
+
+  <section class="grid two">
+    <div class="card"><h2 data-i18n="common.checks">Checks</h2><ul id="checks" class="checks"></ul></div>
+    <div class="card"><h2 data-i18n="common.assumptions">Assumptions and limits</h2>
+      <ul class="plain">
+        <li data-i18n="mp.demo.limit1">The table covers Enexis HS/MS assessment records only, not every operator or the full electrical network.</li>
+        <li data-i18n="mp.demo.limit2">Planning values are not live telemetry, a measured time series or permission to connect.</li>
+        <li data-i18n="mp.demo.limit3">No postcode-level sensitivity, best technology, legal approval, grant eligibility or guaranteed capacity is inferred.</li>
+        <li data-i18n="mp.demo.limit4">The station and checklist are a starting point; the responsible next question is for the advisor and the operator.</li>
+      </ul>
+    </div>
+  </section>
+  <footer class="sources" id="sources"></footer>
+</main>
+<script src="../shared/i18n.js"></script>
+<script src="../shared/chart.js"></script>
+<script src="strings.js"></script>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

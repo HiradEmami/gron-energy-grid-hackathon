@@ -3,7 +3,9 @@
 Follow these workspace rules whenever modifying or auditing this repository:
 
 1. **Canonical Single-Source Layout:**
-   - Work strictly in the canonical root directories: [`pages/`](./pages), [`data/`](./data), [`src/`](./src), [`docs/`](./docs) (including [`docs/reading_series/`](./docs/reading_series)), [`schemas/`](./schemas), [`scripts/`](./scripts), [`assets/`](./assets) (including [`assets/figures/`](./assets/figures)), and [`tests/`](./tests). Keep [`index.html`](./index.html) as the sole `.html` file on root; all other standalone pages belong under [`pages/`](./pages).
+   - Work in the canonical root directories: [`pages/`](./pages), [`data/`](./data), [`src/`](./src), [`docs/`](./docs) (including [`docs/reading_series/`](./docs/reading_series)), [`schemas/`](./schemas), [`scripts/`](./scripts), [`assets/`](./assets) (including [`assets/figures/`](./assets/figures)), and [`tests/`](./tests).
+   - Explicit user-requested exception: [`hackathon-idea-prep.html`](./hackathon-idea-prep.html) is the second permitted root HTML entry, alongside [`index.html`](./index.html). All preparation-specific source, assets, data and tests belong in [`hackathon-idea-prep/`](./hackathon-idea-prep). Other standalone pages remain under [`pages/`](./pages).
+   - Explicit user-requested exception: [`hackathon-solution-draft/`](./hackathon-solution-draft) holds the three runnable solution drafts and their HTML presentations, one folder per idea. It is self-contained and not compiled by `npm run build` (the build only normalizes its line endings); regenerate its data with `python -B hackathon-solution-draft/build_data.py`. QG-01..04 scan it, and its tests run in `npm run quality:gate`.
    - Legacy historical snapshot folders (`v-1/` and `v2/`) have been retired; all builds compile directly from canonical `src/` and `data/` via `npm run build` (`python -B scripts/build.py`).
 
 2. **Reproducible Builds & Zero Bytecode Clutter:**

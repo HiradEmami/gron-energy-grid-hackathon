@@ -1,0 +1,63 @@
+# Publishes the research suite as this repository's project site, https://<owner>.github.io/<repo>/
+# (here https://hirademami.github.io/gron-energy-grid-hackathon/). It deploys only this repository's
+# Pages environment and never touches the owner's user site (<owner>.github.io).
+# One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Publish to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer push waits rather than cancelling a running deployment.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The gate and the site builder use only Node and Python built-ins, so nothing is installed.
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      # The repository's mandatory gate (QG-01..05, Python and Node tests): nothing is published if it fails.
+      - name: Quality gate
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: npm run quality:gate
+
+      # Copies what the local servers make public (index.html, hackathon-idea-prep.html, pages/, assets/, data/,
+      # docs/, schemas/, hackathon-idea-prep/, hackathon-solution-draft/), minus code and tests, and checks every link.
+      - name: Assemble the site
+        run: node scripts/build_pages_site.mjs _site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

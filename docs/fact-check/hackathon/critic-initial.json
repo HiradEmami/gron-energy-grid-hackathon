@@ -1,0 +1,211 @@
+{
+  "reviewer": "critic",
+  "model": "gpt-6-astra",
+  "effort": "ultra",
+  "review_date": "2026-10-30",
+  "ballot_stage": "independent_initial_frozen",
+  "assumptions": [
+    "Three or four people with web/data skills have 30 hours, public data and the existing repository; no privileged telemetry, hardware deployment, guaranteed operator access or prearranged pilot.",
+    "The alternatives are exactly the bounded MVPs in REVIEW_BRIEF.md. Support for these scopes does not endorse the original physical, economic, legal or prize claims.",
+    "Eligibility of pre-existing work and exact submission rules remain unresolved for every alternative. Published team IP retention is not permission to reuse pre-event work.",
+    "Ranks compare the usefulness and inspectability of the demo against build and evidence risk. They are not winning probabilities or official jury scores.",
+    "Confidence uses the brief's ordinal 1-5 anchors. Evidence readiness concerns the bounded demonstration, not operational deployment; a synthetic example can be adequate when explicitly authored and checked.",
+    "Read AGENTS.md, REVIEW_BRIEF.md, ideas-before.json, requirements.md, prior FINAL_REPORT.md, relevant prior engineering evidence and canonical source excerpts. No other ultra ballot was read before this initial ballot was frozen.",
+    "Reopened the official event homepage, registration page, province announcement, Enexis IP2026 PDF, Enexis GTO information, PDOK Natura 2000 services and RIVM AERIUS 2026 description. The cited participant PDF remained inaccessible through the web tool."
+  ],
+  "ballots": [
+    {
+      "id": "WIN-01",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 2,
+      "reason": "Three to five illustrative work packages make dependency handling and weight sensitivity easy to inspect. This directly demonstrates a prioritization decision without pretending to allocate rights. Existing planning context is useful, but the comparison's value depends on explaining why choices change rather than presenting an optimum as objectively best.",
+      "blocker": "Package hours, dependencies and benefits are not verified operator inputs. Mixing statutory priority categories with freely adjustable preferences would restore the original misleading premise.",
+      "vote_change_test": "Enumerate every feasible subset for a five-package example, reproduce the selected set and explanation, and show a counterexample where a delayed prerequisite changes the order. Downgrade if the result requires real homes/MW claims or legal-priority sliders to seem useful.",
+      "assessments": {
+        "problem_fit": 5,
+        "technical_clarity": 4,
+        "demo_value": 5,
+        "distinctiveness": 4,
+        "design_value": 4,
+        "student_fit": 5
+      }
+    },
+    {
+      "id": "WIN-02",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 5,
+      "reason": "Comparing a few corridor sketches with public environmental layers can produce a tangible, source-traceable conversation aid. The checklist is a credible result; the original automatic routing, zero-deposition and permit-acceleration claims are not. Data preparation introduces more friction than the higher-ranked options.",
+      "blocker": "The current province-outline accelerator is not a protected-area or landscape dataset. The team still needs usable local layer snapshots, compatible coordinates and clear limits on what geometric overlap establishes.",
+      "vote_change_test": "Within the first few hours, reproduce one local protected-area overlap and one landscape annotation from saved public inputs, including source date and coordinate system. Downgrade if retrieval or geometry consumes the sprint or overlap is presented as a permit verdict.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 3,
+        "demo_value": 4,
+        "distinctiveness": 4,
+        "design_value": 4,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-03",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 4,
+      "rank": 3,
+      "reason": "Four synthetic company profiles provide a comprehensible demonstration of coincident peaks, a collective limit and cost-allocation choices. Energy accounting and a small allocation example are independently checkable. This offers a stronger interactive decision than a generic dashboard, without needing a live GTO.",
+      "blocker": "Profile diversity can manufacture the apparent benefit. Cost allocation has a normative choice that must not be labeled uniquely fair, and transport-contract eligibility cannot be inferred from the toy profiles.",
+      "vote_change_test": "Demonstrate identical synchronized profiles with no diversity benefit, shifted profiles with a benefit, a cap violation and conservation of total allocated cost. Downgrade if capped demand silently disappears or a 3.25x gain is hard-coded as the expected outcome.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 5,
+        "distinctiveness": 3,
+        "design_value": 4,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-04",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 1,
+      "reason": "Source-linked evidence cards use the repository's strongest verified asset: reconciled planning records. A card that separates MW, MWh, investment dates, hardware flags and missing decision inputs can prevent a concrete reasoning error and is highly achievable. The information gap itself is a useful deliverable without pretending to prescribe an intervention.",
+      "blocker": "The original ZLH bay-only example is factually wrong, and annual planning totals cannot supply chronology or PTDF. A polished reformat of existing pages would be a weak contribution unless the new evidence-to-question workflow is demonstrated.",
+      "vote_change_test": "Trace three contrasting cards to exact PDF rows, preserve n.v.t./missing versus numerical zero, and show that the same aggregate MW/MWh can admit different hourly patterns and therefore different unanswered questions. Downgrade if the card silently recommends a battery/contract or uses the old incorrect ZLH classification.",
+      "assessments": {
+        "problem_fit": 5,
+        "technical_clarity": 5,
+        "demo_value": 4,
+        "distinctiveness": 3,
+        "design_value": 4,
+        "student_fit": 5
+      }
+    },
+    {
+      "id": "WIN-05",
+      "vote": "oppose",
+      "confidence": 4,
+      "evidence_readiness": 2,
+      "build_feasibility": 3,
+      "rank": 10,
+      "reason": "An educational two-cell simulation is possible, but the bounded scope removes most of the original proposition's distinguishing claims. Under a web/data-only team assumption, defining and validating the control and communication-loss model competes with building the demo. Other choices yield more defensible, locally useful outputs in the same time.",
+      "blocker": "A communication-loss animation or steady-state power-flow comparison does not demonstrate transient stability, protection, fault isolation or the viability of an AC/MVDC architecture. The exact educational question and model-validation basis are not yet specified.",
+      "vote_change_test": "Upgrade to conditional if the team can define one narrow control question, reproduce a published or hand-solvable reference case, state modeled time scales and show a failure case rather than merely a reassuring animation. A qualified power-systems contributor and existing verified model would materially change the ranking.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 2,
+        "demo_value": 3,
+        "distinctiveness": 4,
+        "design_value": 4,
+        "student_fit": 2
+      }
+    },
+    {
+      "id": "WIN-06",
+      "vote": "conditional",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 3,
+      "rank": 9,
+      "reason": "Distinguishing voltage, phase imbalance and thermal constraints is educationally useful and far more credible than promising a kiosk retrofit. However, per-phase examples require technical care that the repository's balanced solver does not automatically supply. A worksheet is buildable; trustworthy diagnostic implications are the harder part.",
+      "blocker": "No measured feeder data is available, and voltage/current symptoms can be confounded. The demonstration needs independently checked per-phase and neutral-current calculations and must not imply a remedy follows from one symptom.",
+      "vote_change_test": "Upgrade to support after checking balanced, unbalanced and overloaded synthetic cases against hand calculations, and showing a case where additional measurements are needed. Downgrade if it claims that an RDT or phase balancer resolves all three constraints or implies public smart-meter telemetry exists.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 3,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-07",
+      "vote": "conditional",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 3,
+      "rank": 6,
+      "reason": "Hourly heat/storage/backup dispatch has a clear, inspectable engineering tradeoff and relevance to constrained industrial electrification. It can outperform static claims by showing unmet demand and sensitivity. Its state-of-charge, efficiency, scheduling and cost model requires more careful implementation than the top-ranked tools.",
+      "blocker": "Assumed availability and initial storage can make an infeasible scheme look reliable. Electricity availability hours are not the fraction of heat demand served, and useful-heat costs cannot be compared with electrical-storage nameplate costs without a common boundary.",
+      "vote_change_test": "Upgrade to support if a small reference dispatch balances every hour, counts losses and backup fuel, reports unmet heat, and prevents free energy from unequal initial/final storage. Include a prolonged unavailable-electricity case and explicit fuel scarcity; otherwise reduce the scope further.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 3,
+        "demo_value": 4,
+        "distinctiveness": 4,
+        "design_value": 3,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-08",
+      "vote": "conditional",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 5,
+      "rank": 8,
+      "reason": "A synthetic request-readiness workflow is straightforward and can honestly expose missing evidence. Its opportunity cost is the issue: with no operator workflow validation, it risks becoming a generic form rather than a consequential netcongestion tool. It cannot establish physical capacity release.",
+      "blocker": "The evidence checklist and readiness rules have no demonstrated acceptance by an actual reviewer. A complete dossier is not a valid entitlement, a duplicate project is not necessarily a duplicate request, and the SpookSlot name can imply unjustified fraud or phantom-capacity detection.",
+      "vote_change_test": "Upgrade to support if a public authoritative application process anchors the fields and a synthetic test set demonstrates useful human-review outcomes, including legitimate similar requests that must remain separate. Downgrade if a readiness score becomes an eligibility or deletion decision.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 4,
+        "demo_value": 3,
+        "distinctiveness": 2,
+        "design_value": 3,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-09",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 4,
+      "build_feasibility": 4,
+      "rank": 4,
+      "reason": "A small visual comparison with annotated concerns and an exportable summary suits web skills and does not require measured electrical data. Its strongest output is preserving disagreement and explaining which choices are illustrative. A polished consultation aid is credible within the bounded scope.",
+      "blocker": "A comparison demo does not establish community consent, representative participation, available design choices or fewer appeals. New bespoke 3D geometry could consume the sprint without improving the consultation workflow.",
+      "vote_change_test": "Demonstrate two contrasting layouts, conflicting resident concerns, retained dissent and an export that accurately reflects those concerns. Downgrade if cosmetic voting is presented as consent or if dimensions/clearances appear certified. Prefer simple visual layouts if 3D delays the workflow.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 5,
+        "distinctiveness": 3,
+        "design_value": 5,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-10",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 7,
+      "reason": "An hourly electric-versus-hybrid comparison is a manageable teaching model when comfort, COP, fuel and sensitivity are explicit. It has a clear counterfactual but less novelty and more risk of an assumed fuel advantage than the higher-ranked options. Dropping transformer safety and national extrapolation is essential.",
+      "blocker": "Peak reductions can be purchased by unequal delivered comfort or unconstrained fuel. The existing thermal simulator does not independently validate household heat demand, control policy or full-system economics.",
+      "vote_change_test": "Hold useful heat or declared comfort service comparable, include backup and auxiliary electricity, and reproduce low-COP and fuel-unavailable cases. Downgrade if the benefit is obtained through hidden unmet demand, guaranteed hydrogen availability or an inferred safe transformer temperature.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 3,
+        "demo_value": 4,
+        "distinctiveness": 2,
+        "design_value": 3,
+        "student_fit": 4
+      }
+    }
+  ],
+  "top_pick": "WIN-04",
+  "runner_up": "WIN-01",
+  "assessment_addendum": "Added at coordinator request before reading other ultra ballots. The six assessments use 1 weak, 3 adequate, 5 strong for the bounded MVP. They are subjective display dimensions, separate from votes, ranks, confidence and winning odds. Existing initial recommendations were not changed."
+}

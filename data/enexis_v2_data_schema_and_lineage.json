@@ -28,7 +28,7 @@
         "unit": "Identifier",
         "nullable": "No",
         "lineage": "IP 2026 Bijlage 10.2 & 10.4",
-        "description": "Official Enexis HS/MS station name. Trailing '*' denotes TenneT-joint or boundary naming convention in IP 2026.",
+        "description": "Official Enexis HS/MS station name. Trailing '*' marks pMIEK status in IP2026 Annex 10.2.",
         "validation": "Non-empty; exact match to IP 2026 station tables."
       },
       {
@@ -168,7 +168,7 @@
         "unit": "MWh/yr",
         "nullable": "No",
         "lineage": "IP 2026 Bijlage 10.6 (pp. 134-140)",
-        "description": "Theoretical annual demand-side flexibility volume required at this station in 2026 (sum = 586,180 MWh).",
+        "description": "Theoretical annual demand-side flexibility volume after planned investment, required at this station in 2026 (sum = 586,180 MWh).",
         "validation": ">= 0; sum == 586,180 MWh."
       },
       {
@@ -178,7 +178,7 @@
         "unit": "MWh/yr",
         "nullable": "No",
         "lineage": "IP 2026 Bijlage 10.6 (pp. 134-140)",
-        "description": "Theoretical annual feed-in curtailment/flexibility volume required in 2026 (sum = 10,205 MWh; combined 2026 = 596,385 MWh).",
+        "description": "Theoretical annual feed-in curtailment/flexibility volume after planned investment, required in 2026 (sum = 10,205 MWh; combined 2026 = 596,385 MWh).",
         "validation": ">= 0; sum == 10,205 MWh."
       },
       {
@@ -188,7 +188,7 @@
         "unit": "MWh/yr",
         "nullable": "No",
         "lineage": "IP 2026 Bijlage 10.6 (pp. 134-140)",
-        "description": "Theoretical annual demand flexibility volume in 2030 (sum = 467,396 MWh).",
+        "description": "Theoretical annual demand flexibility volume after planned investment in 2030 (sum = 467,396 MWh).",
         "validation": ">= 0; sum == 467,396 MWh."
       },
       {
@@ -198,7 +198,7 @@
         "unit": "MWh/yr",
         "nullable": "No",
         "lineage": "IP 2026 Bijlage 10.6 (pp. 134-140)",
-        "description": "Theoretical annual feed-in flexibility volume in 2030 (sum = 38,424 MWh; combined 2030 = 505,820 MWh).",
+        "description": "Theoretical annual feed-in flexibility volume after planned investment in 2030 (sum = 38,424 MWh; combined 2030 = 505,820 MWh).",
         "validation": ">= 0; sum == 38,424 MWh."
       },
       {
@@ -268,7 +268,7 @@
         "unit": "deg N (EPSG:4326)",
         "nullable": "No",
         "lineage": "OpenStreetMap NL HV/MS Switchyard Parcels + PDOK EPSG:28992",
-        "description": "Verified WGS84 latitude of the physical HV/MS substation switchyard footprint centroid (119/119 = 100% parcel precision).",
+        "description": "Mapped WGS84 latitude from stated switchyard provenance; provincial containment does not establish surveyed positional accuracy.",
         "validation": "[50.7, 53.6] and point-in-polygon inside declared province."
       },
       {
@@ -278,7 +278,7 @@
         "unit": "deg E (EPSG:4326)",
         "nullable": "No",
         "lineage": "OpenStreetMap NL HV/MS Switchyard Parcels + PDOK EPSG:28992",
-        "description": "Verified WGS84 longitude of the physical HV/MS substation switchyard footprint centroid (119/119 = 100% parcel precision).",
+        "description": "Mapped WGS84 longitude from stated switchyard provenance; provincial containment does not establish surveyed positional accuracy.",
         "validation": "[3.3, 7.3] and point-in-polygon inside declared province."
       },
       {
@@ -288,7 +288,7 @@
         "unit": "m (EPSG:28992)",
         "nullable": "No",
         "lineage": "OpenStreetMap HV/MS Switchyard + PDOK Rijksdriehoeksstelsel",
-        "description": "Dutch RD New easting coordinate in meters on the physical substation switchyard parcel.",
+        "description": "Mapped RD New easting in meters; coordinate consistency is not surveyed positional accuracy.",
         "validation": "[40000, 280000]; ZLH/ZLF synced to AC DistFlow solver."
       },
       {
@@ -298,7 +298,7 @@
         "unit": "m (EPSG:28992)",
         "nullable": "No",
         "lineage": "OpenStreetMap HV/MS Switchyard + PDOK Rijksdriehoeksstelsel",
-        "description": "Dutch RD New northing coordinate in meters on the physical substation switchyard parcel.",
+        "description": "Mapped RD New northing in meters; coordinate consistency is not surveyed positional accuracy.",
         "validation": "[300000, 620000]; ZLH/ZLF synced to AC DistFlow solver."
       },
       {
@@ -308,7 +308,7 @@
         "unit": "OSM Way/Relation + PDOK CRS",
         "nullable": "No",
         "lineage": "OpenStreetMap Overpass HV/MS Footprints + Kadaster PDOK",
-        "description": "Exact OpenStreetMap HV/MS switchyard object ID/name with PDOK EPSG:28992 verification.",
+        "description": "Stated OpenStreetMap object reference and PDOK CRS metadata; object matching and physical connection location need separate validation.",
         "validation": "Must contain 'PDOK' and 'OSM HV/MS Switchyard'."
       }
     ]
@@ -316,13 +316,13 @@
   "industrial_clusters": {
     "dataset_id": "DS-02",
     "file_path": "data/enexis_grootverbruikers_industrial_clusters.csv",
-    "title": "Triangulated Grootverbruiker (>3x80A) & EHV/GDS Industrial Clusters Matrix",
+    "title": "Authored Grootverbruiker and EHV/GDS Industrial Cluster Estimates",
     "record_granularity": "1 row per major regional industrial/logistics/horticultural cluster in Enexis's 5 provinces (20 clusters total).",
     "row_count": 20,
     "column_count": 22,
     "crs": "EPSG:4326 (WGS84) & EPSG:28992 (RD New)",
-    "reference_date": "2024-2026 (incorporating closures/M&A through October 2026)",
-    "primary_source": "Triangulated from PBL/TNO MIDDEN, NEa EU-ETS Registry, RVO Emissieregistratie (PRTR), RVO SDE++ Projecten in Beheer, CES 3.0 / pMIEK, PDOK IBIS, and Enexis Congestieonderzoeken (due to Dutch 10/20-regel smart-meter privacy law).",
+    "reference_date": "Authored 2024-2026 context; facility and transaction dates require verification",
+    "primary_source": "Authored estimates with institutional background references; facility-level inputs and forward calculations remain unverified. Emissieregistratie is the RIVM-led partnership, not an RVO registry.",
     "source_url": "https://www.pbl.nl/en/middenweb",
     "columns": [
       {
@@ -362,8 +362,8 @@
         "unit": "Facility list",
         "nullable": "No",
         "lineage": "MIDDEN / EU-ETS / Municipal & Corporate Filings",
-        "description": "Named anchor facilities updated for 2024-2026 closures & M&A (e.g., Apollo Vredestein closed Summer 2026; SABIC Olefins 3 closed Apr 2024 & Olefins 4 -> AEQUITA Sep 2026; NexPoint Materials Aug 2026; BioMCN -> Methanex).",
-        "validation": "Audited against 2024-2026 corporate/regulatory filings."
+        "description": "Named facilities and transaction notes supplied by the repository; individual identities, ownership and operational status require dated primary-source verification.",
+        "validation": "Facility-level primary-source verification remains incomplete."
       },
       {
         "pos": 5,
@@ -391,8 +391,8 @@
         "type": "float64",
         "unit": "MW_e",
         "nullable": "No",
-        "lineage": "Triangulated Midpoint (MIDDEN + EU-ETS + CES)",
-        "description": "Central triangulated estimate of existing electrical baseload/peak demand (sum across 20 clusters = 2,408 MW; subject to 10/20-regel).",
+        "lineage": "Authored midpoint; MIDDEN, EU-ETS and CES are background references",
+        "description": "Authored existing-load estimate (sum 2,408 MW); baseline/peak definitions and facility-level source calculations remain unverified.",
         "validation": "> 0; falls inside est_existing_load_mw_range."
       },
       {
@@ -401,8 +401,8 @@
         "type": "float64",
         "unit": "MW_e",
         "nullable": "No",
-        "lineage": "CES 3.0 + pMIEK + RVO SDE++ + MIDDEN",
-        "description": "Projected 2030-2035 incremental electrical demand from e-boilers, MVR heat pumps, electric crackers/furnaces, H2 electrolysis, and EV freight (+9,640 MW total: +8,760 MW EHV/HS/GDS/Mixed + +880 MW Enexis_MS_Primary [= +785 MW pure Enexis MS + +95 MW Enexis/RENDO Hoogeveen-Coevorden-Meppel]).",
+        "lineage": "Authored scenario with CES, pMIEK, SDE++ and MIDDEN background",
+        "description": "Authored additional-demand inputs totaling 9,640 MW, with an assumed 8,760/880 MW broad-domain split. These are not verified committed projects or coincident network demand.",
         "validation": ">= 0; sum == 9,640 MW."
       },
       {
@@ -411,8 +411,8 @@
         "type": "float64",
         "unit": "Dimensionless [0,1)",
         "nullable": "No",
-        "lineage": "NEa EU-ETS / RVO PRTR / MIDDEN stoichiometry",
-        "description": "Non-fuel calcination/feedstock/biogenic CO2 share psi_proc deducted prior to boiler thermal load triangulation (e.g., 0.38 SMR ammonia at Chemelot, 0.26 Rockwool cupola/calcination).",
+        "lineage": "Assumed cluster fractions; NEa, Emissieregistratie and MIDDEN background",
+        "description": "Assumed process fraction for sensitivity analysis; cluster values lack plant-level verification. Biogenic combustion is not inherently non-energetic.",
         "validation": "0.0 <= psi < 0.95."
       },
       {
@@ -422,7 +422,7 @@
         "unit": "kg CO2 / GJ_LHV",
         "nullable": "No",
         "lineage": "RVO / NIR Dutch Fuel List",
-        "description": "Cluster-weighted combustion fuel emission factor EF_fuel (56.6 kg/GJ standard Dutch natural gas; 61.5-75.0 kg/GJ where refinery gas, foundry coke, or MSW co-firing applies).",
+        "description": "Assumed cluster fuel factor for sensitivity analysis; facility fuel mix and weights remain unverified.",
         "validation": ">= 50.0 kg/GJ."
       },
       {
@@ -432,7 +432,7 @@
         "unit": "Technology list",
         "nullable": "No",
         "lineage": "MIDDEN / SDE++ / GTO Releases",
-        "description": "Specific electrification and flexibility assets (MVR evaporators, e-boilers, submerged-arc furnaces, GTO EMS + BESS).",
+        "description": "Candidate technologies associated with each authored cluster scenario; these are not confirmed procurement or deployment records.",
         "validation": "Non-empty string."
       },
       {
@@ -441,9 +441,9 @@
         "type": "string",
         "unit": "Station Name (CODE)",
         "nullable": "No",
-        "lineage": "Spatial join to IP 2026 Bijlage 10.2 & TenneT Grid Maps",
+        "lineage": "Authored station association using IP2026 and map context",
         "description": "Slash-separated canonical Enexis HS/MS station references (`Name (CODE)`), greenfield stations (`[New: NB-...]`), and TenneT EHV/HS nodes (`[TenneT]`).",
-        "validation": "100% referential integrity check against stations_matrix CSV in Gate 2."
+        "validation": "Station-name reference checks do not verify electrical connectivity."
       },
       {
         "pos": 13,
@@ -452,7 +452,7 @@
         "unit": "Audit note",
         "nullable": "No",
         "lineage": "Enexis CM Reports + IP 2026 Zienswijzen + Corporate Filings",
-        "description": "Verified 2024-2026 operational, congestion-study (incl. Ingetrokken causes), and M&A audit notes.",
+        "description": "Authored operational and transaction notes requiring individual dated primary-source verification.",
         "validation": "Zero stale v-1 MW numbers (checked in Gate 2)."
       },
       {
@@ -461,8 +461,8 @@
         "type": "string",
         "unit": "Source tags",
         "nullable": "No",
-        "lineage": "Multi-source triangulation",
-        "description": "Primary institutional datasets used to triangulate the cluster row.",
+        "lineage": "Institutional background tags; row-level derivation pending",
+        "description": "Institutional background tags; these do not replace row-level citations and input records.",
         "validation": "Non-empty citation list."
       },
       {
@@ -481,8 +481,8 @@
         "type": "string",
         "unit": "MW_e interval",
         "nullable": "No",
-        "lineage": "Triangulation uncertainty band",
-        "description": "Uncertainty interval around existing_load_mw_est reflecting anonymized connection-level smart-meter data under the 10/20-regel.",
+        "lineage": "Authored range, not a statistical uncertainty estimate",
+        "description": "Authored range around existing_load_mw_est; not a statistical confidence interval or validated smart-meter estimate.",
         "validation": "Contains 'MW' range string."
       },
       {
@@ -492,7 +492,7 @@
         "unit": "Methodology",
         "nullable": "No",
         "lineage": "Energiedatawijzer 10/20-regel & Section 2.2 Eq.",
-        "description": "Documents why open triangulation is required under Dutch privacy aggregation rules and how psi_proc & EF_fuel are applied.",
+        "description": "Legacy methodology note; source inputs and forward derivation still require verification. Privacy restrictions do not validate substituted estimates.",
         "validation": "Must reference '10/20-regel'."
       },
       {
@@ -502,7 +502,7 @@
         "unit": "deg N (EPSG:4326)",
         "nullable": "No",
         "lineage": "PDOK Locatieserver v3.1 (BAG/NWB)",
-        "description": "Verified WGS84 latitude of the industrial park/facility anchor.",
+        "description": "Geocoded latitude of an illustrative park/facility anchor, not an electrical connection point.",
         "validation": "Point-in-polygon inside declared province (Gate 1)."
       },
       {
@@ -512,7 +512,7 @@
         "unit": "deg E (EPSG:4326)",
         "nullable": "No",
         "lineage": "PDOK Locatieserver v3.1 (BAG/NWB)",
-        "description": "Verified WGS84 longitude of the industrial park/facility anchor.",
+        "description": "Geocoded longitude of an illustrative park/facility anchor, not an electrical connection point.",
         "validation": "Point-in-polygon inside declared province (Gate 1)."
       },
       {
@@ -587,7 +587,7 @@
         "nullable": "No",
         "lineage": "PDOK Service Registry",
         "description": "Direct GetCapabilities WFS endpoint URL.",
-        "validation": "Live HTTP 200 verified."
+        "validation": "WFS endpoint reference; current availability must be checked separately."
       },
       {
         "pos": 4,
@@ -609,7 +609,7 @@
     "row_count": 81,
     "column_count": 9,
     "crs": "N/A (Relational Provenance Metadata)",
-    "reference_date": "Verified live on 2026-10-25",
+    "reference_date": "Fact-check reviewed 2026-10-30; individual evidence status varies",
     "primary_source": "Enexis Netbeheer, Enexis Groep, TenneT, ACM, Staatscourant, GOPACS, Netbeheer Nederland, RVO, LAN, ElaadNL, Gasunie/Hynetwork, PBL/TNO, NEa, CBS, Kadaster/PDOK, KNMI",
     "source_url": "https://www.enexis.nl/over-ons/wat-doen-wij/onze-innovaties",
     "columns": [
@@ -640,7 +640,7 @@
         "unit": "Audited statement",
         "nullable": "No",
         "lineage": "Primary PDF / Portal OCR",
-        "description": "Exact engineering mechanism or quantitative claim with zero unverified extrapolation.",
+        "description": "Source-reported claim, qualified proposal or explicitly labeled scenario; consult its evidence status.",
         "validation": "Cross-checked against primary text."
       },
       {
@@ -649,9 +649,9 @@
         "type": "string",
         "unit": "MW / MWh / % / EUR",
         "nullable": "No",
-        "lineage": "Primary empirical metric or DistFlow benchmark",
-        "description": "Measured or physics-simulated effect size (e.g., '542 MW in 2025 + 219 MW H1 2026', '~1,300 MW Opwek', '112.8% -> 67.5% feeder loading').",
-        "validation": "Traceable to cited report or reproducible Python solver."
+        "lineage": "Reported metric, planned outcome, proposal or synthetic benchmark",
+        "description": "Effect statement with its evidence scope: source-reported result, planned or conditional outcome, unquantified proposal, or explicitly synthetic simulation.",
+        "validation": "Check the cited passage and stated assumptions; reproducibility alone does not establish real-world applicability."
       },
       {
         "pos": 5,
@@ -671,7 +671,7 @@
         "nullable": "No",
         "lineage": "Document colophon / press date",
         "description": "Exact signing, publication, peildatum, or pilot window date.",
-        "validation": "Audited in Round 2 Quality Gate."
+        "validation": "Document dates require substantive source review; automated gates do not establish their truth."
       },
       {
         "pos": 7,
@@ -679,9 +679,9 @@
         "type": "string",
         "unit": "Audit status",
         "nullable": "No",
-        "lineage": "Automated HTTP & OCR gate",
-        "description": "Verification status confirming primary-source accuracy and HTTP 200 reachability.",
-        "validation": "Verified in Gate 6 & Gate 7."
+        "lineage": "Substantive source review with explicit evidence limitations",
+        "description": "Evidence verdict distinguishing supported, qualified, unverified and corrected claims; HTTP reachability is not substantive verification.",
+        "validation": "Evidence status must follow source content, not HTTP or structural checks."
       },
       {
         "pos": 8,
@@ -700,8 +700,8 @@
         "unit": "HTTPS URL",
         "nullable": "No",
         "lineage": "Canonical institutional URL",
-        "description": "Direct primary-source link with zero broken slugs or third-party placeholders.",
-        "validation": "100% HTTP 200 asserted via curl.exe + urllib in Gate 6/7."
+        "description": "Primary or institutional background URL; availability and support for the exact claim must be checked separately.",
+        "validation": "Source-link syntax and availability checks do not verify a claim."
       }
     ]
   }

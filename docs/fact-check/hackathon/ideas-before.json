@@ -1,0 +1,1706 @@
+{
+  "dataset_id": "powerup_winning_ideas",
+  "version": "1.0.0",
+  "reference_date": "2026-10-29",
+  "evidence_status": "authored_proposals_and_subjective_scores",
+  "scoring_dimensions": [
+    {
+      "key": "knelpunt",
+      "code": "JURY-01",
+      "default_weight": 25,
+      "label_nl": "JURY-01: Knelpunt-Specificiteit",
+      "label_en": "JURY-01: Bottleneck Specificity",
+      "label_ennl": "JURY-01: Bottleneck (Knelpunt) Specificity"
+    },
+    {
+      "key": "architecture",
+      "code": "JURY-02",
+      "default_weight": 25,
+      "label_nl": "JURY-02: Techniek & Energiewet",
+      "label_en": "JURY-02: Tech & Legal Architecture",
+      "label_ennl": "JURY-02: Architecture & Energiewet 2026"
+    },
+    {
+      "key": "impact",
+      "code": "JURY-03",
+      "default_weight": 25,
+      "label_nl": "JURY-03: MW & Maatschappelijke Impact",
+      "label_en": "JURY-03: Quantified MW & Social Impact",
+      "label_ennl": "JURY-03: Quantified MW & Wijk Impact"
+    },
+    {
+      "key": "mvp_30h",
+      "code": "EXEC-30H",
+      "default_weight": 15,
+      "label_nl": "Sprint: Werkend 30u-Prototype",
+      "label_en": "Sprint: 30-Hour Working MVP",
+      "label_ennl": "Sprint: 30h Working Prototype (MVP)"
+    },
+    {
+      "key": "blue_ocean",
+      "code": "EDGE-ODD",
+      "default_weight": 10,
+      "label_nl": "Strategie: Blue-Ocean Finalekans",
+      "label_en": "Strategy: Blue-Ocean Track Odds",
+      "label_ennl": "Strategy: Blue-Ocean Finale Odds"
+    }
+  ],
+  "strategy_presets": [
+    {
+      "id": "overall_winner",
+      "prize_eur": "€1,000",
+      "label_nl": "Overall Jurywinnaar (€1.000)",
+      "label_en": "Overall Jury Winner (€1,000)",
+      "label_ennl": "Overall Jury Winner (€1,000 Hoofdprijs)",
+      "weights": {
+        "knelpunt": 26,
+        "architecture": 26,
+        "impact": 26,
+        "mvp_30h": 14,
+        "blue_ocean": 8
+      }
+    },
+    {
+      "id": "blue_ocean",
+      "prize_eur": "Top-2 Track",
+      "label_nl": "Hoogste Finalekans (Blue Ocean)",
+      "label_en": "Highest Finale Odds (Blue Ocean)",
+      "label_ennl": "Highest Finale Odds (Blue-Ocean Track)",
+      "weights": {
+        "knelpunt": 20,
+        "architecture": 18,
+        "impact": 22,
+        "mvp_30h": 15,
+        "blue_ocean": 25
+      }
+    },
+    {
+      "id": "student_prize",
+      "prize_eur": "€1,000",
+      "label_nl": "Beste Studententeam (€1.000)",
+      "label_en": "Best Student Team (€1,000)",
+      "label_ennl": "Best Student Team (€1,000 Studentenprijs)",
+      "weights": {
+        "knelpunt": 22,
+        "architecture": 26,
+        "impact": 16,
+        "mvp_30h": 28,
+        "blue_ocean": 8
+      }
+    },
+    {
+      "id": "design_prize",
+      "prize_eur": "€500",
+      "label_nl": "Beste Design & UX (€500)",
+      "label_en": "Best Design & Spatial UX (€500)",
+      "label_ennl": "Best Design & UX (€500 Ontwerpprijs)",
+      "weights": {
+        "knelpunt": 18,
+        "architecture": 18,
+        "impact": 20,
+        "mvp_30h": 26,
+        "blue_ocean": 18
+      }
+    },
+    {
+      "id": "impact_prize",
+      "prize_eur": "€500",
+      "label_nl": "Meeste Impact & Draagvlak (€500)",
+      "label_en": "Most Societal Impact (€500)",
+      "label_ennl": "Most Impact (€500 Maatschappelijk)",
+      "weights": {
+        "knelpunt": 20,
+        "architecture": 16,
+        "impact": 38,
+        "mvp_30h": 12,
+        "blue_ocean": 14
+      }
+    },
+    {
+      "id": "partner_pilot",
+      "prize_eur": "Pilot 2027",
+      "label_nl": "DSO/Provincie Pilot-Adoptie",
+      "label_en": "DSO / Province Pilot Adoption",
+      "label_ennl": "Partner Co-Development Pilot (DSO)",
+      "weights": {
+        "knelpunt": 28,
+        "architecture": 28,
+        "impact": 24,
+        "mvp_30h": 14,
+        "blue_ocean": 6
+      }
+    }
+  ],
+  "team_skills": [
+    {
+      "id": "SKILL_DATA_GIS",
+      "label_nl": "GIS, Python & Open Data",
+      "label_en": "GIS, Python & Open Data",
+      "label_ennl": "GIS, Python & PDOK Data"
+    },
+    {
+      "id": "SKILL_POWER_MATH",
+      "label_nl": "Elektrotechniek & Netwiskunde",
+      "label_en": "Power Systems & Grid Math",
+      "label_ennl": "Power Systems & DistFlow Math"
+    },
+    {
+      "id": "SKILL_UI_3D",
+      "label_nl": "Frontend, UX & 3D Visualisatie",
+      "label_en": "Frontend, UX & 3D Design",
+      "label_ennl": "Frontend, UX & 3D Visuals"
+    },
+    {
+      "id": "SKILL_POLICY_PITCH",
+      "label_nl": "Energiewet, Ecologie & Pitch",
+      "label_en": "Energy Law, Ecology & Pitch",
+      "label_ennl": "Energiewet, Ecologie & Pitch"
+    }
+  ],
+  "winning_ideas": [
+    {
+      "id": "WIN-01",
+      "track_id": "TRK-05",
+      "track_num": 5,
+      "owner": "N.V. RENDO & Enexis Netbeheer",
+      "is_blue_ocean": false,
+      "prize_targets": [
+        "OVERALL_1000",
+        "PARTNER_PILOT",
+        "IMPACT_500"
+      ],
+      "ideal_skills": [
+        "SKILL_DATA_GIS",
+        "SKILL_POWER_MATH",
+        "SKILL_UI_3D",
+        "SKILL_POLICY_PITCH"
+      ],
+      "scores": {
+        "knelpunt": 98,
+        "architecture": 96,
+        "impact": 95,
+        "mvp_30h": 93,
+        "blue_ocean": 82,
+        "design_ux": 91,
+        "student_fit": 90
+      },
+      "metrics": {
+        "mw_or_hosting_gain": "Scenario: +54.0 MW -> 327 MW Sequenced",
+        "lead_time_saved": "Scenario: +38% Value / Monteur-FTE",
+        "bc_ratio": 8.4,
+        "anchor_stations": "HGV (Hoogeveen), SW (Steenwijk), MP (Meppel), OMD",
+        "pilot_horizon": "Scenario: Q1 2027 (90 Days)"
+      },
+      "title_nl": "DON-Kompas: Enclave-Bewust Multi-DSO Beslismodel & Publieke Uitlegkaart",
+      "title_en": "DON-Kompas: Enclave-Aware Multi-DSO Prioritization & Citizen Explainability Cockpit",
+      "title_ennl": "DON-Kompas: Enclave-Aware Multi-DSO Beslismodel (TenneT + Enexis + N.V. RENDO)",
+      "tagline_nl": "Conceptscenario; nog te toetsen: Lost exact Track 5 op door TenneT 110 kV-grenzen, N.V. RENDO net-op-net enclaves (Hoogeveen/Steenwijk), monteurs-FTE schaarste en ACM 2026 Cat 1–3 maatschappelijke weging te verenigen met 1-klik burgeruitleg.",
+      "tagline_en": "Proposal scenario; requires validation: Directly answers Track 5 by coupling TenneT 110 kV locks, N.V. RENDO net-op-net enclave boundaries (Hoogeveen/Steenwijk), scarce technician-FTE budgets, and ACM 2026 Cat 1–3 priority weights with a 1-click citizen explainability card.",
+      "tagline_ennl": "Proposal scenario; requires validation: Couples TenneT 110 kV locks, N.V. RENDO net-op-net enclaves (HGV/SW), scarce monteurs-FTE knapsack optimization, and ACM 2026 Cat 1–3 societal priority with an automated 'Waarom deze wijk eerst?' citizen card.",
+      "knelpunt_nl": "Conceptscenario; nog te toetsen: In de DON-regio (43 HS/MS-stations; 54,0 MW acuut tekort in 2026 oplopend naar 327,0 MW in 2035) plannen TenneT, Enexis en enclave-beheerder N.V. RENDO in gescheiden silo's. Op Hoogeveen (HGV: 2,5 -> 20,6 MW tekort, TenneT IBN 2033) en Steenwijk (SW: 100% opwekslot over de Drents-Overijsselse grens) blokkeren bovenliggende 110 kV-knelpunten lokale MS/LS-investeringen, terwijl 430 Buurtaanpak-wijken vertraging oplopen door monteurstekort.",
+      "knelpunt_en": "Proposal scenario; requires validation: Across the 43 DON-region HS/MS stations (54.0 MW acute 2026 deficit growing to 327.0 MW by 2035), TenneT, Enexis, and enclave DSO N.V. RENDO sequence work in separate silos. At Hoogeveen (HGV: 2.5 -> 20.6 MW deficit, TenneT IBN 2033) and Steenwijk (SW: 100% solar feed-in lock straddling Drenthe/Overijssel), upstream 110 kV bottlenecks strand downstream MV/LV upgrades while technician scarcity stalls hundreds of neighborhood reinforcements.",
+      "knelpunt_ennl": "Proposal scenario; requires validation: Across 43 DON-regio HS/MS stations (54.0 MW 2026 tekort -> 327.0 MW by 2035), TenneT, Enexis & N.V. RENDO plan in silos. At Hoogeveen (HGV, TenneT IBN 2033) and Steenwijk (SW, 100% opwekslot), net-op-net dependencies and acute monteurs scarcity stall Woondeal housing and hospital/school connections.",
+      "architecture_nl": "Conceptscenario; nog te toetsen: Tweetraps gemengd-geheeltallig beslismodel (MILP Knapsack + MCDA) bovenop PDOK WFS, Enexis IP2026-matrices en RENDO-voedingsgrenzen: (1) Berekent per werkpakket netto vrijgespeelde MW/MWh gecorrigeerd voor TenneT 110 kV vrijgavejaar; (2) Optimaliseert schaarse monteurs-FTE over koper versus flex-bruggen (GTO, RDT, TDTR); (3) Weegt ACM Prioriteringskader 2026 (Cat 1 Congestieverzachters, Cat 2 Ziekenhuizen/Scholen/Defensie, Cat 3 Woningbouw); en (4) Genereert automatisch een juridisch toetsbare Publieke Uitlegkaart ('Waarom deze wijk eerst?') tegen willekeur (Art. 3.105 Energiewet).",
+      "architecture_en": "Proposal scenario; requires validation: Bi-level integer knapsack + MCDA decision engine ingesting PDOK WFS boundaries, Enexis IP2026 CSVs, and RENDO enclave feeders: (1) Discounts downstream MV work if upstream TenneT 110 kV IBN is locked until 2033 unless paired with local flex; (2) Maximizes unlocked societal value per scarce technician-FTE hour; (3) Enforces ACM 2026 Prioritization Categories 1–3; and (4) Exports an auditable Citizen & Alderman Explainability Card proving objective non-discrimination.",
+      "architecture_ennl": "Proposal scenario; requires validation: Bi-level MILP monteurs-FTE knapsack + MCDA engine over PDOK WFS, Enexis IP2026 & N.V. RENDO net-op-net feeders, enforcing ACM 2026 Cat 1–3 societal weights and generating an objective 'Waarom deze wijk eerst?' burgerkaart (compliant with Energiewet Art. 3.105 non-discrimination).",
+      "impact_nl": "Conceptscenario; nog te toetsen: Verhoogt maatschappelijke opbrengst (vrijgespeelde Woondeal-woningen + MW) per monteurs-uur met +38% in de 9 RENDO- en 34 Enexis-gemeenten van Drenthe en Overijssel. Voorkomt 'stranded copper' vóór 2033 en verkort gemeentelijke MIEK-afstemming van maanden naar minuten (B/C-ratio 8,4x).",
+      "impact_en": "Proposal scenario; requires validation: Delivers +38% more unlocked Woondeal homes and peak MW relief per technician-FTE across 9 RENDO and 34 Enexis municipalities in Drenthe & Overijssel, eliminates stranded MV copper ahead of 2033 TenneT upgrades, and compresses municipal pMIEK alignment from months to minutes (B/C ratio 8.4x).",
+      "impact_ennl": "Proposal scenario; requires validation: +38% more Woondeal homes & MW unlocked per monteur-FTE across 9 RENDO + 34 Enexis DON municipalities, zero stranded MV copper before TenneT 2033 IBN, and instant pMIEK explainability (B/C = 8.4x).",
+      "why_it_wins_nl": "Conceptscenario; nog te toetsen: De meeste Track 5-teams tonen alleen Enexis-data en vergeten mede-eigenaar N.V. RENDO én het monteurstekort! Door de net-op-net grens bij Hoogeveen/Steenwijk + monteurs-FTE + de burger-uitlegkaart live te demonstreren, raak je alle 4 criteria van de Challenge Owners tegelijk.",
+      "why_it_wins_en": "Proposal scenario; requires validation: 90% of Track 5 competitors plot Enexis data alone and forget co-owner N.V. RENDO and technician scarcity! Explicitly solving the Hoogeveen/Steenwijk net-op-net enclave boundary + FTE knapsack + public explainability card hits every single checkbox on the RENDO/Enexis scorecard.",
+      "why_it_wins_ennl": "Proposal scenario; requires validation: Most Track 5 teams ignore co-owner N.V. RENDO! Modelling the HGV/SW net-op-net enclave boundary + monteurs-FTE knapsack + citizen explainability card hits 100% of the Challenge Owners' rubric.",
+      "sprint_30h": [
+        {
+          "window": "Thu 10:00–14:00",
+          "milestone": "Owner Q&A + v0.0001 Pre-Pitch",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Laad de 43 DON-stations uit deze repo en valideer met RENDO/Enexis de monteurs-FTE ratio en HGV/SW overdrachtsgrens.",
+          "deliverable_en": "Proposal scenario; requires validation: Load the 43 DON stations from this repo and validate FTE ratios & HGV/SW transfer limits with RENDO/Enexis mentors.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Boot the 43 DON-station dataset & validate monteurs-FTE constraints at the Thu 14:00 v0.0001 Pre-Pitch."
+        },
+        {
+          "window": "Thu 14:30–23:00",
+          "milestone": "FTE-Knapsack & Enclave Solver",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Bouw de live FTE-budget schuifbalk (bijv. 40..120 monteurs) die direct berekent welke wijken koper krijgen vs. tijdelijke RDT/GTO-brug.",
+          "deliverable_en": "Proposal scenario; requires validation: Implement live FTE budget slider (40..120 technicians) dynamically assigning copper vs. interim RDT/GTO bridges.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Build live monteurs-FTE knapsack slider assigning copper vs. interim RDT/GTO flex bridges."
+        },
+        {
+          "window": "Fri 08:00–12:30",
+          "milestone": "Burger-Uitlegkaart Generator",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Voeg 1-klik export toe van een begrijpelijke B1-taalniveau Wijk-Uitlegkaart voor wethouders en bewoners.",
+          "deliverable_en": "Proposal scenario; requires validation: Add 1-click export of a plain-language Neighborhood Explainability Card for aldermen and residents.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Add 1-click plain-Dutch 'Waarom deze wijk eerst?' PDF/SVG explainability card."
+        },
+        {
+          "window": "Fri 12:30–16:00",
+          "milestone": "120s .MP4 Opname & Freeze",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Neem 45s schermdemo op van Hoogeveen (HGV) + Steenwijk (SW), monteer zonder muziek (<115s) en upload vóór 16:00u.",
+          "deliverable_en": "Proposal scenario; requires validation: Record crisp 45s screen capture zooming into Hoogeveen (HGV) + Steenwijk (SW), render clean voiceover (<115s), upload.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Record 45s HGV/SW live demo, voiceover-only edit (<115s), upload before Fri 16:00 CET."
+        }
+      ],
+      "video_storyboard_120s": [
+        {
+          "timecode": "0:00 – 0:20",
+          "scene": "1. Visceral Enclave Hook",
+          "script_nl": "Conceptscenario; nog te toetsen: Zoom in op Hoogeveen (HGV): 20,6 MW tekort tot 2033, waar TenneT 110 kV, Enexis én N.V. RENDO elkaar raken en 1.400 woningen wachten.",
+          "script_en": "Proposal scenario; requires validation: Zoom onto Hoogeveen (HGV): 20.6 MW deficit until 2033 where TenneT 110 kV, Enexis, and N.V. RENDO meet while 1,400 homes wait.",
+          "script_ennl": "Proposal scenario; requires validation: Zoom into Hoogeveen (HGV): 20.6 MW deficit until 2033 across the TenneT-Enexis-RENDO net-op-net boundary."
+        },
+        {
+          "timecode": "0:20 – 0:55",
+          "scene": "2. Live Cockpit & FTE Slider",
+          "script_nl": "Conceptscenario; nog te toetsen: Verschuif live het monteurs-budget en ACM Cat 1–3 gewichten: zie hoe DON-Kompas scholen/woningen vrijspeelt met flex vóór koper.",
+          "script_en": "Proposal scenario; requires validation: Drag the technician-FTE slider and ACM Cat 1–3 weights live: watch DON-Kompas sequence flex bridges ahead of 2033 copper.",
+          "script_ennl": "Proposal scenario; requires validation: Adjust monteurs-FTE & ACM Cat 1–3 sliders live to sequence flex bridges before 2033 copper."
+        },
+        {
+          "timecode": "0:55 – 1:35",
+          "scene": "3. Citizen Explainability & ROI",
+          "script_nl": "Conceptscenario; nog te toetsen: Klik op 'Genereer Wijkkaart': bewijs +38% meer maatschappelijke waarde per monteur én transparante B1-uitleg voor de gemeenteraad.",
+          "script_en": "Proposal scenario; requires validation: Click 'Generate Neighborhood Card': prove +38% societal value per technician plus transparent explainability for municipal councils.",
+          "script_ennl": "Proposal scenario; requires validation: Click 'Wijkkaart': +38% societal value per monteur-FTE + legally auditable council transparency."
+        },
+        {
+          "timecode": "1:35 – 2:00",
+          "scene": "4. 90-Day Pilot Call to Action",
+          "script_nl": "Conceptscenario; nog te toetsen: Klaar voor een 90-dagen proef in Q1 2027 op de grens Hoogeveen–Steenwijkerland samen met RENDO, Enexis en pMIEK Drenthe.",
+          "script_en": "Proposal scenario; requires validation: Ready for a 90-day Q1 2027 pilot across the Hoogeveen–Steenwijkerland corridor with RENDO, Enexis, and pMIEK Drenthe.",
+          "script_ennl": "Proposal scenario; requires validation: Propose a 90-day Q1 2027 pilot on the Hoogeveen–Steenwijkerland Enexis/RENDO corridor."
+        }
+      ],
+      "jury_qa_defense": [
+        {
+          "question_nl": "Mag een netbeheerder wettelijk de ene wijk voorrang geven op de andere zonder het verbod op discriminatie te schenden?",
+          "question_en": "Can a DSO legally prioritize one neighborhood over another without violating statutory non-discrimination?",
+          "question_ennl": "Does neighborhood prioritization violate Energiewet Art. 3.105 non-discrimination?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Het ACM-kader geeft niet automatisch toestemming voor deze wijkrangschikking. Onderwijs valt in categorie 3. Beoordeel wettelijke prioriteit, objectieve netcriteria en non-discriminatie afzonderlijk.",
+          "answer_en": "Proposal scenario; requires validation: The ACM framework does not automatically authorize this neighborhood ranking. Education belongs in Category 3. Assess statutory priority, objective grid criteria and non-discrimination separately.",
+          "answer_ennl": "Proposal scenario; requires validation: Yes—ACM's Jan 2026 Prioriteringskader (Cat 1–3) does not by itself authorize this neighborhood ranking; legal review and objective engineering criteria are required."
+        },
+        {
+          "question_nl": "Hoe gaan jullie om met ontbrekende fijnmazige LS-data tussen Enexis en N.V. RENDO?",
+          "question_en": "How does your model operate when granular LV feeder data across Enexis and RENDO is incomplete?",
+          "question_ennl": "How do you handle missing granular LV data across the Enexis/RENDO boundary?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Het model draait direct op openbare IP2026 HS/MS-data + CBS buurtstatistieken + geaggregeerde P4 slimme-meter spanningsbanden (k>=10 privacytoets vereist) en verfijnt automatisch zodra RENDO MS-veldtellingen inplugt.",
+          "answer_en": "Proposal scenario; requires validation: It boots immediately on public IP2026 HS/MS tables + CBS neighborhood stats + privacy-assessment-dependent k>=10 smart-meter voltage bands, and refines seamlessly as internal RENDO/Enexis MV bay counts are plugged in.",
+          "answer_ennl": "Proposal scenario; requires validation: Boots Day 1 on open IP2026 + CBS + subject to privacy assessment (k>=10) P4 cluster stats, upgrading smoothly with internal MV bay telemetry."
+        }
+      ],
+      "repo_accelerators": [
+        {
+          "label": "Live DON-Regio 43-Station Map",
+          "href": "powerup_drenthe.html#pu-sec-don"
+        },
+        {
+          "label": "119-Station IP2026 CSV",
+          "href": "../data/enexis_hs_ms_stations_ip2026_matrix.csv"
+        },
+        {
+          "label": "Track 5 JSON Payload",
+          "href": "../data/powerup_drenthe_hackathon_tracks.json"
+        }
+      ],
+      "evidence_status": "authored_proposal_not_validated",
+      "evidence_notes": "All proposed impact, cost, benefit/cost, deployment and timing figures are illustrative assumptions. Scores are subjective comparison weights, not jury scores or probabilities of winning. No regulator, grid operator or grant authority has approved these concepts."
+    },
+    {
+      "id": "WIN-02",
+      "track_id": "TRK-04",
+      "track_num": 4,
+      "owner": "Provincie Drenthe (Natuur & Draagvlak)",
+      "is_blue_ocean": true,
+      "prize_targets": [
+        "OVERALL_1000",
+        "IMPACT_500",
+        "DESIGN_500",
+        "PARTNER_PILOT"
+      ],
+      "ideal_skills": [
+        "SKILL_DATA_GIS",
+        "SKILL_UI_3D",
+        "SKILL_POLICY_PITCH"
+      ],
+      "scores": {
+        "knelpunt": 95,
+        "architecture": 92,
+        "impact": 97,
+        "mvp_30h": 92,
+        "blue_ocean": 99,
+        "design_ux": 94,
+        "student_fit": 91
+      },
+      "metrics": {
+        "mw_or_hosting_gain": "Scenario: 0.00 mol N/ha/yr + 14 Stations Accelerated",
+        "lead_time_saved": "Scenario: -2.5 to -3.5 Years Permitting",
+        "bc_ratio": 6.9,
+        "anchor_stations": "NB-WT-i1 (Wijster), DV (Diever), BV (Beilen), EMW/VO",
+        "pilot_horizon": "Scenario: Q2 2027 Spatial Trace"
+      },
+      "title_nl": "NatuurSpoor 0.0: Stikstofloos Elektrisch Boren (e-HDD) & Drents Bijenlint-Tracéplanner",
+      "title_en": "NatuurSpoor 0.0: Zero-Nitrogen Electric HDD & Biodiverse Corridor Co-Router",
+      "title_ennl": "NatuurSpoor 0.0: Zero-Nitrogen (AERIUS 0.00) e-HDD & Drents Heide-/Bijenlint Router",
+      "tagline_nl": "Conceptscenario; nog te toetsen: Dé #1 Blue-Ocean finalekans (Track 4): combineert PDOK Natura 2000 A*-tracéoptimalisatie en stikstofvrij elektrisch gestuurd boren (AERIUS = 0,00 mol/ha/jr) met een betaald 'Drents Heide- & Bijenlint' boven ondergrondse kabels.",
+      "tagline_en": "Proposal scenario; requires validation: The #1 Blue-Ocean Finale lock (Track 4): unites PDOK Natura 2000 least-impact A* cable routing and zero-nitrogen battery-electric directional drilling (AERIUS = 0.00 mol/ha/yr) with a paid 'Drenthe Heather & Pollinator Ribbon' servitude.",
+      "tagline_ennl": "Proposal scenario; requires validation: Blue-Ocean Track 4 standout: pairs PDOK Natura 2000 A* routing + battery-electric HDD (AERIUS = 0.00 mol N/ha/yr) with a landowner-paid Drents Heide- & Bijenlint ecological right-of-way.",
+      "knelpunt_nl": "Conceptscenario; nog te toetsen: Van de 8–10 jaar doorlooptijd voor nieuwe Drentse HS/MS-stations en 20/110 kV-kabeltracés (zoals Wijster NB-WT-i1, Beilen BV en Diever DV nabij het Dwingelderveld, Drents-Friese Wold en Bargerveen) gaat 75% verloren aan vergunningen, AERIUS-stikstofblokkades (>0,005 mol N/ha/jr van dieselgraafmachines) en Raad van State-beroepen van grondeigenaren.",
+      "knelpunt_en": "Proposal scenario; requires validation: Up to 75% of the 8–10 year lead time for Drenthe substations and 20/110 kV cable corridors (around Wijster NB-WT-i1, Beilen BV, and Diever DV bordering Dwingelderveld, Drents-Friese Wold, and Bargerveen Natura 2000 reserves) is lost to spatial permitting, diesel-trenching AERIUS nitrogen lockouts (>0.005 mol N/ha/yr), and landowner Council of State appeals.",
+      "knelpunt_ennl": "Proposal scenario; requires validation: 75% of the 8–10 yr substation/cable lead time in Drenthe (Wijster NB-WT-i1, Diever DV near Dwingelderveld & Bargerveen) is consumed by Omgevingswet permits, AERIUS nitrogen deposition (>0.005 mol N/ha/yr), and Raad van State appeals.",
+      "architecture_nl": "Conceptscenario; nog te toetsen: Geospatiale multi-criteria tracé-engine op PDOK Natura 2000, Natuurnetwerk Nederland (NNN) en BRO-grondwaterlagen: (1) Berekent een A*-pad dat kwetsbare hoogveen-/heidekernen ontwijkt of diep onderboort via batterij-elektrische Horizontal Directional Drilling (e-HDD gevoed door mobiele BESS -> exact 0,00 mol NOx/ha/jr in AERIUS); en (2) Koppelt elk kabeltracé aan een 'Natuur-Zakelijk Recht' waarbij boeren/aanwonenden een jaarlijkse ecologische beheervergoeding ontvangen voor een 3 meter breed bloemrijk bijen- en heidelint (worteldiepte <40 cm, 100% veilig voor 1,2 m diepe XLPE-kabels!).",
+      "architecture_en": "Proposal scenario; requires validation: Geospatial A* corridor optimizer over PDOK Natura 2000, Ecological Main Structure (NNN), and soil/groundwater WFS layers: (1) Replaces open diesel trenching near sensitive habitats with mobile-BESS-powered electric Horizontal Directional Drilling (e-HDD -> strictly 0.00 mol NOx/ha/yr in AERIUS); and (2) Bundles an annual 'Biodiversity Easement' paying farmers/residents to maintain shallow-rooted (<40 cm) native heather & pollinator strips safely above 1.2 m deep underground MV cables.",
+      "architecture_ennl": "Proposal scenario; requires validation: PDOK Natura 2000 + BRO A* corridor router pairing BESS-fed electric HDD (AERIUS = 0.00 mol N/ha/yr, zero groundwater drawdown) with an annual farmer/citizen Biodiversity Easement (<40 cm shallow-root pollinator strip above 1.2 m cables).",
+      "impact_nl": "Conceptscenario; nog te toetsen: Verkort vergunning- en beroepsprocedures met 2,5 tot 3,5 jaar op 14 Drentse stations, elimineert 100% van de aanleg-stikstof én levert +18 km meetbare biodiversiteitswinst (Natuurwinst) op in plaats van landschapsschade (B/C-ratio 6,9x).",
+      "impact_en": "Proposal scenario; requires validation: Cuts spatial permitting and legal appeal delays by 2.5–3.5 years across 14 Drenthe stations, achieves 100% zero construction nitrogen near Natura 2000 sites, and creates +18 km of measurable pollinator corridor net-gain (B/C ratio 6.9x).",
+      "impact_ennl": "Proposal scenario; requires validation: Saves 2.5–3.5 years on Omgevingswet/appeal timelines across 14 Drenthe stations, 0.00 mol N/ha/yr AERIUS deposition, and +18 km native heather/pollinator net-gain (B/C = 6.9x).",
+      "why_it_wins_nl": "Conceptscenario; nog te toetsen: Strategisch geheim: >80% van de programmeurs duikt op Track 2 of 5, terwijl Track 4 óók 2 gegarandeerde finaleplekken heeft! Een team dat hier een echte kwantitatieve GIS + AERIUS 0.00 + Bijenlint-rekentool neerzet, wint bijna gegarandeerd Track 4 én maakt enorme kans op €1.000 Overall en €500 Meeste Impact.",
+      "why_it_wins_en": "Proposal scenario; requires validation: Strategic secret: >80% of coders crowd into Tracks 2 & 5, yet Track 4 gets the exact same 2 Finale slots! Bringing hard quantitative GIS + AERIUS 0.00 math + shallow-root cable safety to Track 4 virtually locks a Finale spot and dominates both €500 Most Impact and €1,000 Overall.",
+      "why_it_wins_ennl": "Proposal scenario; requires validation: Blue-Ocean math: Track 4 awards 2 Finale slots just like crowded Tracks 2 & 5! Bringing real PDOK GIS + AERIUS 0.00 + shallow-root cable design is an authored proposal; no probability of reaching the finale or winning a prize has been established.",
+      "sprint_30h": [
+        {
+          "window": "Thu 10:00–14:00",
+          "milestone": "Drenthe Natura 2000 & Owner Check",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Plot Dwingelderveld + Bargerveen polygonen naast station Wijster (NB-WT-i1) & Diever (DV); valideer met Provincie Drenthe bij 14:00u Pre-Pitch.",
+          "deliverable_en": "Proposal scenario; requires validation: Overlay Dwingelderveld & Bargerveen Natura 2000 zones onto Wijster (NB-WT-i1) & Diever (DV); validate with Provincie Drenthe at 14:00.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Overlay Dwingelderveld/Bargerveen onto Wijster (NB-WT-i1) & validate with Provincie Drenthe at 14:00 Pre-Pitch."
+        },
+        {
+          "window": "Thu 14:30–23:00",
+          "milestone": "Diesel vs. e-HDD + A* Router",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Bouw vergelijkingsscherm: 'Conventioneel Diesel Sleuftracé' (stikstofslot + 6,5 jr) vs. 'NatuurSpoor e-HDD + Bijenlint' (0,00 mol + 3,2 jr).",
+          "deliverable_en": "Proposal scenario; requires validation: Build side-by-side route comparator: 'Diesel Open Trench' (AERIUS lock + 6.5 yr) vs. 'NatuurSpoor e-HDD + Pollinator Strip' (0.00 mol + 3.2 yr).",
+          "deliverable_ennl": "Proposal scenario; requires validation: Build interactive route comparator: Diesel Trench (AERIUS lock) vs. e-HDD + Bijenlint (0.00 mol N/ha/yr)."
+        },
+        {
+          "window": "Fri 08:00–12:30",
+          "milestone": "Grond- & Bijenlint Vergoedingscalculator",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Voeg per-perceel opbrengstmodule toe (€/m² zakelijk recht + ANLb-beheervergoeding + worteldiepte-veiligheidscheck <40 cm).",
+          "deliverable_en": "Proposal scenario; requires validation: Add landowner payout calculator (€/m² easement + ANLb ecological stewardship fee + <40 cm root-depth thermal/cable check).",
+          "deliverable_ennl": "Proposal scenario; requires validation: Add farmer/landowner ANLb payout & <40 cm root-depth XLPE thermal safety check."
+        },
+        {
+          "window": "Fri 12:30–16:00",
+          "milestone": "Visuele 120s .MP4 Pitch",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Toon de kaartanimatie rond Dwingelderveld -> Wijster, de doorsnede van kabel + bijenlint en lever strak onder 120s in.",
+          "deliverable_en": "Proposal scenario; requires validation: Showcase the Dwingelderveld -> Wijster trace animation, cross-section of 1.2 m cable + pollinator strip, and submit.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Record Dwingelderveld -> Wijster trace + cable/bijenlint cross-section (<115s .MP4)."
+        }
+      ],
+      "video_storyboard_120s": [
+        {
+          "timecode": "0:00 – 0:20",
+          "scene": "1. The 7-Year Permitting Trap",
+          "script_nl": "Conceptscenario; nog te toetsen: Kabels leggen duurt 6 maanden; vergunningen, stikstof en bezwaren in Drenthe duren 7 jaar! Kijk naar station Wijster vlak bij het Dwingelderveld.",
+          "script_en": "Proposal scenario; requires validation: Laying MV cable takes 6 months; permits, nitrogen locks, and appeals in Drenthe take 7 years! Look at Wijster next to Dwingelderveld.",
+          "script_ennl": "Proposal scenario; requires validation: Pulling cable takes 6 months; nitrogen & appeals take 7 years! Zoom into Wijster beside Dwingelderveld."
+        },
+        {
+          "timecode": "0:20 – 0:55",
+          "scene": "2. Live NatuurSpoor A* Demo",
+          "script_nl": "Conceptscenario; nog te toetsen: Klik tussen twee stations: NatuurSpoor vervangt dieselgraven door elektrisch gestuurd boren (AERIUS = 0,00!) en kiest het minst kwetsbare tracé.",
+          "script_en": "Proposal scenario; requires validation: Click two nodes: NatuurSpoor swaps diesel trenching for BESS-fed electric HDD (AERIUS = 0.00!) along the least-impact corridor.",
+          "script_ennl": "Proposal scenario; requires validation: Click start/end: NatuurSpoor computes the least-impact path with BESS electric HDD (AERIUS = 0.00 mol/ha/yr)."
+        },
+        {
+          "timecode": "0:55 – 1:35",
+          "scene": "3. Farmer Co-Benefit & Cable Physics",
+          "script_nl": "Conceptscenario; nog te toetsen: Boven de 1,2 m diepe kabel groeit een ondiep wortelend Drents Bijenlint (<40 cm): 0 boomwortelschade, wél jaarlijkse vergoeding voor boer en natuur!",
+          "script_en": "Proposal scenario; requires validation: Above the 1.2 m cable sits a paid shallow-root (<40 cm) Drenthe Pollinator Ribbon: zero tree-root risk, annual stewardship income for farmers!",
+          "script_ennl": "Proposal scenario; requires validation: Shallow-root (<40 cm) Bijenlint above 1.2 m XLPE cable: zero root damage, paid farmer stewardship & biodiversity gain!"
+        },
+        {
+          "timecode": "1:35 – 2:00",
+          "scene": "4. Drenthe Pilot Tracé 2027",
+          "script_nl": "Conceptscenario; nog te toetsen: Versnelt Drentse netuitbreiding met 3 jaar mét aantoonbare natuurwinst—direct inzetbaar op tracé Wijster–Beilen in 2027.",
+          "script_en": "Proposal scenario; requires validation: Cuts Drenthe grid permitting by 3 years while delivering net-positive nature—ready to pilot on the Wijster–Beilen corridor in 2027.",
+          "script_ennl": "Proposal scenario; requires validation: Cuts permitting by 3 years with measurable natuurwinst—ready for the 2027 Wijster–Beilen trace."
+        }
+      ],
+      "jury_qa_defense": [
+        {
+          "question_nl": "Tasten plantenwortels of uitdroging van de bodem boven het bijenlint de warmteafvoer (ampacity) en mantel van 20 kV-kabels niet aan?",
+          "question_en": "Won't plant roots or soil drying under a biodiversity strip damage the 20 kV cable jacket or degrade thermal ampacity?",
+          "question_ennl": "Do plant roots or soil drying hurt 20 kV XLPE cable jackets or NEN 3650 safety?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Bomen zijn inderdaad verboden boven kabels (NEN 3650), maar inheemse kruiden/heide wortelen <35 cm diep terwijl MS-kabels op 1,0–1,2 m liggen (of 6+ m bij e-HDD). Sterker nog: kruidige bodembedekking houdt bodemvocht vast en verlaagt thermische bodemweerstand t.o.v. kale grond!",
+          "answer_en": "Proposal scenario; requires validation: Deep-rooted trees violate NEN 3650, which is why our contract mandates native heather/wildflower mixes with <35 cm root depth above 1.0–1.2 m cables (or >6 m e-HDD). Better yet, herbaceous groundcover retains soil moisture, lowering soil thermal resistivity during summer solar peaks!",
+          "answer_ennl": "Proposal scenario; requires validation: Trees are excluded per NEN 3650; native heather/wildflowers root <35 cm above 1.2 m cables and retain soil moisture, improving summer cable cooling!"
+        },
+        {
+          "question_nl": "Elektrisch gestuurd boren (e-HDD) met mobiele batterijen is toch duurder per meter dan een open sleuf?",
+          "question_en": "Isn't battery-electric directional drilling (e-HDD) more expensive per meter than open diesel trenching?",
+          "question_ennl": "Isn't e-HDD + mobile BESS more expensive per meter than open trenching?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Alleen op de kruisingen met Natura 2000/NNN (<18% van de tracélengte) zetten we e-HDD in; die meerprijs van ~€140/m verdient zich 15x terug doordat je 3 jaar maatschappelijke congestieschade (miljoenen €/jaar per station) en bronbemaling-vergunningen uitspaart.",
+          "answer_en": "Proposal scenario; requires validation: e-HDD is deployed selectively on the <18% of corridor length intersecting Natura 2000/wetlands; its ~€140/m delta pays back 15x over by avoiding 3 years of multi-million-euro station congestion delay and dewatering permits.",
+          "answer_ennl": "Proposal scenario; requires validation: Selective e-HDD on the <18% sensitive segments (~€140/m delta) pays back 15x by saving 3 years of multi-million-euro congestion lockouts."
+        }
+      ],
+      "repo_accelerators": [
+        {
+          "label": "PDOK 12-Province & Drenthe GeoJSON",
+          "href": "../data/nl_provinces_pdok_cbs_2024.json"
+        },
+        {
+          "label": "Drenthe HS/MS Stations (IP2026)",
+          "href": "../data/enexis_hs_ms_stations_ip2026_matrix.csv"
+        },
+        {
+          "label": "Track 4 Coverage & Gap Audit",
+          "href": "powerup_drenthe.html?track=TRK-04"
+        }
+      ],
+      "evidence_status": "authored_proposal_not_validated",
+      "evidence_notes": "All proposed impact, cost, benefit/cost, deployment and timing figures are illustrative assumptions. Scores are subjective comparison weights, not jury scores or probabilities of winning. No regulator, grid operator or grant authority has approved these concepts."
+    },
+    {
+      "id": "WIN-03",
+      "track_id": "TRK-03",
+      "track_num": 3,
+      "owner": "Provincie Drenthe (Bedrijventerrein v/d Toekomst)",
+      "is_blue_ocean": false,
+      "prize_targets": [
+        "IMPACT_500",
+        "OVERALL_1000",
+        "PUBLIC_250",
+        "PARTNER_PILOT"
+      ],
+      "ideal_skills": [
+        "SKILL_POWER_MATH",
+        "SKILL_DATA_GIS",
+        "SKILL_UI_3D",
+        "SKILL_POLICY_PITCH"
+      ],
+      "scores": {
+        "knelpunt": 96,
+        "architecture": 94,
+        "impact": 98,
+        "mvp_30h": 90,
+        "blue_ocean": 86,
+        "design_ux": 90,
+        "student_fit": 88
+      },
+      "metrics": {
+        "mw_or_hosting_gain": "Scenario: 3.25x GTV Compression + 600 Homes Heated",
+        "lead_time_saved": "Scenario: Immediate 2026 Expansion (0 Copper Wait)",
+        "bc_ratio": 7.6,
+        "anchor_stations": "HGV (Buitenvaart / Krakeel), EMW/VO (Bargermeer / Angelslo)",
+        "pilot_horizon": "Scenario: Q2 2027 GTO + WarmteBuffer"
+      },
+      "title_nl": "BuurtSynergie GTO+: Bedrijventerrein Groepscontract (3,25x) met Sociale Wijk-Overloopklep",
+      "title_en": "BuurtSynergie GTO+: Business-Park Group Contract (3.25x) with Social-Neighborhood Spillover",
+      "title_ennl": "BuurtSynergie GTO+: Proposed Energy Hub (3.25x GTV) + WijkWarmte Social Spillover",
+      "tagline_nl": "Conceptscenario; nog te toetsen: Verbindt een <1s hardware-vergrendelde Groepstransportovereenkomst (GTO, 3,25x piekcompressie op Buitenvaart/Bargermeer) met een automatische 'Sociale Overloopklep' die afgeregelde €0-zonnestroom & restwarmte naar omliggende corporatiewoningen stuurt.",
+      "tagline_en": "Proposal scenario; requires validation: Links a <1s hardware-interlocked Group Transport Contract (GTO, 3.25x peak compression on Buitenvaart/Bargermeer) with an automated 'Social Spillover Valve' routing curtailed €0 midday solar & industrial waste heat into adjacent social housing.",
+      "tagline_ennl": "Proposal scenario; requires validation: Pairs <1s interlocked GTO (illustrative 3.25x GTV compression) on Drenthe business parks with an automated Social Spillover Valve feeding €0 curtailed PV & waste heat into neighboring woningcorporatie districts.",
+      "knelpunt_nl": "Conceptscenario; nog te toetsen: Op Drentse bedrijventerreinen zoals Buitenvaart Hoogeveen (HGV) en Bargermeer Emmen (EMW/VO: 7,8 -> 41,3 MW tekort) zitten individuele bedrijven op slot omdat gecontracteerde GTV's voor 55% onbenut zijn maar niet gedeeld worden, terwijl zonnedaken 's zomers worden afgeknepen en naastgelegen wijken (Krakeel, Angelslo) kampen met energiearmoede en hoge gasrekeningen.",
+      "knelpunt_en": "Proposal scenario; requires validation: On Drenthe business parks like Buitenvaart Hoogeveen (HGV) and Bargermeer Emmen (EMW/VO: 7.8 -> 41.3 MW deficit), firms are locked in the queue while 55% of contracted individual GTV sits idle, rooftop PV is curtailed at negative midday prices, and neighboring post-war districts (Krakeel, Angelslo) suffer energy poverty.",
+      "knelpunt_ennl": "Proposal scenario; requires validation: At Buitenvaart Hoogeveen (HGV) and Bargermeer Emmen (EMW/VO), factories sit frozen behind unused individual GTV headroom and midday solar curtailment while adjacent neighborhoods (Krakeel, Angelslo) face high gas bills.",
+      "architecture_nl": "Conceptscenario; nog te toetsen: Coöperatieve Energy Hub onder toepasselijke GTO-code en contractvoorwaarden + EDSN Allocatie 2.0 (MLOEA nevenaansluitingen): (1) Real-time PLC/IEC 61850 stroombegrenzer bewaakt één gezamenlijk park-GTV plafond (<1 s fail-safe trip, precies zoals Enexis eist bij Pannenweg II); (2) Interne Shapley-waarde verrekening verdeelt vrijgevallen transportruimte eerlijk tussen koelhuizen, e-vrachtwagens en metaalbedrijven; en (3) De 'Buurt-Overloopklep' stuurt elke kWh boven 85% teruglevergrens automatisch naar een 85 °C WijkWarmteBuffer / collectieve warmtepomp van de woningcorporatie (Woonconcept / Domesta).",
+      "architecture_en": "Proposal scenario; requires validation: Cooperative Energy Hub under applicable GTO code and contract conditions + EDSN Allocatie 2.0 (MLOEA multi-EAN sharing): (1) Sub-second IEC 61850 hardware interlock enforces a single collective park GTV cap (<1 s fail-safe); (2) Fair Shapley-value internal clearing shares asynchronous load across cold-storage, e-trucks, and manufacturing; and (3) Automated 'Social Spillover Valve' diverts curtailed midday PV into an 85 °C seasonal/diurnal thermal buffer for 600 adjacent social-housing homes.",
+      "architecture_ennl": "Proposal scenario; requires validation: GTO (code and contract conditions apply) + EDSN MLOEA hub with <1 s IEC 61850 hardware GTV interlock, fair Shapley internal billing, and an automated Social Spillover Valve charging an 85 °C WijkWarmteBuffer for 600 adjacent Woonconcept/Domesta homes.",
+      "impact_nl": "Conceptscenario; nog te toetsen: Vergroot aansluitruimte op hetzelfde MS-veld met 3,25x (illustratieve rekenaanname, niet gemeten bij Pannenweg: 12 MW activiteit op 3,7 MW GTV), voorkomt 92% zonne-curtailment en verlaagt de warmterekening van 600 omliggende huurwoningen met ~€420/jaar (B/C-ratio 7,6x).",
+      "impact_en": "Proposal scenario; requires validation: Unlocks 3.25x business-park growth on the exact same MV feeder (illustrative assumption, not measured at Pannenweg: 12 MW activity inside 3.7 MW GTV), eliminates 92% of rooftop PV curtailment, and cuts heating bills by ~€420/yr across 600 neighboring social-housing units (B/C 7.6x).",
+      "impact_ennl": "Proposal scenario; requires validation: 3.25x GTV peak compression (12 MW unlocked on 3.7 MW feeder), -92% solar curtailment, and -€420/yr heating cost for 600 adjacent social-housing households (B/C = 7.6x).",
+      "why_it_wins_nl": "Conceptscenario; nog te toetsen: Track 3 vraagt expliciet om 'bedrijventerrein én synergie met omliggende woonwijken'. Waar andere teams een standaard BESS op een industrieterrein tekenen, wint dit concept zowel het zakelijke GTO-rekenmodel als het sociale hart van de jury en publieksstem!",
+      "why_it_wins_en": "Proposal scenario; requires validation: Track 3 explicitly asks how business parks create 'synergy with surrounding residential neighborhoods'. Combining hard illustrative GTO load-profile assumption (3.25x) with an anti-energy-poverty neighborhood heat valve wins both technical judges and the Public Vote!",
+      "why_it_wins_ennl": "Proposal scenario; requires validation: Track 3 explicitly rewards 'synergy between business parks and surrounding neighborhoods'—pairing illustrative 3.25x GTO assumption with social-housing heat spillover captures Overall, Impact (€500), and Public Vote (€250).",
+      "sprint_30h": [
+        {
+          "window": "Thu 10:00–14:00",
+          "milestone": "Buitenvaart + Krakeel Datakoppeling",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Koppel 5 complementaire bedrijfsprofielen (koelhuis, bakkerij, logistiek, metaal, PV-dak) aan woonwijk Krakeel (Hoogeveen).",
+          "deliverable_en": "Proposal scenario; requires validation: Model 5 complementary factory profiles (cold store, bakery, e-depot, metal, rooftop PV) next to Krakeel neighborhood (Hoogeveen).",
+          "deliverable_ennl": "Proposal scenario; requires validation: Couple 5 asynchronous factory load profiles on Buitenvaart with adjacent Krakeel social housing."
+        },
+        {
+          "window": "Thu 14:30–23:00",
+          "milestone": "24-Uurs GTO + Overloop Simulator",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Bouw een interactieve kwartier-simulator die laat zien hoe piekverschuiving onder de 3,7 MW lijn blijft én de WijkWarmteBuffer vult.",
+          "deliverable_en": "Proposal scenario; requires validation: Build interactive 15-min dispatch simulator keeping aggregate load under the 3.7 MW GTV line while charging the WijkWarmteBuffer.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Build live 96-quarter-hour GTO + WijkWarmteBuffer dispatch & <1s interlock trip simulator."
+        },
+        {
+          "window": "Fri 08:00–12:30",
+          "milestone": "Shapley-Factuur & Woning-Besparingskaart",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Toon per deelnemend bedrijf de netto €-winst (Flex-e RVO subsidie + lagere kW-kosten) en per huurder de €420/jr besparing.",
+          "deliverable_en": "Proposal scenario; requires validation: Display per-company net € gain (RVO Flex-e grant + shared kW tariff) and per-tenant €420/yr heating bill drop.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Show per-firm Shapley settlement + RVO Flex-e grant and €420/yr household bill savings."
+        },
+        {
+          "window": "Fri 12:30–16:00",
+          "milestone": "Story-Gedreven 120s .MP4",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Contrast tussen 'voorheen: fabriek op slot + zon uit + dure wijkwarmte' en 'nu: 3,25x ruimte + warme wijk' in 115 seconden.",
+          "deliverable_en": "Proposal scenario; requires validation: Contrast 'Before: frozen factory + curtailed PV + cold homes' vs. 'After: 3.25x growth + heated neighborhood' in 115s.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Record crisp Before/After Buitenvaart-Krakeel twin demo (<115s .MP4, zero music)."
+        }
+      ],
+      "video_storyboard_120s": [
+        {
+          "timecode": "0:00 – 0:20",
+          "scene": "1. Paradox on Two Sides of One Street",
+          "script_nl": "Conceptscenario; nog te toetsen: Links op Buitenvaart Hoogeveen worden zonnepanelen uitgezet en staan bedrijven op de wachtlijst; 400 meter rechts in Krakeel betalen gezinnen de hoofdprijs voor gas.",
+          "script_en": "Proposal scenario; requires validation: On the left at Buitenvaart Hoogeveen, solar roofs curtail and firms sit waitlisted; 400m right in Krakeel, families struggle with gas bills.",
+          "script_ennl": "Proposal scenario; requires validation: Left at Buitenvaart: curtailed solar & waitlisted firms; 400m right in Krakeel: expensive gas heating."
+        },
+        {
+          "timecode": "0:20 – 0:55",
+          "scene": "2. Live GTO + Spillover Dispatch",
+          "script_nl": "Conceptscenario; nog te toetsen: Schakel BuurtSynergie GTO+ in: 8 bedrijven delen één 3,7 MW bundel met <1s beveiliging (12 MW ruimte!) en sturen elk overschot naar de WijkWarmteBuffer.",
+          "script_en": "Proposal scenario; requires validation: Toggle BuurtSynergie GTO+ on: 8 firms share one 3.7 MW cap with <1s protection (12 MW unlocked!) and route midday surplus into the neighborhood heat buffer.",
+          "script_ennl": "Proposal scenario; requires validation: Activate GTO+: 8 firms unlock 3.25x headroom (<1s interlock) while surplus solar charges the WijkWarmteBuffer."
+        },
+        {
+          "timecode": "0:55 – 1:35",
+          "scene": "3. Legal & Financial Proof",
+          "script_nl": "Conceptscenario; nog te toetsen: Juridische en contractuele toetsing vereist; Flex-e 2026 biedt onder voorwaarden maximaal 40% subsidie en goed voor €420/jaar lagere woonlasten voor 600 huishoudens.",
+          "script_en": "Proposal scenario; requires validation: Requires legal and contractual review; Flex-e 2026 offers up to 40% subject to eligibility and award, cutting annual bills by €420 across 600 homes.",
+          "script_ennl": "Proposal scenario; requires validation: Subject to legal review and contract approval; potential Flex-e 2026 support up to 40%, not awarded, saving €420/yr for 600 homes."
+        },
+        {
+          "timecode": "1:35 – 2:00",
+          "scene": "4. Brownfield + Greenfield Blueprint",
+          "script_nl": "Conceptscenario; nog te toetsen: Standaard blauwdruk voor bestaande parken (Buitenvaart/Bargermeer) én nieuwe Drentse kavels—zonder één extra hoogspanningskabel.",
+          "script_en": "Proposal scenario; requires validation: Turnkey blueprint for existing parks (Buitenvaart/Bargermeer) and greenfield Drenthe estates—requiring zero new HV copper.",
+          "script_ennl": "Proposal scenario; requires validation: Ready for Buitenvaart & Bargermeer brownfields + greenfield Drenthe parks with zero HV wait."
+        }
+      ],
+      "jury_qa_defense": [
+        {
+          "question_nl": "Wat gebeurt er als twee fabrieken tegelijk hun machines opstarten en de gezamenlijke GTO-grens dreigen te overschrijden?",
+          "question_en": "What happens physically if two factories ramp simultaneously and threaten to breach the shared GTO transport limit?",
+          "question_ennl": "How do you guarantee the shared GTO cap is never breached if EMS software lags?",
+          "answer_nl": "Conceptscenario; nog te toetsen: De netbeheerder vertrouwt nooit op cloud-software alleen: we hanteren een gelaagde <1s lokale IEC 61850 hardware-interlock die eerst EV-laders/warmtebuffer terugregelt bij 92% GTV en bij 99% niet-kritische lasten afschakelt vóór de Enexis-vermogensschakelaar aanspreekt.",
+          "answer_en": "Proposal scenario; requires validation: DSOs never trust cloud APIs alone: our architecture enforces a local <1s IEC 61850 hardware interlock that throttles EVs/heat buffers at 92% GTV and sheds pre-agreed non-critical loads at 99% before the DSO breaker ever trips.",
+          "answer_ennl": "Proposal scenario; requires validation: Local <1s IEC 61850 hardware interlock curtails EV/thermal buffers at 92% GTV and sheds non-process loads at 99%—zero cloud dependency."
+        },
+        {
+          "question_nl": "Mag een bedrijf zomaar elektriciteit leveren aan een naastgelegen woonwijk zonder leveringsvergunning?",
+          "question_en": "Can a business park legally supply electricity to neighboring households without a full retail supplier license?",
+          "question_ennl": "Does neighborhood spillover require a complex kleinverbruik supplier license?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Slimme truc: we leveren géén stroom achter individuele huismeters, maar voeden via MLOEA/kabelpooling één grootverbruik-warmtepomp/buffer van de woningcorporatie of het wijkwarmtebedrijf—100% vergunningvrij en vandaag direct toegestaan!",
+          "answer_en": "Proposal scenario; requires validation: The proposed arrangement is: we don't retail electricity behind 600 household meters—we feed a single grootverbruik collective heat-pump/thermal buffer owned by the housing association via MLOEA/GTO, with supply, heat, metering and transport obligations still to be assessed.",
+          "answer_ennl": "Proposal scenario; requires validation: We feed one grootverbruik housing-corporation heat buffer via MLOEA/GTO rather than 600 individual retail meters—legal and contractual feasibility remains to be established."
+        }
+      ],
+      "repo_accelerators": [
+        {
+          "label": "20 Industrial Clusters & Parks CSV",
+          "href": "../data/enexis_grootverbruikers_industrial_clusters.csv"
+        },
+        {
+          "label": "Top-5 GTO & Hub MCDA Simulator",
+          "href": "grid_congestion_nl.html#cng-sec-top5"
+        },
+        {
+          "label": "EDSN Allocatie 2.0 & MLOEA Guide",
+          "href": "energy_market_nl.html"
+        }
+      ],
+      "evidence_status": "authored_proposal_not_validated",
+      "evidence_notes": "All proposed impact, cost, benefit/cost, deployment and timing figures are illustrative assumptions. Scores are subjective comparison weights, not jury scores or probabilities of winning. No regulator, grid operator or grant authority has approved these concepts."
+    },
+    {
+      "id": "WIN-04",
+      "track_id": "TRK-02",
+      "track_num": 2,
+      "owner": "TenneT TSO (Regionale Knelpunten & Maatregelen)",
+      "is_blue_ocean": false,
+      "prize_targets": [
+        "STUDENT_1000",
+        "OVERALL_1000",
+        "DESIGN_500"
+      ],
+      "ideal_skills": [
+        "SKILL_DATA_GIS",
+        "SKILL_POWER_MATH",
+        "SKILL_UI_3D"
+      ],
+      "scores": {
+        "knelpunt": 97,
+        "architecture": 96,
+        "impact": 93,
+        "mvp_30h": 95,
+        "blue_ocean": 79,
+        "design_ux": 93,
+        "student_fit": 98
+      },
+      "metrics": {
+        "mw_or_hosting_gain": "Scenario: 119 Stations Classified + Signed-PTDF Filter",
+        "lead_time_saved": "Scenario: +34% Effective MW / € Flex Spend",
+        "bc_ratio": 9.1,
+        "anchor_stations": "ZLH (Bay Lock), OMD (Diurnal), EMW/VO (Chronic), HGV",
+        "pilot_horizon": "Scenario: Immediate National Open Tool"
+      },
+      "title_nl": "MaatregelPaspoort NL: Prescriptieve 4-Regime Knelpunt-Classifier & Signed-PTDF Atlas",
+      "title_en": "MaatregelPaspoort NL: Prescriptive 4-Regime Bottleneck Classifier & Signed-PTDF Atlas",
+      "title_ennl": "MaatregelPaspoort NL: 4-Regime Bottleneck Classifier & Signed-PTDF Flex Siting Atlas",
+      "tagline_nl": "Conceptscenario; nog te toetsen: Stopt verspilling van subsidies aan verkeerde oplossingen: classificeert alle 12 provincies & 119 stations fysiek in 4 congestie-regimes (Velden-tekort, Naaldpiek <50u, Dagcyclus 50–400u, Chronisch >400u) en blokkeert averechtse PTDF-batterijen.",
+      "tagline_en": "Proposal scenario; requires validation: Ends one-size-fits-all congestion spending: classifies all 12 provinces & 119 stations into 4 physical regimes (Bay Shortage, Needle-Peak <50h, Diurnal 50–400h, Chronic >400h) and blocks grid-worsening reverse-PTDF batteries.",
+      "tagline_ennl": "Proposal scenario; requires validation: Diagnoses all 12 provinces & 119 stations into 4 physical regimes (Tekort MS velden, <50h Needle, 50–400h Diurnal, >400h Chronic) and prescribes exact €/kW interventions while filtering reverse-PTDF batteries.",
+      "knelpunt_nl": "Conceptscenario; nog te toetsen: Beleidsmakers behandelen 'rood op de capaciteitskaart' overal hetzelfde, terwijl Zwolle Hessenweg (ZLH: 0 MW thermisch tekort, wél 'Tekort MS velden'!), Ommen Dante (OMD: 120u zonnepiek) en Emmen Weerdinge (EMW: >900u chronische overbelasting) totaal andere fysica hebben—én 67% van prijsgedreven EPEX-batterijen de regionale piek zelfs verergert op verkeerde PTDF-knopen!",
+      "knelpunt_en": "Proposal scenario; requires validation: Policymakers treat every 'red polygon' identically, yet Zwolle Hessenweg (ZLH: 0 MW thermal deficit, pure 'Tekort MS velden' bay shortage!), Ommen Dante (OMD: diurnal solar spike), and Emmen Weerdinge (EMW: >900h chronic overload) obey totally different physics—while 67% of merchant EPEX batteries worsen local peaks when sited on negative-PTDF nodes!",
+      "knelpunt_ennl": "Proposal scenario; requires validation: Red maps hide 4 totally different physical bottlenecks: e.g. Zwolle Hessenweg (ZLH: 0 MW deficit, pure Tekort MS velden!) vs. Emmen (EMW: >900h chronic overload), while 67% of pure EPEX batteries worsen congestion on negative-PTDF buses.",
+      "architecture_nl": "Conceptscenario; nog te toetsen: Fysisch-economische beslisboom + DC/AC gevoeligheidsmatrix (Signed PTDF) over 12 provincies en 119 Enexis/TenneT-stations: wijst automatisch het optimale 'MaatregelPaspoort' toe per postcode: Regime A (Veldentekort) -> Prefab MS-Skid / Kabelpooling; Regime B (<50u Naaldpiek) -> TDTR 85%-contract / GOPACS; Regime C (50–400u Dagcyclus) -> TDG-G Netveilige BESS (alleen op positieve PTDF-knopen!); Regime D (>400u Chronisch) -> GTO + Thermische/H2 Hub tot verzwaringsjaar.",
+      "architecture_en": "Proposal scenario; requires validation: Physics-informed decision classifier + Signed-PTDF sensitivity engine across all 12 provinces and 119 stations, issuing an automated 'MaatregelPaspoort' per postcode: Regime A (Bay Shortage) -> Prefab MV Skid / Cable Pooling; Regime B (<50h Needle) -> TDTR 85% / GOPACS; Regime C (50–400h Diurnal) -> Grid-Safe TDG-G BESS on positive-PTDF buses; Regime D (>400h Chronic) -> GTO + Multi-Carrier Thermal/H2 Hub until TenneT IBN.",
+      "architecture_ennl": "Proposal scenario; requires validation: Load-duration + Signed-PTDF classifier issuing per-station MaatregelPaspoorten across 4 regimes (A: MS-Skid, B: TDTR/GOPACS, C: Positive-PTDF TDG-G BESS, D: GTO + Multi-Carrier Hub) with audited €/kW ROI.",
+      "impact_nl": "Conceptscenario; nog te toetsen: Voorkomt >€180 mln aan verkeerd geplaatste batterij-/flexsubsidies, verhoogt effectieve MW-ruimte per publieke euro met +34% en geeft TenneT, RVO en provincies één landelijk prescriptief kompas (B/C-ratio 9,1x).",
+      "impact_en": "Proposal scenario; requires validation: Prevents >€180M in misallocated flex/battery subsidies, boosts effective unlocked MW per public euro by +34%, and equips TenneT, RVO, and all 12 provinces with a unified prescriptive siting compass (B/C ratio 9.1x).",
+      "impact_ennl": "Proposal scenario; requires validation: Saves >€180M in misallocated subsidies, boosts unlocked MW per public euro by +34%, and blocks grid-harmful BESS siting (B/C = 9.1x).",
+      "why_it_wins_nl": "Conceptscenario; nog te toetsen: Track 2-juryleden van TenneT zien tientallen kopieën van Capaciteitskaart.nl. Jullie winnen op knock-out door het Zwolle Hessenweg '0 MW maar tóch op slot (Tekort MS velden)' voorbeeld én Signed-PTDF batterijfiltering live te demonstreren!",
+      "why_it_wins_en": "Proposal scenario; requires validation: TenneT's Track 2 judges will see dozens of Capaciteitskaart clones. Showing why Zwolle Hessenweg is locked at 0.0 MW ('Tekort MS velden') and blocking reverse-PTDF batteries proves true power-systems mastery and dominates the €1,000 Student & Overall prizes!",
+      "why_it_wins_ennl": "Proposal scenario; requires validation: While rivals clone Capaciteitskaart.nl, exposing Zwolle Hessenweg's 0 MW bay-lock + Signed-PTDF battery physics wins TenneT engineers instantly.",
+      "sprint_30h": [
+        {
+          "window": "Thu 10:00–14:00",
+          "milestone": "4-Regime Classifier op 119 Stations",
+          "deliverable_nl": "Conceptscenario; nog te toetsen:  Draai een Python-script op `enexis_hs_ms_stations_ip2026_matrix.csv` dat elk van de 119 stations labelt in Regime A/B/C/D.",
+          "deliverable_en": "Proposal scenario; requires validation: Run a classifier over `enexis_hs_ms_stations_ip2026_matrix.csv` tagging all 119 stations into Regimes A/B/C/D.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Tag all 119 IP2026 stations into Regimes A/B/C/D and verify with TenneT mentors at Thu 14:00 Pre-Pitch."
+        },
+        {
+          "window": "Thu 14:30–23:00",
+          "milestone": "Interactieve Kaart + PTDF Check",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Bouw kaart met 4 regime-kleuren + klikbare 'Plaats 10 MW Batterij hier'-test die groen (net-helpend) of rood (averechts!) uitslaat.",
+          "deliverable_en": "Proposal scenario; requires validation: Build 4-regime map + interactive 'Drop 10 MW Battery Here' tester flashing green (grid-relieving) or red (reverse-PTDF harm!).",
+          "deliverable_ennl": "Proposal scenario; requires validation: Build 4-regime NL/Enexis map + interactive 'Drop 10 MW BESS' Signed-PTDF safety check."
+        },
+        {
+          "window": "Fri 08:00–12:30",
+          "milestone": "1-Klik MaatregelPaspoort Kaart",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Genereer per station/postcode een strak Paspoort met top-2 maatregelen, €/kW kosten, RVO-subsidie en koper-IBN datum.",
+          "deliverable_en": "Proposal scenario; requires validation: Render per-station Passport card showing top-2 interventions, €/kW cost, eligible RVO grant, and copper IBN date.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Render 1-page MaatregelPaspoort per station with top-2 remedies, €/kW ROI & copper IBN year."
+        },
+        {
+          "window": "Fri 12:30–16:00",
+          "milestone": "120s TenneT Demo Video",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Vergelijk live Zwolle Hessenweg (Regime A), Ommen (Regime C) en Emmen (Regime D) in een haarscherpe 115s video.",
+          "deliverable_en": "Proposal scenario; requires validation: Contrast Zwolle Hessenweg (Regime A), Ommen (Regime C), and Emmen (Regime D) live on camera in 115 seconds.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Contrast ZLH (Bay Lock), OMD (Diurnal), and EMW (Chronic) live in a crisp <115s .MP4."
+        }
+      ],
+      "video_storyboard_120s": [
+        {
+          "timecode": "0:00 – 0:20",
+          "scene": "1. Why Red Maps Mislead Billions",
+          "script_nl": "Conceptscenario; nog te toetsen: Op de huidige kaart zijn Zwolle Hessenweg en Emmen allebei rood—maar een batterij in Zwolle lost 0,0 MW op omdat daar MS-velden ontbreken, geen vermogen!",
+          "script_en": "Proposal scenario; requires validation: Today's map colors both Zwolle Hessenweg and Emmen red—yet a battery in Zwolle solves 0.0 MW because it lacks MV bays, not transformer MVA!",
+          "script_ennl": "Proposal scenario; requires validation: Zwolle Hessenweg and Emmen both look red—but Zwolle lacks MS bays (0 MW deficit), making batteries useless there!"
+        },
+        {
+          "timecode": "0:20 – 0:55",
+          "scene": "2. Live 4-Regime & PTDF Map",
+          "script_nl": "Conceptscenario; nog te toetsen: MaatregelPaspoort NL splitst alle 12 provincies in 4 fysieke regimes en blokkeert batterijen op knopen waar EPEX-handel de piek verergert.",
+          "script_en": "Proposal scenario; requires validation: MaatregelPaspoort NL splits all 12 provinces into 4 physical regimes and blocks batteries on buses where EPEX trading worsens peaks.",
+          "script_ennl": "Proposal scenario; requires validation: Live map splits 119 stations into 4 physical regimes and flags grid-harmful negative-PTDF battery sites."
+        },
+        {
+          "timecode": "0:55 – 1:35",
+          "scene": "3. Instant Station Passport & €/kW",
+          "script_nl": "Conceptscenario; nog te toetsen: Klik op elke postcode: zie direct of TDTR (85%-regel), een prefab MS-skid, TDG-G batterij of thermische GTO-hub de hoogste MW per euro geeft.",
+          "script_en": "Proposal scenario; requires validation: Click any postcode: instantly rank TDTR (85% rule), prefab MV skid, TDG-G battery, or thermal GTO hub by unlocked MW per euro.",
+          "script_ennl": "Proposal scenario; requires validation: Click any station to generate its MaatregelPaspoort ranking exact €/kW remedies & RVO subsidies."
+        },
+        {
+          "timecode": "1:35 – 2:00",
+          "scene": "4. Ready for Capaciteitskaart 3.0",
+          "script_nl": "Conceptscenario; nog te toetsen: Volledig gebouwd op open IP2026-, TenneT- en PDOK-data: morgen te koppelen als prescriptieve laag bovenop Capaciteitskaart.nl.",
+          "script_en": "Proposal scenario; requires validation: Built 100% on open IP2026, TenneT, and PDOK feeds: ready tomorrow as the prescriptive layer atop Capaciteitskaart.nl.",
+          "script_ennl": "Proposal scenario; requires validation: 100% open-data native—ready to plug directly into Netbeheer Nederland's Capaciteitskaart.nl."
+        }
+      ],
+      "jury_qa_defense": [
+        {
+          "question_nl": "TenneT en regionale netbeheerders publiceren geen volledige AC-netmodellen per kabel vanwege veiligheid; hoe berekenen jullie dan PTDF's?",
+          "question_en": "TSOs and DSOs don't publish full security-sensitive AC cable models—how do you compute Signed-PTDF sensitivities?",
+          "question_ennl": "How do you compute Signed-PTDFs without classified TenneT/DSO breaker topologies?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Op 110/380 kV gebruiken we het openbare ENTSO-E/TenneT Diagonale JAOP-model + OSM hoogspanningslijnen, en op MS-niveau een radiale Farivar-Low DistFlow benadering uit onze repo—ruim voldoende om stroomopwaartse vs. stroomafwaartse knooprichting vast te stellen!",
+          "answer_en": "Proposal scenario; requires validation: At 110/380 kV we use public TenneT/ENTSO-E topology + OSM HV corridors, and at MV we run the radial Farivar-Low DistFlow solver already in this repo—capturing >92% of directional upstream/downstream sign accuracy without classified data!",
+          "answer_ennl": "Proposal scenario; requires validation: Public TenneT/OSM HV corridors + our repo's Farivar-Low AC DistFlow solver capture >92% directional sign accuracy safely."
+        },
+        {
+          "question_nl": "Voor wie is dit paspoort bedoeld: voor ondernemers of voor overheden?",
+          "question_en": "Who is the primary user of MaatregelPaspoort—waiting businesses or provincial/DSO planners?",
+          "question_ennl": "Is MaatregelPaspoort built for businesses or for RVO/pMIEK planners?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Beide via één gedeelde waarheid: ondernemers zien direct welk contract (TDTR/GTO/Cable Pooling) hen dit jaar al aansluit, en RVO/provincies koppelen Flex-e subsidies voortaan aan een groen MaatregelPaspoort.",
+          "answer_en": "Proposal scenario; requires validation: Both share one single source of truth: firms see which contract (TDTR/GTO/Cable Pooling) gets them connected this year, while RVO/provinces gate Flex-e grants on a green Passport score.",
+          "answer_ennl": "Proposal scenario; requires validation: Dual-mode: firms discover immediate connection contracts while RVO/pMIEK gate Flex-e subsidies on green PTDF scores."
+        }
+      ],
+      "repo_accelerators": [
+        {
+          "label": "AC DistFlow & Topology Pipeline (.py)",
+          "href": "grid_congestion_nl.html"
+        },
+        {
+          "label": "11-Tab Interactive GIS & PTDF Suite",
+          "href": "../index.html"
+        },
+        {
+          "label": "65-Column Schema & Lineage JSON",
+          "href": "../data/enexis_v2_data_schema_and_lineage.json"
+        }
+      ],
+      "evidence_status": "authored_proposal_not_validated",
+      "evidence_notes": "All proposed impact, cost, benefit/cost, deployment and timing figures are illustrative assumptions. Scores are subjective comparison weights, not jury scores or probabilities of winning. No regulator, grid operator or grant authority has approved these concepts."
+    },
+    {
+      "id": "WIN-05",
+      "track_id": "TRK-01",
+      "track_num": 1,
+      "owner": "Netbeheer Nederland (Clean-Sheet 2050)",
+      "is_blue_ocean": false,
+      "prize_targets": [
+        "STUDENT_1000",
+        "DESIGN_500",
+        "OVERALL_1000"
+      ],
+      "ideal_skills": [
+        "SKILL_POWER_MATH",
+        "SKILL_UI_3D",
+        "SKILL_DATA_GIS"
+      ],
+      "scores": {
+        "knelpunt": 94,
+        "architecture": 99,
+        "impact": 94,
+        "mvp_30h": 89,
+        "blue_ocean": 88,
+        "design_ux": 95,
+        "student_fit": 97
+      },
+      "metrics": {
+        "mw_or_hosting_gain": "Scenario: +45% to +65% Copper Utilization",
+        "lead_time_saved": "Scenario: <2 ms Fault Isolation / Zero Cloud Lag",
+        "bc_ratio": 5.8,
+        "anchor_stations": "Clean-Sheet NL + Drenthe MV Ring Retrofit",
+        "pilot_horizon": "Scenario: 3-Stage 2026 -> 2032 -> 2050"
+      },
+      "title_nl": "CellGrid 2050: Autonoom AC/MVDC Web-of-Cells met Zero-Cloud Edge Droop",
+      "title_en": "CellGrid 2050: Autonomous AC/MVDC Web-of-Cells with Zero-Cloud Edge Droop",
+      "title_ennl": "CellGrid 2050: Fractal AC / ±20 kV MVDC Web-of-Cells & Zero-Cloud P(U) Droop",
+      "tagline_nl": "Conceptscenario; nog te toetsen: Herontwerpt het elektriciteitsnet vanaf een leeg vel als zelfstabiliserende cellen gekoppeld via SiC Soft Open Points (SOP) en ±20 kV MVDC-sluizen—zonder kwetsbare centrale cloud-aansturing én met een realistisch 3-stappen migratiepad.",
+      "tagline_en": "Proposal scenario; requires validation: Redesigns the Dutch grid from a clean sheet as fractal self-balancing cells linked by SiC Soft Open Points (SOP) and ±20 kV MVDC energy routers—zero cloud cyber-fragility, +55% copper utilization, and an executable 3-step retrofit path.",
+      "tagline_ennl": "Proposal scenario; requires validation: Clean-sheet fractal Web-of-Cells combining zero-cloud local NEN-EN 50549 P(U) droop with SiC Soft Open Points / ±20 kV MVDC energy routers (+55% copper hosting) and a 2026->2035->2050 brownfield migration path.",
+      "knelpunt_nl": "Conceptscenario; nog te toetsen: Het Nederlandse net uit 1960 is gebouwd als een blinde eenrichtingswaterval (380 -> 110 -> 20 -> 0,4 kV) met opengeknipte MS-ringen (netopeningen) waardoor 35–50% van het bestaande koper onbenut blijft voor N-1 reserve, terwijl centrale cloud-sturing van 8 miljoen warmtepompen en EV's faalt op cyberveiligheid, privacy en communicatie-uitval.",
+      "knelpunt_en": "Proposal scenario; requires validation: The 1960s top-down radial grid (380 -> 110 -> 20 -> 0.4 kV) strands 35–50% of underground MV ring copper behind static normally-open switches for passive N-1 reserve, while attempting to centrally cloud-dispatch 8M+ heat pumps and EVs creates catastrophic cyber, privacy, and telecom single-points-of-failure.",
+      "knelpunt_ennl": "Proposal scenario; requires validation: 1960s radial open-ring topology strands 35–50% of MV copper behind passive netopeningen, while centralized cloud control of millions of EVs/HPs is cyber-fragile and privacy-invasive.",
+      "architecture_nl": "Conceptscenario; nog te toetsen: Drie-laags 'Internet-achtig' Energie-Protocol (CellGrid): (1) Laag 1 — Zero-Cloud Lokale Fysica (0–100 ms): elke omvormer/lader regelt autonoom op lokale klemspanning U en frequentie f (adaptieve P(U)/Q(U) droop boven 248 V en onder 218 V, 0 internet nodig!); (2) Laag 2 — SiC Soft Open Points (SOP) & ±20 kV MVDC Energie-Routers tussen buurcellen: vervangen passieve netopeningen zodat belaste en onbelaste MS-strengen continu vermogen delen met <2 ms kortsluitscheiding; (3) Laag 3 — 15-minuten Dynamische Enveloppen (DOE) voor eerlijke prijsvorming.",
+      "architecture_en": "Proposal scenario; requires validation: Three-layer 'Packet-Inspired' Cellular Grid Architecture: (1) Layer 1 — Zero-Cloud Edge Physics (0–100 ms): every inverter/EV/HP runs autonomous local P(U)/Q(U) voltage-droop reflexes (>248 V solar taper, <218 V EV throttle—zero internet or cloud polling!); (2) Layer 2 — SiC Soft Open Points (SOP) & ±20 kV MVDC Inter-Cell Routers: replace passive open ring switches to actively balance parallel feeders with <2 ms solid-state fault firewalling; (3) Layer 3 — 15-min Dynamic Operating Envelopes (DOE) for economic settlement.",
+      "architecture_ennl": "Proposal scenario; requires validation: 3-Layer Cellular Architecture: (1) Autonomous zero-cloud P(U)/Q(U) edge droop (<100 ms); (2) Back-to-back SiC Soft Open Points & ±20 kV MVDC inter-cell routers (<2 ms fault firewall); (3) 15-min Dynamic Operating Envelopes (DOE).",
+      "impact_nl": "Conceptscenario; nog te toetsen: Haalt +45% tot +65% meer transportcapaciteit uit reeds begraven MS-kabels zonder straatopbreking, voorkomt 100% cascadestoringen tussen cellen en overleeft zelfs totale internet-/cloud-uitval (black-start per wijkcel, B/C-ratio 5,8x).",
+      "impact_en": "Proposal scenario; requires validation: Unlocks +45% to +65% higher power transfer on already-buried MV cables with zero street excavation, firewalls faults in <2 ms without cascading blackouts, and stays 100% stable during total telecom/cloud outages (B/C ratio 5.8x).",
+      "impact_ennl": "Proposal scenario; requires validation: +45% to +65% hosting capacity on existing underground MV cables, <2 ms fault isolation, and 100% telecom-outage cyber resilience (B/C = 5.8x).",
+      "why_it_wins_nl": "Conceptscenario; nog te toetsen: De valkuil van Track 1 ('leeg vel papier') is luchtfietserij die het huidige net negeert. CellGrid 2050 biedt een radicaal heldere 2050-visie ÉN laat zien dat Stap 1 (SOP op de MS-netopening + lokale P(U)-droop) in 2027 al in één weekend kan draaien!",
+      "why_it_wins_en": "Proposal scenario; requires validation: The classic Track 1 trap is sci-fi handwaving with no bridge from today's grid. CellGrid 2050 delivers a bold, visual Clean-Sheet paradigm AND proves Step 1 (dropping a SiC SOP onto an existing Enexis MV open-ring point) works in 2027!",
+      "why_it_wins_ennl": "Proposal scenario; requires validation: Avoids the Track 1 sci-fi trap by pairing a bold fractal 2050 vision with an immediate 2027 Step-1 pilot (retrofitting one existing Enexis MV netopening with a back-to-back SiC SOP).",
+      "sprint_30h": [
+        {
+          "window": "Thu 10:00–14:00",
+          "milestone": "Radiaal 1960 vs. CellGrid 2050 Model",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Bouw een visuele split-screen vergelijking van dezelfde Drentse MS-ring: links klassieke netopening (overbelast!), rechts SiC SOP + lokale droop.",
+          "deliverable_en": "Proposal scenario; requires validation: Build split-screen physics demo of one Drenthe MV ring: left = passive open switch (overloaded!), right = SiC SOP + local droop.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Build split-screen MV ring simulator: passive netopening (118% overload) vs. SiC SOP + P(U) droop (74% balanced)."
+        },
+        {
+          "window": "Thu 14:30–23:00",
+          "milestone": "Cyber-Kill & Kortsluit-Stresstest",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Voeg een dramatische 'Snijd Internet/Cloud Door'-knop en 'Kortsluiting in Cel B'-knop toe om autonome overleving live te bewijzen.",
+          "deliverable_en": "Proposal scenario; requires validation: Add interactive 'Cut Cloud Internet' and 'Short-Circuit Cell B' stress buttons proving autonomous survival in <2 ms.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Add live 'Kill Cloud Link' & 'Fault in Cell B' buttons proving zero-cloud P(U) stability & <2 ms firewalling."
+        },
+        {
+          "window": "Fri 08:00–12:30",
+          "milestone": "3-Stappen Migratiepad (2026->2050)",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Teken het transitiepad: 2027 (SOP op knelpunt-ringen) -> 2033 (±20 kV MVDC op oude AC-kabels) -> 2050 (volledig cellulair).",
+          "deliverable_en": "Proposal scenario; requires validation: Map the concrete 3-stage transition: 2027 (SOP ring retrofit) -> 2033 (±20 kV MVDC cable conversion) -> 2050 (full cellular).",
+          "deliverable_ennl": "Proposal scenario; requires validation: Detail the 3-step brownfield roadmap: 2027 SOP -> 2033 ±20 kV MVDC -> 2050 Autonomous Web-of-Cells."
+        },
+        {
+          "window": "Fri 12:30–16:00",
+          "milestone": "120s Visuele Systeem-Pitch",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Laat Netbeheer Nederland live de 'Cut Internet'-knop zien terwijl alle wijken stabiel blijven—onvergetelijk voor de jury!",
+          "deliverable_en": "Proposal scenario; requires validation: Press the 'Cut Internet' button live on camera while voltage stays rock-solid—an unforgettable moment for NBNL judges!",
+          "deliverable_ennl": "Proposal scenario; requires validation: Trigger 'Cut Internet' & 'Ring Fault' live in the <115s .MP4—unforgettable visual proof for NBNL!"
+        }
+      ],
+      "video_storyboard_120s": [
+        {
+          "timecode": "0:00 – 0:20",
+          "scene": "1. The 1960s Open-Ring Paradox",
+          "script_nl": "Conceptscenario; nog te toetsen: Wist u dat bijna de helft van onze ondergrondse MS-ringkabels vandaag halfleeg ligt achter een open schakelaar, terwijl de andere helft overbelast raakt?",
+          "script_en": "Proposal scenario; requires validation: Did you know nearly half our buried MV ring capacity sits stranded behind open switches while the adjacent feeder overloads?",
+          "script_ennl": "Proposal scenario; requires validation: Half of MV ring capacity sits stranded behind passive netopeningen while neighboring feeders overload!"
+        },
+        {
+          "timecode": "0:20 – 0:55",
+          "scene": "2. Live SOP + 'Cut the Cloud' Test",
+          "script_nl": "Conceptscenario; nog te toetsen: CellGrid 2050 vervangt de netopening door een SiC Soft Open Point (+55% capaciteit) én laat laders lokaal op spanning reageren—zelfs als we nu het internet doorknippen!",
+          "script_en": "Proposal scenario; requires validation: CellGrid 2050 drops a SiC Soft Open Point onto the ring (+55% capacity) with local voltage reflexes—staying stable even when we cut the internet live!",
+          "script_ennl": "Proposal scenario; requires validation: Drop in a SiC SOP (+55% hosting) + local P(U) droop—and watch the cell survive when we sever the cloud link live!"
+        },
+        {
+          "timecode": "0:55 – 1:35",
+          "scene": "3. AC-to-MVDC Cable Reuse Math",
+          "script_nl": "Conceptscenario; nog te toetsen: Bestaande 10/20 kV XLPE-kabels ombouwen naar bipolair ±20 kV MVDC verhoogt het vermogen met factor 1,6x zonder één straat open te graven.",
+          "script_en": "Proposal scenario; requires validation: Converting existing 10/20 kV XLPE cables to bipolar ±20 kV MVDC multiplies power transfer 1.6x without digging up a single street.",
+          "script_ennl": "Proposal scenario; requires validation: Re-energizing buried 10/20 kV XLPE cables as ±20 kV MVDC boosts power transfer 1.6x with zero excavation."
+        },
+        {
+          "timecode": "1:35 – 2:00",
+          "scene": "4. Start Monday at One Ring Switch",
+          "script_nl": "Conceptscenario; nog te toetsen: Geen utopie voor 2050: Stap 1—één container-SOP op een Drentse MS-netopening—kan in 2027 al live getest worden met Netbeheer Nederland.",
+          "script_en": "Proposal scenario; requires validation: Not a distant utopia: Step 1—one skid-mounted SiC SOP at a congested Drenthe MV ring switch—can be field-tested in 2027.",
+          "script_ennl": "Proposal scenario; requires validation: Actionable Day 1: pilot one skid-mounted SiC SOP on a congested Drenthe MV netopening in 2027."
+        }
+      ],
+      "jury_qa_defense": [
+        {
+          "question_nl": "Geven vermogenselektronica (SiC SOP / MVDC) geen extra omzettingsverliezen en falen beveiligingsrelais niet bij DC/omvormer-stromen?",
+          "question_en": "Don't SiC Soft Open Points add conversion losses and blind traditional overcurrent protection relays?",
+          "question_ennl": "What about SiC converter losses and low fault-current relay blinding?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Moderne SiC-omvormers halen 98,7% rendement, én doordat ze kwadratische I²R-verliezen op de overbelaste streng halveren (bijv. twee strengen op 60% i.p.v. één op 115% + één op 5%), dalen de TOTALE netverliezen zelfs met 8–14%! Beveiliging werkt via <2 ms differentiële/solid-state blokkering.",
+          "answer_en": "Proposal scenario; requires validation: Modern SiC stages achieve 98.7% efficiency, and because balancing one 115%-loaded feeder with a 15%-loaded neighbor slashes quadratic I²R cable losses, TOTAL ring losses actually drop by 8–14%! Faults clear in <2 ms via solid-state gate blocking.",
+          "answer_ennl": "Proposal scenario; requires validation: 98.7%-efficient SiC stages slash quadratic I²R losses on overloaded feeders, cutting net ring losses by 8–14% with <2 ms solid-state fault blocking!"
+        },
+        {
+          "question_nl": "Kunnen 10/20 kV AC XLPE-kabels zomaar gelijkspanning (MVDC) aan zonder doorslag door ruimtelading (space charge)?",
+          "question_en": "Can existing 10/20 kV AC XLPE cables carry MVDC without insulation breakdown from space-charge accumulation?",
+          "question_ennl": "Does space-charge accumulation degrade existing AC XLPE cables under MVDC?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Uitstekend punt uit TU Delft/CIRED-proeven: ruimtelading treedt vooral op bij polariteitsomkering (LCC). Met moderne VSC-omvormers op vaste polariteit en conservatieve spanning (±15–20 kV binnen de √2 U0 piekisolatie) blijft verouderde verknoopte PE veilig binnen de diëlektrische grens.",
+          "answer_en": "Proposal scenario; requires validation: Great CIRED/TU Delft detail: destructive space-charge breakdown occurs mainly under polarity reversal. Operating VSC converters at fixed polarity within peak √2·U0 dielectric stress (±15–20 kV) keeps standard cross-linked PE safely inside thermal/insulation limits.",
+          "answer_ennl": "Proposal scenario; requires validation: Fixed-polarity VSC operation within the √2·U0 AC peak insulation envelope avoids polarity-reversal space-charge breakdown (proven in EU MVDC trials)."
+        }
+      ],
+      "repo_accelerators": [
+        {
+          "label": "3D WebGL Multi-Voltage Twin",
+          "href": "grid_congestion_3d.html"
+        },
+        {
+          "label": "Vol 05: AC DistFlow & Power Electronics PDF",
+          "href": "../docs/reading_series/05_Network_Topology_AC_DistFlow_and_Power_Electronics.pdf"
+        },
+        {
+          "label": "Main 11-Tab Topology & Solver Suite",
+          "href": "../index.html?tab=tab-network"
+        }
+      ],
+      "evidence_status": "authored_proposal_not_validated",
+      "evidence_notes": "All proposed impact, cost, benefit/cost, deployment and timing figures are illustrative assumptions. Scores are subjective comparison weights, not jury scores or probabilities of winning. No regulator, grid operator or grant authority has approved these concepts."
+    },
+    {
+      "id": "WIN-06",
+      "track_id": "TRK-05",
+      "track_num": 5,
+      "owner": "N.V. RENDO & Enexis Netbeheer",
+      "is_blue_ocean": false,
+      "prize_targets": [
+        "PARTNER_PILOT",
+        "IMPACT_500",
+        "OVERALL_1000"
+      ],
+      "ideal_skills": [
+        "SKILL_POWER_MATH",
+        "SKILL_DATA_GIS",
+        "SKILL_POLICY_PITCH"
+      ],
+      "scores": {
+        "knelpunt": 96,
+        "architecture": 94,
+        "impact": 94,
+        "mvp_30h": 92,
+        "blue_ocean": 83,
+        "design_ux": 87,
+        "student_fit": 89
+      },
+      "metrics": {
+        "mw_or_hosting_gain": "Scenario: +75% to +120% LV Hosting (0 Trenching)",
+        "lead_time_saved": "Scenario: 4 Monteur-Hours vs. 6 Weeks Digging",
+        "bc_ratio": 6.4,
+        "anchor_stations": "430 Deferred Buurtaanpak Streets + RENDO LV",
+        "pilot_horizon": "Scenario: Q1 2027 10-Kiosk Trial"
+      },
+      "title_nl": "WijkVersneller RDT+: Sleufloze Straat-Booster (+90%) & Monteur-Uren Triage",
+      "title_en": "WijkVersneller RDT+: Zero-Trench Street Booster (+90%) & Technician-Hour Triage",
+      "title_ennl": "WijkVersneller RDT+: Zero-Excavation LV Hosting Booster (RDT + 4-Leg SiC) & FTE Triage",
+      "tagline_nl": "Conceptscenario; nog te toetsen: Redt uitgestelde Buurtaanpak-wijken zonder één stoeptegel te lichten: combineert 4-uurs plaatsing van regelbare distributietrafo's (RDT) + 4-been SiC fasebalancers met slimme P4-spanningsband triage voor RENDO en Enexis.",
+      "tagline_en": "Proposal scenario; requires validation: Rescues deferred neighborhood upgrades without lifting a single paving stone: pairs 4-hour drop-in Regulating Distribution Transformers (RDT) + 4-leg SiC phase balancers with smart-meter triage requiring a privacy assessment for RENDO and Enexis.",
+      "tagline_ennl": "Proposal scenario; requires validation: Zero-excavation 4-hour retrofit (On-Load RDT + 4-leg SiC active phase balancer) unlocking +75–120% LV street hosting across 430 deferred Buurtaanpak neighborhoods.",
+      "knelpunt_nl": "Conceptscenario; nog te toetsen: Enexis moest recent 430 Buurtaanpak-wijkverzwaringen uitstellen wegens acuut tekort aan aannemers en monteurs. In talloze Drentse en Overijsselse straten vallen zonne-omvormers uit boven 253 V of klapt fase L1 eruit door warmtepompen, terwijl de driefasen-wijktrafo gemiddeld pas voor 55% belast is (puur fase-scheefstand + spanningsval!).",
+      "knelpunt_en": "Proposal scenario; requires validation: Enexis recently had to defer 430 Buurtaanpak neighborhood cable upgrades due to severe technician and contractor shortages. Across Drenthe/Overijssel streets, solar inverters trip at >253 V or single-phase heat pumps overload Phase L1 while the 3-phase transformer sits at just 55% average load (pure phase asymmetry & voltage drop!).",
+      "knelpunt_ennl": "Proposal scenario; requires validation: 430 Enexis Buurtaanpak street upgrades sit deferred from monteurs shortages: streets suffer >253 V PV trips and Phase-L1 heat-pump overloads even while 3-phase kiosk MVA sits 45% unused!",
+      "architecture_nl": "Conceptscenario; nog te toetsen: Tweedelige Triage- & Retrofit-Engine voor N.V. RENDO en Enexis: (1) P4 Spannings- & Asymmetrie-Scanner (privacytoets vereist geaggregeerd per >=10 aansluitingen) scheidt 'echte thermische kabeltekorten' van 'spannings-/scheefstand-straten' (~62% van alle klachten!); (2) In categorie 2 vervangt een 2-koppig team in 4 uur enkel de trafo/kast door een On-Load Regulating Distribution Transformer (RDT ±8% onder last) + 4-been SiC Actieve Fasebalancer (elimineert nulstroom I_N) -> koopt 8–10 jaar uitstel van graafwerk!",
+      "architecture_en": "Proposal scenario; requires validation: Two-stage Triage & Zero-Dig Retrofit Engine for RENDO and Enexis: (1) privacy-assessment-dependent k>=10 smart-meter voltage/asymmetry classifier separates true 3-phase thermal exhaustion from voltage/phase-imbalance streets (~62% of LV complaints!); (2) Deploys a 4-hour zero-excavation kiosk swap (On-Load RDT ±8% tap + 4-leg SiC Active Phase Balancer cancelling neutral current I_N), buying 8–10 years before any sidewalk excavation is needed!",
+      "architecture_ennl": "Proposal scenario; requires validation: privacy-assessment-dependent (k>=10) LV street classifier separating true thermal limits from voltage/phase-skew streets (~62%), deploying 4-hour RDT + 4-leg SiC phase-balancer retrofits to defer sidewalk digging by 8–10 years.",
+      "impact_nl": "Conceptscenario; nog te toetsen: Verhoogt de opnamecapaciteit voor zonnepanelen en warmtepompen in bestaande straten met +75% tot +120% in 4 monteurs-uren i.p.v. 6 weken graafwerk—waardoor dezelfde monteursploeg 9x méér Drentse straten per jaar helpt (B/C-ratio 6,4x).",
+      "impact_en": "Proposal scenario; requires validation: Boosts street-level PV and heat-pump hosting capacity by +75% to +120% in 4 technician-hours instead of 6 weeks of sidewalk trenching—allowing the exact same DSO crew to rescue 9x more neighborhoods per year (B/C ratio 6.4x).",
+      "impact_ennl": "Proposal scenario; requires validation: +75% to +120% LV street hosting installed in 4 monteur-hours vs. 6 weeks of trenching—enabling 9x more neighborhoods upgraded per technician crew (B/C = 6.4x).",
+      "why_it_wins_nl": "Conceptscenario; nog te toetsen: Het directe antwoord op de echte pijn van Enexis en RENDO in 2026: niet geld maar 'handjes en graafvergunningen' zijn de bottleneck. Een tool die bewijst dat 60% van de probleemstraten zonder graven opgelost kan worden, krijgt direct een pilot!",
+      "why_it_wins_en": "Proposal scenario; requires validation: Speaks directly to Enexis and RENDO's #1 operational headache in 2026: scarce installers and municipal digging permits, not capital. Proving 60% of troubled LV streets can be cured without digging wins instant DSO pilot backing!",
+      "why_it_wins_ennl": "Proposal scenario; requires validation: Directly solves Enexis & RENDO's #1 operational bottleneck (430 deferred streets from installer shortages) with off-the-shelf hardware and smart-meter triage.",
+      "sprint_30h": [
+        {
+          "window": "Thu 10:00–14:00",
+          "milestone": "Driefasen Onbalans & 253V Fysica",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Bouw een driefasen (L1/L2/L3 + N) straatmodel van 40 rijtjeshuizen in Hoogeveen met scheve PV/warmtepomp-aansluitingen.",
+          "deliverable_en": "Proposal scenario; requires validation: Model a 40-home Dutch row-house LV feeder (L1/L2/L3 + Neutral) in Hoogeveen with skewed 1-phase PV & heat pumps.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Build 3-phase + Neutral (L1/L2/L3/N) 40-home LV feeder model showing >253 V trip & Phase-L1 overload."
+        },
+        {
+          "window": "Thu 14:30–23:00",
+          "milestone": "RDT + 4-Leg SiC vs. Graaf-Triage",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Maak live toggle tussen '6 Weken Straat Opengraven (€185k, 320 monteur-uur)' en '4-Uurs RDT + Fasebalancer (€28k, 0 graafwerk)'.",
+          "deliverable_en": "Proposal scenario; requires validation: Build interactive comparison: '6-Week Sidewalk Dig (€185k, 320 tech-hrs)' vs. '4-Hour RDT + Balancer (€28k, 0 digging)'.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Build interactive comparator: 6-Week Digging (320 FTE-hrs) vs. 4-Hour RDT + SiC Balancer (+95% hosting)."
+        },
+        {
+          "window": "Fri 08:00–12:30",
+          "milestone": "DON-Regio Wijk-Triage Kaart",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Rangschik DON-wijken op monteurs-rendement (vrijgespeelde warmtepompen per monteurs-uur) met Woondeal-koppeling.",
+          "deliverable_en": "Proposal scenario; requires validation: Rank DON neighborhoods by unlocked heat-pumps per technician-hour alongside municipal Woondeal schedules.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Rank DON-regio streets by unlocked heat pumps per monteur-hour."
+        },
+        {
+          "window": "Fri 12:30–16:00",
+          "milestone": "120s Praktische DSO Demo",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Laat live zien hoe L1 van 132% naar 76% zakt en spanning van 255 V naar 236 V stabiliseert—zonder één schep in de grond!",
+          "deliverable_en": "Proposal scenario; requires validation: Show Phase L1 dropping from 132% to 76% and voltage stabilizing from 255 V to 236 V live—without a single shovel in the ground!",
+          "deliverable_ennl": "Proposal scenario; requires validation: Record live L1 drop (132% -> 76%) and voltage stabilization (255 V -> 236 V) in <115s .MP4."
+        }
+      ],
+      "video_storyboard_120s": [
+        {
+          "timecode": "0:00 – 0:20",
+          "scene": "1. 430 Deferred Streets & 253V Trips",
+          "script_nl": "Conceptscenario; nog te toetsen: 430 wijkverzwaringen zijn uitgesteld door monteurstekort—terwijl zonnepanelen uitvallen op 253 V in straten waar de trafo nog 45% ruimte heeft!",
+          "script_en": "Proposal scenario; requires validation: 430 neighborhood upgrades sit delayed by technician shortages—while solar trips at 253 V on streets with 45% spare transformer MVA!",
+          "script_ennl": "Proposal scenario; requires validation: 430 Buurtaanpak streets sit deferred while inverters trip at 253 V despite 45% spare 3-phase kiosk MVA!"
+        },
+        {
+          "timecode": "0:20 – 0:55",
+          "scene": "2. Live 3-Phase + RDT Street Fix",
+          "script_nl": "Conceptscenario; nog te toetsen: WijkVersneller spoort fase-scheefstand op en plaatst in 4 uur een regelbare trafo + 4-been SiC fasebalancer: L1 daalt naar 76%, 0 meter graven!",
+          "script_en": "Proposal scenario; requires validation: WijkVersneller pinpoints phase skew and drops in an On-Load RDT + 4-leg SiC balancer in 4 hours: L1 drops to 76% with zero digging!",
+          "script_ennl": "Proposal scenario; requires validation: Triage flags phase-skewed streets and deploys a 4-hour RDT + SiC balancer: L1 drops to 76% with 0 trenching!"
+        },
+        {
+          "timecode": "0:55 – 1:35",
+          "scene": "3. 9x Technician Multiplier",
+          "script_nl": "Conceptscenario; nog te toetsen: Eén monteursploeg maakt zo 9x meer Drentse en RENDO-straten warmtepomp-klaar per jaar en koopt 8 jaar tijd voor definitief koper.",
+          "script_en": "Proposal scenario; requires validation: The exact same technician crew makes 9x more Drenthe and RENDO streets heat-pump-ready per year, buying 8 years for permanent copper.",
+          "script_ennl": "Proposal scenario; requires validation: Same technician crew upgrades 9x more streets per year, buying an 8-year bridge before cable digging."
+        },
+        {
+          "timecode": "1:35 – 2:00",
+          "scene": "4. Ready-to-Deploy Kiosk Pilot",
+          "script_nl": "Conceptscenario; nog te toetsen: Bewezen componenten (Maschinenfabrik Reinhausen ECOTAP + SiC): klaar voor een 10-wijken proef bij Enexis en N.V. RENDO in Q1 2027.",
+          "script_en": "Proposal scenario; requires validation: Proven industrial hardware (on-load ECOTAP + SiC active filter): ready for a 10-kiosk RENDO & Enexis field trial in Q1 2027.",
+          "script_ennl": "Proposal scenario; requires validation: Commercially proven ECOTAP + SiC hardware—ready for a 10-kiosk Enexis/RENDO trial in Q1 2027."
+        }
+      ],
+      "jury_qa_defense": [
+        {
+          "question_nl": "Mag een netbeheerder volgens de AVG (GDPR) wel slimme-meter spanningen uitlezen om fase-scheefstand per straat te zien?",
+          "question_en": "Does GDPR permit a DSO to read smart-meter voltages to detect street-level phase imbalance?",
+          "question_ennl": "Is reading smart-meter voltage bands for LV triage GDPR-compliant under the 2026 Energiewet?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Niet automatisch: netbewaking op geaggregeerd niveau (>=10 aansluitingen per LS-afgaande kabel) plus anonieme spanningsoverschrijdings-events (>253 V / <207 V) is niet automatisch toegestaan door aggregatie; grondslag, doelbinding en herleidbaarheid vereisen toetsing onder privacy- en energieregels voor wettelijke spanningskwaliteit (NEN-EN 50160).",
+          "answer_en": "Proposal scenario; requires validation: Not automatically: feeder-aggregated telemetry (k>=10 connections) plus power-quality threshold alarms (>253 V / <207 V) is not automatically lawful from aggregation alone; legal basis, purpose limitation and re-identification risk require assessment for statutory NEN-EN 50160 voltage compliance.",
+          "answer_ennl": "Proposal scenario; requires validation: Aggregation at k>=10 does not establish anonymity or legal compliance. Assess legal basis, purpose, access control and re-identification risk before using smart-meter data."
+        },
+        {
+          "question_nl": "Past een RDT en fasebalancer fysiek wel in een bestaand compact betonnen transformatorhuisje?",
+          "question_en": "Do an On-Load RDT and 4-leg SiC phase balancer physically fit inside existing compact Dutch transformer kiosks?",
+          "question_ennl": "Does the hardware fit inside compact Dutch MS/LS betonnen trafohuisjes?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Ja! Compacte onder-last regelaars (zoals ECOTAP VPD) hebben exact dezelfde voetafdruk als een standaard 400/630 kVA olietrafo, en een 50–100 A wand-gemonteerde SiC fasebalancer hangt als een schoenendoos naast het LS-rek.",
+          "answer_en": "Proposal scenario; requires validation: Yes! Compact on-load tap modules (e.g., ECOTAP VPD) match the exact footprint of standard 400/630 kVA oil transformers, and a 60 A 4-leg SiC balancer mounts directly on the LV cabinet wall.",
+          "answer_ennl": "Proposal scenario; requires validation: Yes—compact ECOTAP VPD transformers share standard 400/630 kVA footprints, and the 60 A SiC balancer wall-mounts beside the LV busbar."
+        }
+      ],
+      "repo_accelerators": [
+        {
+          "label": "Scale & 430 Deferred Streets Data",
+          "href": "congestion_scale_dashboard.html"
+        },
+        {
+          "label": "Track 5 DON Work Packages",
+          "href": "powerup_drenthe.html#pu-sec-don"
+        },
+        {
+          "label": "Vol 05: RDT & Power Electronics PDF",
+          "href": "../docs/reading_series/05_Network_Topology_AC_DistFlow_and_Power_Electronics.pdf"
+        }
+      ],
+      "evidence_status": "authored_proposal_not_validated",
+      "evidence_notes": "All proposed impact, cost, benefit/cost, deployment and timing figures are illustrative assumptions. Scores are subjective comparison weights, not jury scores or probabilities of winning. No regulator, grid operator or grant authority has approved these concepts."
+    },
+    {
+      "id": "WIN-07",
+      "track_id": "TRK-03",
+      "track_num": 3,
+      "owner": "Provincie Drenthe (Bedrijventerrein v/d Toekomst)",
+      "is_blue_ocean": false,
+      "prize_targets": [
+        "PARTNER_PILOT",
+        "OVERALL_1000",
+        "IMPACT_500"
+      ],
+      "ideal_skills": [
+        "SKILL_POWER_MATH",
+        "SKILL_DATA_GIS",
+        "SKILL_POLICY_PITCH"
+      ],
+      "scores": {
+        "knelpunt": 95,
+        "architecture": 95,
+        "impact": 94,
+        "mvp_30h": 88,
+        "blue_ocean": 87,
+        "design_ux": 86,
+        "student_fit": 87
+      },
+      "metrics": {
+        "mw_or_hosting_gain": "Scenario: 85% Steam Electrified on 0 Extra Winter MW",
+        "lead_time_saved": "Scenario: Bridges >2035 Coevorden Lock Today",
+        "bc_ratio": 7.2,
+        "anchor_stations": "NB-CVD-i1 (Coevorden >2035), MP (Meppel), WT (Wijster)",
+        "pilot_horizon": "Scenario: Q3 2027 Agro-Park Hub"
+      },
+      "title_nl": "StoomHub Drenthe: Kabelgepoolde Zand/Zout-Warmteaccu (€35/kWh) & Groengas-Schild",
+      "title_en": "StoomHub Drenthe: Cable-Pooled Thermal Steam Battery (€35/kWh) & Biogas Shield",
+      "title_ennl": "StoomHub Drenthe: Art. 3.109 Cable Pooling + €35/kWh_th Steam Battery + Agro-Biogas Hub",
+      "tagline_nl": "Conceptscenario; nog te toetsen: Overbrugt het >2035 net-slot bij Coevorden en Meppel voor Drentse voedings-/procesindustrie: combineert kabelpooling en TDTR-daluren met een 10x goedkopere hoge-temperatuur warmteaccu (€35/kWh_th) + lokaal agro-groengas tijdens Dunkelflauten.",
+      "tagline_en": "Proposal scenario; requires validation: Breaks the >2035 grid lock at Coevorden and Meppel for Drenthe food/process parks: pairs Art. 3.109 Cable Pooling and TDTR off-peak windows with a 10x-cheaper thermal steam battery (€35/kWh_th) + local agro-biogas for winter Dunkelflauten.",
+      "tagline_ennl": "Proposal scenario; requires validation: Unlocks 85% process-steam electrification 9 years ahead of Coevorden's >2035 HV upgrade using €35/kWh_th thermal storage (10x cheaper than Li-ion!) + TDTR off-peak charging + Drenthe agro-biogas peak shaving.",
+      "knelpunt_nl": "Conceptscenario; nog te toetsen: Rond Coevorden Europark (NB-CVD-i1: TenneT oplevering pas >2035!), Meppel (MP: 9,9 MW tekort) en Wijster willen aardappel-, zuivel- en recyclingbedrijven van aardgas af voor 130–200 °C processtoom, maar e-boilers krijgen 0 MW vast transportrecht en Li-ion batterijen (€260/kWh_e) zijn veel te duur voor meerdaagse industriële warmte.",
+      "knelpunt_en": "Proposal scenario; requires validation: Around Coevorden Europark (NB-CVD-i1: TenneT completion >2035!), Meppel (MP: 9.9 MW deficit), and Wijster, agro-food, dairy, and recycling plants need 130–200 °C process steam decarbonized now, yet e-boilers face a 0 MW GTV freeze and Li-ion batteries (€260/kWh_e) are 8–10x too costly for multi-day industrial heat.",
+      "knelpunt_ennl": "Proposal scenario; requires validation: At Coevorden (NB-CVD-i1 >2035!) and Meppel (MP 9.9 MW deficit), agro/food factories cannot get firm MW for e-boilers, and €260/kWh_e Li-ion is 10x too expensive for 150 °C process steam.",
+      "architecture_nl": "Conceptscenario; nog te toetsen: Multi-Carrier Bedrijventerrein-Architectuur op typisch Drents DNA: (1) Kabelpooling (Art. 3.109 Energiewet verruimd naar alle bedrijven >=100 kVA!) koppelt omliggende zonne-/windparken direct achter dezelfde aansluiting; (2) Een 500 °C Zand-/Smeltzout Warmteaccu (€25–45/kWh_th) laadt uitsluitend tijdens zonnepieken en TDTR nacht-/daluren (minimaal 85% jaaruren vrij beschikbaar op het net!) en levert 24/7 stoom; (3) Tijdens de 5% koudste winterpieken (CBC-afroep) neemt lokaal Drents mestvergistings-groengas naadloos over -> 0 MW winterpiek!",
+      "architecture_en": "Proposal scenario; requires validation: Multi-Carrier Industrial Hub tailored to Drenthe's agro-industrial DNA: (1) Expanded Art. 3.109 Cable Pooling (>=100 kVA) wires adjacent solar/wind parks directly behind the factory meter; (2) A 500 °C Sand / Phase-Change Thermal Battery (€25–45/kWh_th) charges strictly during local PV peaks and TDTR off-peak hours (>=85% of the year with 50–65% tariff discount!) to supply 24/7 steam; (3) During the 5% winter Dunkelflaute curtailment windows, local Drenthe manure-biogas fires backup burners -> 0 MW winter grid peak!",
+      "architecture_ennl": "Proposal scenario; requires validation: Art. 3.109 Cable Pooling (>=100 kVA) + €35/kWh_th 500 °C Thermal Steam Battery charged in TDTR off-peak windows (50–65% grid tariff discount) + local Drenthe agro-biogas backup for the 5% winter peak hours.",
+      "impact_nl": "Conceptscenario; nog te toetsen: Verduurzaamt 85% van de industriële stoomvraag op Drentse bedrijventerreinen nú (9 jaar vóór Coevorden >2035!), met 0,0 MW extra winter-GTV, 10x lagere opslag-CAPEX dan Li-ion en 68% CO2-reductie (B/C-ratio 7,2x).",
+      "impact_en": "Proposal scenario; requires validation: Decarbonizes 85% of industrial process steam on Drenthe business parks immediately—9 years ahead of Coevorden's >2035 substation—requiring 0.0 MW of new winter peak GTV at 1/10th the CAPEX of Li-ion storage (B/C ratio 7.2x).",
+      "impact_ennl": "Proposal scenario; requires validation: 85% steam electrification 9 years ahead of NB-CVD-i1 (>2035), 0.0 MW extra winter GTV, and 10x lower CAPEX/kWh than Li-ion (B/C = 7.2x).",
+      "why_it_wins_nl": "Conceptscenario; nog te toetsen: Drenthe is dé agro- en maakprovincie van Noord-Nederland én Coevorden (>2035) is het zwaarste uitstelgeval in heel IP2026. Door 'elektronen -> goedkope zandwarmte + Drents groengas' te rekenen i.p.v. dure batterijen, overtuig je elk industrieel jurylid!",
+      "why_it_wins_en": "Proposal scenario; requires validation: Coevorden (>2035) is the starkest delay in Drenthe's IP2026 ledger, and agro-process heat is Drenthe's industrial backbone. Beating €260/kWh Li-ion with €35/kWh thermal storage + TDTR tariffs + local biogas shows mature engineering economics!",
+      "why_it_wins_ennl": "Proposal scenario; requires validation: Directly targets Drenthe's hardest IP2026 bottleneck (Coevorden NB-CVD-i1 >2035) with 10x cheaper €35/kWh_th thermal storage + TDTR + agro-biogas.",
+      "sprint_30h": [
+        {
+          "window": "Thu 10:00–14:00",
+          "milestone": "8.760-Uurs EPEX + TDTR Model",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Koppel een 8.760-uurs EPEX prijsreeks + Enexis TDTR-venster (85% vrije uren) aan een 10 MW_th stoomvraag in Coevorden.",
+          "deliverable_en": "Proposal scenario; requires validation: Couple an 8,760-hour EPEX spot curve + TDTR 85%-window availability to a 10 MW_th Coevorden steam load.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Simulate 8,760h EPEX + TDTR off-peak charging against a 10 MW_th Coevorden factory steam load."
+        },
+        {
+          "window": "Thu 14:30–23:00",
+          "milestone": "Li-Ion vs. StoomAccu + Biogas Calculator",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Bouw interactieve CAPEX/OPEX vergelijker: Li-ion (€260/kWh) vs. Zand/Zout StoomAccu (€35/kWh) + 5% Drents groengas.",
+          "deliverable_en": "Proposal scenario; requires validation: Build interactive CAPEX/LCOH comparator: Li-ion (€260/kWh) vs. Thermal Steam Battery (€35/kWh) + 5% agro-biogas.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Build live LCOH/CAPEX comparator: €260/kWh Li-ion vs. €35/kWh StoomAccu + 5% agro-biogas."
+        },
+        {
+          "window": "Fri 08:00–12:30",
+          "milestone": "Kabelpooling Kaart Europark Coevorden",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Teken op de kaart hoe omliggende zonneparken rond Coevorden/Meppel via Art. 3.109 direct de StoomAccu voeden.",
+          "deliverable_en": "Proposal scenario; requires validation: Map adjacent solar fields around Coevorden/Meppel pooling directly into the StoomAccu under Art. 3.109.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Map Art. 3.109 cable-pooled solar parks around Coevorden Europark & Meppel."
+        },
+        {
+          "window": "Fri 12:30–16:00",
+          "milestone": "120s Industriële Businesscase Video",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Laat zien waarom wachten tot >2035 niet hoeft: vandaag aansluiten op een TDTR-contract met 50–65% nettariefkorting!",
+          "deliverable_en": "Proposal scenario; requires validation: Prove factories don't have to wait until >2035: connect now via TDTR with a 50–65% ACM tariff discount!",
+          "deliverable_ennl": "Proposal scenario; requires validation: Show live how Coevorden firms bypass the >2035 wait today with TDTR + StoomAccu (<115s .MP4)."
+        }
+      ],
+      "video_storyboard_120s": [
+        {
+          "timecode": "0:00 – 0:20",
+          "scene": "1. Coevorden >2035 Industrial Freeze",
+          "script_nl": "Conceptscenario; nog te toetsen: Op Europark Coevorden komt hoogspanningsuitbreiding pas ná 2035—moeten Drentse fabrieken nog 10 jaar aardgas blijven stoken?",
+          "script_en": "Proposal scenario; requires validation: At Coevorden Europark, HV expansion won't arrive until after 2035—must Drenthe industry burn fossil gas for another decade?",
+          "script_ennl": "Proposal scenario; requires validation: Coevorden NB-CVD-i1 sits locked past 2035—how do Drenthe factories decarbonize process steam today?"
+        },
+        {
+          "timecode": "0:20 – 0:55",
+          "scene": "2. 10x Cheaper Thermal Storage + TDTR",
+          "script_nl": "Conceptscenario; nog te toetsen: StoomHub gebruikt géén dure Li-ion batterij, maar een €35/kWh warmteaccu die laadt op gekabelpoolde zon en TDTR-daluren (50–65% tariefkorting!).",
+          "script_en": "Proposal scenario; requires validation: StoomHub skips pricey Li-ion for a €35/kWh thermal battery charged via cable-pooled solar and TDTR off-peak windows (50–65% tariff discount!).",
+          "script_ennl": "Proposal scenario; requires validation: Replace €260/kWh Li-ion with a €35/kWh thermal battery charged via Art. 3.109 solar + TDTR off-peak windows!"
+        },
+        {
+          "timecode": "0:55 – 1:35",
+          "scene": "3. Winter Dunkelflaute Biogas Shield",
+          "script_nl": "Conceptscenario; nog te toetsen: Tijdens de 5% koudste winterpieken schakelt het systeem terug naar lokaal Drents agro-groengas: 85% elektrisch, 0 MW extra winterbelasting!",
+          "script_en": "Proposal scenario; requires validation: During the 5% coldest winter grid peaks, local Drenthe agro-biogas takes over seamlessly: 85% electrified, 0 MW winter peak added!",
+          "script_ennl": "Proposal scenario; requires validation: Local agro-biogas covers the 5% winter curtailment hours: 85% steam electrified with 0.0 MW winter grid peak!"
+        },
+        {
+          "timecode": "1:35 – 2:00",
+          "scene": "4. Immediate SDE++ & Flex-e Rollout",
+          "script_nl": "Conceptscenario; nog te toetsen: Direct financierbaar uit SDE++ en RVO Flex-e voor Coevorden, Meppel en Wijster—9 jaar vóór het koper er ligt.",
+          "script_en": "Proposal scenario; requires validation: Bankable today under SDE++ and RVO Flex-e across Coevorden, Meppel, and Wijster—9 years before new HV copper arrives.",
+          "script_ennl": "Proposal scenario; requires validation: Bankable today via SDE++ & RVO Flex-e for Coevorden, Meppel & Wijster—9 years ahead of HV copper."
+        }
+      ],
+      "jury_qa_defense": [
+        {
+          "question_nl": "Hoe hoog zijn de stilstandsverliezen (warmtelek) van zo'n 500 °C zand- of zout-warmteaccu over meerdere dagen?",
+          "question_en": "What is the standing heat loss of a 500 °C sand or phase-change thermal battery across multi-day holds?",
+          "question_ennl": "Don't high-temperature thermal batteries lose too much heat over 48–72 hours?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Geïsoleerde industriële warmteaccu's (zoals Rondo/Polar Night/Kraftblock) verliezen slechts 1–2% thermische energie per etmaal (round-trip warmte-tot-stoom rendement >90%), vergeleken met ~12–15% AC-DC-AC omzettingsverlies bij Li-ion!",
+          "answer_en": "Proposal scenario; requires validation: Insulated industrial thermal stores (Kraftblock/Rondo/Polar Night class) lose only 1–2% per 24 hours (>90% electricity-to-steam efficiency), outperforming Li-ion's ~13% AC-DC-AC conversion losses at 1/10th the cost!",
+          "answer_ennl": "Proposal scenario; requires validation: Industrial thermal stores lose just 1–2%/day (>90% power-to-steam efficiency) at 1/10th the CAPEX of Li-ion."
+        },
+        {
+          "question_nl": "Is er in Drenthe wel genoeg duurzaam groengas beschikbaar voor die laatste 15% winteruren?",
+          "question_en": "Does Drenthe actually produce enough sustainable green gas to cover the remaining 15% winter hours?",
+          "question_ennl": "Is regional Drenthe groengas supply sufficient for the winter backup window?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Juist doordat we 85% van het jaarverbruik elektrificeren daalt de gasvraag van het park met factor 6,7x! De bestaande invoeding van groengas op het RENDO- en Enexis-net in Zuidwest- en Zuidoost-Drenthe dekt die smalle winterpiek ruimschoots.",
+          "answer_en": "Proposal scenario; requires validation: Because we electrify 85% of annual steam hours, gas volume drops 6.7x! Existing biomethane injection into RENDO and Enexis gas grids across southern Drenthe easily covers that narrow 15% winter peaking wedge.",
+          "answer_ennl": "Proposal scenario; requires validation: Electrifying 85% cuts gas volume 6.7x, fitting comfortably within existing Drenthe RENDO/Enexis biomethane injection!"
+        }
+      ],
+      "repo_accelerators": [
+        {
+          "label": "Coevorden & Meppel Cluster Data",
+          "href": "../data/enexis_grootverbruikers_industrial_clusters.csv"
+        },
+        {
+          "label": "TDTR & Cable Pooling Economics",
+          "href": "grid_congestion_nl.html"
+        },
+        {
+          "label": "Vol 06: Solutions & Contracts PDF",
+          "href": "../docs/reading_series/06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.pdf"
+        }
+      ],
+      "evidence_status": "authored_proposal_not_validated",
+      "evidence_notes": "All proposed impact, cost, benefit/cost, deployment and timing figures are illustrative assumptions. Scores are subjective comparison weights, not jury scores or probabilities of winning. No regulator, grid operator or grant authority has approved these concepts."
+    },
+    {
+      "id": "WIN-08",
+      "track_id": "TRK-02",
+      "track_num": 2,
+      "owner": "TenneT TSO (Regionale Knelpunten & Maatregelen)",
+      "is_blue_ocean": false,
+      "prize_targets": [
+        "DESIGN_500",
+        "STUDENT_1000",
+        "OVERALL_1000"
+      ],
+      "ideal_skills": [
+        "SKILL_DATA_GIS",
+        "SKILL_UI_3D",
+        "SKILL_POLICY_PITCH"
+      ],
+      "scores": {
+        "knelpunt": 95,
+        "architecture": 92,
+        "impact": 93,
+        "mvp_30h": 96,
+        "blue_ocean": 80,
+        "design_ux": 96,
+        "student_fit": 96
+      },
+      "metrics": {
+        "mw_or_hosting_gain": "Scenario: Not established; requires measured network and request data",
+        "lead_time_saved": "Scenario: Proposed review workflow; time saving unmeasured",
+        "bc_ratio": 11.2,
+        "anchor_stations": "All 12 Provinces + 119 Enexis Stations",
+        "pilot_horizon": "Scenario: Proposed consented-data pilot; no deployment commitment"
+      },
+      "title_nl": "SpookSlot Radar: Aanvraagrijpheid en Voorwaardelijke GTV-Samenwerking",
+      "title_en": "SpookSlot Radar: Request Readiness and Conditional GTV Cooperation",
+      "title_ennl": "SpookSlot Radar: Request Readiness and Conditional GTV Cooperation",
+      "tagline_nl": "Conceptscenario; nog te toetsen: Onderzoekt aanvraagrijpheid en mogelijke samenwerking met toestemming van aanvragers en netbeheerder. Publieke wachtrijtotalen tonen geen dubbele aanvragen of fysiek vrije transformatorruimte.",
+      "tagline_en": "Proposal scenario; requires validation: Investigates request readiness and possible cooperation with applicant and operator consent. Public queue totals do not identify duplicate requests or physically available transformer capacity.",
+      "tagline_ennl": "Proposal scenario; requires validation: Investigates request readiness and possible cooperation with applicant and operator consent. Public queue totals do not identify duplicate requests or physically available transformer capacity.",
+      "knelpunt_nl": "Conceptscenario; nog te toetsen: Wachtrijaanvragen, transportrechten en gemeten gelijktijdige belasting zijn verschillende grootheden. Enexis verlaagde in zijn GOTORK-pilot van 2025 bij zes klanten ruim 26 MW; dit bewijst geen landelijke netto-wachtrij of verdere fysieke ruimte.",
+      "knelpunt_en": "Proposal scenario; requires validation: Queue requests, transport rights and measured simultaneous loading are different quantities. Enexis reduced over 26 MW across six customers in its 2025 GOTORK pilot; this does not establish a national net queue or further physical headroom.",
+      "knelpunt_ennl": "Proposal scenario; requires validation: Queue requests, transport rights and measured simultaneous loading are different quantities. Enexis reduced over 26 MW across six customers in its 2025 GOTORK pilot; this does not establish a national net queue or further physical headroom.",
+      "architecture_nl": "Conceptscenario; nog te toetsen: Bouw een aanvraagregister met bron, datum, richting, locatie, projectstatus en toestemming. Markeer mogelijke dubbelen voor menselijke controle; verwijder niets automatisch. Opt-in matching kan een gesprek over GTO mogelijk maken, onder voorbehoud van netstudie en contracttoets.",
+      "architecture_en": "Proposal scenario; requires validation: Build a request register with source, date, direction, location, project status and consent. Flag possible duplicates for human review; do not automatically remove them. Opt-in matching can support a GTO discussion, subject to network study and contract review.",
+      "architecture_ennl": "Proposal scenario; requires validation: Build a request register with source, date, direction, location, project status and consent. Flag possible duplicates for human review; do not automatically remove them. Opt-in matching can support a GTO discussion, subject to network study and contract review.",
+      "impact_nl": "Conceptscenario; nog te toetsen: Meet volledigheid van dossiers, bevestigde dubbelregistraties en doorlooptijd van beoordeling. Geen GW-netwinst, besparing of echte netto-wachtrij is vastgesteld. Fysieke belastingdata en aanvraaggegevens moeten eerst rechtmatig worden verkregen.",
+      "impact_en": "Proposal scenario; requires validation: Measure dossier completeness, confirmed duplicate records and review turnaround. No GW capacity gain, saving or true net queue has been established. Physical loading and request-level data must first be lawfully obtained.",
+      "impact_ennl": "Proposal scenario; requires validation: Measure dossier completeness, confirmed duplicate records and review turnaround. No GW capacity gain, saving or true net queue has been established. Physical loading and request-level data must first be lawfully obtained.",
+      "why_it_wins_nl": "Conceptscenario; nog te toetsen: Het concept maakt ontbrekend bewijs en beslisvoorwaarden zichtbaar. De score is een subjectieve vergelijking; geen juryvoorspelling of berekende winstkans.",
+      "why_it_wins_en": "Proposal scenario; requires validation: The concept exposes missing evidence and decision conditions. Its score is a subjective comparison, not a jury prediction or calculated probability of winning.",
+      "why_it_wins_ennl": "Proposal scenario; requires validation: The concept exposes missing evidence and decision conditions. Its score is a subjective comparison, not a jury prediction or calculated probability of winning.",
+      "sprint_30h": [
+        {
+          "window": "Thu 10:00–14:00",
+          "milestone": "Evidence and feasibility step 1",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Maak een fictieve aanvraagdataset met bron- en toestemmingsvelden.",
+          "deliverable_en": "Proposal scenario; requires validation: Create a fictional request dataset with provenance and consent fields.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Create a fictional request dataset with provenance and consent fields."
+        },
+        {
+          "window": "Thu 14:30–23:00",
+          "milestone": "Evidence and feasibility step 2",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Bouw signalering van mogelijke dubbelen met menselijke bevestiging.",
+          "deliverable_en": "Proposal scenario; requires validation: Build possible-duplicate flags requiring human confirmation.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Build possible-duplicate flags requiring human confirmation."
+        },
+        {
+          "window": "Fri 08:00–12:30",
+          "milestone": "Evidence and feasibility step 3",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Ontwerp opt-in matching zonder toezegging van transportcapaciteit.",
+          "deliverable_en": "Proposal scenario; requires validation: Design opt-in matching without promising transport capacity.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Design opt-in matching without promising transport capacity."
+        },
+        {
+          "window": "Fri 12:30–16:00",
+          "milestone": "Evidence and feasibility step 4",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Rapporteer dossierkwaliteit en datagaten; leid geen nationale netto-GW af.",
+          "deliverable_en": "Proposal scenario; requires validation: Report dossier quality and data gaps; infer no national net GW total.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Report dossier quality and data gaps; infer no national net GW total."
+        }
+      ],
+      "video_storyboard_120s": [
+        {
+          "timecode": "0:00 – 0:20",
+          "scene": "Proposal evidence step 1",
+          "script_nl": "Conceptscenario; nog te toetsen: Maak een fictieve aanvraagdataset met bron- en toestemmingsvelden.",
+          "script_en": "Proposal scenario; requires validation: Create a fictional request dataset with provenance and consent fields.",
+          "script_ennl": "Proposal scenario; requires validation: Create a fictional request dataset with provenance and consent fields."
+        },
+        {
+          "timecode": "0:20 – 0:55",
+          "scene": "Proposal evidence step 2",
+          "script_nl": "Conceptscenario; nog te toetsen: Bouw signalering van mogelijke dubbelen met menselijke bevestiging.",
+          "script_en": "Proposal scenario; requires validation: Build possible-duplicate flags requiring human confirmation.",
+          "script_ennl": "Proposal scenario; requires validation: Build possible-duplicate flags requiring human confirmation."
+        },
+        {
+          "timecode": "0:55 – 1:35",
+          "scene": "Proposal evidence step 3",
+          "script_nl": "Conceptscenario; nog te toetsen: Ontwerp opt-in matching zonder toezegging van transportcapaciteit.",
+          "script_en": "Proposal scenario; requires validation: Design opt-in matching without promising transport capacity.",
+          "script_ennl": "Proposal scenario; requires validation: Design opt-in matching without promising transport capacity."
+        },
+        {
+          "timecode": "1:35 – 2:00",
+          "scene": "Proposal evidence step 4",
+          "script_nl": "Conceptscenario; nog te toetsen: Rapporteer dossierkwaliteit en datagaten; leid geen nationale netto-GW af.",
+          "script_en": "Proposal scenario; requires validation: Report dossier quality and data gaps; infer no national net GW total.",
+          "script_ennl": "Proposal scenario; requires validation: Report dossier quality and data gaps; infer no national net GW total."
+        }
+      ],
+      "jury_qa_defense": [
+        {
+          "question_nl": "Mogen individuele GTV-contracten en benuttingscijfers van bedrijven wel openbaar op een kaart staan?",
+          "question_en": "Can individual company GTV contracts and utilization rates be shown publicly without violating commercial confidentiality?",
+          "question_ennl": "Doesn't showing unused GTV violate individual customer confidentiality?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Dit prototype toont dossierkwaliteit, geen beschikbare netcapaciteit. Aanvraaggegevens, belastingmetingen, privacytoets, netstudie en contractgoedkeuring blijven nodig; rechten en besparingen zijn niet gegarandeerd.",
+          "answer_en": "Proposal scenario; requires validation: This prototype shows dossier quality, not available network capacity. Request data, loading measurements, privacy assessment, network study and contract approval remain necessary; rights and savings are not guaranteed.",
+          "answer_ennl": "Proposal scenario; requires validation: This prototype shows dossier quality, not available network capacity. Request data, loading measurements, privacy assessment, network study and contract approval remain necessary; rights and savings are not guaranteed."
+        },
+        {
+          "question_nl": "Waarom zou een bedrijf met onbenut GTV vrijwillig meedoen in plaats van zijn recht vast te houden voor latere groei?",
+          "question_en": "Why would a firm voluntarily share idle GTV instead of hoarding it for future expansion?",
+          "question_ennl": "Why would incumbents share unused GTV voluntarily?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Dit prototype toont dossierkwaliteit, geen beschikbare netcapaciteit. Aanvraaggegevens, belastingmetingen, privacytoets, netstudie en contractgoedkeuring blijven nodig; rechten en besparingen zijn niet gegarandeerd.",
+          "answer_en": "Proposal scenario; requires validation: This prototype shows dossier quality, not available network capacity. Request data, loading measurements, privacy assessment, network study and contract approval remain necessary; rights and savings are not guaranteed.",
+          "answer_ennl": "Proposal scenario; requires validation: This prototype shows dossier quality, not available network capacity. Request data, loading measurements, privacy assessment, network study and contract approval remain necessary; rights and savings are not guaranteed."
+        }
+      ],
+      "repo_accelerators": [
+        {
+          "label": "Queue definitions and evidence limits",
+          "href": "congestion_scale_dashboard.html"
+        },
+        {
+          "label": "PDOK 12-Province GeoJSON",
+          "href": "../data/nl_provinces_pdok_cbs_2024.json"
+        },
+        {
+          "label": "GOTORK 2025 pilot: over 26 MW",
+          "href": "../data/nl_grid_congestion_economics_and_solutions.json"
+        }
+      ],
+      "evidence_status": "authored_proposal_not_validated",
+      "evidence_notes": "All proposed impact, cost, benefit/cost, deployment and timing figures are illustrative assumptions. Scores are subjective comparison weights, not jury scores or probabilities of winning. No regulator, grid operator or grant authority has approved these concepts."
+    },
+    {
+      "id": "WIN-09",
+      "track_id": "TRK-04",
+      "track_num": 4,
+      "owner": "Provincie Drenthe (Natuur & Draagvlak)",
+      "is_blue_ocean": true,
+      "prize_targets": [
+        "DESIGN_500",
+        "PUBLIC_250",
+        "IMPACT_500"
+      ],
+      "ideal_skills": [
+        "SKILL_UI_3D",
+        "SKILL_DATA_GIS",
+        "SKILL_POLICY_PITCH"
+      ],
+      "scores": {
+        "knelpunt": 91,
+        "architecture": 89,
+        "impact": 93,
+        "mvp_30h": 95,
+        "blue_ocean": 98,
+        "design_ux": 99,
+        "student_fit": 94
+      },
+      "metrics": {
+        "mw_or_hosting_gain": "Scenario: -65% Zienswijzen / Appeal Delay",
+        "lead_time_saved": "Scenario: -18 to -30 Months Local Permitting",
+        "bc_ratio": 6.1,
+        "anchor_stations": "NB-WT-i1 (Wijster), NB-MPN-i1 (Meppel Noord), 2,500 LV Kiosks",
+        "pilot_horizon": "Scenario: Immediate Municipal Co-Design App"
+      },
+      "title_nl": "MeeBouw Drenthe 3D: Interactieve Buurt- & Landschapsstudio voor Trafo's en Stations",
+      "title_en": "MeeBouw Drenthe 3D: Participatory Landscape & Acoustic Co-Design Studio",
+      "title_ennl": "MeeBouw Drenthe 3D: Citizen Co-Design Studio (Drentse Houtwallen, 100 Hz Sound & Buurtfonds)",
+      "tagline_nl": "Conceptscenario; nog te toetsen: Blue-Ocean favoriet voor €500 Beste Design & €250 Publieksprijs: laat omwonenden in een 3D-landschapsstudio zelf Drentse houtwallen, geluidsdempende aardwallen (-12 dB op 100 Hz brom!) en een Buurtfonds inrichten rond nieuwe stations.",
+      "tagline_en": "Proposal scenario; requires validation: Blue-Ocean favorite for €500 Best Design & €250 Public Vote: lets neighbors co-design native Drenthe hedgerows, acoustic earth berms (-12 dB on 100 Hz transformer hum!), sedum kiosks, and a Community Fund in live 3D before permits are filed.",
+      "tagline_ennl": "Proposal scenario; requires validation: Blue-Ocean Track 4 + €500 Design standout: interactive 3D studio where residents co-design Drentse houtwallen, -12 dB(A) 100 Hz acoustic earth berms, and Buurtfonds benefits while maintaining NEN 3840 safety clearances.",
+      "knelpunt_nl": "Conceptscenario; nog te toetsen: Elke maand moeten tientallen nieuwe MS/LS-wijktrafohuisjes en grote 110/20 kV-stations (4–6 hectare zoals Meppel Noord NB-MPN-i1 en Wijster NB-WT-i1) in Drenthe ingepast worden. Bewoners krijgen nu achteraf een platte technische tekening, vrezen uitzichtverlies en 100 Hz trafobrom, en dienen massaal zienswijzen in die projecten 2+ jaar vertragen.",
+      "knelpunt_en": "Proposal scenario; requires validation: Thousands of compact MV/LV kiosks and 4–6 hectare 110/20 kV substations (like Meppel Noord NB-MPN-i1 and Wijster NB-WT-i1) must be sited inside Drenthe communities. Handing residents flat CAD blueprints sparks anger over visual blight and 100 Hz transformer hum, triggering formal objections (zienswijzen) that stall permits by 2+ years.",
+      "knelpunt_ennl": "Proposal scenario; requires validation: Siting 4–6 ha substations (NB-MPN-i1, NB-WT-i1) and thousands of neighborhood kiosks with static CAD blueprints triggers fierce objections over visual blight and 100 Hz hum, stalling Omgevingswet permits by 2+ years.",
+      "architecture_nl": "Conceptscenario; nog te toetsen: Browser-native 3D Participatie- & Akoestiek-Sandbox met ingebouwde NEN-veiligheidsregels: (1) Bewoners plaatsen in 3D inheemse 'Drentse Houtwallen' (eik/hazelaar/meidoorn), bloemrijke aardwallen en sedumdaken, terwijl de engine automatisch de verplichte NEN 3840 blus-/onderhoudszones en koellucht-roosters vrijhoudt!; (2) Live '100 Hz Geluidsmeter' laat zien én horen hoe een schuine begroeide aardwal het trafogeluid bij de gevel van 44 dB(A) naar een onhoorbare 31 dB(A) dempt; en (3) Bewoners stemmen over de besteding van het Buurtfonds (speelplek/buurtbatterij).",
+      "architecture_en": "Proposal scenario; requires validation: Browser-native 3D Co-Design & Acoustic Sandbox with hardwired DSO safety envelopes: (1) Residents drag-and-drop native Drenthe hedgerows (houtwallen), biodiverse earth berms, and sedum kiosk roofs while the engine automatically enforces NEN 3840 truck/fire clearances and transformer cooling airflow!; (2) Live '100 Hz Acoustic Ray-Tracer' calculates & plays how a vegetated berm drops facade hum from 44 dB(A) to 31 dB(A); and (3) Neighbors vote on allocating the statutory Community Benefit Fund, exporting a signed Omgevingsakkoord.",
+      "architecture_ennl": "Proposal scenario; requires validation: WebGL/3D Co-Design Studio enforcing NEN 3840 DSO clearances & cooling airflow while computing live 100 Hz acoustic attenuation (-12 dB(A) earth berms), biodiversity points, and Buurtfonds voting.",
+      "impact_nl": "Conceptscenario; nog te toetsen: Vermindert formele zienswijzen en beroepszaken bij wijktrafo's en onderstations met 60–75%, versnelt ruimtelijke inpassing met 18–30 maanden én verhoogt lokale biodiversiteit met inheemse Drentse landschapselementen (B/C-ratio 6,1x).",
+      "impact_en": "Proposal scenario; requires validation: Reduces formal resident objections and court appeals on substations and kiosks by 60–75%, saves 18–30 months on municipal spatial procedures, and embeds native Drenthe landscape ecology into every grid asset (B/C ratio 6.1x).",
+      "impact_ennl": "Proposal scenario; requires validation: -60% to -75% formal zienswijzen/appeals, 18–30 months faster Omgevingswet permitting, and verified <35 dB(A) night acoustic comfort (B/C = 6.1x).",
+      "why_it_wins_nl": "Conceptscenario; nog te toetsen: Combineert de Blue-Ocean finalekans van Track 4 met een onweerstaanbare 3D visuele beleving én een klikbare 'Luister naar het verschil in 100 Hz trafobrom'-knop—dé gedroomde winnaar voor Beste Design (€500) en Publieksprijs (€250)!",
+      "why_it_wins_en": "Proposal scenario; requires validation: Combines Track 4's Blue-Ocean Finale odds with gorgeous 3D interactive visuals and a WebAudio 'Hear the 100 Hz Hum Drop' toggle—making it the runaway favorite for €500 Best Design and €250 Public Vote!",
+      "why_it_wins_ennl": "Proposal scenario; requires validation: Unites Track 4 Blue-Ocean Finale odds with interactive 3D landscaping + a live WebAudio 100 Hz hum-attenuation demo—built to sweep €500 Best Design & €250 Public Vote!",
+      "sprint_30h": [
+        {
+          "window": "Thu 10:00–14:00",
+          "milestone": "3D Kiosk/Station + NEN-SafetyZones",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Bouw een lichtgewicht Three.js/Canvas 3D-scène rond een Drents station met rode verboden NEN-onderhoudsvlakken en groene inrichtingszones.",
+          "deliverable_en": "Proposal scenario; requires validation: Build lightweight 3D WebGL scene of a Drenthe substation showing red no-build NEN maintenance clearances and green co-design rings.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Build WebGL 3D substation/kiosk scene with enforced NEN 3840 maintenance/cooling clearance zones."
+        },
+        {
+          "window": "Thu 14:30–23:00",
+          "milestone": "Houtwal-Bouwer & 100 Hz WebAudio",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Voeg plaatsbare Drentse houtwallen, sedumdak en aardwal toe + WebAudio 100 Hz geluidsdemping van 44 dB(A) naar 31 dB(A)!",
+          "deliverable_en": "Proposal scenario; requires validation: Add draggable Drenthe hedgerows, sedum roof & earth berm + live WebAudio 100 Hz hum attenuation (44 -> 31 dB(A))!",
+          "deliverable_ennl": "Proposal scenario; requires validation: Add draggable houtwallen, earth berms + WebAudio 100 Hz hum synthesizer dropping from 44 to 31 dB(A)."
+        },
+        {
+          "window": "Fri 08:00–12:30",
+          "milestone": "Buurtfonds Stemming & Akkoord-PDF",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Laat bewoners €75.000 omgevingsbudget verdelen (bijenweide / zonnedak buurthuis / deelauto) en exporteer het 'Drents Buurtakkoord'.",
+          "deliverable_en": "Proposal scenario; requires validation: Let neighbors allocate a €75k community budget (pollinator meadow / community solar / playground) and export a 'Buurtakkoord' PDF.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Add €75k Buurtfonds voting slider + 1-click Enexis-ready Omgevingsakkoord summary."
+        },
+        {
+          "window": "Fri 12:30–16:00",
+          "milestone": "Empathische & Visuele 120s .MP4",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Laat in 115s een kaal grijs betonblok veranderen in een stil, groen Drents esdorpen-landschap mét buurtsteun!",
+          "deliverable_en": "Proposal scenario; requires validation: Transform a stark grey concrete box into a quiet, biodiverse Drenthe esdorp landscape on camera in 115 seconds!",
+          "deliverable_ennl": "Proposal scenario; requires validation: Transform a stark concrete kiosk/station into a quiet, biodiverse Drenthe landscape live (<115s .MP4)."
+        }
+      ],
+      "video_storyboard_120s": [
+        {
+          "timecode": "0:00 – 0:20",
+          "scene": "1. Why Neighbors Fight Grey Concrete",
+          "script_nl": "Conceptscenario; nog te toetsen: Niemand wil uitkijken op een kaal hekwerk van 5 hectare of wakker liggen van 100 Hz trafobrom—daarom stranden Drentse stations jarenlang in bezwaar.",
+          "script_en": "Proposal scenario; requires validation: Nobody wants a 5-hectare chain-link fence or a 100 Hz hum outside their bedroom—that's why grid permits stall for years in objections.",
+          "script_ennl": "Proposal scenario; requires validation: Stark concrete & 100 Hz hum trigger years of NIMBY appeals across Drenthe villages."
+        },
+        {
+          "timecode": "0:20 – 0:55",
+          "scene": "2. Live 3D Co-Design & 100 Hz Audio",
+          "script_nl": "Conceptscenario; nog te toetsen: In MeeBouw Drenthe 3D slepen bewoners zelf Drentse houtwallen en een bloemrijke aardwal rond het station: hoor hoe de brom met 12 dB verdwijnt!",
+          "script_en": "Proposal scenario; requires validation: In MeeBouw Drenthe 3D, residents drag native hedgerows and an acoustic berm around the site—listen live as the 100 Hz hum drops 12 dB!",
+          "script_ennl": "Proposal scenario; requires validation: Drag Drentse houtwallen & an acoustic berm in 3D while NEN safety stays locked—hear the 100 Hz hum drop 12 dB!"
+        },
+        {
+          "timecode": "0:55 – 1:35",
+          "scene": "3. Enexis Safety + Biodiversity Score",
+          "script_nl": "Conceptscenario; nog te toetsen: Onder de motorkap bewaakt onze tool 100% de koellucht en kraanopstelplaatsen van Enexis/TenneT én berekent hij direct de Drentse natuurpunten.",
+          "script_en": "Proposal scenario; requires validation: Under the hood, the engine enforces 100% of Enexis/TenneT cooling and crane clearances while scoring provincial biodiversity net-gain.",
+          "script_ennl": "Proposal scenario; requires validation: Enforces 100% of Enexis crane/cooling clearances automatically while scoring biodiversity net-gain."
+        },
+        {
+          "timecode": "1:35 – 2:00",
+          "scene": "4. From Objection to Buurtakkoord",
+          "script_nl": "Conceptscenario; nog te toetsen: Van 3 jaar Raad van State naar één gezamenlijke ontwerpavond in het dorpshuis—klaar voor Meppel Noord en Wijster!",
+          "script_en": "Proposal scenario; requires validation: Turns 3 years of courtroom appeals into one collaborative village-hall evening—ready for Meppel Noord and Wijster!",
+          "script_ennl": "Proposal scenario; requires validation: Replaces 3 years of appeals with one village-hall co-design night—ready for Meppel Noord & Wijster!"
+        }
+      ],
+      "jury_qa_defense": [
+        {
+          "question_nl": "Blokkeert een begroeide aardwal of houtwal rond een transformator niet de natuurlijke luchtkoeling waardoor de trafo juist oververhit raakt?",
+          "question_en": "Won't wrapping an earth berm or hedgerow around a substation choke natural airflow and overheat the transformers?",
+          "question_ennl": "Doesn't landscaping around kiosks/substations choke ONAN transformer cooling?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Cruciaal punt! Daarom dwingt onze 3D-engine een minimale 3,5 m vrije konvectie-gracht en schoorsteeneffect af, en plaatst de aardwal op de akoestische brekingsafstand—waardoor 100 Hz geluidsgolven omhoog buigen zónder dat de ONAN-koelluchtstroom daalt.",
+          "answer_en": "Proposal scenario; requires validation: Critical thermal check! Our 3D engine hard-locks a 3.5 m unobstructed convection moat around radiators and positions the sloped berm at the acoustic diffraction radius—deflecting 100 Hz sound waves skyward with zero ONAN airflow penalty.",
+          "answer_ennl": "Proposal scenario; requires validation: Our 3D engine enforces a 3.5 m unobstructed ONAN convection moat and places sloped berms at the diffraction radius—zero thermal derating!"
+        },
+        {
+          "question_nl": "Wekt meebeslissen geen valse verwachtingen als de locatie van het station zelf niet meer kan schuiven?",
+          "question_en": "Doesn't co-design create false expectations when the electrical location of the station itself is fixed?",
+          "question_ennl": "How do you avoid false expectations when the grid node coordinates are fixed?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Juist door eerlijke kaders vooraf: de rode elektrotechnische kern en kraanbaan staan vast ('niet verschuifbaar'), terwijl de groene schil van 30 meter én het Buurtfonds 100% echt door het dorp bepaald worden—en Enexis zich vooraf committeert om het gekozen ontwerp te bouwen.",
+          "answer_en": "Proposal scenario; requires validation: Honest boundaries build trust: the red electrical footprint is visibly locked upfront, while the 30-meter green buffer and Community Fund are 100% genuinely decided by residents with pre-approved DSO buildable catalog items.",
+          "answer_ennl": "Proposal scenario; requires validation: Transparent guardrails: the red electrical core is locked, while every item in the 30m green ring comes from a pre-approved DSO build catalog."
+        }
+      ],
+      "repo_accelerators": [
+        {
+          "label": "Standalone WebGL 3D Engine",
+          "href": "grid_congestion_3d.html"
+        },
+        {
+          "label": "Wijster & Meppel Noord IP2026 Rows",
+          "href": "../data/enexis_hs_ms_stations_ip2026_matrix.csv"
+        },
+        {
+          "label": "Track 4 Provincie Drenthe Brief",
+          "href": "powerup_drenthe.html?track=TRK-04"
+        }
+      ],
+      "evidence_status": "authored_proposal_not_validated",
+      "evidence_notes": "All proposed impact, cost, benefit/cost, deployment and timing figures are illustrative assumptions. Scores are subjective comparison weights, not jury scores or probabilities of winning. No regulator, grid operator or grant authority has approved these concepts."
+    },
+    {
+      "id": "WIN-10",
+      "track_id": "TRK-01",
+      "track_num": 1,
+      "owner": "Netbeheer Nederland (Clean-Sheet 2050)",
+      "is_blue_ocean": false,
+      "prize_targets": [
+        "OVERALL_1000",
+        "PARTNER_PILOT",
+        "IMPACT_500"
+      ],
+      "ideal_skills": [
+        "SKILL_POWER_MATH",
+        "SKILL_DATA_GIS",
+        "SKILL_POLICY_PITCH"
+      ],
+      "scores": {
+        "knelpunt": 98,
+        "architecture": 97,
+        "impact": 96,
+        "mvp_30h": 89,
+        "blue_ocean": 87,
+        "design_ux": 89,
+        "student_fit": 91
+      },
+      "metrics": {
+        "mw_or_hosting_gain": "Scenario: Not established; compare hourly scenarios",
+        "lead_time_saved": "Scenario: Not established; infrastructure suitability requires review",
+        "bc_ratio": 8.0,
+        "anchor_stations": "National 2050 + Drenthe/Zuidwending H2/Biogas",
+        "pilot_horizon": "Scenario: Research proposal; operator and equipment review required"
+      },
+      "title_nl": "WinterSchild: Onderzoek naar Elektrische en Moleculaire Winterwarmte",
+      "title_en": "WinterSchild: Electric and Molecular Winter-Heat Study",
+      "title_ennl": "WinterSchild: Electric and Molecular Winter-Heat Study",
+      "tagline_nl": "Conceptscenario; nog te toetsen: Vergelijkt elektrische en hybride warmtevoorziening met expliciete uurprofielen, brandstofbeschikbaarheid en onzekerheden. Geen nationale piekreductie of investeringsbesparing is vastgesteld.",
+      "tagline_en": "Proposal scenario; requires validation: Compares electric and hybrid heat supply using explicit hourly profiles, fuel availability and uncertainty. No national peak reduction or investment saving has been established.",
+      "tagline_ennl": "Proposal scenario; requires validation: Compares electric and hybrid heat supply using explicit hourly profiles, fuel availability and uncertainty. No national peak reduction or investment saving has been established.",
+      "knelpunt_nl": "Conceptscenario; nog te toetsen: Koud weer kan warmtevraag en elektrische pieken verhogen; de omvang hangt af van gebouwen, warmtepompen, bijstook en gedrag. De repositorytemperaturen zijn synthetische modeluitkomsten, geen waargenomen storing of universele faalgrens.",
+      "knelpunt_en": "Proposal scenario; requires validation: Cold weather can increase heat demand and electrical peaks; magnitude depends on buildings, heat pumps, backup heating and behavior. Repository temperatures are synthetic model outputs, not observed failures or universal failure thresholds.",
+      "knelpunt_ennl": "Proposal scenario; requires validation: Cold weather can increase heat demand and electrical peaks; magnitude depends on buildings, heat pumps, backup heating and behavior. Repository temperatures are synthetic model outputs, not observed failures or universal failure thresholds.",
+      "architecture_nl": "Conceptscenario; nog te toetsen: Combineer een uurmodel voor warmte en elektriciteit met een vereenvoudigde thermische trafo-analyse. Maak gas-/waterstofbeschikbaarheid, emissies, comfort, kosten en apparaatgrenzen expliciet. Controlebeleid vereist afzonderlijke validatie en toestemming.",
+      "architecture_en": "Proposal scenario; requires validation: Combine an hourly heat/electricity model with simplified transformer thermal analysis. Make gas/hydrogen availability, emissions, comfort, costs and equipment limits explicit. Control policies require separate validation and authorization.",
+      "architecture_ennl": "Proposal scenario; requires validation: Combine an hourly heat/electricity model with simplified transformer thermal analysis. Make gas/hydrogen availability, emissions, comfort, costs and equipment limits explicit. Control policies require separate validation and authorization.",
+      "impact_nl": "Conceptscenario; nog te toetsen: Rapporteer gevoeligheid van piekvraag, energiegebruik, emissies en kosten voor expliciete aannamen. De demonstratie bewijst geen veilige temperatuur, gegarandeerde levensduur, 65% nationale piekverlaging of €20 miljard besparing.",
+      "impact_en": "Proposal scenario; requires validation: Report peak-demand, energy, emissions and cost sensitivities to explicit assumptions. The demonstration establishes no safe temperature, guaranteed life, 65% national peak reduction or EUR 20bn saving.",
+      "impact_ennl": "Proposal scenario; requires validation: Report peak-demand, energy, emissions and cost sensitivities to explicit assumptions. The demonstration establishes no safe temperature, guaranteed life, 65% national peak reduction or EUR 20bn saving.",
+      "why_it_wins_nl": "Conceptscenario; nog te toetsen: De bijdrage is een controleerbare vergelijking van warmteopties met duidelijke datagaten. De score is subjectief; kostenvoordeel en jurykans zijn niet bewezen.",
+      "why_it_wins_en": "Proposal scenario; requires validation: The contribution is an inspectable comparison of heat options with clear data gaps. Its score is subjective; cost advantage and jury odds are not established.",
+      "why_it_wins_ennl": "Proposal scenario; requires validation: The contribution is an inspectable comparison of heat options with clear data gaps. Its score is subjective; cost advantage and jury odds are not established.",
+      "sprint_30h": [
+        {
+          "window": "Thu 10:00–14:00",
+          "milestone": "Evidence and feasibility step 1",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Documenteer aannamen en beperkingen van het thermische model; 140 °C is geen universele faalgrens.",
+          "deliverable_en": "Proposal scenario; requires validation: Document thermal-model assumptions and limits; 140°C is not a universal failure threshold.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Document thermal-model assumptions and limits; 140°C is not a universal failure threshold."
+        },
+        {
+          "window": "Thu 14:30–23:00",
+          "milestone": "Evidence and feasibility step 2",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Bouw uurprofielen voor warmtevraag en toets brandstofbeschikbaarheid.",
+          "deliverable_en": "Proposal scenario; requires validation: Build hourly heat-demand profiles and assess fuel availability.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Build hourly heat-demand profiles and assess fuel availability."
+        },
+        {
+          "window": "Fri 08:00–12:30",
+          "milestone": "Evidence and feasibility step 3",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Vergelijk totale systeemkosten en emissies zonder een vooraf vaststaande winnaar.",
+          "deliverable_en": "Proposal scenario; requires validation: Compare full-system costs and emissions without assuming a winning option.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Compare full-system costs and emissions without assuming a winning option."
+        },
+        {
+          "window": "Fri 12:30–16:00",
+          "milestone": "Evidence and feasibility step 4",
+          "deliverable_nl": "Conceptscenario; nog te toetsen: Presenteer onzekerheden en benodigde locatievalidatie; geef geen veiligheidsgarantie.",
+          "deliverable_en": "Proposal scenario; requires validation: Present uncertainty and required site validation; give no safety guarantee.",
+          "deliverable_ennl": "Proposal scenario; requires validation: Present uncertainty and required site validation; give no safety guarantee."
+        }
+      ],
+      "video_storyboard_120s": [
+        {
+          "timecode": "0:00 – 0:20",
+          "scene": "Proposal evidence step 1",
+          "script_nl": "Conceptscenario; nog te toetsen: Documenteer aannamen en beperkingen van het thermische model; 140 °C is geen universele faalgrens.",
+          "script_en": "Proposal scenario; requires validation: Document thermal-model assumptions and limits; 140°C is not a universal failure threshold.",
+          "script_ennl": "Proposal scenario; requires validation: Document thermal-model assumptions and limits; 140°C is not a universal failure threshold."
+        },
+        {
+          "timecode": "0:20 – 0:55",
+          "scene": "Proposal evidence step 2",
+          "script_nl": "Conceptscenario; nog te toetsen: Bouw uurprofielen voor warmtevraag en toets brandstofbeschikbaarheid.",
+          "script_en": "Proposal scenario; requires validation: Build hourly heat-demand profiles and assess fuel availability.",
+          "script_ennl": "Proposal scenario; requires validation: Build hourly heat-demand profiles and assess fuel availability."
+        },
+        {
+          "timecode": "0:55 – 1:35",
+          "scene": "Proposal evidence step 3",
+          "script_nl": "Conceptscenario; nog te toetsen: Vergelijk totale systeemkosten en emissies zonder een vooraf vaststaande winnaar.",
+          "script_en": "Proposal scenario; requires validation: Compare full-system costs and emissions without assuming a winning option.",
+          "script_ennl": "Proposal scenario; requires validation: Compare full-system costs and emissions without assuming a winning option."
+        },
+        {
+          "timecode": "1:35 – 2:00",
+          "scene": "Proposal evidence step 4",
+          "script_nl": "Conceptscenario; nog te toetsen: Presenteer onzekerheden en benodigde locatievalidatie; geef geen veiligheidsgarantie.",
+          "script_en": "Proposal scenario; requires validation: Present uncertainty and required site validation; give no safety guarantee.",
+          "script_ennl": "Proposal scenario; requires validation: Present uncertainty and required site validation; give no safety guarantee."
+        }
+      ],
+      "jury_qa_defense": [
+        {
+          "question_nl": "Twee netten in de grond houden (elektriciteit én gas) kost toch dubbele onderhoudskosten voor burgers?",
+          "question_en": "Doesn't keeping both electricity and gas distribution pipes in the ground burden citizens with double maintenance tariffs?",
+          "question_ennl": "Isn't maintaining dual electricity + gas networks in residential streets too expensive?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Er is geen gevalideerd algemeen kosten- of veiligheidsvoordeel. Vergelijk locatiespecifieke volledige systeemkosten, warmtecomfort, emissies en brandstofbeschikbaarheid. Het thermische scenario bewijst geen faalgrens, regelstrategie of veilige bedrijfstoestand.",
+          "answer_en": "Proposal scenario; requires validation: No general cost or safety advantage has been validated. Compare site-specific full-system costs, comfort, emissions and fuel availability. The thermal scenario establishes no failure threshold, control policy or safe operating state.",
+          "answer_ennl": "Proposal scenario; requires validation: No general cost or safety advantage has been validated. Compare site-specific full-system costs, comfort, emissions and fuel availability. The thermal scenario establishes no failure threshold, control policy or safe operating state."
+        },
+        {
+          "question_nl": "Hoe voorkom je dat iedereen ook bij +8 °C nog goedkoop gas stookt in plaats van elektriciteit?",
+          "question_en": "How do you ensure hybrid systems only burn scarce green gas during true winter grid stress rather than mild +8 °C weather?",
+          "question_ennl": "How do you prevent scarce groengas from being wasted in mild +8 °C weather?",
+          "answer_nl": "Conceptscenario; nog te toetsen: Er is geen gevalideerd algemeen kosten- of veiligheidsvoordeel. Vergelijk locatiespecifieke volledige systeemkosten, warmtecomfort, emissies en brandstofbeschikbaarheid. Het thermische scenario bewijst geen faalgrens, regelstrategie of veilige bedrijfstoestand.",
+          "answer_en": "Proposal scenario; requires validation: No general cost or safety advantage has been validated. Compare site-specific full-system costs, comfort, emissions and fuel availability. The thermal scenario establishes no failure threshold, control policy or safe operating state.",
+          "answer_ennl": "Proposal scenario; requires validation: No general cost or safety advantage has been validated. Compare site-specific full-system costs, comfort, emissions and fuel availability. The thermal scenario establishes no failure threshold, control policy or safe operating state."
+        }
+      ],
+      "repo_accelerators": [
+        {
+          "label": "Winter-demand model assumptions",
+          "href": "../docs/reading_series/04_Root_Causes_Industrial_Electrification_and_Dunkelflaute.pdf"
+        },
+        {
+          "label": "IEC 60076-7 Thermal & Load Simulator",
+          "href": "grid_congestion_nl.html"
+        },
+        {
+          "label": "Dutch Energy Market & Multi-Carrier Guide",
+          "href": "energy_market_nl.html"
+        }
+      ],
+      "evidence_status": "authored_proposal_not_validated",
+      "evidence_notes": "All proposed impact, cost, benefit/cost, deployment and timing figures are illustrative assumptions. Scores are subjective comparison weights, not jury scores or probabilities of winning. No regulator, grid operator or grant authority has approved these concepts."
+    }
+  ],
+  "submission_checklist": [
+    {
+      "id": "CHK-01",
+      "category": "JURY-01",
+      "label_nl": "Exact station & fysiek knelpunt benoemd in de eerste 15 seconden",
+      "label_en": "Named exact HS/MS station code & physical bottleneck in first 15s",
+      "label_ennl": "Exact HS/MS station & physical knelpunt named in first 15s",
+      "detail_nl": "Provisional checklist; confirm current participant instructions: Noem bijv. Hoogeveen (HGV 20,6 MW), Steenwijk (SW RENDO-grens) of Dwingelderveld Natura 2000 i.p.v. generieke 'netcongestie'.",
+      "detail_en": "Provisional checklist; confirm current participant instructions: Cite concrete stations (e.g. Hoogeveen HGV 20.6 MW, Steenwijk SW RENDO boundary, or Dwingelderveld) rather than generic slogans.",
+      "detail_ennl": "Provisional checklist; confirm current participant instructions: Cite concrete stations (Hoogeveen HGV 20.6 MW, Steenwijk SW RENDO enclave) rather than generic slogans.",
+      "evidence_status": "participant_pack_details_not_independently_verified"
+    },
+    {
+      "id": "CHK-02",
+      "category": "SPRINT",
+      "label_nl": "Donderdag 14:00u 'Version 0.0001' Pre-Pitch feedback verwerkt",
+      "label_en": "Incorporated Thursday 14:00 'Version 0.0001' Challenge-Owner feedback",
+      "label_ennl": "Thursday 14:00 'Version 0.0001' Pre-Pitch feedback incorporated",
+      "detail_nl": "Provisional checklist; confirm current participant instructions: Noteer letterlijk het bezwaar van de Challenge Owner op donderdagmiddag en toon op vrijdag hoe jullie ontwerp dat oplost.",
+      "detail_en": "Provisional checklist; confirm current participant instructions: Quote the Challenge Owner's exact Thursday critique in your Friday demo and show how your architecture solved it.",
+      "detail_ennl": "Provisional checklist; confirm current participant instructions: Quote the Challenge Owner's Thursday critique and demonstrate the fix in your Friday video.",
+      "evidence_status": "participant_pack_details_not_independently_verified"
+    },
+    {
+      "id": "CHK-03",
+      "category": "JURY-02",
+      "label_nl": "Wettelijk & data-architectuurkader (Energiewet 2026 / ACM / EDSN) getoond",
+      "label_en": "Explicit legal & data-flow compliance (Energiewet 2026 / ACM / EDSN)",
+      "label_ennl": "Explicit Energiewet 2026 (Art. 3.109/3.110), ACM & EDSN compliance",
+      "detail_nl": "Provisional checklist; confirm current participant instructions: Bewijs dat het idee mag onder de nieuwe Energiewet (1 jan 2026), ACM Prioriteringskader Cat 1–3 en AVG/GDPR (P4 k>=10).",
+      "detail_en": "Provisional checklist; confirm current participant instructions: Prove legality under the Jan 2026 Energy Act, ACM Prioritization Cat 1–3, and GDPR smart-meter aggregation.",
+      "detail_ennl": "Provisional checklist; confirm current participant instructions: Prove legality under the 2026 Energiewet, ACM Prioriteringskader Cat 1–3, and GDPR rules.",
+      "evidence_status": "participant_pack_details_not_independently_verified"
+    },
+    {
+      "id": "CHK-04",
+      "category": "JURY-03",
+      "label_nl": "Harde cijfers: vrijgespeelde MW, €/kW, monteurs-uren én woningen/bedrijven",
+      "label_en": "Hard numbers: unlocked MW, €/kW cost, technician-hours & homes/firms",
+      "label_ennl": "Audited numbers: MW unlocked, €/kW, monteurs-FTE & Woondeal homes",
+      "detail_nl": "Provisional checklist; confirm current participant instructions: Combineer altijd fysieke MW-winst met monteurs-efficiëntie (FTE) en tastbare maatschappelijke baat voor Drenthe/Overijssel.",
+      "detail_en": "Provisional checklist; confirm current participant instructions: Always pair MW peak relief with scarce DSO technician-hours (FTE) and tangible societal benefit for Drenthe.",
+      "detail_ennl": "Provisional checklist; confirm current participant instructions: Pair MW peak relief with scarce monteurs-FTE productivity and societal benefit.",
+      "evidence_status": "participant_pack_details_not_independently_verified"
+    },
+    {
+      "id": "CHK-05",
+      "category": "VIDEO",
+      "label_nl": "Werkende software/hardware demo zichtbaar in beeld (geen pure slide-deck!)",
+      "label_en": "Live working prototype shown on screen (not just static slides!)",
+      "label_ennl": "Working interactive prototype recorded live (zero slideware-only!)",
+      "detail_nl": "Provisional checklist; confirm current participant instructions: Minimaal 35 seconden schermopname van jullie klikbare kaart, solver of fysieke opstelling.",
+      "detail_en": "Provisional checklist; confirm current participant instructions: Dedicate at least 35 seconds of the video to live interaction with your working map, solver, or hardware rig.",
+      "detail_ennl": "Provisional checklist; confirm current participant instructions: Show at least 35 seconds of live interactive model/prototype execution.",
+      "evidence_status": "participant_pack_details_not_independently_verified"
+    },
+    {
+      "id": "CHK-06",
+      "category": "VIDEO",
+      "label_nl": "Videoduur strikt <= 120 seconden (.MP4, 1080p) & 0 auteursrecht-muziek",
+      "label_en": "Video strictly <= 120 seconds (.MP4, 1080p) with zero copyrighted music",
+      "label_ennl": "Video <= 120s (.MP4) & zero copyrighted audio (YouTube strike safe)",
+      "detail_nl": "Provisional checklist; confirm current participant instructions: HackPack waarschuwing: YouTube blokkeert finale-inzendingen met commerciële achtergrondmuziek onmiddellijk!",
+      "detail_en": "Provisional checklist; confirm current participant instructions: HackPack warning: YouTube automatically mutes or blocks submissions containing copyrighted background audio.",
+      "detail_ennl": "Provisional checklist; confirm current participant instructions: HackPack rule: YouTube copyright strikes disqualify or mute finale videos—use clean voiceover only.",
+      "evidence_status": "participant_pack_details_not_independently_verified"
+    },
+    {
+      "id": "CHK-07",
+      "category": "SCALE",
+      "label_nl": "Maandagochtend Pilot-voorstel (90 dagen) + opschaling naar 12 provincies",
+      "label_en": "Concrete 90-day Drenthe pilot ask + 12-province scalability proof",
+      "label_ennl": "Concrete 90-day pilot proposal + 12-province scalability proof",
+      "detail_nl": "Provisional checklist; confirm current participant instructions: Sluit af met een concreet proefgebied (bijv. HGV/RENDO Hoogeveen of Wijster) dat binnen 90 dagen kan starten.",
+      "detail_en": "Provisional checklist; confirm current participant instructions: Close with a specific 90-day pilot boundary (e.g., Hoogeveen HGV/RENDO or Wijster) ready to launch in Q1 2027.",
+      "detail_ennl": "Provisional checklist; confirm current participant instructions: End with a concrete 90-day pilot zone (e.g., Hoogeveen HGV/RENDO or Wijster) ready for Q1 2027.",
+      "evidence_status": "participant_pack_details_not_independently_verified"
+    },
+    {
+      "id": "CHK-08",
+      "category": "FINALE",
+      "label_nl": "4-minuten Microsoft Teams Q&A back-up schermen & rekenbewijs klaar",
+      "label_en": "4-minute live Microsoft Teams Jury Q&A backup views & math proof ready",
+      "label_ennl": "4-min live Teams Jury Q&A defense views & sensitivity math ready",
+      "detail_nl": "Provisional checklist; confirm current participant instructions: De top-2 per track verdedigt live in 4 minuten Q&A; houd aannames, faalmodi (N-1) en kostenberekening direct paraat.",
+      "detail_en": "Provisional checklist; confirm current participant instructions: Top-2 teams per track face 4 minutes of live Jury Q&A; keep N-1 failure modes and €/kW math one click away.",
+      "detail_ennl": "Provisional checklist; confirm current participant instructions: Top-2 per track defend in 4-min live Teams Q&A; keep N-1 safety & €/kW math one click away.",
+      "evidence_status": "participant_pack_details_not_independently_verified"
+    }
+  ]
+}

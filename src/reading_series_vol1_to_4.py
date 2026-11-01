@@ -30,6 +30,7 @@ from powerup_drenthe_assets import (
     CHALLENGE_TRACKS,
     DON_WORK_PACKAGES,
 )
+from markdown_katex_utils import katexify_md
 from visual_atlas_maps import PROVINCE_LOCK_META, load_spatial_datasets
 
 SERIES_FILES = [
@@ -39,7 +40,7 @@ SERIES_FILES = [
     ("04", "04_Root_Causes_Industrial_Electrification_and_Dunkelflaute", "Root Causes: Industry, Dunkelflaute & Post-Saldering Herding"),
     ("05", "05_Network_Topology_AC_DistFlow_and_Power_Electronics", "Multi-Voltage Topology, AC DistFlow & Power Electronics"),
     ("06", "06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS", "Solutions Compendium: Benchmarks, MCDA Top-5 & 33 Interventions"),
-    ("07", "07_Data_Governance_65_Column_Schema_Audit_and_Glossary", "Data Governance, 7 JSON Schemas, 76 Audited Claims & Glossary"),
+    ("07", "07_Data_Governance_65_Column_Schema_Audit_and_Glossary", "Data Governance, 8 JSON Schemas, 76 Audited Claims & Glossary"),
 ]
 
 
@@ -61,6 +62,9 @@ def nav_header(vol_num: str, subtitle: str, html_links: str) -> str:
         f"> **Scope:** {subtitle}  \n"
         f"> **Matching Print Edition:** [`{cur_stem}.pdf`](./{cur_stem}.pdf) • **Interactive Companions:** {html_links}  \n"
         f"> **Series Navigation:** {prev_part} | [README Index](../../README.md) | {next_part}\n"
+        f"> **Evidence review (30 October 2026):** [Findings and limitations](../fact-check/FINAL_REPORT.md). "
+        f"Source observations, study estimates and authored scenarios are different evidence classes. "
+        f"Postcode percentages and unsourced market-share estimates remain unverified; simulations are not field results.\n"
     )
 
 
@@ -79,18 +83,19 @@ def build_volume_01() -> Dict[str, Any]:
             f"| **{pname}** | {meta['dso']} | {enx_tag} | `{meta['afname_pct']:.1f}%` | `{meta['opwek_pct']:.1f}%` |"
         )
 
+    kt = lambda s: katexify_md(s, escape_pipes_for_table=True)
     chan_rows = [
-        f"| **`{c['id']}`** • **{c['label_ennl'].replace('|', '\\|')}** | `{c['share_pct']:.0f}%` | **`{c['eur_bn_range']}`** | {c['detail_ennl'].replace('|', '\\|')} |"
+        f"| **`{c['id']}`** • **{kt(c['label_ennl'])}** | `{c['share_pct']:.0f}%` | **`{c['eur_bn_range']}`** | {kt(c['detail_ennl'])} |"
         for c in ECONOMIC_DAMAGE_CHANNELS
     ]
     reg_dmg_rows = [
-        f"| **{r['region'].replace('|', '\\|')}** | `{r['operators']}` | `{r['pc6_lock_summary']}` | `{r['headline_metric']}` | {r['damage_drivers_ennl'].replace('|', '\\|')} |"
+        f"| **{kt(r['region'])}** | `{r['operators']}` | `{r['pc6_lock_summary']}` | `{r['headline_metric']}` | {kt(r['damage_drivers_ennl'])} |"
         for r in REGIONAL_DAMAGE_PROFILES
     ]
 
     md = rf"""# Volume 01: Problem Description, Stakeholder Impact & National Grid Scarcity Anatomy
 
-{nav_header("01", "Physical & Contractual Anatomy of Dutch Grid Congestion, €10B–€40B/yr Welfare Economics, 75.98 GW Queue & 4-Quadrant PC6 Census", "[Starting Portal (`pages/start.html`)](../../pages/start.html) • [Cost & Scale Bento (`pages/congestion_scale_dashboard.html`)](../../pages/congestion_scale_dashboard.html) • [Congestion & Top-5 (`pages/grid_congestion_nl.html`)](../../pages/grid_congestion_nl.html) • [3D Twin (`pages/grid_congestion_3d.html`)](../../pages/grid_congestion_3d.html) • [Main Atlas (`index.html`)](../../index.html)")}
+{nav_header("01", "Physical and Contractual Context, Study Estimates, Directional Queues and Unverified Postcode Snapshot", "[Starting Portal (`pages/start.html`)](../../pages/start.html) • [Cost & Scale Bento (`pages/congestion_scale_dashboard.html`)](../../pages/congestion_scale_dashboard.html) • [Congestion & Top-5 (`pages/grid_congestion_nl.html`)](../../pages/grid_congestion_nl.html) • [3D Twin (`pages/grid_congestion_3d.html`)](../../pages/grid_congestion_3d.html) • [Main Atlas (`index.html`)](../../index.html)")}
 
 ---
 
@@ -100,12 +105,12 @@ The Netherlands operates one of the most reliable underground electricity networ
 
 Grid congestion is **not** a shortage of annual electricity generation—in 2025, Dutch power generation reached an all-time record of **`132.0 TWh`**, with wind and solar supplying **`45.0%`** (`59.4 TWh`; `>50%` total renewables). Rather, *netcongestie* is a **spatial, thermal, voltage, and contractual bottleneck** inside the transformers, switchgear bays, and underground cables that transport power at simultaneous peak moments:
 
-- **National Postcode Scarcity (`462,940` PC6 Zones):** Combining upstream **TenneT** high-voltage scarcity with regional distribution (*Regionale Netbeheerder*, `RNB`) limits, **`93.96%` (`434,989` PC6 postcodes)** of the Netherlands is effectively locked or restricted for new large-user demand (*afname*), and **`72.14%` (`333,944` PC6 postcodes)** is locked for new renewable feed-in (*opwek*).
-- **Enexis Netbeheer Footprint (`5` Provinces, `119` HS/MS Records):** Across Groningen, Drenthe, Overijssel, Noord-Brabant, and Limburg (`2.99 million` electricity connections; `148,700 km` network), Enexis's *Definitief Investeringsplan 2026–2035* documents a **`{def_26_a:,.1f} MW`** immediate 2026 *afname* deficit expanding to **`{def_35_a:,.1f} MW`** by 2035, alongside a **`{def_26_o:,.1f} MW` → `{def_35_o:,.1f} MW`** *opwek* deficit and **`{flex_26:,} MWh`** of annual congestion-management flexibility needed in 2026 alone.
-- **Human & Economic Queue:** Across all Dutch grid operators, **`11,128` commercial, industrial, and utility *grootverbruik* (`>3×80 A`) requests** and **`>200,000` *kleinverbruik* (`≤3×80 A`) connection/upgrade applications** sit in queues—delaying **`>85,000` new homes**, municipal schools, SME business-park expansions, e-truck charging hubs, and industrial decarbonization projects.
+- **Unverified postcode snapshot:** The repository retains percentages of 93.96% demand and 72.14% feed-in flags across 462,940 postcode records. The raw dated export was unavailable for reproduction. These are neither customer counts nor proof that every connection in a colored postcode is impossible.
+- **Enexis planning footprint:** The IP2026 matrix has 119 assessment records. Non-coincident pre-investment demand deficits sum to {def_26_a:,.1f} MW for first deficits in 2026 and {def_35_a:,.1f} MW in 2035; feed-in sums are {def_26_o:,.1f} and {def_35_o:,.1f} MW. The {flex_26:,} MWh annual 2026 theoretical flex quantity already accounts for planned investment and is not procured or delivered flexibility.
+- **Human and economic queues:** Enexis reported 11,128 queued large-user requests in H1 2026 and over 85,000 homes without immediate capacity in September 2026. These have different scopes and dates; the home figure is not an annual flow. National regional-operator demand queues contained 15,498 requests at H1 2026.
 
 > [!IMPORTANT]
-> **Core Takeaway — Physical Peaks vs. Contractual Reservations:** Dutch grid congestion arises from two compounding layers: (1) **physical simultaneity (*gelijktijdigheid*)** during sunny midday hours (`13:00` solar reverse flow) and freezing winter evenings (`18:30` *Dunkelflaute* heat-pump + EV + industrial load), and (2) **contractual *spookcapaciteit***, where operators must legally reserve `100%` of every large customer's contracted transport capacity (*Gecontracteerd Transportvermogen*, `GTV`) simultaneously, locking substations even when physical SCADA meters average `55–65%` load.
+> **Physical and contractual limits:** Congestion depends on coincident demand, voltage, equipment and transport-right conditions. The simplified examples below illustrate mechanisms; their load percentages are authored scenarios, not national measurements or a universal legal requirement to sum all customer maxima.
 
 ![Figure 01 — Official 12-Province Netherlands Scarcity, TenneT 380 kV Backbone & Enexis Footprint](../../assets/figures/fig01_nl_12_provinces_scarcity_and_380kv_map.svg)
 
@@ -115,10 +120,10 @@ Grid congestion is **not** a shortage of annual electricity generation—in 2025
 
 To understand how a national `380 kV` bottleneck translates into a waiting list for a local bakery, housing estate, or solar park—the exact system simulated in [`pages/grid_congestion_3d.html`](../../pages/grid_congestion_3d.html)—electricity must traverse four coupled physical tiers:
 
-1. **Tier 1 — TenneT Extra-High & High Voltage (`380 / 220 / 150 / 110 kV`):** The national meshed transmission backbone (`271` TenneT assessment areas). When `150 kV` southern rings (Brabant/Limburg) or `110 kV` northern pockets (Groningen/Drenthe/Overijssel) reach `N-1` thermal limits, TenneT declares **`Fase 2 met CM`**, freezing firm capacity allocations to every downstream regional substation.
-2. **Tier 2 — Primary `HS/MS` *Verdeelstations* (`119` Enexis Records across `118` Switchyards):** Step-down power transformers (`40–100 MVA`, operated under `N-1` redundancy so if one transformer trips, the parallel unit carries `100%` of peak load without thermal damage) and `10 kV` / `20 kV` switchgear rails. Notably, **`12` Enexis stations** suffer from **`Tekort MS velden`**—a physical shortage of indoor circuit-breaker bays where even zero-MW connections cannot be wired in until civil building extensions complete.
+1. **Tier 1 — TenneT extra-high and high voltage (`380 / 220 / 150 / 110 kV`):** Upstream transmission constraints can restrict downstream capacity. A congestion classification does not decide every connection request; network studies and available transport products remain relevant.
+2. **Tier 2 — Primary HS/MS stations:** The 119 assessment records include 12 stations with switchgear-bay constraints. Redispatch alone cannot add a physical bay. Transformer contingency capacity and possible connection designs require equipment-specific studies; no universal damage-free overload or construction-only remedy is inferred.
 3. **Tier 3 — Medium-Voltage `10 / 20 kV` Underground Rings (`MS-T` & `MS-D`):** Cross-linked polyethylene (`XLPE`) and legacy paper-insulated (`PILC`) aluminum cables (`150–630 mm²`) built as physical loops for fault restoration, but operated **strictly radially** via normally open switches (*netopeningen*) to preserve overcurrent relay coordination. Roughly **`~18,000` Enexis *grootverbruikers* (`>3×80 A`)** connect directly here.
-4. **Tier 4 — `MS/LS` *Wijktransformatorstations* (`54,200+`) & `0.4 kV` Low-Voltage Streets:** Neighborhood `250–630 kVA` oil-immersed transformers feeding `2.99 million` homes and small shops. Here scarcity manifests as **voltage excursions** outside the statutory `230 V ±10%` (`207 V – 253 V`, `NEN-EN 50160`) envelope and phase-unbalance neutral currents.
+4. **Tier 4 — MS/LS neighborhood transformers and 0.4 kV streets:** Local constraints include transformer loading, voltage variation and phase imbalance. The familiar 207–253 V range is a supply-quality reference subject to its standard and assessment conditions, not a universal instantaneous inverter trip setting.
 
 ![Figure 02 — Physical Cross-Section of a Congested Dutch Grid Pocket & Six Blocked Stakeholder Groups](../../assets/figures/fig02_regional_grid_pocket_cutaway_infographic.svg)
 
@@ -126,44 +131,48 @@ To understand how a national `380 kV` bottleneck translates into a waiting list 
 
 | Stakeholder Group | Connection Tier | Primary Bottleneck Encountered | Operational / Regulatory Consequence |
 | :--- | :--- | :--- | :--- |
-| **1. Residential Housing & Construction** | `0.4 kV` (`≤3×80 A`) + `MS/LS` *wijkstation* | Shortage of new neighborhood transformers & `>3×80 A` tower-crane *bouwaansluitingen*; `~430` deferred *Buurtaanpak* streets | Risk of delaying **>85,000 homes/yr** unless developers use battery-buffered construction skids and low-simultaneity heat-pump designs (`~1.0–1.5 kW` diversified peak). |
-| **2. Schools, Hospitals, Water & Defense** | `0.4 kV` / `10 kV` (`>3×80 A`) | Blocked behind commercial FIFO *grootverbruik* queues on `Fase 2/3` stations | Eligible since **1 Oct 2024** for ACM **Societal Prioritization (*Maatschappelijk Prioriteren*)** (`~195 MW` Enexis priority pool across `veiligheid`, `basisbehoeften`, `leefbaarheid`). |
-| **3. SME Business Parks (*Bedrijventerreinen*)** | `10 / 20 kV` (`>3×80 A`) | Hard `GTV` caps blocking cold-stores, bakeries, CNC metalworks, and delivery-van chargers | Primary candidates for **Group Transport Agreements (`GTO` *Smart Energy Hubs*)**, pooling non-coincident peaks behind a shared `EMS` + `BESS` (`3.25×` compression at *Pannenweg II*). |
-| **4. Heavy Industry & Chemical Clusters** | `10–380 kV` & Private `GDS` | `+9,640 MW` planned e-boilers/furnaces/electrolyzers vs. `2030–2035` TenneT `IBN` horizon | Stalled electrification FIDs alongside high European electricity/grid costs; contributed to 2024–2026 restructuring (*Chemelot*, *Delfzijl*, *Enschede*). |
-| **5. E-Logistics & Zero-Emission Freight** | `10 / 20 kV` (`1–10 MVA`) | Urban zero-emission (`ZE`) zones require `350–1,000 kW` `MCS` truck chargers on locked stations | Viable via **Enexis `Blokstroom`** (`00:00–06:00` night window, `75%` tariff discount), **NPR 9090 DC microgrids**, and RVO `SPRILA`-co-funded buffer batteries. |
-| **6. Solar Parks, Wind & PV Prosumers** | `0.4 kV` (`1.24M` rooftops) & `10/20 kV` | `98.6%` of Enexis area locked for *opwek*; LV street voltage trips inverters at **`>253.0 V`** | Utility PV uses **`ZonBalans`** (`<30%` export cap sacrifices only `3–6%` annual kWh) or *Energiewet* `Art. 3.109` **Cable Pooling**; prosumers face **1 Jan 2027** *saldering* repeal. |
+| **1. Residential Housing & Construction** | `0.4 kV` and construction connections | Local transformer, cable and upstream limits | Enexis reported over 85,000 homes without immediate capacity in September 2026. The 430-neighborhood difference is a planning-feasibility comparison, not 430 streets deferred in 2025. |
+| **2. Schools, Hospitals, Water & Defense** | `0.4 kV` / `10 kV` | Capacity scarcity and queue conditions | Eligible projects may receive societal priority under the repaired rules; eligibility does not guarantee capacity, and a universal 195 MW priority pool is not established here. |
+| **3. SME Business Parks** | `10 / 20 kV` | Contract and physical capacity limits | GTO participants can coordinate within an agreed envelope. Pannenweg signed with 14 firms; its release does not substantiate 3.25-fold peak compression. |
+| **4. Heavy Industry & Chemical Clusters** | `10–380 kV` and private GDS | Location-specific electrification constraints | The 9,640 MW cluster total is an authored estimate, not a verified project pipeline. Congestion causation for closures is not established. |
+| **5. E-Logistics & Zero-Emission Freight** | Site-specific charging connections | Charging peaks and local transport availability | Blokstroom may suit eligible night charging. Its discount concerns the contracted-power tariff component; access, subsidies and technical suitability require separate assessment. |
+| **6. Solar Parks, Wind & PV Prosumers** | `0.4 kV` and MV | Export and local voltage constraints | The 98.6% postcode snapshot is unverified and not an area-wide connection ban. ZonBalans and cable pooling have product-specific conditions; no universal export cap, yield loss or 253 V trip threshold is established. Net-metering ends 1 January 2027. |
 
 ---
 
 ## 3. Diurnal Duck-Curve Physics & The Contracted *GTV* ("Ghost Capacity") Paradox
 
-A frequent question from policymakers and executives is: *"If SCADA telemetry shows a substation transformer averaging 55–64% loading across the year, why is the station declared 100% full (`Fase 2` / `Fase 3`)?"* Figure 03 illustrates the two distinct mechanisms responsible:
+Figure 03 uses authored loading curves to illustrate why average utilization alone cannot determine capacity available at critical peaks. Its 64% load and 105% reservation figures are synthetic examples, not SCADA observations.
 
-1. **Extreme Bidirectional Coincidence (*Gelijktijdigheid*):**
-   - **Pre-2018 Passive Grid (`~48%` Peak):** Households drew `~1.0–1.2 kW` diversified evening load (`ketel` gas heating, no EVs, minimal PV).
-   - **Summer `13:00` Solar Tsunami (`-129%` Reverse Flow):** Every solar park (*zonneweide*) and `1.24 million` Enexis rooftop PV installations reach solar noon simultaneously (`coincidence ≈ 0.85–1.00`) while daytime residential load is minimal, driving reverse power up `MS/HS` transformers and pushing LV street voltages past **`253 V`**.
-   - **Winter `18:30` *Dunkelflaute* Crunch (`+138%` Forward Overload):** During a `-10 °C` windless freeze (`0%` solar, minimal wind), heat-pump `COP` drops while resistive backup heaters (*bijstook*), commuter `11 kW` EV chargers, induction cooking, and industrial e-boilers coincide—exceeding `N-1` transformer limits and sagging LV terminal voltages below **`207 V`**.
+1. **Illustrative bidirectional load cases:** The following load percentages and timings are selected model inputs, not measured national history.
+   - **Low-load synthetic case:** A selected 48% peak illustrates an assumed load shape; it is not a reconstructed pre-2018 history.
+   - **Summer synthetic case:** A selected -129% reverse-flow peak illustrates simultaneous export. Neither its coincidence factor nor a voltage-limit breach is a measured national result.
+   - **Winter synthetic case:** A selected +138% peak illustrates coincident heating and charging under an assumed -10 °C ambient profile; it does not predict a particular network voltage or contingency outcome.
 2. **Contractual *Spookcapaciteit* (`105%` `GTV` Lock at `64%` Physical Load):**
-   - Under traditional Dutch grid codes, every *grootverbruiker* (`>3×80 A`) holds an unconditional, `24/7` firm transport right (**`GTV`** in `kW` or `MW`). Because the grid operator is legally required to honour `100%` of all contracted `GTV`s simultaneously without violating `N-1` security, once $\sum \text{{GTV}}_i \ge C_{{\text{{firm}}}}$, **zero firm MW remain**—even if individual firms only hit their contracted peak `20 hours/year` or hoard unused headroom for future expansion!
+   - The equation below is a conservative illustrative envelope assuming every included reservation coincides. Actual capacity assessments require network-specific profiles, diversity, operating limits and applicable transport terms; the equation is not a universal statutory allocation rule.
+
+$$
+\sum_{{i=1}}^{{N}} \text{{GTV}}_i + P_{{\text{{KV,auton}}}} \ge C_{{\text{{firm}}}}^{{(N-1)}} \Rightarrow \Delta C_{{\text{{available}}}} = 0\text{{ MW}}
+$$
 
 ![Figure 03 — Bidirectional Duck-Curve Overloads (+138% / -129%) & The Contracted GTV Paradox](../../assets/figures/fig03_diurnal_duck_curve_and_ghost_gtv_chart.svg)
 
 ---
 
-## 4. National 4-Quadrant Postcode Census (`462,940` PC6) & All Seven Operators
+## 4. Indicative Postcode Snapshot — Not Independently Reproduced
 
-Evaluating local DSO maps in isolation severely understates national scarcity because distribution grids sit electrically downstream of TenneT's `110–380 kV` network. Cross-tabulating TenneT and regional DSO status across all **`462,940` Dutch 6-character postcodes (`PC6`)** reveals four distinct structural quadrants for demand (*afname*):
+The repository retains a historical postcode aggregation for exploration. Its raw snapshot, join rules and deduplication are not archived here, and the source download could not be retrieved during this audit. The percentages below are therefore **unverified**. NBNL describes its map as indicative for new/heavier large-user connections; a colored postcode is not a count of households denied electricity.
 
-- **Quadrant 1 — TSO × DSO Double Lock (`47.30%` / `218,981` PC6):** Both upstream TenneT transmission AND local regional distribution are in scarcity. Reinforcing only the local Enexis/Liander/Stedin substation unlocks **zero firm MW** until TenneT commissions its upstream `110/150/380 kV` project.
-- **Quadrant 2 — Upstream TSO-Only Lock (`32.56%` / `150,746` PC6):** Local DSO cables and transformers have physical headroom—exemplified by **`82 of Enexis's 83` locally `Fase 0` stations**—yet firm customer *afname* requests are blocked by upstream TenneT `Fase 2 met CM`.
-- **Quadrant 3 — Pure Local DSO Lock (`14.10%` / `65,262` PC6):** Upstream TenneT has capacity, but local `HS/MS` transformers, `10/20 kV` feeders, or switchgear bays (`Tekort MS velden`) are exhausted (e.g., Enexis `Weiwerd`, `Best`, and `Hapert*` before October 2026 relief).
-- **Quadrant 4 — Open / Conditional (`6.04%` / `27,951` PC6):** Remaining connectable zones, notably including **Westland Infra** (`0.0%` *afname* lock because dense greenhouse gas-CHP *warmtekrachtkoppeling* `WKK` engines generate local electricity on-site, creating `87.7%` *opwek* export congestion instead!).
+- **Upstream and regional constraints:** Archived example: 47.30% / 218,981 postcode rows, unverified. Both network levels may need attention; a region-wide color does not decide an individual connection.
+- **Upstream-only classification:** Archived example: 32.56% / 150,746 postcode rows, unverified. Local headroom may still depend on upstream capacity.
+- **Regional-only classification:** Archived example: 14.10% / 65,262 postcode rows, unverified. Location-specific equipment and lower-voltage constraints require separate assessment.
+- **Other classification:** Archived example: 6.04% / 27,951 postcode rows, unverified. An apparently uncongested color is not a connection guarantee; no causal inference about greenhouse CHP is established.
 
 ![Figure 04 — Four-Quadrant TSO × DSO Scarcity Lock & All Seven Dutch Grid Operators Compared](../../assets/figures/fig04_4quadrant_pc6_lock_and_7operators.svg)
 
-### National 12-Province Effective Scarcity Matrix
+### Historical Province Percentages — Unverified Snapshot
 
-| Province | Primary Regional DSO(s) (*RNB*) | Enexis Concession | Effective *Afname* Lock (`% PC6`) | Effective *Opwek* Lock (`% PC6`) |
+| Province | Primary Regional DSO(s) (*RNB*) | Enexis Concession | Unverified demand flag (`% PC6`) | Unverified feed-in flag (`% PC6`) |
 | :--- | :--- | :---: | :---: | :---: |
 {chr(10).join(prov_rows)}
 
@@ -171,27 +180,27 @@ Evaluating local DSO maps in isolation severely understates national scarcity be
 
 ## 5. Enexis *Investeringsplan 2026–2035*, Financial Trap & Commissioning Cliff
 
-To break physical scarcity, Enexis Netbeheer scaled gross annual grid investments past **`€1.67 billion/yr`** in 2025, committing **`€6.91 billion` for `2026–2028`** and **`>€22 billion` across `2026–2035`** (`130` major `HS/MS` expansions, `42` brand-new primary stations, `~14,000–18,000 km` of new medium/low-voltage cable, and thousands of modular *wijktransformatorstations*).
+Enexis IP2026 sets out a large multi-year reinforcement program. Investment intentions, scheduled commissioning and completed capacity are distinct; the repository tables should be read with their source dates and project scope.
 
 However, Enexis's *Investeringsplan 2026–2035* highlights two binding macro-constraints that prevent physical construction alone from clearing queues before **2030–2035**:
 
-1. **The Execution & Permitting Gap (*Maakbaarheidsgat*):** Spatial-planning procedures (*Omgevingswet* land acquisition and nitrogen/ecological permits take `4–6 years` before a spade hits the ground), shortage of certified HV/MV commissioning engineers (~`2,200+` FTE gap nationally), and global transformer lead times mean **`84%` of major joint TenneT–Enexis station reinforcements have target commissioning (*Inbedrijfname*, `IBN`) dates in `2030–2035+`** (`only 16%` complete in `2026–2029`).
-2. **The Public Equity & Credit-Rating Trap (`Eigen Vermogen` Constraint):** Because ACM tariff regulation recovers depreciation over `40 years` while CAPEX is spent upfront, Enexis's `Koersvaste Middenweg` plan requires repeated equity injections (`reverse convertible` shareholder loans & public capital) from its provincial and municipal owners to preserve a statutory `A`-grade credit rating. Without public equity or higher ACM `WACC` cash-flow allowances, DSOs hit hard balance-sheet borrowing ceilings mid-transition.
+1. **Execution and permitting:** Station-specific land, permitting, staffing and equipment constraints can delay reinforcement. Repository commissioning bins describe scheduled assessment records; the former 84% claim was not a verified share of completed major projects.
+2. **Financing:** Upfront investment, regulated revenue recovery and financing capacity affect delivery. Shareholder funding and tariff decisions require separate evidence; no universal statutory A-grade rating or fixed borrowing ceiling is inferred here.
 
 ---
 
-## 6. Macroeconomic Welfare Cost (`€10B–€40B/yr`), `75.98 GW` Queue & Regional Damage Synthesis
+## 6. Economic Study Estimates, Directional Queues and Regional Context
 
-Synthesizing independent macroeconomic impact studies from **Ecorys** (`€10B–€40B/yr` societal welfare loss; `€2,500–€3,500/MWh` unserved/mitigated commercial load cost), **TNO / CE Delft**, **CPB**, and the Dutch interdepartmental **IBO *Netcongestie* (`€195–206B` cumulative 2040 system grid expenditure; `€8B–€30B/yr` fast-build welfare dividend)**—visualized interactively in [`pages/congestion_scale_dashboard.html`](../../pages/congestion_scale_dashboard.html) and [`pages/grid_congestion_nl.html`](../../pages/grid_congestion_nl.html)—quantifies the national cost of inaction:
+BCG's September 2024 study estimates EUR 10–40 billion annual potential from resolving LV/MV congestion, with scope limitations. The separate Ecorys model reports EUR 3,500 gross/EUR 2,500 net per unserved MWh across specified cost and energy-use scenarios. Ecorys' accelerated-investment study estimates EUR 8–30 billion average annual benefits under its scenarios. The EUR 195 billion IBO figure is a historical 2025 forecast for 2024–2040, not actual expenditure. These estimates must not be blended into a measured 2026 damage total.
 
-- **Central Macroeconomic Drag (`€25.0B/yr` Midpoint = `~2.2%` of Dutch GDP):** Equivalent to **`~€2,976` per Dutch household per year** (`~€68.5M/day`) across deferred high-productivity industrial Gross Value Added, **`>180,000` delayed Dutch homes** (`>85,000` in Enexis's `5` provinces, plus the historic **1 July 2026 Greater Utrecht `FGU` *kleinverbruik* connection pause**), **`584` negative EPEX wholesale hours** (`2025`), and diesel-generator / fossil-boiler lock-in.
-- **Gross vs. De-Duplicated National Queue (`75.98 GW` Gross → `~12–16 GW` Net Physical Demand):** In H1-2026 (`LAN` / `NBNL` / `TenneT` telemetry), national connection queues reached **`44.19 GW` *afname*** (`34.20 GW` TenneT EHV/HV + `9.99 GW` across `15,106` regional DSO requests) plus **`31.79 GW` *invoeding*** (`26.10 GW` TenneT + `5.69 GW` regional DSO) = **`75.98 GW` gross** (`3.86×` the Netherlands' `19.7 GW` simultaneous peak load!). Crucially, purging `>87%` speculative standalone `BESS` queue duplication (`>70 GW` applied vs. `8.6 GW` 2030 system storage need) and multi-site shopping yields **`~12–16 GW` of genuine net physical demand backlog**.
+- **Illustrative midpoint:** EUR 25 billion is the midpoint of the BCG range. Per-household and daily divisions are illustrative comparisons, not household bills or observed losses. The channel percentages and dashboard annual trajectories are authored assumptions. Enexis separately reported over 85,000 homes without immediate capacity in September 2026; a national 180,000 extrapolation is not verified.
+- **Queue capacity is not simultaneous demand:** The autumn 2026 LAN report records **15,498 regional demand requests totaling 9.986 GW**, alongside **34.2 GW demand and 26.1 GW feed-in** in TenneT's queue. These are requested transport rights in separate directions. NBNL explains that TenneT's direct-customer and regional-customer queues do not overlap. The repository's former **12–16 GW net backlog** had no reproducible deduplication method and has been withdrawn; a storage-needs scenario cannot establish which applications are duplicates.
 
-![Figure 26 — €10B–€40B/yr Macroeconomic Welfare Cost Channels & 75.98 GW National Queue De-Duplication](../../assets/figures/fig26_nl_congestion_cost_25b_and_76gw_scale.svg)
+![Figure 26 — Study Estimate with Authored Economic Channels & Separate Directional Queue Applications](../../assets/figures/fig26_nl_congestion_cost_25b_and_76gw_scale.svg)
 
-### Four Macroeconomic Welfare Damage Channels (`€10B–€40B / yr`)
+### Four Authored Economic Channels Applied to a Study Range
 
-| Channel & Mechanism | Share | Annual Cost Band | Audited Empirical Scope (`Ecorys` / `IBO` / `NBNL` / `CBS`) |
+| Authored Channel & Mechanism | Assumed Share | Illustrative Annual Band | Study Context; Allocation Not Verified |
 | :--- | :---: | :---: | :--- |
 {chr(10).join(chan_rows)}
 
@@ -202,44 +211,46 @@ Synthesizing independent macroeconomic impact studies from **Ecorys** (`€10B�
 {chr(10).join(reg_dmg_rows)}
 
 > [!TIP]
-> **Reading Roadmap Across Volumes 02–07:** Having established *what* grid congestion is, *who* it affects, and its `€10B–€40B/yr` macroeconomic cost, **Volume 02** explains how the Dutch electricity market and **EDSN** clearinghouse operate; **Volume 03** maps all `119` Enexis substations plus the **PowerUp Drenthe 2026 *DON-Regio* smart prioritization case study**; **Volume 04** quantifies industrial, *Dunkelflaute*, and battery-herding root causes; **Volume 05** derives the multi-voltage graph and **AC DistFlow** switching physics; **Volume 06** benchmarks `6` peer countries, ranks the **MCDA Top-5 portfolio**, and catalogs all **`33` interventions**; and **Volume 07** documents the `7` JSON schemas (`65` core columns), `76` audited primary-source claims, and `112`-term trilingual glossary.
+> **Reading Roadmap Across Volumes 02–07:** Having established *what* grid congestion is, *who* it affects, and the scope of published economic estimates, **Volume 02** explains how the Dutch electricity market and **EDSN** clearinghouse operate; **Volume 03** maps all `119` Enexis substations plus the **PowerUp Drenthe 2026 *DON-Regio* smart prioritization case study**; **Volume 04** explores authored industrial, thermal and battery-control scenarios; **Volume 05** derives the multi-voltage graph and **AC DistFlow** switching physics; **Volume 06** benchmarks `6` peer countries, ranks the **MCDA Top-5 portfolio**, and catalogs all **`33` interventions**; and **Volume 07** documents the `8` JSON schemas (`65` core columns), `76` reviewed claim records, and `112`-term trilingual glossary.
 """
+    md = katexify_md(md)
     return {
         "vol": "01",
         "stem": SERIES_FILES[0][1],
         "title": "Volume 01: Problem Description, Stakeholder Impact & National Grid Scarcity Anatomy",
-        "subtitle": "Physical & Contractual Anatomy, €10B–€40B/yr Welfare Economics, 75.98 GW Queue & 4-Quadrant PC6 Census",
+        "subtitle": "Physical and Contractual Context, Study Estimates, Directional Queues and Unverified Postcodes",
         "kpis": [
-            ("€10B–€40B/yr", "NL Macro Welfare Cost"),
-            ("93.96% PC6", "National Afname Lock"),
-            ("75.98 GW", "Gross Queue (12–16 Net)"),
-            ("84% >= 2030", "IBN Commissioning Cliff"),
+            ("€10B–€40B/yr", "BCG study estimate; scope applies"),
+            ("93.96% PC6", "Unverified demand-flag snapshot"),
+            ("15,498", "Regional demand requests, H1 2026"),
+            ("2026–2035", "Scheduled investment horizon"),
         ],
         "markdown": md,
     }
 
 
 def build_volume_02() -> Dict[str, Any]:
+    kt = lambda s: katexify_md(s, escape_pipes_for_table=True)
     edsn_rows = [
-        f"| **`{m['code']}`** | **{m['title_ennl']}** | `{m['badge']}` | {m['body_ennl']} |"
+        f"| **`{m['code']}`** | **{kt(m['title_ennl'])}** | `{m['badge']}` | {kt(m['body_ennl'])} |"
         for m in EDSN_PLATFORMS
     ]
     sup_rows = [
-        f"| **{s['name']}** | {s['brands']} | `{s['share_pct']:.1f}%` | {s['customers_est']} | {s['hq_owner']} |"
+        f"| **{s['name']}** | {kt(s['brands'])} | `{s['share_pct']:.1f}%` | {kt(s['customers_est'])} | {kt(s['hq_owner'])} |"
         for s in SUPPLIER_MARKET_SHARE
     ]
     gen_rows = [
-        f"| **{g['source_ennl']}** | `{g['twh']:.1f} TWh` | `{g['share_pct']:.1f}%` | *{g['source_nl']}* |"
+        f"| **{kt(g['source_ennl'])}** | `{g['twh']:.1f} TWh` | `{g['share_pct']:.1f}%` | *{kt(g['source_nl'])}* |"
         for g in GENERATION_MIX_2025
     ]
     ent_rows = [
-        f"| **{e['name']}** | `{e['role']}` | {e['ownership']} | `{e['share_metric']}` | {e['congestion_role']} ([Portal]({e['url']})) |"
+        f"| **{e['name']}** | `{e['role']}` | {kt(e['ownership'])} | `{e['share_metric']}` | {kt(e['congestion_role'])} ([Portal]({e['url']})) |"
         for e in MARKET_ENTITIES
     ]
 
     md = rf"""# Volume 02: The Dutch Energy Industry, Market Unbundling & EDSN Digital Spine
 
-{nav_header("02", "Statutory Unbundling (Wet VET & 2026 Energiewet), EDSN / MFFBAS Clearinghouse, Allocatie 2.0, Market Shares & 24-Entity Directory", "[Standalone Market Guide (`pages/energy_market_nl.html`)](../../pages/energy_market_nl.html) • [PowerUp Drenthe (`pages/powerup_drenthe.html`)](../../pages/powerup_drenthe.html) • [Main Atlas Tab 09 (`index.html`)](../../index.html) • [JSON Dataset (`data/nl_energy_market_and_edsn.json`)](../../data/nl_energy_market_and_edsn.json)")}
+{nav_header("02", "Statutory Unbundling (Wet VET & 2026 Energiewet), EDSN / MFFBAS Clearinghouse, Allocatie 2.0, Indicative Shares & 24-Entity Directory", "[Standalone Market Guide (`pages/energy_market_nl.html`)](../../pages/energy_market_nl.html) • [PowerUp Drenthe (`pages/powerup_drenthe.html`)](../../pages/powerup_drenthe.html) • [Main Atlas Tab 09 (`index.html`)](../../index.html) • [JSON Dataset (`data/nl_energy_market_and_edsn.json`)](../../data/nl_energy_market_and_edsn.json)")}
 
 ---
 
@@ -248,10 +259,10 @@ def build_volume_02() -> Dict[str, Any]:
 Effective congestion mitigation in the Netherlands is impossible without understanding the legal boundary between **regulated public grid infrastructure** and **competitive commercial energy markets**. Under the Dutch *Wet onafhankelijk netbeheer* (*Splitsingswet*, 2006) and the unified **Dutch Energy Act (*Energiewet*)**—which entered into force on **1 January 2026**, replacing both the *Elektriciteitswet 1998* and *Gaswet 2000*—no grid operator may generate, trade, or supply electricity or gas, nor belong to a commercial holding group that does.
 
 The **1 January 2026 *Energiewet*** modernized four pillars directly relevant to grid congestion:
-1. **Broadened Cable Pooling (*Energiedelen op één aansluiting*, `Art. 3.109`):** No longer restricted solely to wind + solar parks; industrial enterprises, solar parks, batteries, and commercial neighbours (`≥100 kVA`) can now legally share a single physical connection and `GTV` envelope.
+1. **Cable pooling:** Eligible parties may share a connection under applicable conditions. The catalog describes the mechanism; the former universal threshold and precise article attribution are not relied on here.
 2. **Codified Data & Digital Clearinghouse Governance (*Gegevensuitwisseling*):** Elevates data exchange, smart-meter privacy, automated `Contract Einde Register (CER)` switching, and decentralized asset registration to statutory duties executed via **EDSN** and **MFFBAS**.
 3. **Active Customer, Aggregator (`CSP`) & Sub-Metering Rights (`MLOEA`):** Grants households and businesses an explicit legal right to contract an independent aggregator/flexibility provider alongside their primary retail supplier on a single physical connection.
-4. **Flexible & Non-Firm Access Instruments:** Embeds time-bound (`TDTR`), group (`GTO`), and congestion-management obligations directly into primary legislation overseen by the **Authority for Consumers & Markets (`ACM`)**.
+4. **Flexible access instruments:** Time-duration, time-block, group and congestion-management products have distinct code and contractual conditions. They should not all be attributed to one statutory provision or treated as universally available.
 
 ![Figure 05 — Geography of the Six Dutch Regional DSOs (RNBs), Net-op-Net Enclaves & Industrial GDS](../../assets/figures/fig05_nl_dso_concession_geography_map.svg)
 
@@ -263,7 +274,7 @@ As depicted in Figure 06, every kilowatt-hour consumed in the Netherlands travel
 
 - **Pathway A — Regulated Physical Delivery (`50.00 Hz` Monopolies):**
   - **TenneT Holding B.V. (`100%` Ministry of Finance):** Operates onshore `110 / 150 / 220 / 380 kV` grids (`271` areas), cross-border interconnectors (`NorNed`, `COBRAcable`, `BritNed`, DE/BE ties), and the `2 GW` HVDC offshore *Net op Zee* grid, maintaining real-time `50.00 Hz` Area Control Error (`ACE`) via `FCR`, `aFRR`, and `mFRR` reserves.
-  - **Six Regional DSOs (`100%` Provincial & Municipal Shareholders):** **Liander (`37.6%`)**, **Enexis Netbeheer (`33.6%`)**, **Stedin (`26.4%`)**, **Westland Infra (`0.8%`)**, **Coteq Netbeheer (`0.7%`)**, and **N.V. RENDO (`0.5%`, `~42,000` electricity connections across South Drenthe & North Overijssel)** operate `0.4–50 kV` networks. Crucially, `Coteq` (Almelo/Oldenzaal/Goor) and `RENDO` (Hoogeveen/Steenwijk) operate **embedded *net-op-net* enclaves** electrically fed through Enexis `HS/MS` switchyards—forming the institutional core of the *Drents Overijsselse Netversterking (`DON-regio`)* modeled in [`pages/powerup_drenthe.html`](../../pages/powerup_drenthe.html)!
+  - **Six regional DSOs:** Liander, Enexis Netbeheer, Stedin, Westland Infra, Coteq Netbeheer and N.V. RENDO operate regional networks. The previously displayed exact market shares lack a common verified denominator and are withdrawn. Coteq and RENDO have embedded network interfaces relevant to the DON-Regio illustration; province fills are not legal concession boundaries.
 - **Pathway B — Liberalized Commercial Trading, `BRP` Balancing & Retail Billing:**
   - **Wholesale Markets:** Multi-year forwards clear on **ICE Endex** (Amsterdam); Day-Ahead (`SDAC`) and continuous `15-minute` Intraday (`SIDC`) orderbooks clear on **EPEX SPOT** and **ETPA**.
   - **Balance Responsible Parties (*Programmaverantwoordelijken*, `BRP` / `PV`):** Every `EAN-18` connection is assigned to an accredited `BRP` that submits daily `15-minute` *E-programma's* (`PTU`s) to TenneT. Deviations settle at TenneT's single/dual imbalance price (*onbalansprijs*, which can swing from `-€500` to `>+€1,800/MWh`).
@@ -277,15 +288,15 @@ As depicted in Figure 06, every kilowatt-hour consumed in the Netherlands travel
 | :--- | :--- | :--- |
 | **Connection Count** | `~8.75 million` households, shops & small offices | `~180,000` utility, SME, industrial & PV/wind sites (`~18,000` in Enexis) |
 | **Invoicing Model** | ***Leveranciersmodel***: 1 unified bill from retail supplier (passes through DSO fixed capacitive tariff) | **Split Billing**: direct `GTV` transport contract with Enexis/DSO + separate B2B supply/spot contract |
-| **Tariff Basis (2026 → 2028/29)** | Flat annual connection/fuse tier (`3×25 A` vs `3×35 A`); ACM **ToU bands arrive 2028** | Contracted `kW_contracted` (`GTV`) + peak `kW_max/month`; ACM **amortization/ToU reform 2029** |
+| **Tariff Basis (proposals, October 2026)** | Current connection/fuse tiers; proposed time-dependent tariffs target **1 January 2029** | Contracted and peak-power components; proposed regional time-dependent tariffs target **1 January 2028** |
 | **Metering Regime** | DSO smart meter read via EDSN **`P4`** (`D+1`) or local user **`P1`** port (`1 s` real-time) | Mandatory ACM-certified ***Meetverantwoordelijke* (`MV`)** (*Kenter*, *Fudura*, *TUMS*) |
-| **Congestion Queue Exposure** | Exempt from individual `Fase 2` `GTV` queues; residential *saldering* ends **1 Jan 2027** | Subject to `Fase 2/3` transport queues, `TDTR`, `Blokstroom`, `GTO`, `GOTORK` & `≥1 MW` GOPACS duty |
+| **Congestion Queue Exposure** | Small-user connections may also face capacity queues following the July 2026 transition; net-metering ends 1 January 2027 | Transport agreements and conditional congestion-management obligations apply; there is no blanket duty for every >=1 MW customer to bid on GOPACS |
 
 ---
 
 ## 3. Deep Dive: EDSN (*Energie Data Services Nederland*) & MFFBAS Spine
 
-Operated jointly (`100%` owned) by TenneT, Gasunie Transport Services (`GTS`), and the six regional DSOs, **EDSN** and the **MFFBAS (*Marktfacilitair Forum / Basissysteem*)** governance body run the central digital nervous system of the Dutch energy transition across **`>16.4 million` active electricity and gas connections** (`18.3M` registered `EAN-18` master records).
+EDSN provides shared energy-data services for Dutch network operators, while MFFBAS supports market-process governance. Connection-register records, active connections and eligible electricity smart meters are different populations. The repository does not use the former 16.4M/18.3M figures as a verified common-denominator telemetry inventory.
 
 ![Figure 07 — EDSN & MFFBAS Clearinghouse Architecture: C-AR, Allocatie 2.0 (cSMA), MLOEA & GOPACS](../../assets/figures/fig07_edsn_mffbas_allocatie20_spine.svg)
 
@@ -296,19 +307,19 @@ Operated jointly (`100%` owned) by TenneT, Gasunie Transport Services (`GTS`), a
 {chr(10).join(edsn_rows)}
 
 > [!NOTE]
-> **Why 1 May 2026 (`Allocatie 2.0` / `cSMA`) Is a Watershed Moment:** Prior to `Allocatie 2.0`, residential smart-meter flexibility could not be rewarded accurately by wholesale `BRP`s unless the household switched to a dynamic hourly supplier, because legacy settlement smeared *kleinverbruik* volumes across synthetic national standard profiles (*profielafnemers*). Under `cSMA`, EDSN aggregates actual `15-minute` smart-meter intervals per `BRP` and supplier across every grid area—unlocking mass-market heat-pump, EV, and home-battery demand response.
+> **Allocation 2.0:** EDSN reports the final rollout tranche on 1 May 2026. Quarter-hour allocation improves settlement using eligible smart-meter data. It is not a public telemetry feed, does not itself control devices, and does not imply that all electricity/gas EANs are electricity smart meters. Access and processing require the applicable authorizations.
 
 ---
 
-## 4. Audited Market Shares, `132.0 TWh` Generation Balance & 24-Entity Directory
+## 4. Indicative Market-Share Estimates, CBS Generation Balance & Entity Directory
 
-Consolidating CBS *StatLine* final 2025 electricity balances, ACM *Energiemonitor* retail concentration disclosures, and corporate annual reports reveals a market characterized by **three foreign-owned/state-backed retail parent groups (`72%` combined share)** alongside a rapidly growing cohort of **dynamic spot-tariff challengers (`12.0%` of contracts)** and a **record `45.0%` wind-and-solar generation share (`59.4 TWh`; `>50%` total renewables)**.
+The generation table uses the cited CBS 2025 electricity balance. Supplier, dynamic-contract and DSO shares use different denominators and lack complete dated source derivations here: the former 72% retail concentration and 12% dynamic-contract figures remain unverified. Tables displaying these estimates are illustrative, not audited market measurements.
 
 ![Figure 08 — Dutch Retail Supplier Groups, CBS 2025 132.0 TWh Generation Mix & Contract Modalities](../../assets/figures/fig08_nl_market_shares_and_132twh_mix.svg)
 
 ### Retail Electricity Supplier Parent Groups (2025/2026 Synthesis)
 
-| Parent Group | Active Dutch Retail Brands | Market Share | Customer Base | Ultimate Ownership |
+| Parent Group | Brand Context | Unverified Share Estimate | Unverified Customer Estimate | Ownership Context |
 | :--- | :--- | :---: | :--- | :--- |
 {chr(10).join(sup_rows)}
 
@@ -320,18 +331,19 @@ Consolidating CBS *StatLine* final 2025 electricity balances, ACM *Energiemonito
 
 ### Complete 24-Entity Dutch Energy Ecosystem Directory
 
-| Institution / Company | Market Role | Ownership | Operational Scale | Verified Scope & Portal |
+| Institution / Company | Market Role | Ownership Context | Scale Requiring Source Review | Descriptive Scope & Portal |
 | :--- | :--- | :--- | :--- | :--- |
 {chr(10).join(ent_rows)}
 """
+    md = katexify_md(md)
     return {
         "vol": "02",
         "stem": SERIES_FILES[1][1],
         "title": "Volume 02: The Dutch Energy Industry, Market Unbundling & EDSN Digital Spine",
-        "subtitle": "Wet VET & 2026 Energiewet, EDSN / MFFBAS (Allocatie 2.0 & MLOEA), Market Shares & 24-Entity Directory",
+        "subtitle": "Wet VET & 2026 Energiewet, EDSN / MFFBAS (Allocatie 2.0 & MLOEA), Indicative Shares & 24-Entity Directory",
         "kpis": [
             ("1 Jan 2026", "Energiewet In Force"),
-            (">16.4M EANs", "EDSN C-AR Spine"),
+            ("EDSN / MFFBAS", "Data services and market governance"),
             ("1 May 2026", "Allocatie 2.0 (cSMA)"),
             ("132.0 TWh", "CBS 2025 Record Gen"),
         ],
@@ -381,16 +393,17 @@ def build_volume_03() -> Dict[str, Any]:
 """
         )
 
+    kt = lambda s: katexify_md(s, escape_pipes_for_table=True)
     pu_track_rows = [
-        f"| **`{t['id']}`** (`T{t['track_num']}`) | **{t['owner']}** | **{t['title_ennl'].replace('|', '\\|')}** | **`{t['coverage_pct']}%`** | {t['covered_evidence_ennl'].replace('|', '\\|')} | {t['gap_delta_ennl'].replace('|', '\\|')} |"
+        f"| **`{t['id']}`** | **{kt(t['title_ennl'])}** | {kt(t['covered_evidence_ennl'])} | {kt(t['gap_delta_ennl'])} |"
         for t in CHALLENGE_TRACKS
     ]
     don_wp_rows = [
-        f"| **`{w['id']}`** | **{w['municipality'].replace('|', '\\|')}** (`{','.join(w['station_codes'])}`) | {w['title_ennl'].replace('|', '\\|')} | `{w['acm_category']}` | **`+{w['mw_unlocked']:.1f} MW`** | `{w['homes_eq']:,}` | `€{w['capex_eur_m']:.1f}M` / `€{w['avoided_damage_eur_m']:.1f}M` | `{w['ibn_anchor']}` |"
+        f"| **`{w['id']}`** | **{kt(w['municipality'])}** (`{','.join(w['station_codes'])}`) | {kt(w['title_ennl'])} | `{w['mw_unlocked']:.1f}` | `€{w['capex_eur_m']:.1f}M` |"
         for w in DON_WORK_PACKAGES
     ]
     rec_rows = [
-        f"| **`{r['id']}`** | **{r['metric_en'].replace('|', '\\|')}** | {r['hackpack_val'].replace('|', '\\|')} | {r['repo_val'].replace('|', '\\|')} | {r['reconciliation_en'].replace('|', '\\|')} |"
+        f"| **`{r['id']}`** | **{kt(r['metric_en'])}** | {kt(r['hackpack_val'])} | {kt(r['repo_val'])} | {kt(r['reconciliation_en'])} |"
         for r in BASELINE_RECONCILIATION
     ]
     don_tot_mw = sum(float(w["mw_unlocked"]) for w in DON_WORK_PACKAGES)
@@ -404,17 +417,17 @@ def build_volume_03() -> Dict[str, Any]:
 
 ---
 
-## 1. Spatial Census & OpenStreetMap Physical Switchyard Verification (`119 / 119`)
+## 1. Station Reference Locations and Spatial Checks (`119` Records)
 
-Every substation record in [`data/enexis_hs_ms_stations_ip2026_matrix.csv`](../../data/enexis_hs_ms_stations_ip2026_matrix.csv) reconciles Enexis Netbeheer's *Definitief Investeringsplan 2026–2035* (`Bijlage 10.2` bottlenecks, `Bijlage 10.4` TenneT coupling, `Bijlage 10.5` project portfolio, and `Bijlage 10.6` directional MWh flexibility volumes) against **exact OpenStreetMap (`OSM`) HV/MS physical switchyard polygons** and **Kadaster PDOK `EPSG:28992` (*Rijksdriehoeksstelsel*)** coordinates (`0.0 m` parcel centroid error across all `119` rows).
+The station capacity and flexibility fields were reconciled against the official IP 2026 appendices. The **119 assessment records represent 118 physical locations**. Coordinates provide approximate reference locations; province-membership checks do not establish survey accuracy or zero-metre parcel error. Appendix 10.4 contains 118 scarcity entries: the local Vierverlaten 20 status is inherited from Vierverlaten 10 and must be distinguished from a directly published entry.
 
 Four structural insights govern spatial interpretation across the `119` records:
-1. **`119` Assessment Records = `118` Existing Switchyards + `120th` Active Station (`NB-MSK-i1`):** In Groningen, `Vierverlaten 10 kV` (`VVL10`) and `Vierverlaten 20 kV` (`VVL20`, where `20 kV` switchgear is customer-owned!) share one physical TenneT/Enexis compound (`RD 226992.2, 581018.8`), while `Musselkanaal` (`MSKZ`) couples to newly commissioned **`NB-MSK-i1`** (`120` operational station entities in field service).
-2. **Upstream TenneT Dominance (`115 / 119` Blocked Upstream):** While `83` Enexis stations are locally `Fase 0` for *afname*, **`82 of those 83`** sit behind TenneT `Fase 2 met CM` (`only Eemshaven Oost 20 kV` has TenneT `Fase 0`, yet even `EHAVO` has a local bay constraint!). Among the `36` locally scarce Enexis stations, `33` are double-locked with TenneT (`only Weiwerd`, `Best`, and `Hapert*` represent pure DSO *afname* scarcity).
-3. **Physical Switchgear Bay Exhaustion (`{len(tekort_rows)}` Stations with `Tekort MS velden`):** At **`{len(tekort_rows)}` stations** (`17` directional bottleneck IDs including `EHAVM`, `EHAVO`, `KRW`, `LPZ`, `ASZ`, `EMW`, `HGV`, `AMLM`, `HGLW`, `OMD`, `RSN`, `BGN`), the binding constraint includes a physical shortage of indoor `10/20 kV` circuit-breaker panels (*velden*). **Market redispatch (`GOPACS`) and batteries yield `0` new physical cable bays**—modular civil switchgear extensions are mandatory.
+1. **119 assessment records at 118 locations:** Vierverlaten 10 kV and 20 kV share a mapped site. This record count does not establish 120 commissioned operational stations; additional project status requires dated operator evidence.
+2. **Upstream constraints:** The official scarcity appendix has **114/118 TenneT phase-2 demand entries**. Including the inherited Vierverlaten 20 record gives **115/119** locally. Of 83 locally phase-0 records, 82 have TenneT phase 2; **Eemshaven Midden has TenneT phase 1**. The locally scarce records with TenneT phase 0 are **Eemshaven Oost, Meeden and Weiwerd**.
+3. **Switchgear bay constraints (`{len(tekort_rows)}` stations):** The 17 directional records concern `EHAVM`, `EHAVO`, `WEW`, `MSKZ`, `ESDV`, `LS`, `CU`, `DTO`, `OS`, `UD`, `WDT` and `CALF`. Energy redispatch cannot itself create a physical switchgear bay; connection solutions require station-specific engineering.
 4. **Embedded *Net-op-Net* Regional DSO Enclaves (`{len(enclave_rows)}` Interface Stations):** Six Enexis stations feed downstream municipal DSOs: **Coteq Netbeheer** behind `Almelo Mosterdpot (AMLM)`, `Almelo Urenco (AMLU)`, `Goor (GO)`, and `Oldenzaal (ODZ)`; and **N.V. RENDO** behind `Hoogeveen (HGV / OS Riegmeer)` and `Steenwijk (SW)`.
 
-![Figure 09 — All 119 Verified OpenStreetMap HV/MS Switchyards, 20 Industrial Clusters & Flex Halos](../../assets/figures/fig09_enexis_full_119_osm_substations_atlas.svg)
+![Figure 09 — 119 Approximate Station Reference Points, 20 Industrial Clusters & Flex Halos](../../assets/figures/fig09_enexis_full_119_osm_substations_atlas.svg)
 
 ---
 
@@ -422,8 +435,8 @@ Four structural insights govern spatial interpretation across the `119` records:
 
 *Regio Zuid* (`61` stations across TenneT's `150 kV` southern pockets and `380 kV` Geertruidenberg–Tilburg–Eindhoven–Maasbracht corridor) is the undisputed epicenter of Enexis demand congestion, accounting for **`75.7%` (`947.7 MW` of `1,252.6 MW`)** of Enexis's 2026 *afname* deficit and **`82.8%` (`493,865 MWh` of `596,385 MWh`)** of 2026 flexibility volume:
 
-- **West-Brabant Port & Agro-Logistics Belt (`Moerdijk`, `Geertruidenberg`, `Roosendaal`, `Oosteind`):** `Moerdijk` (`MRD`, `66.1 MW` deficit) requires **`124,516 MWh`** of annual *afname* flexibility in 2026 (`#1` MWh station in Enexis, `H_eq = 1,884 h/yr` chronic structural overload!), followed by `Geertruidenberg` (`68.3 MW`, `66,976 MWh`) and `Roosendaal Borchwerf` (`50.0 MW`, `61,687 MWh`).
-- **Brainport Eindhoven & Kempen Cooperative Hubs (`EHVW`, `EHVN`, `HPT*`, `HTBN`):** High-tech semiconductor expansion (*ASML Project Beethoven*), logistics, and municipal heat networks drive rapid growth toward `2035` (`'s-Hertogenbosch Noord` `19.2 → 107.6 MW`; `Eindhoven West*` `46.9 → 101.5 MW`). Notably, local congestion at `Eindhoven West` and `Hapert*` (*Blok A en B*) was formally **withdrawn (*ingetrokken*) on `19-10-2026`** following transformer commissioning, though `Hapert*` emerges as a `279.6 MW` solar/agro *opwek* hub by 2035.
+- **West-Brabant planning volumes:** Moerdijk has 66.1 MW first-year demand deficit and 124,516 MWh theoretical annual 2026 demand flex, followed by Geertruidenberg (68.3 MW; 66,976 MWh) and Roosendaal Borchwerf (50.0 MW; 61,687 MWh). The annual ratio does not establish chronic or contiguous congestion; MW and MWh use different investment assumptions.
+- **Brainport and Kempen planning context:** The IP2026 records rising pre-investment demand deficits at several stations. A withdrawn congestion notice does not by itself prove transformer commissioning; the date and reason require the individual notice. Hapert has a 279.6 MW modeled 2035 feed-in deficit.
 - **Central & South Limburg (`Buggenum*`, `Venray*`, `Horst*`, `Weert`, `Graetheide`):** `Buggenum*` (`BGN`) carries the **largest single-station MW deficit in Enexis (`119.2 MW` in 2026 → `151.9 MW` in 2035)**, while `Weert` hosts Enexis's flagship **`Pannenweg II` `GTO`** (`14` SMEs) and `Venray*` becomes Enexis's `#1` 2035 *opwek* flex bottleneck (`48,313 MWh`).
 
 ![Figure 10 — Noord-Brabant & Limburg Scarcity Epicenter: 61 Substations & Southern Industrial Corridors](../../assets/figures/fig10_regio_zuid_brabant_limburg_atlas.svg)
@@ -434,7 +447,7 @@ Four structural insights govern spatial interpretation across the `119` records:
 
 *Regio Noord* (`58` records across TenneT's `110 kV` Friesland–Groningen–Drenthe–Overijssel grid and `220/380 kV` Eemshaven–Meeden–Zwolle–Hengelo backbone) combines heavy coastal chemical/data-center corridors, utility-scale ground-mounted solar (*zonneweides*), seasonal agro-food campaigns, and embedded *net-op-net* DSO enclaves:
 
-- **Groningen Coastal Hub & Agro-Corridor (`Eemshaven`, `Weiwerd`, `Vierverlaten`, `Stadskanaal`):** While GW-scale offshore wind landing and electrolyzers at *Eemshaven* connect directly to TenneT `220/380 kV`, Enexis `Vierverlaten 10 kV` (`VVL10`, feeding West-Groningen and *Cosun Beet Company*'s autumn sugar-beet campaign) surges from `22,257 MWh` flex in 2026 to **`99,179 MWh` in 2030** (`#1` single-station flex volume in 2030!). `Weiwerd` (`19.0 MW`) is a rare pure-Enexis local *afname* bottleneck (`Fase 2 met CM` locally while TenneT is `Fase 1`).
+- **Groningen Coastal Hub & Agro-Corridor (`Eemshaven`, `Weiwerd`, `Vierverlaten`, `Stadskanaal`):** While GW-scale offshore wind landing and electrolyzers at *Eemshaven* connect directly to TenneT `220/380 kV`, Enexis `Vierverlaten 10 kV` (`VVL10`, feeding West-Groningen and *Cosun Beet Company*'s autumn sugar-beet campaign) surges from `22,257 MWh` flex in 2026 to **`99,179 MWh` in 2030** (`#1` single-station flex volume in 2030!). `Weiwerd` (`19.0 MW`) is a rare pure-Enexis local *afname* bottleneck (`Fase 2 met CM` locally while TenneT demand is `Fase 0`).
 - **Drenthe Solar Export Belt (`Bargemeer/Emmen`, `Marsdijk`, `Hoogeveen`, `Meppel`):** Ground-mounted peat-colony solar parks push Drenthe's *opwek* deficit from `25.9 MW` (`2026`) to **`273.9 MW` (`2035`)**, while `Meppel` (`20.4 → 46.2 MW`) and `Veenoord` (`15.8 → 29.7 MW`) anchor industrial demand scarcity.
 - **Overijssel — Regio Zwolle & Twente Enclaves (`ZLH/ZLF`, `Almelo Urenco`, `Ommen Dante`):** `Almelo Urenco` (`38.6 MW`, `29,627 MWh`) and `Zwolle Hessenweg` (`ZLH`, coupled to the *Hessenpoort* `CEURZ` Smart Energy Hub) lead regional *afname* scarcity, with `Coteq` and `RENDO` operating embedded municipal grids behind six interface stations.
 
@@ -444,10 +457,7 @@ Four structural insights govern spatial interpretation across the `119` records:
 
 ## 4. Ten-Year Trajectory (`2026–2035`), *Ingetrokken* Taxonomy & `IBN` Cliff
 
-Not all congestion withdrawals (*ingetrokken onderzoeken*) represent new copper in the ground. Auditing Enexis's historical congestion notices reveals **three distinct withdrawal mechanisms** that planners must never conflate:
-1. **Genuine Physical Reinforcement Completed:** e.g., `Eindhoven West`, `Hapert*` (*Blok A/B*), `Zeyerveen Assen` (`ZYV-i1`), and `Winsum-Ranum` (*Blok MS10*) withdrawn on `19-10-2026` after transformer/bay commissioning.
-2. **Customer Queue Withdrawal / Industrial Demand Collapse:** e.g., earlier withdrawals at `Tilburg Noord` or `Roosendaal` subgroups when speculative battery/industrial applicants cancelled `GTV` requests.
-3. **Institutional Boundary Handover (`TSO` ↔ `DSO` or `kV` Migration):** e.g., `Boekend` and `Steenwijk` (`25-11-2022`) or `Almelo Mosterdpot` (`MS00-MS40`, `16-05-2024`) transferred to TenneT congestion management.
+A withdrawn congestion investigation (*ingetrokken onderzoek*) can reflect changed demand, scope, institutional responsibility or reinforcement. Withdrawal alone does not establish completed construction, cancelled speculative demand or a boundary transfer. The former station-specific causal examples require individual dated notices and are not treated as verified here.
 
 ![Figure 12 — Enexis 2026–2035 Deficit Growth, Post-2030 IBN Cliff & Directional MWh Flex Shift](../../assets/figures/fig12_provincial_deficits_and_ibn_cliff_2026_2035.svg)
 
@@ -455,29 +465,33 @@ Not all congestion withdrawals (*ingetrokken onderzoeken*) represent new copper 
 
 ## 5. Applied Regional Case Study: PowerUp Drenthe (`12–13 Nov 2026`) & Track 5 *DON-Regio Beslismodel*
 
-To demonstrate how our canonical spatial and engineering datasets solve real multi-operator planning problems, [`pages/powerup_drenthe.html`](../../pages/powerup_drenthe.html) and [`data/powerup_drenthe_hackathon_tracks.json`](../../data/powerup_drenthe_hackathon_tracks.json) map all five official tracks of the **PowerUp Drenthe Netcongestie Hackathon (`12 & 13 November 2026`)** organized by **Provincie Drenthe**, **TenneT**, **Enexis Netbeheer**, **N.V. RENDO**, and **Netbeheer Nederland** ([Participant Portal](https://www.powerup-drenthe.nl/deelnemers) • [Official HackPack v0.8 PDF](https://www.powerup-drenthe.nl/deelnemers/deelnemers.pdf)):
+The [hackathon preparation page](../../pages/powerup_drenthe.html) paraphrases the five broad public tracks of **PowerUp Drenthe, 12–13 November 2026**, a 30-hour online event. The [official portal](https://www.powerup-drenthe.nl/) names Provincie Drenthe, TenneT, Enexis, RENDO and Netbeheer Nederland as partners. It does not establish the repository's former per-track owner mapping, exact clock timetable, submission format or formal scoring weights. Participant-pack contents and eligibility of pre-existing work remain unverified.
 
-- **Repository Readiness (`68.4%` Weighted Coverage Across All `5` Tracks):** Tracks `TRK-02` (*Regionale Maatregelkaart*, `92%`) and `TRK-05` (*DON-Regio Slimme Prioritering*, `85%`) are turnkey operational in our suite; Tracks `TRK-03` (*Bedrijventerrein v/d Toekomst*, `75%`) and `TRK-01` (*Herontwerp NL Net*, `70%`) build directly on our `GTO` and `AC DistFlow` engines; while `TRK-04` (*Sneller bouwen met draagvlak én natuurwinst*, `20%`) pinpoints the clean-sheet `Natura 2000` ecological permitting frontier.
-- **Track 5 *DON-Regio* (*Drents Overijsselse Netversterking*: TenneT + Enexis + N.V. RENDO):** Spans **`21` core HS/MS station records** (`12` Drenthe + `9` North-Overijssel / Regio Zwolle) within the `43`-station Drenthe + Overijssel grid, explicitly resolving **N.V. RENDO**'s *net-op-net* enclaves behind `Hoogeveen (HGV / OS Riegmeer)` and `Steenwijk (SW)` alongside **ACM 2026 Societal Priority Categories (`Cat 1–3`)** and technician (`FTE-month`) execution scarcity. Across **`10` concrete municipal work packages (`DON-01` .. `DON-10`)**, the portfolio unlocks **`+{don_tot_mw:.1f} MW`** (`{don_tot_homes:,}` homes equivalent) for **`€{don_tot_capex:.1f}M` CapEx**, avoiding **`€{don_tot_avoid:.1f}M`** in regional welfare loss.
-- **10 Jury-Calibrated Winning Hackathon Blueprints (`WIN-01` .. `WIN-10`):** Complementing the 5-track coverage hub, [`pages/hackathon_winning_ideas.html`](../../pages/hackathon_winning_ideas.html) and [`data/powerup_winning_ideas.json`](../../data/powerup_winning_ideas.json) pair two high-win-probability concepts per track—including **Blue-Ocean Track 4 `NatuurSpoor 0.0`** (`AERIUS = 0.00 mol N/ha/yr` electric `HDD` + *Drents Bijenlint*), **Track 5 `DON-Kompas`** (TenneT/Enexis/RENDO enclave & `monteurs-FTE` knapsack + public explainability card), and **Track 3 `BuurtSynergie GTO+`** (`3.25×` industrial `GTV` compression with social-housing heat spillover)—complete with 30-hour sprint timelines, 120-second `.MP4` storyboards, and 4-minute live Jury Q&A defenses.
+- **Available evidence:** Coverage percentages have been removed. The page distinguishes public track summaries from authored preparations and lists missing inputs without claiming official readiness scores.
+- **Track 5 DON-Regio scenario:** The repository selects 21 core records within the 43 Drenthe/Overijssel records and ten authored work packages. Their sums (+{don_tot_mw:.1f} MW, {don_tot_homes:,} home equivalents, EUR {don_tot_capex:.1f}M assumed CapEx and EUR {don_tot_avoid:.1f}M assumed avoided loss) are scenario inputs and outputs, not secured capacity, quotes or measured benefits.
+- **Ten bounded hackathon concepts:** The [focused review and preserved ballots](../fact-check/hackathon/FINAL_REPORT.md) assess WIN-01..WIN-10 for an expert team using public or synthetic data. No AERIUS zero-deposition finding, field compression benefit, subsidy award or winning probability is established. Final group votes are separate from adjustable personal preference scores.
 
-![Figure 27 — PowerUp Drenthe 2026 Hackathon Readiness & Track 5 DON-Regio PDOK Prioritization Map](../../assets/figures/fig27_powerup_drenthe_don_regio_beslismodel_map.svg)
+![Figure 27 — Public Hackathon Tracks and Illustrative DON Planning Inputs](../../assets/figures/fig27_powerup_drenthe_don_regio_beslismodel_map.svg)
 
-### PowerUp Drenthe (`12–13 Nov 2026`) — 5 Official Challenge Tracks & Coverage Audit
+### Five Public Track Summaries and Authored Preparation
 
-| Track | Challenge Owner | Official Challenge Scope | Repo Coverage | Existing Audited Assets in Suite | Target Delta for 100% Jury Score |
-| :--- | :--- | :--- | :---: | :--- | :--- |
+Track ownership and detailed challenge briefs require organizer confirmation.
+
+| Track | Public Scope (Paraphrased) | Repository Inputs | Authored Next Step |
+| :--- | :--- | :--- | :--- |
 {chr(10).join(pu_track_rows)}
 
-### Track 5 *DON-Regio Beslismodel* — 10 Municipal & Enclave Work Packages (`2027–2035`)
+### Illustrative Planning Exercise — Ten Geographic Scenarios
 
-| Package | Municipality & Station(s) | Engineering & Cooperative Intervention | ACM Priority Tier | MW Unlocked | Homes Eq. | CapEx / Avoided Loss | Joint `IBN` Anchor |
-| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+All numerical package inputs are authored. They are not operator project commitments, legal priority decisions, capacity awards or cost quotations. Geographic proximity does not establish an electrical boundary; Enexis IP2026 distinguishes Wijster (TenneT/Enexis, no RENDO role) from Riegmeer (RENDO, no Enexis role).
+
+| Package | Geographic Context | Illustrative Scenario | Assumed MW | Assumed CapEx |
+| :--- | :--- | :--- | :---: | :---: |
 {chr(10).join(don_wp_rows)}
 
-### Baseline Data Reconciliation: Official HackPack `v0.8` vs. H1-2026 Primary Filings
+### Evidence Notes and Unverified Historical Pack Attribution
 
-| ID | Metric / Parameter | HackPack `v0.8` Value | Canonical Suite Baseline (`H1-2026` / `IP2026`) | Methodological Reconciliation |
+| ID | Metric / Parameter | Historical Pack Attribution | Current Source Context | Interpretation Limits |
 | :--- | :--- | :--- | :--- | :--- |
 {chr(10).join(rec_rows)}
 
@@ -487,16 +501,17 @@ To demonstrate how our canonical spatial and engineering datasets solve real mul
 
 {chr(10).join(prov_sections)}
 """
+    md = katexify_md(md)
     return {
         "vol": "03",
         "stem": SERIES_FILES[2][1],
         "title": "Volume 03: Regional GIS Congestion Atlas — Enexis's Five Provinces, DON-Regio & 119 Substations",
-        "subtitle": "100% OSM-Verified Switchyards, Regio Zuid & Noord Plates, PowerUp Drenthe DON-Regio Model & 119-Station Ledger",
+        "subtitle": "Approximate Station Locations, Regio Zuid & Noord Plates, PowerUp Drenthe DON-Regio Model & 119-Station Ledger",
         "kpis": [
-            ("119 / 119", "OSM Switchyards (0.0m)"),
-            ("115 / 119", "Upstream TenneT Locked"),
+            ("119 / 119", "Approximate station reference points"),
+            ("115 / 119", "Local phase-2 records; one inherited"),
             ("21 DON-Core", "RENDO + Enexis + TenneT"),
-            (f"+{don_tot_mw:.1f} MW", "10 DON Work Packages"),
+            (f"+{don_tot_mw:.1f} MW", "10 authored DON scenarios"),
         ],
         "markdown": md,
     }
@@ -508,48 +523,53 @@ def build_volume_04() -> Dict[str, Any]:
     df_unmit = simulate_iec60076_dunkelflaute_aging(False)
     df_hyb = simulate_iec60076_dunkelflaute_aging(True)
 
+    kt = lambda s: katexify_md(s, escape_pipes_for_table=True)
     cl_rows = []
     for c in clusters:
         cl_rows.append(
-            f"| **{c['cluster_or_park_name']}** ({c['province']}) | `{c['grid_operator_domain']}` | `{c['est_existing_load_mw_range']}` | **`+{float(c['electrification_add_mw_2030_2035']):,.0f} MW`** | `{float(c['process_co2_fraction_psi']):.2f}` | {c['primary_decarbonization_tech'][:44]} |"
+            f"| **{kt(c['cluster_or_park_name'])}** ({c['province']}) | `{c['grid_operator_domain']}` | `{c['est_existing_load_mw_range']}` | **`+{float(c['electrification_add_mw_2030_2035']):,.0f} MW`** | ${float(c['process_co2_fraction_psi']):.2f}$ | {kt(c['primary_decarbonization_tech'][:44])} |"
         )
 
-    md = rf"""# Volume 04: Root Causes — Industrial Electrification, *Dunkelflaute* Aging & Post-*Saldering* Herding
+    md = rf"""# Volume 04: Illustrative Industrial, Thermal and Battery-Control Scenarios
 
-{nav_header("04", "20 Industrial Clusters (+9,640 MW), Process-CO₂ Triangulation, 72h IEC 60076-7 Dunkelflaute ODE, 2027 Saldering Repeal & 8 Empirical Laws", "[Main Atlas Tab 03 (`index.html`)](../../index.html) • [Congestion & Simulators (`pages/grid_congestion_nl.html`)](../../pages/grid_congestion_nl.html) • [PowerUp Drenthe (`pages/powerup_drenthe.html`)](../../pages/powerup_drenthe.html) • [Technical Monograph (`docs/Enexis_Grid_Congestion_Technical_Report.md`)](../../docs/Enexis_Grid_Congestion_Technical_Report.md)")}
+{nav_header("04", "20 Authored Cluster Estimates, Synthetic Thermal and Voltage Models, Policy Context and Derived Planning Ratios", "[Main Atlas Tab 03 (`index.html`)](../../index.html) • [Congestion & Simulators (`pages/grid_congestion_nl.html`)](../../pages/grid_congestion_nl.html) • [PowerUp Drenthe (`pages/powerup_drenthe.html`)](../../pages/powerup_drenthe.html) • [Technical Monograph (`docs/Enexis_Grid_Congestion_Technical_Report.md`)](../../docs/Enexis_Grid_Congestion_Technical_Report.md)")}
 
 ---
 
 ## 1. Nine Interlocking Drivers of Dutch Distribution Congestion
 
 Distribution scarcity across Enexis's five provinces is driven not by a single shock, but by **nine simultaneous supply, demand, physical, and market shifts**:
-1. **Distributed Solar PV Surge (`~29.4 GWp` DC nationally; `1.24M` Enexis rooftops):** Installed on rural `10 kV` feeders and `0.4 kV` residential streets originally sized for `1.2 kW` load, creating `0.85–1.00` midday export coincidence.
-2. **Industrial Heat & Feedstock Electrification (`+9,640 MW` pipeline across `20` regional clusters):** E-boilers, mechanical vapor recompression (`MVR`) heat pumps, electric glass/mineral-wool furnaces, and `H₂` electrolyzers replacing natural gas.
-3. **Residential & Commercial Heat Pumps (`~3.05M` units incl. `71.5%` Unregistered Air-to-Air *Airco's*):** Roughly `2.18 million` split-unit air conditioners operate as unregistered space heaters in winter—invisible to DSO asset registers until cold-snap `COP` collapse triggers synchronized feeder spikes!
+1. **Distributed solar:** Export can stress rural MV and residential LV networks. The repository's selected coincidence factors are modeling assumptions, not measured simultaneity for all national PV installations.
+2. **Industrial heat and feedstock electrification:** Candidate technologies include e-boilers, heat pumps, furnaces and electrolysis. The repository's 9,640 MW across 20 clusters is an authored scenario, not a verified investment pipeline.
+3. **Residential and commercial heat pumps:** Installed-unit statistics include multiple technologies and uses. Air-to-air equipment counts do not establish that every unit supplies winter heating, is unregistered with a DSO or switches simultaneously. Peak demand requires operating profiles and temperature-dependent performance.
 4. **Passenger EV & Heavy-Duty E-Truck Synchronization:** Unmanaged `11 kW` AC home charging at `17:30–20:00` plus `350–1,000 kW` `MCS` logistics depots along the `A67`, `A16`, `A73`, `A2`, and `A1` corridors.
 5. **Hyperscale Data Centers, Cold-Stores & Agro-Food Campaigns:** High-load-factor digital loads plus seasonal `3,200 h/yr` autumn-winter sugar-beet and potato-starch processing peaks (*Cosun Vierverlaten*, *Avebe*).
-6. **Upstream TenneT `110/150/380 kV` Cascading Lock (`115/119` Enexis stations):** Regional `HS/MS` headroom is unusable for firm `GTV` until TenneT completes `2030–2035` backbone upgrades.
+6. **Upstream TenneT constraints:** The local matrix has 115/119 phase-2 demand classifications including one inherited co-located record. This does not prove every downstream request is impossible until 2030–2035.
 7. **Static `GTV` Hoarding (*Spookcapaciteit*) & Switchgear Bay Shortages (`12` `Tekort MS velden` stations).**
-8. **Permitting, Nitrogen & Technician Bottlenecks (*Maakbaarheidsgat*):** Deferring `~430` *Buurtaanpak* neighborhood reinforcements in 2025 alone.
-9. **Post-2027 *Salderingsregeling* Repeal & Dynamic-Tariff `VPP` Battery Herding:** Turning price-chasing home batteries into artificial `1.00`-coincidence feeder spikes unless local voltage-droop controls are mandated.
+8. **Delivery constraints:** Permitting, land, staffing and equipment can constrain reinforcement; the 430-neighborhood planning difference is not a count of 2025 execution deferrals.
+9. **Post-2027 net-metering change and control incentives:** Common price signals can synchronize flexible devices. The extent depends on controls and profiles; unity coincidence and mandatory local droop are not established.
 
 ---
 
-## 2. Industrial Electrification (`20` Clusters) & Process-$\text{{CO}}_2$ Triangulation Physics
+## 2. Industrial Electrification (`20` Clusters) & Illustrative Process-$\text{{CO}}_2$ Sensitivity
 
-Under the Dutch statutory **`10/20-regel`** privacy rule, grid operators cannot publish individual corporate `EAN` meter loads when `<10` connections or a dominant (`>20%`) customer occupies an aggregate. To prevent conflating TenneT `150/380 kV` chemical complexes with Enexis `10/20 kV` distribution feeders—and to avoid overestimating electrical demand from raw `EU-ETS` $\text{{CO}}_2$ filings—our pipeline (`src/enexis_graph_topology_pipeline.py`) enforces two strict engineering corrections across all **`20` audited industrial clusters**:
+The **20 industrial cluster profiles are authored scenarios**. Their 2,408 MW existing and 9,640 MW additional loads are not independently reconstructed from facility emissions, operating hours or committed project identifiers. The pipeline groups these input estimates by operator domain and demonstrates sensitivity to assumed process-emission fractions. Its back-calculation does not validate the inputs. Statistical disclosure rules are dataset-specific and do not establish general legal permission or GDPR compliance.
 
-$$\hat{{P}}_{{\text{{elec,add}},k}} = \frac{{E_{{\text{{CO}}_2,k}} \cdot (1 - \psi_{{\text{{proc}},k}})}}{{\text{{EF}}_{{\text{{fuel}},k}}}} \cdot \frac{{\eta_{{\text{{boiler}},k}}}}{{\text{{COP}}_{{\text{{process}},k}} \cdot H_{{\text{{op}},k}} \cdot 3.6 \times 10^{{-3}}}}$$
+$$
+\hat{{P}}_{{\text{{elec,add}},k}} = \frac{{E_{{\text{{CO}}_2,k}} \cdot (1 - \psi_{{\text{{proc}},k}})}}{{\text{{EF}}_{{\text{{fuel}},k}}}} \cdot \frac{{\eta_{{\text{{boiler}},k}}}}{{\text{{COP}}_{{\text{{process}},k}} \cdot H_{{\text{{op}},k}} \cdot 3.6 \times 10^{{-3}}}}
+$$
 
-1. **Operator Domain Separation (`+9,640.0 MW` Total Pipeline):** Only **`+{tri['enexis_ms_primary_total_mw']:,.1f} MW`** (`+{tri['pure_enexis_ms_add_mw']:,.1f} MW` pure Enexis `10/20 kV` MS + `+{tri['rendo_enclave_corridor_mw']:,.1f} MW` Enexis/`N.V. RENDO` Hoogeveen corridor) lands directly on primary regional `MS` feeders, whereas **`+{tri['ehv_hs_gds_mixed_add_mw']:,.1f} MW`** lands on TenneT `EHV/HS`, private `GDS` (*Chemelot USG*, *Chemport*, *EMMTEC*), or mixed `TSO+DSO` estates!
-2. **Deducting Non-Energetic Process $\text{{CO}}_2$ ($\psi_{{\text{{proc}},k}}$ Saves `{tri['process_co2_and_ef_bias_avoided_mw']:,.1f} MW` Error):** Carbonate calcination in mineral wool/glass (*Rockwool Roermond*: `220 kt CO₂`, $\psi = 0.26$, coke `74 kg/GJ` → avoids a **`49.8 MW_e`** overestimation!), silicon-carbide petcoke reaction (*ESD-SIC*), and ammonia/cracker feedstock emissions cannot be converted as `56.6 kg/GJ` natural-gas boiler fuel. Conversely, green $\text{{H}}_2$ electrolyzers enforce $\text{{COP}} \ge 0.50$ (`η_LHV ≈ 65%`), and **autumn/winter agro-campaigns (`3,200 h/yr` vs `8,000 h/yr`)** add **`+{tri['seasonal_agro_campaign_winter_uplift_mw']:,.1f} MW`** of winter peak coincidence (`2.50×` multiplier).
-3. **2024–2026 De-Industrialization Reality Check:** High European energy/network tariffs and congestion delays triggered concrete plant closures documented in our ledger—including *SABIC Olefins 3* (Apr 2024), *Fuenix Ecogy* bankruptcy (Jul 2025), and *Fibrant*'s 3-plant closure (Oct 2025) at **Chemelot**, *BioMCN* divestment at **Delfzijl**, and *Apollo Vredestein* closure in **Enschede** (Summer 2026).
+**Units and provenance:** In this illustrative equation, $E_{{\text{{CO}}_2,k}}$ is in **tonnes CO2 per year**, the fuel factor is in **kg CO2/GJ**, and operating hours are in **h/year**; efficiency and COP are dimensionless. The factor $3.6 \times 10^{{-3}}$ combines 3.6 GJ/MWh with the tonne-to-kilogram conversion. If emissions were entered in kg, this factor would instead be 3.6. The repository derives its comparison from assumed MW inputs; it does not independently ingest facility emissions, operating hours and efficiencies to validate those MW.
 
-![Figure 13 — 20 Industrial Clusters: Operator Domain Split (+9,640 MW) & Process-CO₂ Bias Correction](../../assets/figures/fig13_industrial_20clusters_domain_and_co2_bias.svg)
+1. **Illustrative operator-domain allocation:** The authored 9,640 MW additional-load scenario is split across TenneT, private GDS, mixed sites and regional networks. This classification does not establish committed projects or the connection point of each actual facility.
+2. **Sensitivity to process emissions:** The model illustrates why combustion and process emissions differ. Its process fractions and fuel factors are assumptions; back-calculating from an already assumed MW input is not independent evidence of an avoided error. Plant-specific energy balances, operating hours and technology efficiencies would be needed.
+3. **Corporate context:** Closures, ownership and project decisions require dated company or authority announcements. The source leads in the cluster dataset do not establish every listed transaction, and do not prove congestion caused a closure.
 
-### Complete 20-Cluster Industrial Electrification & Attribution Matrix
+![Figure 13 — 20 Industrial Clusters: Operator Domain Split (+9,640 MW) & Authored Process-CO₂ Sensitivity](../../assets/figures/fig13_industrial_20clusters_domain_and_co2_bias.svg)
 
-| Industrial Cluster (`Province`) | Operator Domain | Est. Existing Load | `2030–2035` Add | $\psi_{{\text{{proc}}}}$ | Primary Decarbonization Tech |
+### Authored 20-Cluster Scenario Matrix — Source Derivations Unverified
+
+| Cluster (`Province`) | Assumed Domain | Authored Existing Range | Authored Additional MW | Assumed Process Fraction | Candidate Technology |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 {chr(10).join(cl_rows)}
 
@@ -557,10 +577,14 @@ $$\hat{{P}}_{{\text{{elec,add}},k}} = \frac{{E_{{\text{{CO}}_2,k}} \cdot (1 - \p
 
 ## 3. Winter *Dunkelflaute* Transformer Physics (`IEC 60076-7` `72 h` `-10 °C` ODE)
 
-During a mild `+5 °C` winter evening, `IEC 60076-7` Dynamic Transformer Rating (`DTR`) safely rides through a `2–3 hour` residential peak because mineral oil has a `~3 hour` thermal time constant ($\tau_{{\text{{oil}}}} = 180\text{{ min}}$). However, integrating the two-time-constant `IEC 60076-7` ODE ($\tau_{{\text{{oil}}}} = 180\text{{ min}}$, $\tau_w = 7\text{{ min}}$, enclosed Dutch concrete *compactstation* solar/ventilation penalty $\Delta T_{{\text{{enc}}}} = +12\text{{ K}}$) across a **`72-hour`, `-10 °C` windless *Dunkelflaute*** exposes a critical dielectric failure mode:
+This **illustrative thermal scenario** uses a 72-hour, -10 °C ambient profile, a 180-minute oil time constant, a 7-minute winding time constant and an assumed +12 K enclosure increment. These parameters are project assumptions, not measured Dutch transformer characteristics or KNMI observations. The simplified model illustrates sensitivity to loading; it cannot certify safe operation or predict a transformer failure.
 
-- **Unmitigated All-Electric + Resistive *Bijstook* (`1.18 p.u.` frost baseload, `1.72 p.u.` evening peak):** Top-oil temperature fails to cool overnight (`{df_unmit.day3_pre_evening_oil_c:.1f} °C` pre-evening oil on Day 3), driving peak winding hot-spot temperature $\theta_{{\text{{hs}}}}$ to **`{df_unmit.peak_hotspot_c:.2f} °C`** and holding windings above the **`140 °C` free-gas bubble-evolution dielectric flashover threshold for `{df_unmit.hours_above_140c_bubble_limit:.2f} hours`**, destroying **`{df_unmit.equivalent_aging_days_lost:,.1f} equivalent days`** of Kraft-paper insulation life in just three days!
-- **Bivalent Hybrid Gas Cutover (`T_amb ≤ -2 °C`):** Automatically switching hybrid heat pumps to *groengas*/natural-gas boilers during extreme frost caps transformer loading at `0.78 p.u.`, holding peak $\theta_{{\text{{hs}}}}$ at a benign **`{df_hyb.peak_hotspot_c:.2f} °C`** (`0.00 hours > 140 °C`; **`{df_hyb.equivalent_aging_days_lost:.2f} days`** aging).
+$$
+\tau_{{\text{{oil}}}} \frac{{d\theta_{{\text{{oil}}}}}}{{dt}} = \Delta\theta_{{\text{{oil,R}}}} \left(\frac{{1 + R_{{\text{{loss}}}} K(t)^2}}{{1 + R_{{\text{{loss}}}}}}\right)^{{x}} - \bigl(\theta_{{\text{{oil}}}}(t) - \theta_{{\text{{amb}}}}(t) - \Delta T_{{\text{{enc}}}}\bigr)
+$$
+
+- **Unmitigated model case:** Assumed loading of `1.18 p.u.` outside the evening peak and `1.72 p.u.` at the peak gives a modeled hot spot of **`{df_unmit.peak_hotspot_c:.2f} °C`**, with **`{df_unmit.hours_above_140c_bubble_limit:.2f} hours` above the selected `140 °C` screening reference**. The model's relative-aging integral is `{df_unmit.equivalent_aging_days_lost:,.1f}` equivalent reference days; this is not measured remaining life or evidence of inevitable flashover. Bubble formation also depends on insulation moisture, gas content and pressure.
+- **Hybrid model case:** An assumed `0.78 p.u.` load cap gives **`{df_hyb.peak_hotspot_c:.2f} °C`** and `{df_hyb.equivalent_aging_days_lost:.2f}` equivalent reference days. The separate Dalen field trial reported a local 10–25% evening electricity-peak reduction at approximately 40% participation; it did not validate these transformer temperatures or a universal frost cutover threshold.
 
 ![Figure 14 — 72-Hour (-10 °C) Transformer Hot-Spot Ratcheting vs. Bivalent Hybrid Gas Peak-Shaving](../../assets/figures/fig14_iec60076_72h_dunkelflaute_thermal_curve.svg)
 
@@ -568,34 +592,39 @@ During a mild `+5 °C` winter evening, `IEC 60076-7` Dynamic Transformer Rating 
 
 ## 4. 1 Jan 2027 *Salderingsregeling* Repeal & Dynamic-Tariff `VPP` Battery Herding
 
-Statutory termination of residential net-metering (*salderingsregeling*) on **1 January 2027** accelerates household adoption of `5–15 kWh` behind-the-meter batteries. Without local grid-voltage control, two severe failure modes emerge on `400 V` feeders:
-1. **The `10:15` Morning Saturation Cliff:** Greedy self-consumption firmware charges home batteries between `08:00` and `10:15` on sunny days; by `13:00` solar noon, every battery is `100%` full (`SoC`), snapping feeder export right back to the unmitigated `>253 V` inverter-trip ceiling!
-2. **Wholesale / Imbalance `VPP` Synchronization (`272.8 V` Spike):** When TenneT imbalance prices spike (`+€1,800/MWh`) or `EPEX` Day-Ahead prices hit `€0.00/MWh`, cloud-aggregated Virtual Power Plants (`VPP`s) command every battery and EV on a street to discharge or charge at **`1.00` simultaneity**—driving terminal voltage to `272.8 V` (`298%` $I^2R$ loss surge). Mandating autonomous **`P(U)` / `Q(U)` inverter voltage-droop curves (`NEN-EN 50549-1`)** + dynamic DSO `kW` envelopes caps street voltage at **`248.8 V`** (`2.87%` loss) with zero cloud latency.
+Residential net-metering ends on 1 January 2027. Household battery adoption and operating responses remain uncertain. The following authored scenarios illustrate possible saturation and synchronization effects; they do not establish inevitable feeder failures.
+1. **Battery saturation scenario:** A small battery may fill before the solar peak, reducing its ability to absorb later exports. Saturation time depends on capacity, state of charge, weather and control policy; the figure's `10:15` time is an authored example.
+2. **Synchronized-control scenario:** Common price signals can align charging or discharging and worsen a local constraint. The figure's `272.8 V` and `248.8 V` values are illustrative feeder-model outputs, not measured HomeWizard/Zonnedimmer results or guaranteed voltage limits. Local inverter control can help, subject to network parameters, device capability and applicable settings.
 
 ![Figure 15 — Home-Battery Saturation Cliffs & Dynamic-Tariff VPP Herding vs. Autonomous P(U)/Q(U) Droop](../../assets/figures/fig15_post2027_saldering_vpp_herding_vs_droop.svg)
 
 ---
 
-## 5. Empirical Laws of Grid Scarcity: Bimodal $H_{{\text{{eq}}}}$ Regimes & Lorenz Concentration
+## 5. Derived Equivalent-Hour Ratios and Energy Concentration
 
-Defining **Equivalent Congestion Hours** $H_{{\text{{eq}},s}} = E_{{\text{{flex}},s}} / \Delta P_s$ (`MWh / MW`) across Enexis's constrained stations reveals why one-size-fits-all battery policies fail, alongside extreme Pareto concentration (`Gini = 0.711` for MW deficits vs. **`Gini = 0.880` in 2026 → `0.983` in 2035** for MWh flexibility):
+The ratio below is a screening statistic. Here, records require a first demand-deficit year of 2026 and positive 2026 demand-flex energy and MW. The two source tables use different investment assumptions, so the ratio cannot establish a chronological event length or a battery recharge window.
 
-- **Regime A — Needle-Peak (`H_eq < 50 h/yr`):** Rare winter/solar spikes; solved cheaply via **`TDTR` (`85%` firm hours)**, **`GOPACS IDCONS`**, and mild-weather **`DTR`**.
-- **Regime B — Diurnal Cyclic (`50 ≤ H_eq ≤ 400 h/yr`):** Daily `3–5 h` peaks; ideal sweet spot for **`4-hour BESS`**, **`Blokstroom` (`00:00–06:00`)**, and **`GTO` Energy Hubs**.
-- **Regime C — Chronic Structural (`H_eq > 400 h/yr`, accounting for `78.8%` of all Enexis MWh!):** Multi-day sustained deficits (e.g., `Moerdijk` `1,884 h/yr`, `Roosendaal` `1,234 h/yr`) where `4-hour` batteries cannot recharge overnight—requiring **`AMvB Spitsstrook` (`N-1` bridge)**, **modular prefab substations**, and **multi-carrier gas/$\text{{H}}_2$ infrastructure**.
+$$
+H_{{\text{{eq}},s}} = \frac{{E_{{\text{{flex}},s}}}}{{\Delta P_s}} \quad \left[\frac{{\text{{MWh/yr}}}}{{\text{{MW}}}} = \text{{h/yr}}\right]
+$$
 
-![Figure 16 — Bimodal Equivalent Congestion Hours (H_eq) & Lorenz Pareto Concentration (Gini 0.71–0.98)](../../assets/figures/fig16_heq_regimes_and_lorenz_gini_curves.svg)
+- **Low equivalent-hours band** ($H_{{\text{{eq}}}} < 50\text{{ h/yr}}$): A screening ratio only; the timing and height of individual events are unknown.
+- **Middle equivalent-hours band** ($50 \le H_{{\text{{eq}}}} \le 400\text{{ h/yr}}$): Does not establish a daily cycle or suitability for four-hour storage.
+- **High equivalent-hours band** ($H_{{\text{{eq}}}} > 400\text{{ h/yr}}$): The selected 12 records hold approximately 78.8% of the dataset's 2026 demand-flex energy. This does **not** establish contiguous multi-day congestion or absence of overnight recharge. The numerator includes planned investments while the deficit series has different assumptions; use matched chronological profiles before sizing flexibility or reinforcement.
+
+![Figure 16 — Derived Equivalent-Hour Bands and Planning-Data Concentration](../../assets/figures/fig16_heq_regimes_and_lorenz_gini_curves.svg)
 """
+    md = katexify_md(md)
     return {
         "vol": "04",
         "stem": SERIES_FILES[3][1],
-        "title": "Volume 04: Root Causes — Industrial Electrification, Dunkelflaute Aging & Post-Saldering Herding",
-        "subtitle": "20 Industrial Clusters (+9,640 MW), Process-CO₂ Physics, 72h IEC 60076-7 Thermal ODE, VPP Herding & Empirical Laws",
+        "title": "Volume 04: Illustrative Industrial, Thermal and Battery-Control Scenarios",
+        "subtitle": "20 Authored Cluster Estimates, Synthetic Thermal and Voltage Models and Derived Planning Ratios",
         "kpis": [
-            ("+9,640 MW", "20-Cluster Pipeline"),
-            ("-1,975.2 MW", "Process-CO₂ Bias Avoided"),
-            (f"{df_unmit.peak_hotspot_c:.1f} °C", "72h Unmitigated Hot-Spot"),
-            ("78.8% MWh", "Chronic H_eq > 400h Share"),
+            ("+9,640 MW", "Authored 20-cluster input"),
+            ("20 clusters", "Input derivations unverified"),
+            (f"{df_unmit.peak_hotspot_c:.1f} °C", "Synthetic 72h model hot spot"),
+            ("78.8% MWh", "Annual demand-MWh share; no duration inference"),
         ],
         "markdown": md,
     }

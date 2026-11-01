@@ -2,19 +2,21 @@
 Generates the self-contained, zero-CDN, publication-grade interactive HTML demonstration:
   - `index.html`
 
-Embeds 100% verbatim audited data and official Kadaster/CBS PDOK spatial geometry from:
+Embeds planning data, authored scenarios and Kadaster/CBS PDOK geometry from:
   1. `data/enexis_hs_ms_stations_ip2026_matrix.csv` (119 HS/MS station assessment records /
      118 physical substations from Enexis Definitief Investeringsplan 2026-2035 Bijlage 10.2-10.11,
      geocoded via PDOK BAG/NWB/CBS in EPSG:4326 and EPSG:28992).
   2. `data/enexis_grootverbruikers_industrial_clusters.csv` (20 regional industrial clusters
-     with explicit grid_operator_domain, 10/20-regel triangulated ranges, and PDOK coordinates).
+     with explicit grid_operator_domain, authored, unvalidated industrial ranges, and PDOK coordinates).
   3. `data/nl_provinces_pdok_cbs_2024.json` (12 official Dutch province polygons from
      Kadaster/CBS Gebiedsindelingen 2024 WFS).
-  4. `src/html_demo_assets.py` (self-contained CSS, 25-entry HTTP-200 verified Audit Ledger,
-     and audited Provincial Summaries).
+  4. `src/html_demo_assets.py` (self-contained CSS, source evidence ledger,
+     and provincial summaries with evidence limitations).
 """
 
 from __future__ import annotations
+
+from html_readability import readable_page
 
 import csv
 import json
@@ -23,6 +25,7 @@ from pathlib import Path
 
 from congestion_evidence_ledger import build_congestion_json_payload
 from congestion_simulators_js import SHARED_CONGESTION_SIM_JS
+from link_policy import SOURCE_LINK_JS
 from html_congestion_assets import build_congestion_section_html
 from html_delight_css import HEAD_DELIGHT_TAGS, STUDIO_MODALS_HTML, UTILITY_BAR_HTML
 from html_delight_engine_js import DELIGHT_ENGINE_JS
@@ -350,10 +353,10 @@ def build_html() -> None:
 </head>
 <body>
 {UTILITY_BAR_HTML}
-<div class="container">
+<main id="main-content" class="container atlas-shell">
 
   <!-- EXECUTIVE MASTHEAD -->
-  <header class="card hero-card mb-4" data-spotlight>
+  <header class="atlas-masthead">
     <div>
       <div class="eyebrow-row">
         <span class="eyebrow-dot" aria-hidden="true"></span>
@@ -361,14 +364,17 @@ def build_html() -> None:
         <span class="eyebrow-sep">&bull;</span>
         <span data-i18n="eyebrow2">Definitief Investeringsplan 2026&ndash;2035</span>
         <span class="eyebrow-sep">&bull;</span>
-        <span data-i18n="eyebrow3">140+ Verified Primary Sources (v2.2)</span>
+        <span data-i18n="eyebrow3">Sources and claim-level evidence status</span>
       </div>
-      <h1 data-i18n="heroTitle">Distribution Grid Congestion Atlas, AC DistFlow Simulator &amp; Data Lineage</h1>
+      <h1 data-i18n="heroTitle">Dutch grid congestion, explained.</h1>
+      <p class="lead-copy atlas-intro"><span class="ui-en">Explore substations, compare regional demand, and test possible solutions. Start with the map or choose a topic below.</span><span class="ui-nl">Verken stations, vergelijk de regionale vraag en test mogelijke oplossingen. Begin bij de kaart of kies hieronder een onderwerp.</span></p>
+    </div>
+
+    <details class="reading-details">
+      <summary><span class="ui-en">About the data &amp; key figures</span><span class="ui-nl">Over de data &amp; kerncijfers</span></summary>
       <p class="lead-copy" data-i18n-html="heroLeadHtml">
         Traceable engineering reference across all five Enexis service provinces covering 119 HS/MS substation records (118 physical sites in <em>Bijlage 10.2&ndash;10.6</em>; 120 active Oct 2026), 549 <em>congestieonderzoeken</em>, 20 industrial clusters, 65 formal schema fields, 33 interventions, and 112 bilingual terms.
       </p>
-    </div>
-
     <div class="hero-kpi-strip">
       <div class="kpi-card">
         <div class="kpi-label" data-i18n="kpi1Label">Primary Substations</div>
@@ -378,7 +384,7 @@ def build_html() -> None:
       <div class="kpi-card">
         <div class="kpi-label" data-i18n="kpi2Label">2026 Afname Deficit (KM)</div>
         <div class="kpi-figure"><span id="hero-kpi-mw" data-num-val="1252.6">1,252.6</span> <span class="kpi-unit" data-i18n="kpi2Unit">MW</span></div>
-        <div class="kpi-sub" data-i18n="kpi2Sub">2,852.8 MW by 2035 &bull; Tabel 6.5: 1,267 MW</div>
+        <div class="kpi-sub" data-i18n="kpi2Sub">2,852.8 MW in 2035 • non-coincident station sum</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label" data-i18n="kpi3Label">2026 Flexibility Need</div>
@@ -388,35 +394,45 @@ def build_html() -> None:
       <div class="kpi-card">
         <div class="kpi-label" data-i18n="kpi4Label">Connection Queue (H1 '26)</div>
         <div class="kpi-figure"><span id="hero-kpi-queue" data-num-val="11128">11,128</span> <span class="kpi-unit" data-i18n="kpi4Unit">grootverbruik</span></div>
-        <div class="kpi-sub" data-i18n="kpi4Sub">&gt;85k homes queued &bull; 195 MW released Oct '26</div>
+        <div class="kpi-sub" data-i18n="kpi4Sub">Queue snapshot • capacity releases are conditional</div>
       </div>
     </div>
 
-    <nav class="tablist" role="tablist" data-flip-group="main-tabs" aria-label="Enexis Congestion Demonstration Sections">
+    </details>
+
+  </header>
+  <div id="atlas-workspace" class="atlas-workspace">
+    <aside class="atlas-sidebar">
+      <div class="atlas-nav-heading"><span class="ui-en">Explore the atlas</span><span class="ui-nl">Verken de atlas</span></div>
+      <details id="atlas-topic-picker" class="topic-picker" open>
+        <summary><span class="topic-picker-label"><span class="ui-en">Choose a topic</span><span class="ui-nl">Kies een onderwerp</span></span><span id="atlas-current-topic">GIS Atlas</span></summary>
+    <nav class="tablist" role="tablist" aria-orientation="vertical" data-flip-group="main-tabs" aria-label="Enexis Congestion Demonstration Sections">
       <button type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="tab-map" id="btn-tab-map" class="tab-btn" data-action="switch-tab" data-tab="tab-map" title="1. Official PDOK GIS Map &amp; Provincial/Station Inspector"><span class="tab-num">01</span><span class="ellipsis-guard" data-i18n="tab1">GIS Atlas</span><span class="count-pill" id="tabpill-map">119</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-network" id="btn-tab-network" class="tab-btn" data-action="switch-tab" data-tab="tab-network" title="2. Multi-Voltage Architecture &amp; Exact AC DistFlow Solver"><span class="tab-num">02</span><span class="ellipsis-guard" data-i18n="tab2">Network &amp; DistFlow</span><span class="count-pill" id="tabpill-network">6 sw</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-contributors" id="btn-tab-contributors" class="tab-btn" data-action="switch-tab" data-tab="tab-contributors" title="3. Congestion Contributors &amp; 20 Regional Industrial Clusters"><span class="tab-num">03</span><span class="ellipsis-guard" data-i18n="tab3">Clusters &amp; Demand</span><span class="count-pill" id="tabpill-clusters">20</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-stations" id="btn-tab-stations" class="tab-btn" data-action="switch-tab" data-tab="tab-stations" title="4. Verbatim 119 HS/MS Stations Explorer"><span class="tab-num">04</span><span class="ellipsis-guard" data-i18n="tab4">Stations Register</span><span class="count-pill" id="tabpill-stations">119</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-schema" id="btn-tab-schema" class="tab-btn" data-action="switch-tab" data-tab="tab-schema" title="5. Formal 65-Column Data Schema &amp; Primary-Source Lineage"><span class="tab-num">05</span><span class="ellipsis-guard" data-i18n="tab5">Data Schema</span><span class="count-pill" id="tabpill-schema">65</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-solutions" id="btn-tab-solutions" class="tab-btn" data-action="switch-tab" data-tab="tab-solutions" title="6. Deployed Solutions, Active Field Pilots &amp; R&amp;D Leads"><span class="tab-num">06</span><span class="ellipsis-guard" data-i18n="tab6">Solutions &amp; Pilots</span><span class="count-pill" id="tabpill-solutions">33</span></button>
-      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-audit" id="btn-tab-audit" class="tab-btn" data-action="switch-tab" data-tab="tab-audit" title="7. Primary-Source HTTP-200 Audit Ledger"><span class="tab-num">07</span><span class="ellipsis-guard" data-i18n="tab7">Source Audit</span><span class="count-pill" id="tabpill-audit">48</span></button>
+      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-audit" id="btn-tab-audit" class="tab-btn" data-action="switch-tab" data-tab="tab-audit" title="7. Sources and Evidence Status"><span class="tab-num">07</span><span class="ellipsis-guard" data-i18n="tab7">Source Audit</span><span class="count-pill" id="tabpill-audit">48</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-glossary" id="btn-tab-glossary" class="tab-btn" data-action="switch-tab" data-tab="tab-glossary" title="8. Complete Dutch, English &amp; Domain-Preserved Glossary (Shortcut: G)"><span class="tab-num">08</span><span class="ellipsis-guard" data-i18n="tab8">Glossary</span><span class="count-pill" id="tabpill-glossary">112</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-market" id="btn-tab-market" class="tab-btn" data-action="switch-tab" data-tab="tab-market" title="9. Dutch Energy Industry Architecture, EDSN &amp; Market Shares (Shortcut: M)"><span class="tab-num">09</span><span class="ellipsis-guard" data-i18n="tab9">NL Energy Market</span><span class="count-pill" id="tabpill-market">24</span></button>
       <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-congestion" id="btn-tab-congestion" class="tab-btn" data-action="switch-tab" data-tab="tab-congestion" title="10. Network Congestion Economics, International Benchmarks &amp; Top-5 Ranked Solutions (Shortcut: C / 0)"><span class="tab-num">10</span><span class="ellipsis-guard" data-i18n="tab10">Congestion &amp; Top 5</span><span class="count-pill" id="tabpill-congestion">28</span></button>
     </nav>
-  </header>
+      </details>
+    </aside>
+    <div id="atlas-panels" class="atlas-panels">
 
   <!-- TAB 1: INTERACTIVE PDOK MAP -->
   <section id="tab-map" role="tabpanel" aria-labelledby="btn-tab-map" class="tab-panel">
     <div class="map-layout">
-      <div class="card">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="card atlas-map-card">
+        <div class="map-introduction">
           <div>
-            <h2 data-i18n="mapTitle">Provincial GIS Atlas: 119 Substation Records &amp; 20 Industrial Clusters</h2>
-            <p class="text-xs text-muted" data-i18n-html="mapSubHtml">Kadaster/CBS boundaries (&phi;<sub>0</sub> = 52.15&deg;N, EPSG:4326 &harr; RD EPSG:28992). Scroll or drag to zoom and pan; select any province or marker to inspect.</p>
+            <h2 data-i18n="mapTitle">Explore the grid</h2>
+            <p class="text-xs text-muted" data-i18n-html="mapSubHtml">Select a province or station to see its data.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label for="map-color-mode" class="sr-only">Map Layer Metric</label>
+          <div class="map-metric-controls">
+            <label for="map-color-mode" class="map-control-label"><span class="ui-en">Show on the map</span><span class="ui-nl">Toon op de kaart</span></label>
             <select id="map-color-mode" class="ctrl-input">
               <option value="afname_2026" data-i18n="optMapAfname26">Metric: 2026 Afname Deficit (MW, Bijlage 10.2)</option>
               <option value="flex_2026_a" data-i18n="optMapFlex26A">Metric: 2026 Afname Flex Need (MWh, Bijlage 10.6)</option>
@@ -432,6 +448,8 @@ def build_html() -> None:
           </div>
         </div>
 
+        <details class="reading-details map-filters">
+          <summary><span class="ui-en">Find a station or region</span><span class="ui-nl">Zoek een station of regio</span></summary>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex flex-wrap gap-1" data-flip-group="prov-zoom" role="group" aria-label="Quick Zoom to Province">
             <button type="button" class="btn-chip active" tabindex="0" id="zbtn-ALL" data-action="zoom-prov" data-prov="ALL" data-i18n="zbtnAll">Full NL</button>
@@ -446,9 +464,9 @@ def build_html() -> None:
             <select id="map-quick-jump" class="ctrl-input" style="max-width:225px;">
               <option value="" data-i18n="jumpPlaceholder">Jump to station or cluster...</option>
             </select>
-            <button type="button" class="btn-chip mobile-inspector-jump" data-action="scroll-to-inspector" title="Scroll down to Inspector details" data-i18n="btnDetails">Details &darr;</button>
           </div>
         </div>
+        </details>
 
         <div class="svg-wrap" id="map-svg-container">
           <svg id="nl-map-svg" viewBox="0 0 620 720" style="width:100%; height:575px; display:block; user-select:none;" aria-label="Interactive Map of Enexis Netbeheer Regions and Substations">
@@ -500,24 +518,33 @@ def build_html() -> None:
             <button type="button" class="zoom-btn" title="Reset View (Z)" aria-label="Reset Map View" data-action="zoom-prov" data-prov="ALL">&#8634;</button>
           </div>
 
+          <!-- D-36: LIVE CURSOR COORDINATE TELEMETRY (WGS84 + RD EPSG:28992) -->
+          <div id="map-coord-hud" class="coord-hud mono tabular-nums" aria-hidden="true">52.15&deg;N, 5.39&deg;E &bull; RD (155000, 463000) &bull; 1.0x</div>
+        </div>
+        <div class="map-selection-row">
+          <div><div class="map-selection-label"><span class="ui-en">Selected on the map</span><span class="ui-nl">Geselecteerd op de kaart</span></div><strong id="map-current-selection">Noord-Brabant</strong></div>
+          <button type="button" class="btn-chip" data-action="scroll-to-inspector"><span class="ui-en">View details &darr;</span><span class="ui-nl">Bekijk details &darr;</span></button>
+        </div>
           <div class="legend-box">
-            <div class="font-semibold mb-1" id="map-legend-title" data-i18n="legendTitle">Cartographic Legend (Bijlage 10.2 / 10.4)</div>
-            <div data-i18n-html="leg1Html"><span style="color:#dc2626;">&#9679;</span> Severe Deficit (&ge;20 MW) / Fase 2 CM</div>
-            <div data-i18n-html="leg2Html"><span style="color:#d97706;">&#9679;</span> Moderate Deficit / Fase 1 or 1a</div>
-            <div data-i18n-html="leg3Html"><span style="color:#059669;">&#9679;</span> 0 MW Local Deficit / Fase 0</div>
+            <div class="font-semibold mb-1" id="map-legend-title">2026 demand deficit · MW</div>
+            <div id="map-legend-high"></div>
+            <div id="map-legend-mid"></div>
+            <div id="map-legend-low"></div>
             <div data-i18n-html="leg4Html"><span style="color:var(--map-cluster-fill);">&#9670;</span> Regional Industrial Cluster (20)</div>
             <div class="text-muted mt-1" style="font-size:10.5px;" data-i18n-html="leg5Html">&#9476;&#9476; Dashed line = TenneT 380 kV corridor</div>
           </div>
 
-          <!-- D-36: LIVE CURSOR COORDINATE TELEMETRY (WGS84 + RD EPSG:28992) -->
-          <div id="map-coord-hud" class="coord-hud mono tabular-nums" aria-hidden="true">52.15&deg;N, 5.39&deg;E &bull; RD (155000, 463000) &bull; 1.0x</div>
-        </div>
+        <details class="reading-details map-source-note">
+          <summary><span class="ui-en">Map coverage &amp; sources</span><span class="ui-nl">Kaartbereik &amp; bronnen</span></summary>
+          <p class="text-xs text-muted"><span class="ui-en">119 substation records (118 physical sites), 20 industrial clusters. Kadaster/CBS boundaries; EPSG:4326 ↔ RD EPSG:28992, reference latitude 52.15°N. Marker colours describe the selected metric, not connection availability.</span><span class="ui-nl">119 stationsrecords (118 fysieke locaties), 20 industrieclusters. Kadaster/CBS-grenzen; EPSG:4326 ↔ RD EPSG:28992, referentiebreedte 52,15°N. De markerkleur beschrijft de gekozen maatstaf, niet de aansluitcapaciteit.</span></p>
+        </details>
       </div>
 
       <div class="flex inspector-cq-wrap" style="flex-direction:column; gap:18px;">
         <div id="map-inspector" class="card" style="flex:1;" aria-live="polite" data-spotlight></div>
+      </div>
 
-        <div class="card" data-scroll-reveal>
+        <div class="card map-regional-card" data-scroll-reveal>
           <div class="section-kicker" data-i18n="regKicker">Regional Breakdown</div>
           <h3 data-i18n="regTitle">Five-Province Congestion Summary (IP 2026&ndash;2035)</h3>
           <div style="overflow-x:auto;" class="mt-2">
@@ -586,7 +613,6 @@ def build_html() -> None:
             <p class="text-xs text-muted mt-2" data-i18n-html="regFootHtml">*Vierverlaten 10 &amp; Vierverlaten 20 share one physical Groningen substation (118 physical sites in Bijlage 10.2; 120 active stations Oct 2026). MW figures are non-coincident station sums prior to expansions.</p>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
@@ -597,7 +623,7 @@ def build_html() -> None:
         <div>
           <div class="section-kicker" data-i18n="archKicker">System Architecture</div>
           <h2 data-i18n="archTitle">Multi-Voltage Network Hierarchy (TenneT EHV &rarr; Enexis HS/MS &rarr; TS/MS-T &rarr; MS-D &rarr; LS)</h2>
-          <p class="text-xs text-muted" data-i18n-html="archSubHtml">Audited against Enexis <em>Definitief Investeringsplan 2026–2035</em> (Tabel 2.1 p. 14, Section 6.2.3 p. 59) and Enexis <em>Jaarverslag 2025</em> (CODATA 2025/2026 standard).</p>
+          <p class="text-xs text-muted" data-i18n-html="archSubHtml">Network structure and planning values from Enexis documents. Technical scenarios and derived quantities require separate validation.</p>
         </div>
         <span class="badge" data-i18n="archBadge">117,900 km Active Grid &bull; 2.99M Connections</span>
       </div>
@@ -673,12 +699,12 @@ def build_html() -> None:
         <div class="subcard">
           <div class="section-kicker" data-i18n="tier2Kicker">Tier 2 &bull; Primary HS/MS</div>
           <div class="text-sm font-bold" data-i18n="tier2Title">119 Records (118 Sites)</div>
-          <p class="text-xs text-muted mt-2" data-i18n-html="tier2BodyHtml">Standard module: 100 MVA transformer + 43/86 MVA blocks (max 344 MW). IP 2026 plans 130 expansions and 42 new stations.</p>
+          <p class="text-xs text-muted mt-2" data-i18n-html="tier2BodyHtml">Station modules and reinforcement plans depend on site and design. Equipment MVA ratings are not deliverable MW without power factor and operational constraints.</p>
         </div>
         <div class="subcard">
           <div class="section-kicker" data-i18n="tier3Kicker">Tier 3 &bull; TS &amp; MS-T</div>
           <div class="text-sm font-bold" data-i18n="tier3Title">~1,460 MS Regelstations</div>
-          <p class="text-xs text-muted mt-2" data-i18n-html="tier3BodyHtml">20 kV, 10 kV, 30 kV (Moerdijk) plus 100 km TS (50 kV, Limmel). Upgrading 10&rarr;20 kV doubles MVA and cuts I&sup2;R loss by 75%.</p>
+          <p class="text-xs text-muted mt-2" data-i18n-html="tier3BodyHtml">At equal power and conductor resistance, doubling voltage halves current and reduces I²R loss by 75%. Application requires suitable insulation, equipment and protection.</p>
         </div>
         <div class="subcard">
           <div class="section-kicker" data-i18n="tier4Kicker">Tier 4 &bull; MS-D Rings</div>
@@ -697,10 +723,8 @@ def build_html() -> None:
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
           <div class="section-kicker" data-i18n="dfKicker">Power-Flow Simulation</div>
-          <h2 data-i18n="dfTitle">Exact AC Radial DistFlow Solver (Zwolle Hessenweg [ZLH] &harr; Zwolle Frankhuis [ZLF])</h2>
-          <p class="text-xs text-muted" data-i18n-html="dfSubHtml">
-            In-browser Farivar–Low AC branch power flow on a stylized 7.30 km 10/20 kV benchmark ring (&nu; = 6 &minus; 7 + 2 = 1 <em>netopening</em>; physical OSM switchyard chord = 8.36 km / ~11.0 km routed trench; live cross-pocket transfer requires TenneT Zwolle West [128.7%] clearance + ANSI 25 synchro-check or SiC SOP).
-          </p>
+          <h2 data-i18n="dfTitle">Illustrative radial AC DistFlow simulator</h2>
+          <p class="text-xs text-muted" data-i18n-html="dfSubHtml">Synthetic 7.30 km benchmark ring with authored assumptions; not a measured Zwolle network, operational switching instruction or validated inter-substation connection.</p>
         </div>
         <div class="flex flex-wrap items-center gap-1" data-flip-group="df-presets" role="group" aria-label="AC DistFlow Switch Presets">
           <button type="button" class="btn-chip active" tabindex="0" id="df-preset-E_TIE_4_5" data-action="set-switch" data-edge="E_TIE_4_5" data-i18n="dfPresetBase">Baseline (E_TIE_4_5)</button>
@@ -732,7 +756,7 @@ def build_html() -> None:
           </div>
           <div class="subcard" style="padding:12px 14px;">
             <div class="flex items-center justify-between text-xs mb-1">
-              <span class="font-semibold" data-i18n="dfVoltTitle">Nodal Voltage Profile Along Ring (EN 50160 Statutory Floor = 0.9500 p.u.)</span>
+              <span class="font-semibold" data-i18n="dfVoltTitle">Nodal voltage profile — model threshold 0.95 p.u.</span>
               <span id="df-volt-caption" class="text-muted">ZLH &rarr; N1..N5 &rarr; ZLF</span>
             </div>
             <svg id="distflow-voltage-svg" viewBox="0 0 780 112" style="width:100%; display:block;" aria-label="Live Nodal Voltage Profile Chart"></svg>
@@ -748,7 +772,7 @@ def build_html() -> None:
     <div class="card mb-4">
       <div class="section-kicker" data-i18n="contribKicker">Demand &amp; Feed-In Attribution</div>
       <h2 data-i18n="contribTitle">Primary Contributors to Enexis Grid Congestion</h2>
-      <p class="text-xs text-muted mb-3" data-i18n-html="contribSubHtml">Audited separation of Enexis substation flexibility bottlenecks (<em>Bijlage 10.6</em>), TSO/GDS vs. Enexis MS industrial demand (<em>Tabel 5.3</em> vs. <em>CES 3.0</em>), distributed generation (<em>Tabel 2.1</em>), and winter heat-pump coincidence (<em>Bijlage 10.15</em>).</p>
+      <p class="text-xs text-muted mb-3" data-i18n-html="contribSubHtml">Station flexibility comes from planning appendices; industrial allocations are authored scenarios. These categories have different scope and are not measured causal contributions.</p>
 
       <div class="grid-2">
         <!-- Horizon-Consistent Top Substation Contributors -->
@@ -775,10 +799,8 @@ def build_html() -> None:
         <div class="subcard">
           <div class="section-kicker" data-i18n="c2Kicker">2. Industrial Load Boundary: TSO/GDS vs. Enexis DSO</div>
           <div class="text-sm font-bold" data-i18n="c2Title">Enexis DSO Industry: 3.6 GW ('25) &rarr; 5.8 GW [KM] / 6.4 GW [EV] ('35)</div>
-          <p class="text-xs text-muted mt-1 mb-2" data-i18n="c2Lead">
-            Across all voltage tiers, the 20 regional clusters represent ~2,408 MW triangulated baseload plus +9,640 MW planned 2030–35 electrification (12.05 GW combined):
-          </p>
-          <div class="bar-track mb-2" style="height:8px;" title="2030-2035 Planned Electrification Split (+9,640 MW): 57.4% Direct TenneT/GDS | 33.5% Mixed TSO+DSO | 9.1% Enexis MS Primary">
+          <p class="text-xs text-muted mt-1 mb-2" data-i18n="c2Lead">Illustrative scenario for 20 clusters: about 2,408 MW baseline and +9,640 MW electrification. These are not validated plant measurements or project commitments.</p>
+          <div class="bar-track mb-2" style="height:8px;" title="Authored 2030-2035 Electrification Scenario Split (+9,640 MW): 57.4% Direct TenneT/GDS | 33.5% Mixed TSO+DSO | 9.1% Enexis MS Primary">
             <div class="bar-fill" style="width:57.4%; background:#334155;"></div>
             <div class="bar-fill" style="width:33.5%; background:#1d4ed8;"></div>
             <div class="bar-fill" style="width:9.1%; background:#059669;"></div>
@@ -786,15 +808,15 @@ def build_html() -> None:
           <div style="display:flex; flex-direction:column; gap:8px;" class="text-xs">
             <div class="card" style="padding:10px 12px; box-shadow:none;">
               <div class="flex justify-between font-semibold"><span data-i18n="c2aTitle">A. Direct TenneT EHV/HS &amp; Private GDS (4)</span><span class="badge">~700 MW &rarr; +5,530 MW (57.4%)</span></div>
-              <div class="text-muted mt-1" data-i18n="c2aBody">Eemshaven &amp; Oostpolder (+3,500 MW), Chemelot (+1,000 MW), Chemport Delfzijl (+850 MW), EMMTEC Emmen (+180 MW). Saturate upstream TenneT pockets.</div>
+              <div class="text-muted mt-1" data-i18n="c2aBody">Authored scenario (no plant-level validation): Eemshaven & Oostpolder (+3,500 MW), Chemelot (+1,000 MW), Chemport Delfzijl (+850 MW), EMMTEC Emmen (+180 MW). Saturate upstream TenneT pockets.</div>
             </div>
             <div class="card" style="padding:10px 12px; box-shadow:none;">
               <div class="flex justify-between font-semibold"><span data-i18n="c2bTitle">B. Mixed TenneT HS + Enexis MS (11)</span><span class="badge badge-blue">~1,295 MW &rarr; +3,230 MW (33.5%)</span></div>
-              <div class="text-muted mt-1" data-i18n="c2bBody">Port of Moerdijk (+950 MW; Enexis 20kV station added per Zienswijze #80), Brainport Eindhoven (+650 MW), West/Midden-Brabant (+390 MW), Central Limburg (+210 MW), East Groningen (+190 MW), Kempen/Budel (+180 MW), Twente (+160 MW).</div>
+              <div class="text-muted mt-1" data-i18n="c2bBody">Authored scenario (no plant-level validation): Port of Moerdijk (+950 MW; Enexis 20kV station added per Zienswijze #80), Brainport Eindhoven (+650 MW), West/Midden-Brabant (+390 MW), Central Limburg (+210 MW), East Groningen (+190 MW), Kempen/Budel (+180 MW), Twente (+160 MW).</div>
             </div>
             <div class="card" style="padding:10px 12px; box-shadow:none;">
               <div class="flex justify-between font-semibold"><span data-i18n="c2cTitle">C. Enexis 10/20 kV MS-Primary (5)</span><span class="badge badge-emerald">~413 MW &rarr; +880 MW (9.1%)</span></div>
-              <div class="text-muted mt-1" data-i18n-html="c2cBodyHtml">Noordoost-Brabant Veghel/Oss (+280 MW), Noord-Limburg Greenport Venlo (+240 MW), Regio Zwolle &amp; Hessenpoort (+190 MW), SW Drenthe (+95 MW), Enschede (+75 MW). <em>(10/20-regel triangulated)</em></div>
+              <div class="text-muted mt-1" data-i18n-html="c2cBodyHtml">Authored scenario (no plant-level validation): Noordoost-Brabant Veghel/Oss (+280 MW), Noord-Limburg Greenport Venlo (+240 MW), Regio Zwolle &amp; Hessenpoort (+190 MW), SW Drenthe (+95 MW), Enschede (+75 MW).</div>
             </div>
           </div>
         </div>
@@ -856,7 +878,7 @@ def build_html() -> None:
             <div class="flex justify-between mt-2"><span data-i18n="c5G2">Buurtaanpak Execution Capacity (458 / 888)</span><strong>51.6%</strong></div>
             <div class="spark-track"><div class="spark-fill" style="width:51.6%; background:#dc2626;"></div></div>
           </div>
-          <p class="text-xs text-muted" data-i18n-html="c5FootHtml">Following <code>ACM/UIT/652233</code> and the 1 Jul 2026 queue merger, &gt;200,000 KV applications left &gt;85,000 new-build homes queued; on 19 Oct 2026 Enexis released 195 MW for ~2,500 Cat 2 &amp; 3 requests.</p>
+          <p class="text-xs text-muted" data-i18n-html="c5FootHtml">Societal priority and capacity releases depend on eligibility and local headroom. An announcement does not establish completed allocations.</p>
         </div>
       </div>
     </div>
@@ -866,22 +888,22 @@ def build_html() -> None:
       <h3 data-i18n="rcTitle">Five Root Causes of Distribution Grid Congestion (IP 2026–2035)</h3>
       <div class="grid-5 mt-3 text-xs">
         <div class="subcard"><div class="font-semibold mb-1" data-i18n="rc1Title">1. Lead-Time Asymmetry (p. 62)</div><p class="text-muted" data-i18n="rc1Body">Solar parks, e-boilers, and EV hubs deploy in 6–24 months, whereas HS/MS expansions take ~5 yrs and new HS/MS stations require ~10 yrs.</p></div>
-        <div class="subcard"><div class="font-semibold mb-1" data-i18n="rc2Title">2. Technician &amp; Maakbaarheidsgat (p. 33)</div><p class="text-muted" data-i18n="rc2Body">Record €6,910M feasible 2026–28 budget (+44.4% vs IP2024) leaves a €514M maakbaarheidsgat and caps Buurtaanpak at 458 of 888 buurten (51.6%).</p></div>
-        <div class="subcard"><div class="font-semibold mb-1" data-i18n="rc3Title">3. Spatial &amp; Nitrogen Delays (p. 112)</div><p class="text-muted" data-i18n="rc3Body">In Bijlage 10.3, &gt;40 of ~90 HS/MS station projects suffered schedule delays (&gt;1 yr avg) due to 2–45 ha land acquisition, Omgevingswet appeals, and nitrogen permits.</p></div>
-        <div class="subcard"><div class="font-semibold mb-1" data-i18n="rc4Title">4. Legacy 10 kV &amp; N-1 Reserve (p. 23)</div><p class="text-muted" data-i18n="rc4Body">10 kV cables carry half the power of 20 kV cables at 4x the % voltage drop, while static N-1 rules held back reserve transformers prior to FUN (542 MW in '25).</p></div>
-        <div class="subcard"><div class="font-semibold mb-1" data-i18n="rc5Title">5. Non-Coincident GTV Booking</div><p class="text-muted" data-i18n="rc5Body">Individual firms book static peak GTV even when park simultaneity is ~0.31 (e.g., Enexis's 1st GTO at Pannenweg II Nederweert: 14 firms inside 493 kW GTV).</p></div>
+        <div class="subcard"><div class="font-semibold mb-1" data-i18n="rc2Title">2. Technician &amp; Maakbaarheidsgat (p. 33)</div><p class="text-muted" data-i18n="rc2Body">Record €6,910M feasible 2026–28 budget (+44.4% vs IP2024) leaves a €520M planning gap (Table 4.1) and plans 458 feasible neighborhood upgrades against 888 required (51.6%); this is not a completed-work rate.</p></div>
+        <div class="subcard"><div class="font-semibold mb-1" data-i18n="rc3Title">3. Spatial &amp; Nitrogen Delays (p. 112)</div><p class="text-muted" data-i18n="rc3Body">Land acquisition, permitting and nitrogen restrictions can delay projects. Magnitude and duration require project-level evidence.</p></div>
+        <div class="subcard"><div class="font-semibold mb-1" data-i18n="rc4Title">4. Legacy 10 kV &amp; N-1 Reserve (p. 23)</div><p class="text-muted" data-i18n="rc4Body">Voltage uprating can improve utilization with suitable equipment and protection. N-1 and flexible operation remain dependent on network design and permitted contingencies.</p></div>
+        <div class="subcard"><div class="font-semibold mb-1" data-i18n="rc5Title">5. Non-Coincident GTV Booking</div><p class="text-muted" data-i18n="rc5Body">Contracted peaks may be non-coincident. A GTO requires group and network assessment; the Pannenweg announcement does not establish a universal coincidence factor or 493 kW for 14 firms.</p></div>
       </div>
     </div>
 
     <div class="card mt-4" data-scroll-reveal>
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <div class="section-kicker" data-i18n="clRegKicker">Industrial Electrification Register &bull; 10/20-Regel Triangulated</div>
+          <div class="section-kicker" data-i18n="clRegKicker">Industrial electrification • authored scenario</div>
           <div class="flex items-center gap-2">
             <h3 data-i18n="clRegTitle">All 20 Regional Industrial Clusters Register</h3>
             <span id="cluster-count-badge" class="badge">Showing 20 of 20</span>
           </div>
-          <p class="text-xs text-muted mt-1" data-i18n-html="clRegSubHtml">Click any row to inspect on the map, use <code>Click / Shift+Click / Alt+Click</code> on Copy chips, or export the audited 22-column CSV.</p>
+          <p class="text-xs text-muted mt-1" data-i18n-html="clRegSubHtml">MW, process and emissions figures are authored estimates without plant-level validation. Corporate notes are unverified. Select a row for map inspection or export the CSV.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <label for="cluster-domain-filter" class="sr-only">Filter industrial clusters by grid domain</label>
@@ -926,12 +948,15 @@ def build_html() -> None:
             <h2 data-i18n="stTitle">Complete Verbatim Register of All 119 Enexis HS/MS Assessment Records</h2>
             <span id="station-count-badge" class="badge badge-blue">Showing 119 of 119 records</span>
           </div>
-          <p class="text-xs text-muted mt-1" data-i18n-html="stSubHtml">Transcribed 1:1 from <em>Definitief Investeringsplan 2026–2035</em> with PDOK RD coordinates. Click any row to fly to station on the GIS map.</p>
+          <p class="text-xs text-muted mt-1" data-i18n-html="stSubHtml">Station values from the investment plan, with separately assembled coordinates. Source parity does not prove exact physical location; select a row for map inspection.</p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <label for="station-search" class="sr-only">Search stations</label>
+        <div class="table-toolbar">
+          <div class="filter-field">
+          <label for="station-search"><span class="ui-en">Search stations</span><span class="ui-nl">Zoek stations</span></label>
           <input id="station-search" type="text" class="ctrl-input" data-i18n-placeholder="stSearchPlaceholder" placeholder="Search station, ID (-a/-o), phase, IBN..." />
-          <label for="station-prov-filter" class="sr-only">Filter by province</label>
+          </div>
+          <div class="filter-field">
+          <label for="station-prov-filter"><span class="ui-en">Province</span><span class="ui-nl">Provincie</span></label>
           <select id="station-prov-filter" class="ctrl-input">
             <option value="ALL" data-i18n="optStProvAll">All 5 Provinces (119 records)</option>
             <option value="Noord-Brabant" data-i18n="optStProvNB">Noord-Brabant (34)</option>
@@ -940,7 +965,9 @@ def build_html() -> None:
             <option value="Groningen">Groningen (15)</option>
             <option value="Drenthe">Drenthe (12)</option>
           </select>
-          <label for="station-sort" class="sr-only">Sort stations</label>
+          </div>
+          <div class="filter-field">
+          <label for="station-sort"><span class="ui-en">Sort by</span><span class="ui-nl">Sorteer op</span></label>
           <select id="station-sort" class="ctrl-input">
             <option value="flex_2026_desc" data-i18n="optSortF26">Sort: 2026 Total Flex (MWh) High &rarr; Low</option>
             <option value="flex_2030_desc" data-i18n="optSortF30">Sort: 2030 Total Flex (MWh) High &rarr; Low</option>
@@ -950,6 +977,7 @@ def build_html() -> None:
             <option value="def_2035_o_desc" data-i18n="optSortD35O">Sort: 2035 Opwek Deficit (MW) High &rarr; Low</option>
             <option value="name_asc" data-i18n="optSortName">Sort: Station Name (A &rarr; Z)</option>
           </select>
+          </div>
           <button type="button" class="btn-chip" data-action="export-stations-csv" data-i18n="btnExportStations">&#8681; Export 119 Stations CSV</button>
         </div>
       </div>
@@ -959,8 +987,8 @@ def build_html() -> None:
         <table>
           <thead>
             <tr>
-              <th data-i18n="thStProv">Province</th>
               <th data-i18n="thStName">Station (Voltage &amp; RD)</th>
+              <th data-i18n="thStProv">Province</th>
               <th data-i18n="thStIds">IDs &amp; Copy</th>
               <th class="text-right" data-i18n="thStD1A">1st-Yr Afname</th>
               <th class="text-right" data-i18n="thStD35A">'35 Afname</th>
@@ -1037,7 +1065,7 @@ def build_html() -> None:
             <h2 data-i18n="solTitle">Enexis Grid Congestion Solutions: Deployed (12), Live Trials (12) &amp; R&amp;D Leads (9)</h2>
             <span id="sol-count-badge" class="badge badge-emerald">Showing 33 of 33 entries</span>
           </div>
-          <p class="text-xs text-muted mt-1" data-i18n="solSub">Every solution, live Enexis field pilot (2024–2027), and quantitative research lead is mapped to target voltage bottlenecks, measured/simulated MW impact, and verified HTTP-200 source URLs.</p>
+          <p class="text-xs text-muted mt-1" data-i18n="solSub">Solutions, pilots and research proposals with source references. Reported outcomes, estimates and synthetic scenarios have different evidence status.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <div class="flex flex-wrap gap-1" data-flip-group="sol-tiers" role="group" aria-label="Filter by Solution Maturity Tier">
@@ -1061,12 +1089,12 @@ def build_html() -> None:
     <div class="card">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <div class="section-kicker" data-i18n="audKicker">Primary-Source Provenance &bull; Live HTTP-200 Verified</div>
+          <div class="section-kicker" data-i18n="audKicker">Source provenance and substantive evidence status</div>
           <div class="flex flex-wrap items-center gap-2">
-            <h2 data-i18n="audTitle">Zero-Hallucination Primary-Source Data Audit Ledger</h2>
-            <span id="audit-count-badge" class="badge badge-emerald">Showing 48 of 48 HTTP-200 Verified</span>
+            <h2 data-i18n="audTitle">Source Evidence & Review Status</h2>
+            <span id="audit-count-badge" class="badge badge-emerald">Showing 48 of 48 Source linked</span>
           </div>
-          <p class="text-xs text-muted mt-1" data-i18n="audSub">Every metric, station deficit, coordinate layer, M&amp;A restructuring, Enexis field trial, and ACM regulatory code decision is audited with exact publication/reference dates and live primary URLs.</p>
+          <p class="text-xs text-muted mt-1" data-i18n="audSub">URL availability does not verify a claim. Check source, date, scope and limitations; incomplete or unverified claims remain identified.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex flex-wrap gap-1" data-flip-group="audit-cats" role="group" aria-label="Filter Audit Ledger by Category">
@@ -1078,7 +1106,7 @@ def build_html() -> None:
             <button type="button" class="btn-chip" tabindex="-1" id="audcat-PILOT" data-action="set-audit-cat" data-cat="PILOT" data-i18n="audCatPilot">Trials &amp; Multi-Carrier (14)</button>
           </div>
           <label for="audit-search" class="sr-only">Filter audit ledger</label>
-          <input id="audit-search" type="text" class="ctrl-input" data-i18n-placeholder="audSearchPlaceholder" placeholder="Filter 48 audited sources..." />
+          <input id="audit-search" type="text" class="ctrl-input" data-i18n-placeholder="audSearchPlaceholder" placeholder="Filter source references..." />
         </div>
       </div>
       <div id="audit-empty-wrap"></div>
@@ -1171,19 +1199,24 @@ def build_html() -> None:
 {congestion_section_html}
   </section>
 
+    </div>
+  </div>
   <footer class="card mt-4 text-xs text-muted text-center" style="padding:14px 18px;">
     <strong>Netherlands &amp; Enexis Grid Congestion Suite (v2.2)</strong> &bull;
     <a href="pages/start.html">Starting Portal</a> &bull;
     <a href="pages/grid_congestion_nl.html">Network Congestion &amp; Top-5 Solutions</a> &bull;
     <a href="pages/energy_market_nl.html">NL Energy Market &amp; EDSN</a> &bull;
     <a href="pages/grid_congestion_3d.html">3D Substation Twin</a> &bull;
+    <a href="hackathon-idea-prep.html">Hackathon Prep</a> &bull;
+    <a href="hackathon-solution-draft/index.html">Solution Drafts</a> &bull;
     <a href="docs/Enexis_Grid_Congestion_Technical_Report.md">Technical Monograph</a>
   </footer>
 
-</div>
+</main>
 {STUDIO_MODALS_HTML}
 
 <script>
+{SOURCE_LINK_JS}
   const STATIONS = {json.dumps(stations_data, ensure_ascii=False)};
   const CLUSTERS = {json.dumps(clusters_data, ensure_ascii=False)};
   const AUDIT_LEDGER = {json.dumps(full_audit_ledger, ensure_ascii=False)};
@@ -1372,6 +1405,23 @@ def build_html() -> None:
     window.addEventListener('mouseup', () => {{ isPanning = false; }});
   }})();
 
+  function syncTopicNavigation() {{
+    const label = document.getElementById('atlas-current-topic');
+    const active = document.querySelector('.tab-btn[aria-selected="true"] .ellipsis-guard');
+    if (label && active) label.textContent = active.textContent;
+  }}
+
+  function revealActiveTopic(closeChooser = false) {{
+    const picker = document.getElementById('atlas-topic-picker');
+    const mobile = window.matchMedia('(max-width: 900px)').matches;
+    if (mobile && closeChooser && picker && picker.open) {{
+      picker.open = false;
+      picker.querySelector('summary').focus({{ preventScroll: true }});
+    }}
+    const workspace = document.getElementById('atlas-workspace');
+    if (workspace) window.scrollTo({{ top: workspace.getBoundingClientRect().top + window.scrollY - (mobile ? 16 : 96), behavior: 'auto' }});
+  }}
+
   function switchTab(tabId, skipUrl = false) {{
     const panel = document.getElementById(tabId);
     if (!panel) return;
@@ -1384,6 +1434,7 @@ def build_html() -> None:
       el.setAttribute('tabindex', isSel ? '0' : '-1');
     }});
     panel.classList.remove('hidden');
+    syncTopicNavigation();
     syncFlipGlider('main-tabs');
     panel.querySelectorAll('[data-flip-group]').forEach(g => syncFlipGlider(g, true));
     cascadeReveal(`#${{tabId}} > .card, #${{tabId}} .map-layout > .card, #${{tabId}} .sol-card`, 'tab-transient');
@@ -1454,6 +1505,9 @@ def build_html() -> None:
   }}
 
   function renderSelectionRing() {{
+    const selectionLabel = document.getElementById('map-current-selection');
+    if (selectionLabel) selectionLabel.textContent = selectedItem.type === 'province'
+      ? fmtProv(selectedItem.id) : (selectedItem.type === 'station' ? STATIONS[selectedItem.id]?.name : CLUSTERS[selectedItem.id]?.name) || '';
     const selLayer = document.getElementById('map-selection-layer');
     selLayer.innerHTML = '';
     if (selectedItem.type === 'station') {{
@@ -1469,9 +1523,33 @@ def build_html() -> None:
     }}
   }}
 
+  function updateMapLegend(mode, showClusters) {{
+    const nl = currentLangMode === 'nl';
+    const mixed = currentLangMode === 'en-nl';
+    const legends = {{
+      afname_2026: [nl ? 'Afnametekort 2026 · MW' : '2026 demand deficit · MW', '≥ 20 MW', '> 0 – < 20 MW', '0 MW'],
+      flex_2026_a: [nl ? 'Flexbehoefte afname 2026 · MWh' : '2026 demand flexibility · MWh', '≥ 10,000 MWh', '> 0 – < 10,000 MWh', '0 MWh'],
+      flex_2026_o: [nl ? 'Flexbehoefte opwek 2026 · MWh' : '2026 feed-in flexibility · MWh', '≥ 500 MWh', '> 0 – < 500 MWh', '0 MWh'],
+      enexis_phase: [nl ? 'Enexis · lokale afnamefase' : 'Enexis · local demand phase', nl ? 'Fase 2' : 'Phase 2', nl ? 'Fase 1 / 1a' : 'Phase 1 / 1a', nl ? 'Fase 0' : 'Phase 0'],
+      tennet_phase: [nl ? 'TenneT · bovenliggende afnamefase' : 'TenneT · upstream demand phase', nl ? 'Fase 2' : 'Phase 2', nl ? 'Fase 1 / 1a' : 'Phase 1 / 1a', nl ? 'Fase 0' : 'Phase 0'],
+      opwek_2035: [nl ? 'Opwektekort 2035 · MW' : '2035 feed-in deficit · MW', '≥ 30 MW', '> 0 – < 30 MW', '0 MW']
+    }};
+    const labels = legends[mode] || legends.afname_2026;
+    const appendix = mode.startsWith('flex_') ? '10.6' : mode.endsWith('_phase') ? '10.4' : '10.2';
+    const title = mixed ? labels[0].replace('demand', 'Afname').replace('feed-in', 'Opwek') : labels[0];
+    document.getElementById('map-legend-title').textContent = title + ' · ' + (nl || mixed ? 'Bijlage ' : 'Appendix ') + appendix;
+    ['high', 'mid', 'low'].forEach((level, index) => {{
+      const colour = ['#dc2626', '#d97706', '#059669'][index];
+      const label = nl ? labels[index + 1].replaceAll('10,000', '10.000') : mixed ? labels[index + 1].replace('Phase', 'Fase') : labels[index + 1];
+      document.getElementById('map-legend-' + level).innerHTML = `<span style="color:${{colour}};" aria-hidden="true">●</span> ${{escapeHtml(label)}}`;
+    }});
+    document.querySelector('[data-i18n-html="leg4Html"]').hidden = !showClusters;
+  }}
+
   function renderMapNodes() {{
     const mode = document.getElementById('map-color-mode').value;
     const showClusters = document.getElementById('toggle-clusters').checked;
+    updateMapLegend(mode, showClusters);
     const stLayer = document.getElementById('map-stations-layer');
     const clLayer = document.getElementById('map-clusters-layer');
     const tickLayer = document.getElementById('map-colocated-ticks');
@@ -1575,8 +1653,8 @@ def build_html() -> None:
     document.getElementById('map-inspector').innerHTML = `
       <div class="flex items-center justify-between mb-3" style="border-bottom:1px solid var(--border); padding-bottom:10px;">
         <div>
-          <div class="section-kicker">${{escapeHtml(p.region)}}</div>
-          <h3>${{escapeHtml(fmtProv(provName))}} — ${{profTitle}}</h3>
+          <div class="section-kicker">${{profTitle}}</div>
+          <h3>${{escapeHtml(fmtProv(provName))}}</h3>
         </div>
         <span class="badge">${{p.cm_reports}} ${{cmLbl}}</span>
       </div>
@@ -1597,14 +1675,15 @@ def build_html() -> None:
           <div class="text-muted">${{p.flex_2026_a.toLocaleString()}} A + ${{p.flex_2026_o.toLocaleString()}} O</div>
         </div>
       </div>
-      <div class="subcard mb-2 text-xs">
-        <div class="section-kicker">${{botTitle}}</div>
+      <details class="reading-details text-xs">
+        <summary>${{botTitle}}</summary>
+        <p class="text-muted mt-1">${{escapeHtml(p.region)}}</p>
         <p class="text-muted mt-1">${{escapeHtml(p.top_bottlenecks)}}</p>
-      </div>
-      <div class="subcard text-xs">
-        <div class="section-kicker">${{conTitle}}</div>
+      </details>
+      <details class="reading-details text-xs">
+        <summary>${{conTitle}}</summary>
         <p class="text-muted mt-1">${{escapeHtml(p.key_contributors)}}</p>
-      </div>
+      </details>
     `;
   }}
 
@@ -1689,8 +1768,8 @@ def build_html() -> None:
         <div class="text-muted mt-1" style="font-size:11px;"><strong>${{spAuditLbl}}:</strong> EPSG:28992 RD (${{st.rd_x}}, ${{st.rd_y}}) | WGS84 (${{st.lat}}, ${{st.lon}}) | ${{escapeHtml(st.provenance)}}</div>
         <div class="mt-2 pt-1 flex flex-wrap gap-2" style="border-top:1px solid var(--border); font-size:11px;">
           <span class="text-muted"><strong>${{linLbl}}:</strong> IP 2026 B10.2/10.3/10.4/10.6</span>
-          <a href="${{IP2026_PDF_URL}}" target="_blank" rel="noopener noreferrer">${{pdfLbl}} &nearr;</a>
-          <a href="https://www.enexis.nl/zakelijk/netcapaciteit/congestie/congestiemanagement/onderzoeken" target="_blank" rel="noopener noreferrer">${{cmPortLbl}} &nearr;</a>
+          ${{sourceLink(IP2026_PDF_URL, pdfLbl, '', pdfLbl)}}
+          ${{sourceLink('https://www.enexis.nl/zakelijk/netcapaciteit/congestie/congestiemanagement/onderzoeken', cmPortLbl, '', cmPortLbl)}}
         </div>
       </div>
     `;
@@ -1708,14 +1787,14 @@ def build_html() -> None:
     const isNl = currentLangMode === 'nl';
     const isEn = currentLangMode === 'en';
     const copyLbl = tUi('copyBtn', 'Copy');
-    const ruleBadge = isNl ? 'Getrianguleerde raming — 10/20-regel'
-      : (isEn ? 'Triangulated Estimate — 10/20 Confidentiality Rule' : 'Triangulated Estimate — 10/20-regel');
+    const ruleBadge = isNl ? 'Auteurscenario — niet per fabriek gevalideerd'
+      : (isEn ? 'Authored scenario — no plant-level validation' : 'Authored scenario — no plant-level validation');
     const kpiLoad = isNl ? 'Geramde basislast' : 'Est. Existing Load';
     const rangeLbl = isNl ? 'Bandbreedte' : 'Range';
     const combLbl = isNl ? 'Gecombineerd' : 'Combined';
     const procLbl = isNl ? 'Proces-CO2 parameters' : 'Process-CO2 Params';
     const facTitle = isNl ? 'Belangrijkste grootverbruikers' : (isEn ? 'Key Large-Scale Industrial Facilities' : 'Key Grootverbruiker Facilities');
-    const statTitle = isNl ? 'Geverifieerde industrie- & stationsstatus 2024–2026' : 'Audited 2024–2026 Industrial &amp; Station Status';
+    const statTitle = isNl ? 'Bedrijfsnotities — ongeverifieerd' : 'Corporate notes — unverified';
     const coupTitle = isNl ? 'Gekoppelde stations & Ruimtelijke herkomst' : 'Coupled Stations &amp; Spatial Provenance';
     const srcLbl = isNl ? 'Bronnen' : 'Sources';
     document.getElementById('map-inspector').innerHTML = `
@@ -1740,7 +1819,7 @@ def build_html() -> None:
           <div class="text-muted">${{rangeLbl}}: ${{escapeHtml(cl.exist_range)}}</div>
         </div>
         <div class="subcard">
-          <div class="text-muted">CES/pMIEK '30–'35</div>
+          <div class="text-muted">Authored scenario '30–'35</div>
           <div class="font-bold text-blue mt-1">+${{cl.add_mw}} MW</div>
           <div class="text-muted">${{combLbl}}: ~${{cl.exist_mw + cl.add_mw}} MW</div>
         </div>
@@ -1784,8 +1863,8 @@ def build_html() -> None:
     const isNl = currentLangMode === 'nl';
     const safeQ = escapeHtml(activeQuery || (isNl ? 'huidige filtercombinatie' : 'current filter combination'));
     const titleMsg = isNl
-      ? `Geen geverifieerde ${{escapeHtml(entityPlural)}} gevonden voor &ldquo;${{safeQ}}&rdquo;`
-      : `Zero audited ${{escapeHtml(entityPlural)}} match &ldquo;${{safeQ}}&rdquo;`;
+      ? `Geen ${{escapeHtml(entityPlural)}} gevonden voor &ldquo;${{safeQ}}&rdquo;`
+      : `No ${{escapeHtml(entityPlural)}} match &ldquo;${{safeQ}}&rdquo;`;
     const subMsg = isNl
       ? 'Alle primaire Enexis IP 2026&ndash;2035 bronrecords blijven ongewijzigd. Wis uw zoekopdracht of filters om het volledige overzicht te herstellen.'
       : 'All primary Enexis IP 2026&ndash;2035 records remain intact. Clear your active search or filter criteria to restore the full register.';
@@ -2101,7 +2180,7 @@ def build_html() -> None:
     document.getElementById('distflow-voltage-svg').innerHTML = vSvg;
     const isNl = currentLangMode === 'nl';
     const isEn = currentLangMode === 'en';
-    const vStat = res.minV >= 0.95 ? (isNl ? 'Conform EN 50160' : 'EN 50160 Compliant') : (isNl ? 'Onder 0,95 p.u. grens' : 'Below 0.95 p.u. Limit');
+    const vStat = res.minV >= 0.95 ? (isNl ? 'Boven modelgrens 0,95 p.u.' : 'Above model threshold 0.95 p.u.') : (isNl ? 'Onder 0,95 p.u. grens' : 'Below 0.95 p.u. Limit');
     document.getElementById('df-volt-caption').textContent = `Min V = ${{res.minV.toFixed(4)}} p.u. @ ${{vKv}} kV (${{vStat}})`;
 
     const lossDelta = ((res.lossKw - baseRes.lossKw) / Math.max(baseRes.lossKw, 0.01)) * 100;
@@ -2264,12 +2343,12 @@ def build_html() -> None:
       const statText = fmtInvStatus(st.inv_status);
       return `
       <tr class="clickable-row" tabindex="${{rowIdx === 0 ? '0' : '-1'}}" data-action="fly-entity" data-entity="st:${{idx}}">
-        <td class="font-semibold">${{escapeHtml(fmtProv(st.province))}}</td>
-        <td><strong title="${{escapeHtml(st.name)}} (${{escapeHtml(st.voltage)}})">${{escapeHtml(st.name)}}</strong> <span class="text-muted">(${{escapeHtml(st.voltage)}})</span><br/><span class="text-muted mono" style="font-size:10.5px;">RD: ${{st.rd_x}}, ${{st.rd_y}}</span></td>
+        <td><strong>${{escapeHtml(st.name)}}</strong><span class="table-cell-note">${{escapeHtml(st.voltage)}}</span><span class="table-cell-note mono">RD: ${{st.rd_x}}, ${{st.rd_y}}</span></td>
+        <td>${{escapeHtml(fmtProv(st.province))}}</td>
         <td class="text-muted mono">${{escapeHtml(st.id_a)}}<br/>${{escapeHtml(st.id_o)}}<br/><button type="button" class="copy-chip mt-1" data-copy-kind="station" data-copy-key="${{idx}}" title="Click: Summary &bull; Shift+Click: Markdown Row &bull; Alt+Click: JSON">${{escapeHtml(copyLbl)}}</button></td>
-        <td class="text-right ${{st.def_1st_a >= 20 ? 'text-red font-bold' : ''}}">${{st.def_1st_a.toFixed(1)}} MW <span class="text-muted">(${{st.yr_a}})</span></td>
+        <td class="text-right ${{st.def_1st_a >= 20 ? 'text-red font-bold' : ''}}">${{st.def_1st_a.toFixed(1)}} MW <span class="table-cell-note">(${{st.yr_a}})</span></td>
         <td class="text-right">${{st.def_2035_a.toFixed(1)}} MW<div class="spark-track"><div class="spark-fill" style="width:${{wA35}}%; background:#dc2626;"></div></div></td>
-        <td class="text-right">${{st.def_1st_o.toFixed(1)}} MW <span class="text-muted">(${{st.yr_o}})</span></td>
+        <td class="text-right">${{st.def_1st_o.toFixed(1)}} MW <span class="table-cell-note">(${{st.yr_o}})</span></td>
         <td class="text-right ${{st.def_2035_o >= 30 ? 'text-amber font-bold' : ''}}">${{st.def_2035_o.toFixed(1)}} MW<div class="spark-track"><div class="spark-fill" style="width:${{wO35}}%; background:#d97706;"></div></div></td>
         <td><div class="mb-1">${{phasePill(st.enexis_a)}}</div>${{phasePill(st.enexis_o)}}</td>
         <td><div class="mb-1">${{phasePill(st.tennet_a)}}</div>${{phasePill(st.tennet_o)}}</td>
@@ -2343,7 +2422,7 @@ def build_html() -> None:
       <div class="text-muted mt-1"><strong>${{granLbl}}:</strong> ${{escapeHtml(ds.record_granularity)}}</div>
       <div class="flex flex-wrap items-center justify-between gap-2 text-muted mt-1" style="border-top:1px solid var(--border); padding-top:5px;">
         <span><strong>${{refLbl}}:</strong> ${{escapeHtml(ds.reference_date)}} | <strong>${{linLbl}}:</strong> ${{escapeHtml(ds.primary_source)}}</span>
-        <a href="${{ds.source_url}}" target="_blank" rel="noopener noreferrer">${{openSrcLbl}} &nearr;</a>
+        ${{sourceLink(ds.source_url, openSrcLbl)}}
       </div>
     `;
 
@@ -2434,28 +2513,26 @@ def build_html() -> None:
         <div class="sol-card text-xs flex" tabindex="${{cardIdx === 0 ? '0' : '-1'}}" data-spotlight
              style="flex-direction:column; justify-content:space-between; gap:10px;">
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-              <div class="flex items-center gap-1">
-                <span class="badge mono">${{escapeHtml(loc.id)}}</span>
-                <span class="badge ${{tierBadge}}">${{escapeHtml(loc.tier)}}</span>
-              </div>
-              <div class="flex items-center gap-1">
-                <span class="badge" style="font-size:10.5px;">${{escapeHtml(loc.domain)}}</span>
-                <button type="button" class="copy-chip" data-copy-kind="solution" data-copy-key="${{loc.id}}" title="Click: Ref &bull; Shift+Click: Markdown Citation &bull; Alt+Click: JSON">${{escapeHtml(copyLbl)}}</button>
-              </div>
+            <div class="solution-meta">
+              <span class="mono">${{escapeHtml(loc.id)}}</span>
+              <span>${{escapeHtml(loc.domain)}}</span>
             </div>
-            <h3 class="mt-1 mb-1" style="font-size:14px;" title="${{escapeHtml(loc.title)}}">${{escapeHtml(loc.title)}}</h3>
+            <h3 class="solution-title" title="${{escapeHtml(loc.title)}}">${{escapeHtml(loc.title)}}</h3>
+            <div class="solution-actions">
+                <span class="badge ${{tierBadge}}">${{escapeHtml(loc.tier)}}</span>
+                <button type="button" class="copy-chip" data-copy-kind="solution" data-copy-key="${{loc.id}}" title="Click: Ref &bull; Shift+Click: Markdown Citation &bull; Alt+Click: JSON">${{escapeHtml(copyLbl)}}</button>
+            </div>
             <p class="text-muted">${{escapeHtml(loc.mechanism)}}</p>
             <div class="mt-2 impact-callout" style="border-left-color:${{accent}};">
               <strong>${{impLbl}}:</strong> ${{escapeHtml(loc.quantified_impact)}}
             </div>
             <div class="text-muted mt-2"><strong>${{botLbl}}:</strong> ${{escapeHtml(loc.target_bottleneck)}}</div>
           </div>
-          <div class="pt-1 text-muted" style="border-top:1px solid var(--border); font-size:11px;">
+          <div class="solution-source text-muted">
             <div><strong>${{dtLbl}}:</strong> ${{escapeHtml(loc.date)}}</div>
             <div class="flex flex-wrap items-center justify-between gap-1 mt-1">
               <span><strong>${{srcLbl}}:</strong> ${{escapeHtml(loc.source_title)}}</span>
-              <a href="${{loc.url}}" target="_blank" rel="noopener noreferrer">${{verLbl}} &nearr;</a>
+              ${{sourceLink(loc.url, verLbl)}}
             </div>
           </div>
         </div>
@@ -2548,12 +2625,12 @@ def build_html() -> None:
       matchAuditCat(raw, activeAuditCat) && (!q || `${{raw.id}} ${{raw.category}} ${{loc.category}} ${{raw.claim}} ${{loc.claim}} ${{raw.source_title}} ${{loc.source_title}} ${{raw.url}}`.toLowerCase().includes(q))
     );
     document.getElementById('audit-count-badge').textContent = isNl
-      ? `Toont ${{list.length}} van ${{AUDIT_LEDGER.length}} HTTP-200 geverifieerd`
-      : `Showing ${{list.length}} of ${{AUDIT_LEDGER.length}} HTTP-200 Verified`;
+      ? `Toont ${{list.length}} van ${{AUDIT_LEDGER.length}} beoordeelde bronclaims`
+      : `Showing ${{list.length}} of ${{AUDIT_LEDGER.length}} reviewed source claims`;
     const tpAud = document.getElementById('tabpill-audit');
     if (tpAud) tpAud.textContent = String(list.length);
 
-    renderEmptyStateCard('audit-empty-wrap', list.length, rawQ || activeAuditCat, isNl ? 'geverifieerde primaire bronnen' : 'audited primary sources');
+    renderEmptyStateCard('audit-empty-wrap', list.length, rawQ || activeAuditCat, isNl ? 'bronverwijzingen' : 'source references');
 
     const copyLbl = tUi('copyBtn', 'Copy');
     const dtLbl = isNl ? 'Datum' : 'Date';
@@ -2567,15 +2644,16 @@ def build_html() -> None:
             <strong class="text-sm">${{escapeHtml(loc.category)}}</strong>
           </div>
           <div class="flex items-center gap-2">
-            <span class="badge badge-emerald">&#10003; ${{escapeHtml(loc.validity)}}</span>
+            <span class="badge">${{escapeHtml(loc.evidence_status || 'Review scope below')}}</span>
             <span class="text-muted">${{dtLbl}}: <strong>${{escapeHtml(loc.date)}}</strong></span>
             <button type="button" class="copy-chip" data-copy-kind="audit" data-copy-key="${{loc.id}}" title="Click: Claim &bull; Shift+Click: Academic Citation &bull; Alt+Click: JSON">${{escapeHtml(copyLbl)}}</button>
           </div>
         </div>
         <p class="mt-1 mb-2">${{escapeHtml(loc.claim)}}</p>
+        <p class="text-muted mb-2">${{escapeHtml(loc.validity)}}</p>
         <div class="flex flex-wrap items-center justify-between gap-2 text-muted" style="border-top:1px solid var(--border); padding-top:6px;">
           <span><strong>${{srcLbl}}:</strong> ${{escapeHtml(loc.source_title)}}</span>
-          <a href="${{loc.url}}" target="_blank" rel="noopener noreferrer">${{loc.url}} &nearr;</a>
+          ${{sourceLink(loc.url, escapeHtml(loc.url))}}
         </div>
       </div>
     `).join('');
@@ -2647,11 +2725,11 @@ def build_html() -> None:
       if (thead) {{
         thead.innerHTML = `
           <tr>
-            <th style="min-width:155px;">${{isNl ? 'Afkorting / Begrip' : 'Abbreviation / Phrase'}}</th>
-            <th style="min-width:130px;">${{isNl ? 'Categorie' : 'Category'}}</th>
-            <th style="min-width:250px;">NL &mdash; Volledig Nederlands</th>
-            <th style="min-width:250px;">EN &mdash; Full English</th>
-            <th style="min-width:265px;">EN + NL &mdash; Dutch Domain Preserved</th>
+            <th scope="col" style="min-width:155px;">${{isNl ? 'Afkorting / Begrip' : 'Abbreviation / Phrase'}}</th>
+            <th scope="col" style="min-width:130px;">${{isNl ? 'Categorie' : 'Category'}}</th>
+            <th scope="col" style="min-width:250px;">NL &mdash; Volledig Nederlands</th>
+            <th scope="col" style="min-width:250px;">EN &mdash; Full English</th>
+            <th scope="col" style="min-width:265px;">EN + NL &mdash; Dutch Domain Preserved</th>
           </tr>
         `;
       }}
@@ -2686,34 +2764,34 @@ def build_html() -> None:
       if (isNl) {{
         thead.innerHTML = `
           <tr>
-            <th style="min-width:165px;">Afkorting / Begrip</th>
-            <th style="min-width:215px;">Nederlandse Term</th>
-            <th style="min-width:190px;">Engelse Equivalent</th>
-            <th style="min-width:145px;">Categorie</th>
-            <th>Technische &amp; Reguleringsdefinitie (Volledig Nederlands)</th>
-            <th style="min-width:135px;">Context</th>
+            <th scope="col" style="min-width:165px;">Afkorting / Begrip</th>
+            <th scope="col" style="min-width:215px;">Nederlandse Term</th>
+            <th scope="col" style="min-width:190px;">Engelse Equivalent</th>
+            <th scope="col" style="min-width:145px;">Categorie</th>
+            <th scope="col">Technische &amp; Reguleringsdefinitie (Volledig Nederlands)</th>
+            <th scope="col" style="min-width:135px;">Context</th>
           </tr>
         `;
       }} else if (isEn) {{
         thead.innerHTML = `
           <tr>
-            <th style="min-width:165px;">Abbreviation / Term</th>
-            <th style="min-width:215px;">International English Term</th>
-            <th style="min-width:190px;">Dutch Source Term</th>
-            <th style="min-width:145px;">Category</th>
-            <th>Engineering &amp; Regulatory Definition (Full English)</th>
-            <th style="min-width:135px;">Context</th>
+            <th scope="col" style="min-width:165px;">Abbreviation / Term</th>
+            <th scope="col" style="min-width:215px;">International English Term</th>
+            <th scope="col" style="min-width:190px;">Dutch Source Term</th>
+            <th scope="col" style="min-width:145px;">Category</th>
+            <th scope="col">Engineering &amp; Regulatory Definition (Full English)</th>
+            <th scope="col" style="min-width:135px;">Context</th>
           </tr>
         `;
       }} else {{
         thead.innerHTML = `
           <tr>
-            <th style="min-width:165px;">Abbreviation / Phrase</th>
-            <th style="min-width:215px;">Preserved Dutch / Domain Term</th>
-            <th style="min-width:190px;">English Meaning</th>
-            <th style="min-width:145px;">Category</th>
-            <th>Engineering &amp; Regulatory Definition (English + Dutch Preserved)</th>
-            <th style="min-width:135px;">Context</th>
+            <th scope="col" style="min-width:165px;">Abbreviation / Phrase</th>
+            <th scope="col" style="min-width:215px;">Preserved Dutch / Domain Term</th>
+            <th scope="col" style="min-width:190px;">English Meaning</th>
+            <th scope="col" style="min-width:145px;">Category</th>
+            <th scope="col">Engineering &amp; Regulatory Definition (English + Dutch Preserved)</th>
+            <th scope="col" style="min-width:135px;">Context</th>
           </tr>
         `;
       }}
@@ -2855,17 +2933,22 @@ def build_html() -> None:
       return `
         <tr id="mkt-row-${{idx}}" class="clickable-row" tabindex="${{rowPos === 0 ? '0' : '-1'}}">
           <td>
-            <div class="flex items-center justify-between gap-1">
-              <strong class="font-semibold">${{escapeHtml(m.name)}}</strong>
-              <button type="button" class="copy-chip" data-copy-kind="market" data-copy-key="${{idx}}" title="Click: Summary &bull; Shift+Click: Markdown Row &bull; Alt+Click: JSON">${{escapeHtml(copyLbl)}}</button>
+            <div class="font-semibold">${{escapeHtml(m.name)}}</div>
+            <div class="flex flex-wrap items-center gap-1 mt-1">
+              <span class="badge mono">${{escapeHtml(m.id)}}</span>
+              <span class="badge ${{marketRoleBadge(m.role)}}">${{escapeHtml(fmtMarketRole(m.role))}}</span>
             </div>
-            <div class="mt-1"><span class="mono text-muted" style="font-size:10.5px;">${{escapeHtml(m.id)}}</span> &bull; <a href="${{m.url}}" target="_blank" rel="noopener noreferrer" style="font-size:11px;">${{srcWord}} &nearr;</a></div>
           </td>
-          <td><span class="badge ${{marketRoleBadge(m.role)}}">${{escapeHtml(fmtMarketRole(m.role))}}</span></td>
           <td class="text-muted">${{escapeHtml(own)}}</td>
           <td class="font-semibold">${{escapeHtml(shr)}}</td>
           <td>${{escapeHtml(fp)}}</td>
           <td class="text-muted">${{escapeHtml(cg)}}</td>
+          <td>
+            <div class="flex flex-wrap items-center gap-1">
+              ${{sourceLink(m.url, srcWord, 'class="btn-chip"')}}
+              <button type="button" class="copy-chip" data-copy-kind="market" data-copy-key="${{idx}}" title="Click: Summary &bull; Shift+Click: Markdown Row &bull; Alt+Click: JSON">${{escapeHtml(copyLbl)}}</button>
+            </div>
+          </td>
         </tr>
       `;
     }}).join('');
@@ -2908,7 +2991,7 @@ def build_html() -> None:
 """
 
     out_path = base_dir / "index.html"
-    out_path.write_text(html_content, encoding="utf-8", newline="\n")
+    out_path.write_text(readable_page(html_content), encoding="utf-8", newline="\n")
     print(f"Successfully generated {out_path} ({out_path.stat().st_size:,} bytes)")
 
 

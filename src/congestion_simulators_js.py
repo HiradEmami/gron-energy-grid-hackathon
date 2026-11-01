@@ -8,7 +8,9 @@ Shared Interactive JavaScript Engine (`SHARED_CONGESTION_SIM_JS`) for:
 
 from __future__ import annotations
 
-SHARED_CONGESTION_SIM_JS = r"""
+from link_policy import SOURCE_LINK_JS
+
+SHARED_CONGESTION_SIM_JS = SOURCE_LINK_JS + r"""
   const cngSimState = {
     regionFilter: 'ALL',
     intlFit: 'ALL',
@@ -30,7 +32,7 @@ SHARED_CONGESTION_SIM_JS = r"""
     industrial: { cap: 48, spd: 4,  cst: 4,  fit: 24, eq: 20, label: '2035 Heavy Industrial Baseload' }
   });
 
-  // Regional shares of NL physical backlog (~14.0 GW net coincident baseline) & €25B midpoint macro damage
+  // Illustrative regional scenario inputs: 14 GW baseline and €25 bn midpoint are authored assumptions, not a verified backlog or forecast.
   const REGION_SCALES = Object.freeze({
     'ALL':          { gwBase: 14.0, eurMid: 25.0, homesK: 180, enexisMw: 1252.6, label: 'All Netherlands (7 Operators)' },
     'REG-FGU':      { gwBase: 2.85, eurMid: 5.2,  homesK: 42,  enexisMw: 0,      label: 'FGU Crisis Pocket (FL/GD/UT)' },
@@ -41,7 +43,7 @@ SHARED_CONGESTION_SIM_JS = r"""
     'REG-DELTA':    { gwBase: 0.85, eurMid: 1.3,  homesK: 6,   enexisMw: 0,      label: 'Southwest (Zeeland)' }
   });
 
-  // Horizon maturity multipliers per Top-5 lever (e.g. TOP-05 copper buildout matures in 2030-2035)
+  // Illustrative horizon maturity multipliers per editorial Top-5 lever (e.g. TOP-05 copper buildout matures in 2030-2035)
   const LEVER_PHYSICS = Object.freeze({
     'TOP-01': { gwMax: 4.2, homesShare: 0.16, gvShare: 0.34, enexisShare: 0.24, mat: { '2026': 0.55, '2028': 0.92, '2030': 1.00, '2035': 1.00 }, col: '#2563eb' },
     'TOP-02': { gwMax: 2.4, homesShare: 0.54, gvShare: 0.08, enexisShare: 0.14, mat: { '2026': 0.50, '2028': 0.90, '2030': 1.00, '2035': 1.00 }, col: '#059669' },
@@ -112,7 +114,7 @@ SHARED_CONGESTION_SIM_JS = r"""
     if (stEl) {
       const pInfo = MCDA_PRESETS[cngSimState.mcdaPreset];
       const pTitle = pInfo ? pInfo.label : 'Custom Weights';
-      stEl.textContent = 'Active Rubric: ' + pTitle + ' — #1 Leader: ' + ranked[0].item.id + ' (' + ranked[0].liveScore.toFixed(1) + '/100)';
+      stEl.textContent = 'Editorial rubric: ' + pTitle + ' — #1 Leader: ' + ranked[0].item.id + ' (' + ranked[0].liveScore.toFixed(1) + '/100)';
     }
 
     ['balanced', 'housing', 'speed', 'industrial'].forEach(pk => {
@@ -148,7 +150,7 @@ SHARED_CONGESTION_SIM_JS = r"""
         );
       }).join('');
       svg.innerHTML =
-        '<text x="8" y="18" fill="var(--muted)" font-size="9.2" font-weight="700">LIVE WEIGHTED SCORE (/100): BLUE=CAPACITY • GREEN=SPEED • AMBER=COST • PURPLE=NL FIT • RED=EQUITY</text>' +
+        '<text x="8" y="18" fill="var(--muted)" font-size="9.2" font-weight="700">EDITORIAL WEIGHTED SCORE (/100): BLUE=CAPACITY • GREEN=SPEED • AMBER=COST • PURPLE=NL FIT • RED=EQUITY</text>' +
         rowsSvg;
       if (shouldAnimate && typeof canAnimate === 'function' && canAnimate() && typeof M !== 'undefined') {
         const barRows = Array.from(svg.querySelectorAll('.mcda-bar-row'));
@@ -222,14 +224,14 @@ SHARED_CONGESTION_SIM_JS = r"""
       contribs.push({ id, gw: g, col: p.col });
     });
 
-    // Apply 0.78 busbar overlap / non-fungibility discount when >1 lever is active
+    // Apply an illustrative 0.78 overlap discount; no empirical calibration is claimed.
     const overlapDiscount = activeCount > 1 ? 0.78 : 1.0;
     const netGw = Math.min(reg.gwBase * 0.96, rawGwSum * overlapDiscount);
     const reliefRatio = reg.gwBase > 0 ? Math.min(0.96, netGw / reg.gwBase) : 0;
     const avoidedEurMid = reg.eurMid * reliefRatio * 0.86;
     const homesClearedK = Math.round(reg.homesK * Math.min(0.96, homesFrac * 0.85));
     const gvClearedPct = Math.round(Math.min(95, gvFrac * 82));
-    // Chronic >400h Enexis stations cap pure non-copper relief at ~52% unless TOP-05 is enabled!
+    // Illustrative scenario caps 0.52/0.95; equivalent-hour analysis does not establish a physical ceiling.
     const copperCap = cngSimState.levers['TOP-05'] ? 0.95 : 0.52;
     const enexisClosedPct = Math.round(Math.min(copperCap, enexisFrac * 0.78) * 100);
     const enexisBaseMw = reg.enexisMw > 0 ? reg.enexisMw : 1252.6;
@@ -250,7 +252,7 @@ SHARED_CONGESTION_SIM_JS = r"""
       if (animate && typeof animateCounter === 'function' && canAnimate()) animateCounter(elGw, netGw, fmtGw);
       else elGw.textContent = fmtGw(netGw);
     }
-    if (elGwSub) elGwSub.textContent = 'Residual backlog: ' + Math.max(0, reg.gwBase - netGw).toFixed(2) + ' GW (of ' + reg.gwBase.toFixed(2) + ' GW)';
+    if (elGwSub) elGwSub.textContent = 'Scenario residual: ' + Math.max(0, reg.gwBase - netGw).toFixed(2) + ' GW (of ' + reg.gwBase.toFixed(2) + ' GW)';
     if (elEur) {
       if (animate && typeof animateCounter === 'function' && canAnimate()) animateCounter(elEur, avoidedEurMid, fmtEur);
       else elEur.textContent = fmtEur(avoidedEurMid);
@@ -261,7 +263,7 @@ SHARED_CONGESTION_SIM_JS = r"""
       if (animate && typeof animateCounter === 'function' && canAnimate()) animateCounter(elHm, homesClearedK, fmtHm);
       else elHm.textContent = fmtHm(homesClearedK);
     }
-    if (elHmSub) elHmSub.textContent = Math.round((homesClearedK / Math.max(1, reg.homesK)) * 100) + '% housing + ' + gvClearedPct + '% GV queue cleared';
+    if (elHmSub) elHmSub.textContent = Math.round((homesClearedK / Math.max(1, reg.homesK)) * 100) + '% scenario homes + ' + gvClearedPct + '% scenario GV share';
     if (elEnx) {
       const fmtEnx = v => Math.round(v) + '% closed';
       if (animate && typeof animateCounter === 'function' && canAnimate()) animateCounter(elEnx, enexisClosedPct, fmtEnx);
@@ -269,8 +271,8 @@ SHARED_CONGESTION_SIM_JS = r"""
     }
     if (elEnxSub) {
       elEnxSub.textContent = reg.enexisMw > 0
-        ? (enexisSavedMw.toFixed(0) + ' MW of ' + reg.enexisMw.toFixed(1) + ' MW mitigated')
-        : (cngSimState.levers['TOP-05'] ? 'Includes >400h chronic station buildout' : 'Capped at 52% without #5 copper/hybrid');
+        ? (enexisSavedMw.toFixed(0) + ' MW of ' + reg.enexisMw.toFixed(1) + ' MW scenario relief')
+        : (cngSimState.levers['TOP-05'] ? 'Illustrative buildout scenario' : 'Scenario assumption: 52% cap without #5; not a physical limit');
     }
 
     const wfSvg = document.getElementById('cng-relief-waterfall-svg');
@@ -288,7 +290,7 @@ SHARED_CONGESTION_SIM_JS = r"""
       }).join('');
 
       wfSvg.innerHTML =
-        '<text x="12" y="20" fill="var(--fg)" font-size="10.2" font-weight="700">COINCIDENT PHYSICAL BACKLOG WATERFALL — ' + escapeHtml(reg.label.toUpperCase()) + ' (' + hz + ')</text>' +
+        '<text x="12" y="20" fill="var(--fg)" font-size="10.2" font-weight="700">ILLUSTRATIVE SCENARIO WATERFALL — ' + escapeHtml(reg.label.toUpperCase()) + ' (' + hz + ')</text>' +
         '<text x="12" y="53" fill="var(--muted)" font-size="9.5" font-weight="600">Unmitigated</text>' +
         '<rect x="' + xStart + '" y="38" width="' + baseW.toFixed(1) + '" height="24" rx="4" fill="#dc2626" opacity="0.86" />' +
         '<text x="' + (xStart + baseW + 8).toFixed(1) + '" y="54" fill="var(--red-text)" font-size="10" font-weight="700">' + reg.gwBase.toFixed(2) + ' GW (\u20ac' + reg.eurMid.toFixed(1) + 'B/yr mid)</text>' +
@@ -308,6 +310,8 @@ SHARED_CONGESTION_SIM_JS = r"""
     }
 
     return {
+      evidenceStatus: 'illustrative_uncalibrated_scenario',
+      assumptions: '14 GW baseline, regional shares, relief factors, overlap discount and 52% cap are authored inputs, not measured physical bounds.',
       horizon: hz,
       region: cngSimState.simRegion,
       netUnlockedGw: Number(netGw.toFixed(2)),
@@ -400,7 +404,7 @@ SHARED_CONGESTION_SIM_JS = r"""
           '<div class="subcard card-interactive" data-spotlight>' +
             '<div class="flex items-center justify-between gap-1 mb-1">' +
               '<strong>' + escapeHtml(b.country) + '</strong>' +
-              '<span class="badge ' + fCls + '">' + escapeHtml(b.fit_tier) + '</span>' +
+              '<span class="badge ' + fCls + '">' + 'Editorial: ' + escapeHtml(b.fit_tier) + '</span>' +
             '</div>' +
             '<div class="text-xs font-bold mb-2" style="color:var(--blue-text);">' + escapeHtml(pickCngLang(b, 'model', langMode)) + '</div>' +
             '<div class="pro-con-grid">' +
@@ -409,7 +413,7 @@ SHARED_CONGESTION_SIM_JS = r"""
             '</div>' +
             '<div class="flex items-center justify-between gap-1 pt-1 mt-1" style="border-top:1px solid var(--border); font-size:11.5px;">' +
               '<span><strong>Verdict:</strong> ' + escapeHtml(pickCngLang(b, 'verdict', langMode)) + '</span>' +
-              '<a href="' + b.url + '" target="_blank" rel="noopener noreferrer">Source &nearr;</a>' +
+              sourceLink(b.url, 'Source') +
             '</div>' +
           '</div>'
         );
@@ -417,7 +421,7 @@ SHARED_CONGESTION_SIM_JS = r"""
     }
 
     // 5. NL 12-Item Scorecard
-    ['ALL', 'WORKED', 'MIXED', 'FAILED'].forEach(vk => {
+    ['ALL', 'PROMISING', 'CONDITIONAL', 'CONCERNS'].forEach(vk => {
       const b = document.getElementById('cverd-' + vk);
       if (b) b.classList.toggle('active', cngSimState.nlVerdict === vk);
     });
@@ -425,17 +429,17 @@ SHARED_CONGESTION_SIM_JS = r"""
     if (nlGrid) {
       const list = data.nl_tried_scorecard.filter(n => cngSimState.nlVerdict === 'ALL' || n.verdict === cngSimState.nlVerdict);
       nlGrid.innerHTML = list.map(n => {
-        const vCls = n.verdict === 'WORKED' ? 'badge-emerald' : (n.verdict === 'MIXED' ? 'badge-amber' : 'badge-red');
+        const vCls = n.verdict === 'PROMISING' ? 'badge-emerald' : (n.verdict === 'CONDITIONAL' ? 'badge-amber' : 'badge-red');
         return (
           '<div class="subcard" data-spotlight>' +
             '<div class="flex items-center justify-between gap-1 mb-1">' +
-              '<span class="badge ' + vCls + '">' + escapeHtml(n.verdict) + '</span>' +
+              '<span class="badge ' + vCls + '">' + 'Editorial: ' + escapeHtml(n.verdict) + '</span>' +
               '<span class="mono text-xs text-muted">' + escapeHtml(n.scale_kpi) + '</span>' +
             '</div>' +
             '<div class="font-bold text-sm mb-1">' + escapeHtml(pickCngLang(n, 'title', langMode)) + '</div>' +
             '<p class="text-xs mb-1">' + escapeHtml(pickCngLang(n, 'what_happened', langMode)) + '</p>' +
             '<div class="text-xs text-muted mb-1"><strong>Lesson:</strong> ' + escapeHtml(pickCngLang(n, 'lesson', langMode)) + '</div>' +
-            '<a href="' + n.url + '" target="_blank" rel="noopener noreferrer" class="text-xs">Verify primary source &nearr;</a>' +
+            sourceLink(n.url, 'Verify primary source', 'class="text-xs"') +
           '</div>'
         );
       }).join('');
@@ -476,8 +480,8 @@ SHARED_CONGESTION_SIM_JS = r"""
     const cntEl = document.getElementById('cng-ledger-count');
     if (cntEl) {
       cntEl.textContent = isNl
-        ? ('Toont ' + filteredLedger.length + ' van ' + data.evidence_ledger.length + ' geverifieerde claims')
-        : ('Showing ' + filteredLedger.length + ' of ' + data.evidence_ledger.length + ' verified primary-source records');
+        ? ('Toont ' + filteredLedger.length + ' van ' + data.evidence_ledger.length + ' beoordeelde claims met beperkingen')
+        : ('Showing ' + filteredLedger.length + ' of ' + data.evidence_ledger.length + ' evidence-qualified records');
     }
     const tpCng = document.getElementById('tabpill-congestion');
     if (tpCng) tpCng.textContent = String(filteredLedger.length);
@@ -498,8 +502,8 @@ SHARED_CONGESTION_SIM_JS = r"""
             '<div class="mt-1"><span class="badge">' + escapeHtml(e.category) + '</span> <span class="text-xs text-muted">' + escapeHtml(e.date) + '</span></div>' +
           '</td>' +
           '<td class="font-semibold">' + escapeHtml(e.metric) + '</td>' +
-          '<td>' + escapeHtml(isNl ? e.claim_nl : e.claim) + '</td>' +
-          '<td><a href="' + e.url + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(e.source_title) + ' &nearr;</a></td>' +
+          '<td>' + escapeHtml(isNl ? e.claim_nl : e.claim) + '<div class="text-xs text-muted mt-1"><strong>' + escapeHtml(e.evidence_status || 'unreviewed') + '</strong>: ' + escapeHtml(e.evidence_note || '') + '</div></td>' +
+          '<td>' + sourceLink(e.url, escapeHtml(e.source_title), '', escapeHtml(e.source_title)) + '</td>' +
         '</tr>'
       )).join('');
     }

@@ -1,0 +1,445 @@
+{
+  "review_date": "2026-10-30",
+  "selected": [
+    "WIN-03",
+    "WIN-01",
+    "WIN-04"
+  ],
+  "panels": {
+    "astra": {
+      "label": "Astra · 3 ultra reviewers",
+      "ideas": [
+        {
+          "id": "WIN-03",
+          "group_rank": 1,
+          "votes": {
+            "support": 3,
+            "conditional": 0,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 4,
+            "min": 4,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-01",
+          "group_rank": 2,
+          "votes": {
+            "support": 3,
+            "conditional": 0,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 4,
+            "min": 4,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-04",
+          "group_rank": 3,
+          "votes": {
+            "support": 3,
+            "conditional": 0,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 4,
+            "min": 4,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-07",
+          "group_rank": 4,
+          "votes": {
+            "support": 3,
+            "conditional": 0,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 4,
+            "min": 3,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-09",
+          "group_rank": 5,
+          "votes": {
+            "support": 3,
+            "conditional": 0,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "WIN-06",
+          "group_rank": 6,
+          "votes": {
+            "support": 3,
+            "conditional": 0,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 4,
+            "min": 3,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-02",
+          "group_rank": 7,
+          "votes": {
+            "support": 0,
+            "conditional": 3,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 3,
+            "min": 3,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-10",
+          "group_rank": 8,
+          "votes": {
+            "support": 1,
+            "conditional": 2,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 3,
+            "min": 3,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-08",
+          "group_rank": 9,
+          "votes": {
+            "support": 0,
+            "conditional": 2,
+            "oppose": 1
+          },
+          "confidence": {
+            "median": 4,
+            "min": 3,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-05",
+          "group_rank": 10,
+          "votes": {
+            "support": 0,
+            "conditional": 2,
+            "oppose": 1
+          },
+          "confidence": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          }
+        }
+      ]
+    },
+    "argon": {
+      "label": "Argon · 4 High reviewers",
+      "ideas": [
+        {
+          "id": "WIN-03",
+          "group_rank": 1,
+          "votes": {
+            "support": 4,
+            "conditional": 0,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 4,
+            "min": 4,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-04",
+          "group_rank": 2,
+          "votes": {
+            "support": 3,
+            "conditional": 1,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 4,
+            "min": 4,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-01",
+          "group_rank": 3,
+          "votes": {
+            "support": 2,
+            "conditional": 2,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 4,
+            "min": 4,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-10",
+          "group_rank": 4,
+          "votes": {
+            "support": 3,
+            "conditional": 1,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 4,
+            "min": 3,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-07",
+          "group_rank": 5,
+          "votes": {
+            "support": 2,
+            "conditional": 2,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 4,
+            "min": 4,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-02",
+          "group_rank": 6,
+          "votes": {
+            "support": 0,
+            "conditional": 4,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 4,
+            "min": 4,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-06",
+          "group_rank": 7,
+          "votes": {
+            "support": 0,
+            "conditional": 1,
+            "oppose": 3
+          },
+          "confidence": {
+            "median": 4,
+            "min": 4,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-09",
+          "group_rank": 8,
+          "votes": {
+            "support": 0,
+            "conditional": 0,
+            "oppose": 4
+          },
+          "confidence": {
+            "median": 4,
+            "min": 4,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-05",
+          "group_rank": 9,
+          "votes": {
+            "support": 0,
+            "conditional": 0,
+            "oppose": 4
+          },
+          "confidence": {
+            "median": 4.5,
+            "min": 4,
+            "max": 5
+          }
+        },
+        {
+          "id": "WIN-08",
+          "group_rank": 10,
+          "votes": {
+            "support": 0,
+            "conditional": 0,
+            "oppose": 4
+          },
+          "confidence": {
+            "median": 5,
+            "min": 5,
+            "max": 5
+          }
+        }
+      ]
+    },
+    "fable": {
+      "label": "Fable · 1 High evaluator",
+      "ideas": [
+        {
+          "id": "WIN-03",
+          "group_rank": 1,
+          "votes": {
+            "support": 1,
+            "conditional": 0,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 4,
+            "min": 4,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-01",
+          "group_rank": 2,
+          "votes": {
+            "support": 1,
+            "conditional": 0,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 4,
+            "min": 4,
+            "max": 4
+          }
+        },
+        {
+          "id": "WIN-07",
+          "group_rank": 3,
+          "votes": {
+            "support": 1,
+            "conditional": 0,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "WIN-02",
+          "group_rank": 4,
+          "votes": {
+            "support": 1,
+            "conditional": 0,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "WIN-10",
+          "group_rank": 5,
+          "votes": {
+            "support": 1,
+            "conditional": 0,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "WIN-09",
+          "group_rank": 6,
+          "votes": {
+            "support": 1,
+            "conditional": 0,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "WIN-04",
+          "group_rank": 7,
+          "votes": {
+            "support": 0,
+            "conditional": 1,
+            "oppose": 0
+          },
+          "confidence": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "WIN-08",
+          "group_rank": 8,
+          "votes": {
+            "support": 0,
+            "conditional": 0,
+            "oppose": 1
+          },
+          "confidence": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "WIN-06",
+          "group_rank": 9,
+          "votes": {
+            "support": 0,
+            "conditional": 0,
+            "oppose": 1
+          },
+          "confidence": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "WIN-05",
+          "group_rank": 10,
+          "votes": {
+            "support": 0,
+            "conditional": 0,
+            "oppose": 1
+          },
+          "confidence": {
+            "median": 4,
+            "min": 4,
+            "max": 4
+          }
+        }
+      ]
+    }
+  }
+}

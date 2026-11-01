@@ -65,51 +65,51 @@
     <text x="42" y="130" class="t-xs f-mono" fill="#e2e8f0">Immediate 2026 Operational Stack</text>
     <rect x="38" y="148" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="46" y="163" class="t-xs f-mono" font-weight="800" fill="#059669">SOL-01</text>
-    <text x="100" y="163" class="t-xs" font-weight="700" fill="#0f172a">FUN Program (Flexibel Uitnutten Net — D</text>
+    <text x="100" y="163" class="t-xs" font-weight="700" fill="#0f172a">FUN Program (Flexibel Uitnutten Net — Dynamic…</text>
     <text x="100" y="176" class="t-xs f-mono" fill="#64748b">Grid Operations &amp; Capacity Release</text>
     <rect x="38" y="187" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="46" y="202" class="t-xs f-mono" font-weight="800" fill="#059669">SOL-02</text>
-    <text x="100" y="202" class="t-xs" font-weight="700" fill="#0f172a">TDTR &#x27;Blokstroom&#x27; Night-Block Transport</text>
+    <text x="100" y="202" class="t-xs" font-weight="700" fill="#0f172a">TBTR &#x27;Blokstroom&#x27; Night-Block Transport Right…</text>
     <text x="100" y="215" class="t-xs f-mono" fill="#64748b">Contracts &amp; Tariffs</text>
     <rect x="38" y="226" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="46" y="241" class="t-xs f-mono" font-weight="800" fill="#059669">SOL-03</text>
-    <text x="100" y="241" class="t-xs" font-weight="700" fill="#0f172a">Groepstransportovereenkomst (GTO, ACM/U</text>
+    <text x="100" y="241" class="t-xs" font-weight="700" fill="#0f172a">Groepstransportovereenkomst (GTO…</text>
     <text x="100" y="254" class="t-xs f-mono" fill="#64748b">Contracts &amp; Energy Hubs</text>
     <rect x="38" y="265" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="46" y="280" class="t-xs f-mono" font-weight="800" fill="#059669">SOL-04</text>
-    <text x="100" y="280" class="t-xs" font-weight="700" fill="#0f172a">AMvB &#x27;Spitsstrook&#x27; Exemption (Vrijstell</text>
+    <text x="100" y="280" class="t-xs" font-weight="700" fill="#0f172a">AMvB &#x27;Spitsstrook&#x27; Exemption (Vrijstelling…</text>
     <text x="100" y="293" class="t-xs f-mono" fill="#64748b">Grid Operations &amp; Regulation</text>
     <rect x="38" y="304" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="46" y="319" class="t-xs f-mono" font-weight="800" fill="#059669">SOL-05</text>
-    <text x="100" y="319" class="t-xs" font-weight="700" fill="#0f172a">GOPACS Intraday Congestion Spreads (IDC</text>
+    <text x="100" y="319" class="t-xs" font-weight="700" fill="#0f172a">GOPACS Intraday Congestion Spreads (IDCONS)…</text>
     <text x="100" y="332" class="t-xs f-mono" fill="#64748b">GOPACS &amp; Market Redispatch</text>
     <rect x="38" y="343" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="46" y="358" class="t-xs f-mono" font-weight="800" fill="#059669">SOL-06</text>
-    <text x="100" y="358" class="t-xs" font-weight="700" fill="#0f172a">Expanded Multi-Asset Cable Pooling (Ene</text>
+    <text x="100" y="358" class="t-xs" font-weight="700" fill="#0f172a">Multi-Asset Cable Pooling and Shared…</text>
     <text x="100" y="371" class="t-xs f-mono" fill="#64748b">Contracts &amp; Tariffs</text>
     <rect x="38" y="382" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="46" y="397" class="t-xs f-mono" font-weight="800" fill="#059669">SOL-07</text>
-    <text x="100" y="397" class="t-xs" font-weight="700" fill="#0f172a">10 kV -&gt; 20 kV Distribution Uprating &amp; </text>
+    <text x="100" y="397" class="t-xs" font-weight="700" fill="#0f172a">10 kV -&gt; 20 kV Distribution Uprating &amp; Modular…</text>
     <text x="100" y="410" class="t-xs f-mono" fill="#64748b">Grid Hardware &amp; Reinforcements</text>
     <rect x="38" y="421" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="46" y="436" class="t-xs f-mono" font-weight="800" fill="#059669">SOL-08</text>
-    <text x="100" y="436" class="t-xs" font-weight="700" fill="#0f172a">Societal Prioritization (ACM/UIT/652233</text>
+    <text x="100" y="436" class="t-xs" font-weight="700" fill="#0f172a">Societal Prioritization and Municipal &#x27;Eerder…</text>
     <text x="100" y="449" class="t-xs f-mono" fill="#64748b">Regulation &amp; Queue Governance</text>
     <rect x="38" y="460" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="46" y="475" class="t-xs f-mono" font-weight="800" fill="#059669">SOL-09</text>
-    <text x="100" y="475" class="t-xs" font-weight="700" fill="#0f172a">ACM &#x27;GOTORK&#x27; Hoarded-Capacity Reclamati</text>
+    <text x="100" y="475" class="t-xs" font-weight="700" fill="#0f172a">ACM &#x27;GOTORK&#x27; Unused Transport Rights Procedure</text>
     <text x="100" y="488" class="t-xs f-mono" fill="#64748b">Regulation &amp; Queue Governance</text>
     <rect x="38" y="499" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="46" y="514" class="t-xs f-mono" font-weight="800" fill="#059669">SOL-10</text>
-    <text x="100" y="514" class="t-xs" font-weight="700" fill="#0f172a">Enexis &#x27;ZonBalans&#x27; (&lt;=1,750 kVA), &#x27;Cong</text>
+    <text x="100" y="514" class="t-xs" font-weight="700" fill="#0f172a">Enexis &#x27;ZonBalans&#x27;, Congestion-Neutral…</text>
     <text x="100" y="527" class="t-xs f-mono" fill="#64748b">Contracts &amp; Grid Operations</text>
     <rect x="38" y="538" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="46" y="553" class="t-xs f-mono" font-weight="800" fill="#059669">SOL-11</text>
-    <text x="100" y="553" class="t-xs" font-weight="700" fill="#0f172a">TenneT 9.1 GW TDTR (ATR85), &#x27;MaxLimit&#x27; </text>
+    <text x="100" y="553" class="t-xs" font-weight="700" fill="#0f172a">Upstream TenneT Flexibility and Staged…</text>
     <text x="100" y="566" class="t-xs f-mono" fill="#64748b">TSO–DSO Upstream Relief</text>
     <rect x="38" y="577" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="46" y="592" class="t-xs f-mono" font-weight="800" fill="#059669">SOL-12</text>
-    <text x="100" y="592" class="t-xs" font-weight="700" fill="#0f172a">RVO &#x27;Flex-e&#x27; (EUR 28.98M), &#x27;EHUB&#x27; (EUR </text>
+    <text x="100" y="592" class="t-xs" font-weight="700" fill="#0f172a">RVO Flex-e and Energy-Hub / Charging Support…</text>
     <text x="100" y="605" class="t-xs f-mono" fill="#64748b">Subsidies &amp; Hub Co-Financing</text>
     <rect x="400" y="96" width="358" height="528" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
     <rect x="400" y="96" width="358" height="42" rx="9" fill="#1d4ed8"/>
@@ -117,51 +117,51 @@
     <text x="414" y="130" class="t-xs f-mono" fill="#e2e8f0">2025–2028 Scaling &amp; Tariff Reform</text>
     <rect x="410" y="148" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="418" y="163" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">TRL-01</text>
-    <text x="472" y="163" class="t-xs" font-weight="700" fill="#0f172a">NO-GIZMOS Smart Neighborhood Home Batte</text>
+    <text x="472" y="163" class="t-xs" font-weight="700" fill="#0f172a">NO-GIZMOS Smart Neighborhood Home Batteries…</text>
     <text x="472" y="176" class="t-xs f-mono" fill="#64748b">BTM EV, Heat Pump &amp; Home Battery</text>
     <rect x="410" y="187" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="418" y="202" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">TRL-02</text>
-    <text x="472" y="202" class="t-xs" font-weight="700" fill="#0f172a">HomeWizard Plug-in Home Battery (&#x27;Stekk</text>
+    <text x="472" y="202" class="t-xs" font-weight="700" fill="#0f172a">HomeWizard Plug-in Home Battery…</text>
     <text x="472" y="215" class="t-xs f-mono" fill="#64748b">BTM EV, Heat Pump &amp; Home Battery</text>
     <rect x="410" y="226" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="418" y="241" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">TRL-03</text>
-    <text x="472" y="241" class="t-xs" font-weight="700" fill="#0f172a">Pilot &#x27;Dim een beetje mee!&#x27; Residential</text>
+    <text x="472" y="241" class="t-xs" font-weight="700" fill="#0f172a">Pilot &#x27;Dim een beetje mee!&#x27; Residential Solar…</text>
     <text x="472" y="254" class="t-xs f-mono" fill="#64748b">BTM EV, Heat Pump &amp; Home Battery</text>
     <rect x="410" y="265" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="418" y="280" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">TRL-04</text>
-    <text x="472" y="280" class="t-xs" font-weight="700" fill="#0f172a">Netbewust Thuisladen &amp; Publiek Laden (N</text>
+    <text x="472" y="280" class="t-xs" font-weight="700" fill="#0f172a">Netbewust Thuisladen &amp; Publiek Laden (NBL) +…</text>
     <text x="472" y="293" class="t-xs f-mono" fill="#64748b">BTM EV, Heat Pump &amp; Home Battery</text>
     <rect x="410" y="304" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="418" y="319" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">TRL-05</text>
-    <text x="472" y="319" class="t-xs" font-weight="700" fill="#0f172a">Multi-Supplier BTM Device Steering &amp; Hy</text>
+    <text x="472" y="319" class="t-xs" font-weight="700" fill="#0f172a">Multi-Supplier BTM Device Steering &amp; Hybrid…</text>
     <text x="472" y="332" class="t-xs f-mono" fill="#64748b">BTM EV, Heat Pump &amp; Home Battery</text>
     <rect x="410" y="343" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="418" y="358" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">TRL-06</text>
-    <text x="472" y="358" class="t-xs" font-weight="700" fill="#0f172a">BuurtNet App + Free P1 Smart-Meter Dong</text>
+    <text x="472" y="358" class="t-xs" font-weight="700" fill="#0f172a">BuurtNet App and Loaned P1 Dongle for…</text>
     <text x="472" y="371" class="t-xs f-mono" fill="#64748b">BTM EV, Heat Pump &amp; Home Battery</text>
     <rect x="410" y="382" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="418" y="397" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">TRL-07</text>
-    <text x="472" y="397" class="t-xs" font-weight="700" fill="#0f172a">LV-NExT Challenge &amp; Open-Hardware &#x27;Rooi</text>
+    <text x="472" y="397" class="t-xs" font-weight="700" fill="#0f172a">LV-NExT Challenge and &#x27;Rooibot&#x27;…</text>
     <text x="472" y="410" class="t-xs f-mono" fill="#64748b">Grid Hardware &amp; Robotics</text>
     <rect x="410" y="421" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="418" y="436" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">TRL-08</text>
-    <text x="472" y="436" class="t-xs" font-weight="700" fill="#0f172a">GOPACS Active Reactive Power (&#x27;Blindver</text>
+    <text x="472" y="436" class="t-xs" font-weight="700" fill="#0f172a">GOPACS Active Reactive Power (&#x27;Blindvermogen&#x27;)…</text>
     <text x="472" y="449" class="t-xs f-mono" fill="#64748b">GOPACS &amp; Multi-Carrier Storage</text>
     <rect x="410" y="460" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="418" y="475" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">TRL-09</text>
-    <text x="472" y="475" class="t-xs" font-weight="700" fill="#0f172a">Prefab &#x27;Transportverdeelstations&#x27; (10-&gt;</text>
+    <text x="472" y="475" class="t-xs" font-weight="700" fill="#0f172a">Prefab Transport Distribution Stations and…</text>
     <text x="472" y="488" class="t-xs f-mono" fill="#64748b">Execution &amp; Modular Build</text>
     <rect x="410" y="499" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="418" y="514" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">TRL-10</text>
-    <text x="472" y="514" class="t-xs" font-weight="700" fill="#0f172a">Mobile MV Frost-Peak Battery (Oudleusen</text>
+    <text x="472" y="514" class="t-xs" font-weight="700" fill="#0f172a">Mobile Winter-Peak Battery in Oudleusen (1.272…</text>
     <text x="472" y="527" class="t-xs f-mono" fill="#64748b">Grid Hardware &amp; Telemetry</text>
     <rect x="410" y="538" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="418" y="553" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">TRL-11</text>
-    <text x="472" y="553" class="t-xs" font-weight="700" fill="#0f172a">Pilot &#x27;DACS-HW&#x27; Hybrid Heat Pump Steeri</text>
+    <text x="472" y="553" class="t-xs" font-weight="700" fill="#0f172a">DACS-HW Hybrid Heat-Pump Pilot in Dalen</text>
     <text x="472" y="566" class="t-xs f-mono" fill="#64748b">BTM Heat &amp; Multi-Carrier Storage</text>
     <rect x="410" y="577" width="338" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="418" y="592" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">TRL-12</text>
-    <text x="472" y="592" class="t-xs" font-weight="700" fill="#0f172a">Enexis &#x27;Groengasboosters&#x27; (Eursinge, Ti</text>
+    <text x="472" y="592" class="t-xs" font-weight="700" fill="#0f172a">Enexis &#x27;Groengasboosters&#x27; (Eursinge, Tilburg…</text>
     <text x="472" y="605" class="t-xs f-mono" fill="#64748b">Multi-Carrier Green Gas Relief</text>
     <rect x="772" y="96" width="358" height="528" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
     <rect x="772" y="96" width="358" height="42" rx="9" fill="#7c3aed"/>
@@ -169,39 +169,39 @@
     <text x="786" y="130" class="t-xs f-mono" fill="#e2e8f0">Physics, Hardware &amp; Multi-Carrier</text>
     <rect x="782" y="148" width="338" height="46" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="790" y="163" class="t-xs f-mono" font-weight="800" fill="#7c3aed">RND-01</text>
-    <text x="844" y="163" class="t-xs" font-weight="700" fill="#0f172a">SCADA-Automated Dynamic &#x27;Netopeningen&#x27; </text>
+    <text x="844" y="163" class="t-xs" font-weight="700" fill="#0f172a">Research: Dynamic Normally Open Point…</text>
     <text x="844" y="176" class="t-xs f-mono" fill="#64748b">Algorithmic &amp; Multi-Carrier R&amp;D</text>
     <rect x="782" y="199" width="338" height="46" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="790" y="214" class="t-xs f-mono" font-weight="800" fill="#7c3aed">RND-02</text>
-    <text x="844" y="214" class="t-xs" font-weight="700" fill="#0f172a">KNMI-Coupled IEC 60076-7 Dynamic Transf</text>
+    <text x="844" y="214" class="t-xs" font-weight="700" fill="#0f172a">Research: Weather-Informed Dynamic Transformer…</text>
     <text x="844" y="227" class="t-xs f-mono" fill="#64748b">Algorithmic &amp; Multi-Carrier R&amp;D</text>
     <rect x="782" y="250" width="338" height="46" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="790" y="265" class="t-xs f-mono" font-weight="800" fill="#7c3aed">RND-03</text>
-    <text x="844" y="265" class="t-xs" font-weight="700" fill="#0f172a">Signed-PTDF &#x27;Congestieverzachter&#x27; BESS </text>
+    <text x="844" y="265" class="t-xs" font-weight="700" fill="#0f172a">Signed-PTDF &#x27;Congestieverzachter&#x27; BESS Siting…</text>
     <text x="844" y="278" class="t-xs f-mono" fill="#64748b">Algorithmic &amp; Multi-Carrier R&amp;D</text>
     <rect x="782" y="301" width="338" height="46" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="790" y="316" class="t-xs f-mono" font-weight="800" fill="#7c3aed">RND-04</text>
-    <text x="844" y="316" class="t-xs" font-weight="700" fill="#0f172a">Industrial &#x27;Blokstroom&#x27; + High-Pressure</text>
+    <text x="844" y="316" class="t-xs" font-weight="700" fill="#0f172a">Industrial &#x27;Blokstroom&#x27; + High-Pressure Steam…</text>
     <text x="844" y="329" class="t-xs f-mono" fill="#64748b">Algorithmic &amp; Multi-Carrier R&amp;D</text>
     <rect x="782" y="352" width="338" height="46" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="790" y="367" class="t-xs f-mono" font-weight="800" fill="#7c3aed">RND-05</text>
-    <text x="844" y="367" class="t-xs" font-weight="700" fill="#0f172a">Privacy-Preserving Bayesian / GNN LV St</text>
+    <text x="844" y="367" class="t-xs" font-weight="700" fill="#0f172a">Research: LV State Estimation from Available…</text>
     <text x="844" y="380" class="t-xs f-mono" fill="#64748b">Algorithmic &amp; Multi-Carrier R&amp;D</text>
     <rect x="782" y="403" width="338" height="46" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="790" y="418" class="t-xs f-mono" font-weight="800" fill="#7c3aed">RND-06</text>
-    <text x="844" y="418" class="t-xs" font-weight="700" fill="#0f172a">ACM Time-Differentiated Network Tariffs</text>
-    <text x="844" y="431" class="t-xs f-mono" fill="#64748b">Tariff Design &amp; Anti-Rebound Contr</text>
+    <text x="844" y="418" class="t-xs" font-weight="700" fill="#0f172a">ACM Time-Differentiated Network Tariffs (GV…</text>
+    <text x="844" y="431" class="t-xs f-mono" fill="#64748b">Tariff Design &amp; Anti-Rebound Control</text>
     <rect x="782" y="454" width="338" height="46" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="790" y="469" class="t-xs f-mono" font-weight="800" fill="#7c3aed">RND-07</text>
-    <text x="844" y="469" class="t-xs" font-weight="700" fill="#0f172a">On-Load Regulated Distribution Transfor</text>
-    <text x="844" y="482" class="t-xs f-mono" fill="#64748b">LV Power Electronics &amp; Voltage Con</text>
+    <text x="844" y="469" class="t-xs" font-weight="700" fill="#0f172a">On-Load Regulated Distribution Transformers…</text>
+    <text x="844" y="482" class="t-xs f-mono" fill="#64748b">LV Power Electronics &amp; Voltage Control</text>
     <rect x="782" y="505" width="338" height="46" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="790" y="520" class="t-xs f-mono" font-weight="800" fill="#7c3aed">RND-08</text>
-    <text x="844" y="520" class="t-xs" font-weight="700" fill="#0f172a">MV Soft Open Points (Back-to-Back SiC V</text>
-    <text x="844" y="533" class="t-xs f-mono" fill="#64748b">MV Power Electronics &amp; DC Microgri</text>
+    <text x="844" y="520" class="t-xs" font-weight="700" fill="#0f172a">MV Soft Open Points (Back-to-Back SiC VSC at…</text>
+    <text x="844" y="533" class="t-xs f-mono" fill="#64748b">MV Power Electronics &amp; DC Microgrids</text>
     <rect x="782" y="556" width="338" height="46" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
     <text x="790" y="571" class="t-xs f-mono" font-weight="800" fill="#7c3aed">RND-09</text>
-    <text x="844" y="571" class="t-xs" font-weight="700" fill="#0f172a">Bivalent Hybrid Electrification (Groeng</text>
+    <text x="844" y="571" class="t-xs" font-weight="700" fill="#0f172a">Bivalent Hybrid Electrification (Groengas…</text>
     <text x="844" y="584" class="t-xs f-mono" fill="#64748b">Multi-Carrier &amp; Heavy E-Freight</text>
     <line x1="24" y1="642" x2="1136" y2="642" stroke="#e2e8f0" stroke-width="1"/>
     <text x="24" y="662" class="t-foot">Sources: Enexis IP 2026-2035, ACM, GOPACS, RVO (Flex-e/EHUB/SPRILA), Gasunie Hynetwork &amp; Technical Report Section 3.</text>

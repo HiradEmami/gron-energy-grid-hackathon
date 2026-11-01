@@ -1,0 +1,169 @@
+{
+  "review_date": "2026-10-30",
+  "shortlist": [
+    {
+      "id": "WIN-03", "slug": "buurtsynergie", "name": "BuurtSynergie", "number": "01", "track": "Track 3 · Growth within limits", "tag": "Shared first choice",
+      "headline": "Make shared capacity understandable.",
+      "summary": "Help four companies explore when their demand fits under a shared limit, what happens when it does not, and how the group's shared kW-max charge could be allocated.",
+      "glance": ["4 companies", "1 synthetic day", "96 quarter-hour steps", "kW-max charge split"],
+      "plain": {
+        "what": ["BuurtSynergie is a demo for four companies that share one assumed power limit.", "The demo shows when the total demand of the group stays below this limit.", "It also shows when the demand goes above the limit.", "It shows how the group can divide the charge for its highest power.", "It is for business-park coordinators and the participating companies, with a grid expert in the room."],
+        "steps": ["Set the scope: four companies, one assumed limit, one day and a visible list of the synthetic inputs.", "Switch between two schedules: peaks at different times and peaks at the same time. Find the time and the size of the group peak.", "Move one limited charging block to a different time. Show the energy, the service and any new peak that the move causes.", "Compare two ways to divide the group's kW-max charge: by energy share or by share of the group peak. Enter the rate from the official tariff sheet to see euro amounts.", "Export the numbers and the limits."],
+        "rules": ["If all companies have their peak at the same time and no load moves, sharing gives no diversity benefit. The group peak is then equal to the sum of the company peaks.", "A shift that only moves load to a different time does not change the daily energy of a company.", "The demo shows all demand above the limit. It does not cut demand to make the chart fit.", "The divided amounts add up to the full charge, including the rounding remainder.", "The demo shows which company pays more under a different rule. It does not call one rule the only fair rule."],
+        "limits": ["The demo does not create grid capacity or a transport right.", "The demo is a model for discussion. It is not an energy-management controller or a protection system.", "One synthetic day does not show a season, annual savings or measured grid relief.", "The demo contains no tariff. The example assumes that this day sets the highest power of the month.", "A group transport agreement (GTO) needs an operator assessment and other technical and organizational conditions [S02]."],
+        "reviews": ["All three review panels put this idea first.", "Argon gives a lower grade for evidence readiness than Astra and Fable, because the company profiles are synthetic.", "Agreement on the demo does not validate the assumed demand. It does not prove that a real group is eligible."]
+      },
+      "decision": "Can this group serve the same demand within an assumed cap—and can its members understand the tradeoffs?",
+      "audience": "Business-park coordinators and participating companies, with a grid expert in the room.",
+      "deliverable": "One inspectable day of four synthetic company profiles, a transparent load-shifting example and a reconciled cost-allocation table.",
+      "why": "All three panels put this idea first. It combines a clear user question with energy and money balances that an expert team can check. The useful result is an honest tradeoff, including the case where sharing does not help.",
+      "dissent": "Argon grades evidence readiness lower than Astra and Fable because the company profiles are synthetic. Agreement on the demo does not validate its assumed demand or establish a real group's eligibility.",
+      "problem": ["Individual peaks do not necessarily happen at the same time. A group must inspect the combined time series, not add separate maximum values and call the difference new grid capacity.", "Shifting one load can move a peak rather than remove it. A credible comparison preserves each company's daily energy and reports every remaining cap violation.", "An allocation that balances mathematically can still be unattractive to one member. Show the convention and who pays more under a different convention."],
+      "journey": [
+        ["Set the boundary", "Four companies, one assumed limit, one day and a visible list of synthetic inputs."],
+        ["Inspect the shared peak", "Switch between complementary and synchronized schedules. Identify the time and size of the peak."],
+        ["Try one flexibility action", "Move a bounded charging block to another time. Keep energy, service and the rebound visible."],
+        ["Discuss the charge", "Compare energy-share and coincident-peak-share allocation of the group's kW-max charge. Export the numbers and limitations."]
+      ],
+      "architecture": ["Versioned 96-step company profiles → time-series validation", "Aggregate demand + one explicit shift rule → cap comparison", "Group peak × entered rate + chosen allocation rule → participant shares", "Energy checks + counterexamples → downloadable evidence packet"],
+      "inputs": [
+        ["Company demand", "4 × 96 quarter-hour kW values; constant within each step", "Synthetic fixture for the hackathon, shaped to peak at midday like measured large-consumer demand in Drenthe municipalities (Energiegebiedsprofielen Grootverbruik, gezamenlijke netbeheerders, 2026). Real use needs authorized, representative measurements."],
+        ["Collective limit", "kW; adjustable in the example", "An assumed scenario limit. No transport right is created."],
+        ["Flexibility", "A 92 kW charging block at 10:00–14:00, movable to 00:00–04:00, and the fraction moved", "Authored availability. No asset control or response guarantee."],
+        ["Costs", "Group kW-max charge = group peak (kW) × a rate you enter (€ per kW per month)", "Under an Enexis GTO the group pays jointly for contracted kW and kW max [S02]. No rate is assumed, and the example day is taken to set the month's peak. An allocation exercise, not a tariff quote or demonstrated saving."]
+      ],
+      "proofs": ["With synchronized profiles and no shifting, the diversity benefit must be zero.", "For every company, sum(kW × 0.25 h) must be unchanged by a pure time shift.", "Report excess kW and exceedance hours. Do not silently clip demand to make the chart fit.", "Allocated amounts must reconcile to the group's kW-max charge, including any rounding remainder.", "Show a member paying more under another allocation convention; do not call one rule uniquely fair."],
+      "limits": ["This is a conversation model, not an energy-management controller or protection system.", "A GTO requires operator assessment and separate technical and organizational conditions. The public Enexis page describes same-station, metering, entity and agreement requirements [S02].", "One synthetic day does not represent a season, annual savings, measured grid relief or a granted connection."],
+      "plan": [
+        ["0–2 h", "Define the decision", "Confirm the track and reuse rules; freeze one day, four participants and the acceptance tests."],
+        ["2–8 h", "Build the numerical core", "Validate units, implement aggregation and one energy-preserving shift, then verify counterexamples."],
+        ["8–15 h", "Make it explainable", "Connect controls, chart, cap-exceedance summary and allocation table. Label synthetic inputs."],
+        ["15–18 h", "Try to break it", "Synchronize loads, tighten the cap and test rounding, missing samples and absent flexibility."],
+        ["18–20 h", "Prepare the evidence", "Export assumptions and balances; rehearse a problem → decision → failure case → next step story."],
+        ["20–30 h", "Reserve and recover", "Breaks, required event moments, integration, mentor feedback and contingency. Not ten extra hours of promised features."]
+      ],
+      "roles": ["Energy expert: define the boundary, units and service constraints.", "Model engineer: calculations, counterexamples and test fixtures.", "Interface builder: chart, controls and accessible comparison.", "Product/pitch lead: participant decision, allocation explanation and evidence export. Combine roles in a three-person team."],
+      "pitch": "Four companies can have four different peaks. Our demo shows when that diversity helps, when it disappears, and who pays under a chosen allocation rule. Every shifted kWh is accounted for. The next step is to test representative, authorized profiles with the operator; this prototype grants no capacity.",
+      "questions": [
+        ["Did you create new grid capacity?", "No. We compare use of an assumed shared limit. The public contract and the network's physical limits remain separate."],
+        ["Are the savings real?", "The fixture demonstrates arithmetic and sensitivity. We have not measured a real company's savings or established a tariff."],
+        ["What if all companies peak together?", "That is a built-in counterexample. Diversity alone gives no improvement; the model reports any remaining breach."],
+        ["What makes this more than a graph?", "A user can inspect one feasible action, see its consequence for service and cost allocation, and export a reproducible explanation."]
+      ],
+      "checkpoint": "Proceed if you can explain synchronized, complementary and cap-breaching cases without hiding demand. Reduce scope if a second technology or a real contract is needed to make the demo convincing.",
+      "sources": ["S01", "S02", "R01", "R02", "R03"]
+    },
+    {
+      "id": "WIN-01", "slug": "don-kompas", "name": "DON-Kompas", "number": "02", "track": "Track 5 · Choosing priorities", "tag": "Strong alternative",
+      "headline": "Explain the choice, not just the ranking.",
+      "summary": "Compare a handful of illustrative work packages under a crew-hours budget. Show which dependencies matter, why the selected set changes, and what information is still missing.",
+      "glance": ["5 example packages", "All 32 combinations checked", "60 crew-hour default budget", "2 preference scores (0–10)"],
+      "plain": {
+        "what": ["DON-Kompas is a demo that helps planners choose which small set of work packages to investigate first, under stated assumptions.", "It compares five example packages with a limit on crew hours.", "It shows which packages need another package first.", "It also shows why the selection changes and which information is still missing.", "It is for municipal or network planning discussions, where people must understand a choice before they trust a ranking."],
+        "steps": ["Read the five package cards. Each card shows the hours, two preference scores and the packages or conditions that it needs first.", "Set the crew-hours budget.", "Set the weight of societal value against readiness.", "Examine the 32 possible combinations. The demo removes each combination that is over the budget or that does not include a required package.", "Compare the selected set with the second-best set.", "Export the assumptions and the reason for each excluded package."],
+        "rules": ["The selected set stays within the budget and includes all required packages.", "A package with an unresolved condition stays out, unless you tell the demo to assume that the condition is resolved. The export keeps this assumption.", "Example: with the default budget of 60 crew hours, a 25% weight on societal value selects packages A, C and D. A 65% weight selects A, B and C.", "If two sets have the same score, the demo selects the set with fewer hours. If the hours are also equal, it uses the package order."],
+        "limits": ["The scores and the crew hours are examples. They are not operator data.", "The crew hours are planning effort. They are not the 30 hours of the hackathon.", "The demo does not assign or change legal connection priorities.", "It does not claim home equivalents, new physical MW, avoided losses or faster project delivery.", "Station locations on a map do not prove electrical connections or project ownership [S03]."],
+        "reviews": ["Astra and Fable put this idea second. Argon puts it third.", "Two Argon reviewers give only conditional support, because example crew hours and scores can produce a preferred answer.", "For this reason, keep these inputs visible and show a change in the ranking.", "The published station data does not validate the package numbers."]
+      },
+      "decision": "Which small portfolio should we investigate first under these stated assumptions—and what would change that choice?",
+      "audience": "A municipal or network planning conversation where people need to understand a tradeoff before trusting a ranking.",
+      "deliverable": "Five visibly authored packages, exhaustive evaluation of all 32 subsets, a dependency check and an explanation of the selected portfolio.",
+      "why": "Astra and Fable put it second; Argon puts it third. The bounded search is small enough to audit in full. The value is exposing a decision's sensitivity, rather than presenting subjective weights as objective truth.",
+      "dissent": "Two Argon reviewers remain conditional: synthetic crew hours and benefit scores can manufacture a preferred answer. Keep those inputs conspicuous and show a ranking reversal. Published station context does not validate the work-package numbers.",
+      "problem": ["Planning decisions combine limited staff, dependencies and competing priorities. A list sorted by one attractive score can select a dependent action without its prerequisite.", "Public investment records describe planning context, but they do not provide every marginal benefit, crew requirement or dependency needed for an operational optimizer.", "A useful hackathon tool separates verified context, authored assumptions and unresolved prerequisites. A selected set is conditional on all three."],
+      "journey": [
+        ["Read five package cards", "Every package shows hours, two preference scores and its prerequisite status."],
+        ["Set the planning lens", "Choose a crew-hours budget and the relative emphasis on societal value versus readiness."],
+        ["Inspect the feasible sets", "Enumerate the 32 possible subsets. Reject those over budget or missing a prerequisite."],
+        ["Explain the change", "Compare the winning set with the runner-up. Export the assumptions and the reason an action was excluded."]
+      ],
+      "architecture": ["Published station context + separate authored package register", "Budget, weights and dependency policy → enumerate 32 subsets", "Feasibility filter → additive preference objective → deterministic tie break", "Selected set, runner-up and sensitivity → decision explanation"],
+      "inputs": [
+        ["Planning context", "Station IDs, investment entries, dates and definitions", "Published IP2026 context [S03]; not a validated marginal-benefit model."],
+        ["Crew effort", "Hours per illustrative package", "Authored planning effort. Separate from the 30-hour hackathon development window."],
+        ["Preference scores", "0–10 societal-value and readiness scores", "Illustrative preferences. Neither euros, MW, legal priority nor operator scores."],
+        ["Dependencies", "Required predecessor or explicitly unresolved gate", "Confirmed only inside the toy fixture. Real project dependencies require the responsible organizations."]
+      ],
+      "proofs": ["Enumerate all 32 subsets; verify the reported best feasible set against every candidate.", "The selected set must stay within the crew-hours budget and include all required predecessors.", "An unresolved prerequisite must remain excluded unless the user explicitly assumes it resolved.", "Change the weighting and show a genuine selection reversal, with the exact score contributions.", "Define ties openly: higher score, then fewer hours, then package ID order. No hidden preference bonus."],
+      "limits": ["No statutory connection-priority categories are assigned or overridden.", "No home equivalents, physical MW unlocked, avoided losses or real project delivery gains are claimed.", "The 21-record DON selection is authored context within 43 Drenthe/Overijssel records. Geography does not prove electrical connectivity or project ownership [S03]."],
+      "plan": [
+        ["0–2 h", "Freeze one decision", "Confirm Track 5's actual brief. Pick five packages and document every assumed score, hour and dependency."],
+        ["2–7 h", "Enumerate and verify", "Implement all 32 combinations, feasibility rules and tie handling. Check an empty and a zero-budget case."],
+        ["7–14 h", "Build the explanation", "Show selected/excluded status, runner-up and a before/after weighting comparison."],
+        ["14–18 h", "Challenge the preferences", "Have another teammate find inputs that reverse the answer. Add unknown-dependency and budget-edge cases."],
+        ["18–20 h", "Rehearse the decision", "Export the package register and explain one disputed choice without invoking invented capacity benefits."],
+        ["20–30 h", "Keep a real buffer", "Breaks, mandatory event moments, integration and expert feedback. Do not expand into a full DON optimizer."]
+      ],
+      "roles": ["Planning expert: draw the boundary between public context and hypothetical package assumptions.", "Model engineer: exact enumeration and dependency tests.", "Interface builder: package comparison, sensitivity controls and export.", "Product/pitch lead: turn a ranking reversal into an understandable decision story."],
+      "pitch": "Our planner does not tell you what society must value. It shows what follows from a stated budget, preference and dependency set. For five packages we can inspect every possible portfolio, explain why an action drops out, and identify the missing evidence that could change the choice.",
+      "questions": [
+        ["Who chose these weights?", "They are visible user preferences. The demo compares consequences; it does not claim an official rubric or a uniquely correct social objective."],
+        ["Where do the crew hours come from?", "They are authored examples. Replacing them with operator-owned estimates is an explicit next step, not something the public station table supplies."],
+        ["Is the result globally optimal?", "It is exact for this five-package additive model and its constraints. That says nothing about completeness or correctness of a real regional plan."],
+        ["How do you handle unknown dependencies?", "They are excluded by default. If a user assumes resolution, the exported result preserves that assumption."]
+      ],
+      "checkpoint": "Proceed if you can explain a selection reversal and an excluded prerequisite in plain language. Reduce scope if the story relies on statutory authority, claimed MW gains or undisclosed scoring judgments.",
+      "sources": ["S01", "S03", "R01", "R02", "R03"]
+    },
+    {
+      "id": "WIN-04", "slug": "maatregelpaspoort", "name": "MaatregelPaspoort", "number": "03", "track": "Track 2 · The right regional choice", "tag": "Evidence-first option",
+      "headline": "Turn a planning record into the next good question.",
+      "summary": "Give each station a source-linked evidence card: what the public plan says, what it cannot tell you, and which measurements are needed before considering an intervention.",
+      "glance": ["3 example stations", "Source-linked fields", "1,000 MWh counterexample", "Exportable investigation brief"],
+      "plain": {
+        "what": ["MaatregelPaspoort is a demo that gives each substation an evidence card with links to its sources.", "The card shows what the public investment plan says about the station.", "It also shows what the plan cannot tell you.", "It lists the information that you must get before you recommend a measure.", "It is for a regional energy advisor who prepares an investigation brief for a network operator or a technical specialist."],
+        "steps": ["Select one station.", "Read the fields with their units, planning basis and source.", "Keep the evidence types apart: planning values, scarcity class, hardware flags and investment dates.", "Compare two example event series that have the same annual MWh and the same peak MW, but very different durations.", "Export the brief. Record the missing timing, topology, connection and operation data before you recommend a measure."],
+        "rules": ["Each value on the card is the same as the value in the source row, with its unit and year.", "A missing value stays missing. The demo does not invent a value.", "Example: 250 events of 4 hours at 1 MW give 1,000 MWh. One event of 1,000 hours at 1 MW also gives 1,000 MWh.", "Because of this, the annual energy alone cannot select a battery or another technology.", "The brief shows which evidence you request and which evidence you already have. It includes the station ID and the source reference."],
+        "limits": ["The data contains Enexis assessment records only. It does not show the full electrical network.", "A commissioning date is not proof that a connection is available.", "The annual MWh and the MW fields use different planning assumptions. Their ratio is not a measured duration.", "The demo does not make conclusions about the best technology, legal approval, grant eligibility or guaranteed capacity."],
+        "reviews": ["Astra puts this idea third. Argon puts it second.", "Fable puts it seventh, with conditional support. A card viewer can be a useful part, but it may not be a full hackathon project.", "Make the output a specific decision about the next investigation.", "If the event brief prefers industrial heat models, StoomHub is the strongest alternative."]
+      },
+      "decision": "What do we know about this station, and what must be investigated before a technology recommendation is defensible?",
+      "audience": "A regional energy advisor preparing an investigation brief for a network operator or technical specialist.",
+      "deliverable": "A small station explorer with traceable fields, preserved unknowns, a chronology counterexample and an exportable investigation brief.",
+      "why": "Astra places it third and Argon second. Public planning records give it a stronger evidence starting point than purely authored scenarios. It earns a place in this shortlist as a distinct data-led option, not as a unanimous third-place choice.",
+      "dissent": "Fable ranks it seventh and conditional: a card viewer may be a useful component rather than a complete hackathon project. Make the output a specific next-investigation decision. StoomHub remains the strongest alternative if the actual brief favors industrial heat modeling.",
+      "problem": ["A planning MW deficit, annual flexibility MWh, a commissioning date and a switchgear-bay flag describe different things. A polished dashboard can make them look more interchangeable than they are.", "The same annual energy and peak power can come from many short events or one long interruption. An annual ratio alone cannot select battery duration or a seasonal solution.", "Advisors need a traceable handoff: which statement is sourced, which interpretation is conditional, and which missing input blocks the next decision."],
+      "journey": [
+        ["Choose one station", "Read a small set of fields with units, planning bases and source locators."],
+        ["Separate the evidence types", "Distinguish planning values, scarcity classification, hardware flags and investment timing."],
+        ["Test a tempting inference", "Compare two synthetic event sequences with equal annual MWh and peak MW but very different durations."],
+        ["Export the next investigation", "Record the missing chronology, topology, connection and operating information before recommending a measure."]
+      ],
+      "architecture": ["Reconciled station CSV → preserve values, units and missing markers", "Source locator + field definitions → station evidence card", "Synthetic equal-MWh counterexample → expose chronology limits", "User-selected investigation priorities → portable brief with provenance"],
+      "inputs": [
+        ["Planning fields", "First-year and 2035 directional MW; annual 2026 flexibility MWh", "Copied from the reconciled repository CSV with its source hash and IP2026 locator [S03]."],
+        ["Hardware and timing", "Published/planned measures, investment IDs and status", "Planning evidence. A date is not proof of commissioning or a connection offer."],
+        ["Operational evidence", "Chronology, topology, flows, contingencies and candidate-asset constraints", "Not supplied by the annual table. Keep missing rather than inventing PTDFs."],
+        ["Investigation priorities", "A short, editable checklist", "A request for information; checking a box does not mean the data has been obtained."]
+      ],
+      "proofs": ["Every displayed station value must match the selected source row; preserve its unit, year and missing marker.", "Do not classify Zwolle Hessenweg as a zero-MW bay-only example. Show its actual planning fields.", "For the synthetic example, 250 × 4 h × 1 MW and 1 × 1,000 h × 1 MW both equal 1,000 MWh.", "Equal annual energy must not produce an automatic storage recommendation without chronology and operating constraints.", "An exported brief must distinguish requested evidence from evidence already in hand, and include the station ID and source locator."],
+      "limits": ["The station dataset covers Enexis assessment records, not every Dutch operator or the entire electrical network.", "Annual MWh/MW is not event chronology. The source fields also use different planning assumptions; do not treat their ratio as measured duration [S03].", "No postcode PTDF, technology optimum, legal approval, grant eligibility or guaranteed capacity is inferred."],
+      "plan": [
+        ["0–2 h", "Define the handoff", "Choose the advisor's next decision and three example stations. Confirm what the actual Track 2 brief needs."],
+        ["2–7 h", "Lock the evidence", "Extract a minimal field set, attach source locators and hashes, and preserve missing values."],
+        ["7–13 h", "Build the station passport", "Make units and field definitions readable. Keep published facts separate from interpretations."],
+        ["13–17 h", "Demonstrate the blind spot", "Add the equal-MWh chronology counterexample and a useful, editable investigation checklist."],
+        ["17–20 h", "Test the handoff", "Give a teammate the exported brief. Can they identify the missing data and responsible next question?"],
+        ["20–30 h", "Reserve for validation", "Breaks, event moments, source reconciliation, mentor feedback and rehearsal. Avoid turning a precise brief into an unsupported optimizer."]
+      ],
+      "roles": ["Grid expert: field definitions, inference limits and useful investigation questions.", "Data engineer: extraction, source hashes, missing values and row reconciliation.", "Interface builder: station cards, source navigation and accessible export.", "Product/pitch lead: validate the investigation handoff and challenge whether the output adds enough value."],
+      "pitch": "The most useful next step is sometimes a better question. Our passport shows exactly what a station's public planning record supports, demonstrates why annual totals do not identify a technology, and exports the missing-evidence brief needed for a responsible follow-up investigation.",
+      "questions": [
+        ["Why not just recommend a battery?", "Annual MW and MWh do not reveal event timing, consecutive duration, recharge opportunities or network sensitivity. The counterexample makes that limitation visible."],
+        ["Is this new analysis or a nicer CSV?", "The intended value is the structured investigation handoff. If users cannot name a better next action, Fable's objection stands and the scope needs a stronger decision."],
+        ["Does a commissioning date mean a connection is available?", "No. It is a planning entry with a status. Availability and eligibility need their own operator assessment."],
+        ["Why these three stations?", "They are illustrative source-linked cases, not a representative sample or a ranking of all regional bottlenecks."]
+      ],
+      "checkpoint": "Proceed if an advisor can turn the passport into a specific, useful investigation request. If it remains a passive data viewer, use it as evidence support for DON-Kompas or reconsider StoomHub for the third build option.",
+      "sources": ["S01", "S03", "R01", "R02", "R03"]
+    }
+  ],
+  "references": [
+    {"id":"S01","kind":"Primary source","title":"PowerUp Drenthe · public event and track descriptions","url":"https://www.powerup-drenthe.nl/","locator":"Tracks, programme and FAQ; checked 30 October 2026","supports":"Event dates, 30-hour format and broad track questions. Detailed challenges arrive at kickoff.","limits":"Does not establish the former exact clock timetable, video format, per-track ownership, official scoring weights or reuse eligibility."},
+    {"id":"S02","kind":"Primary source","title":"Enexis · groepstransportovereenkomst","url":"https://www.enexis.nl/zakelijk/netcapaciteit/flexibiliteitsoplossingen/groepstransportovereenkomst","locator":"How it works; participation conditions; what participants need; costs; checked 31 October 2026","supports":"The group-contract concept, operator-stated technical and organizational participation conditions, and that the group pays jointly for contracted kW and kW max and divides those costs internally.","limits":"Does not validate our synthetic profiles, grant a contract, certify a controller, establish a participant's savings or supply a tariff rate; the 2026 tariff sheet on that page is not reproduced here."},
+    {"id":"S03","kind":"Primary source + reconciled data","title":"Enexis · final investment plan 2026","url":"https://edge-www.enexis.nl/v1/media/edge/images/project/enexisnl/enexisnl/over-ons-pdf/enexis-netbeheer-investeringsplan-2026-definitief.pdf","locator":"Printed p85 definitions; appendices 10.2, 10.4 and 10.6; p213 response 111. Prior repository reconciliation, reviewed 30 October 2026.","supports":"Planning capacity, scarcity, investment and annual flexibility context. The local extract preserves selected CSV fields and source hashes.","limits":"Not live telemetry, a complete topology, a homogeneous measured time series, a validated work-package budget or permission to connect."},
+    {"id":"R01","kind":"Model review","title":"Astra · three ultra reviewers","url":"","locator":"Preserved final critic, skeptic and judge ballots; 30 October 2026","supports":"The panel's subjective recommendations and reasons under the expert-team brief.","limits":"Final ballots follow cross-review. Agreement is not empirical validation or a winning probability."},
+    {"id":"R02","kind":"Model review","title":"Argon · coordinator and three High reviewers","url":"","locator":"Preserved final coordinator, critic, skeptic and judge ballots; 30 October 2026","supports":"A separate four-reviewer recommendation, including conditional votes on DON-Kompas.","limits":"Some reasoning elsewhere in this panel cites voltage-quality Article 8.3 as a privacy rule. That citation is not used as evidence in these deep dives. Original ballots are preserved."},
+    {"id":"R03","kind":"Model review","title":"Fable · one solo High evaluator","url":"","locator":"Preserved amended final evaluator ballot; 30 October 2026","supports":"A separate solo recommendation, including the objection that MaatregelPaspoort needs a stronger product decision.","limits":"One evaluator, no subagent team. This opinion is not weighted as four reviewers and is not pooled into a new combined score."}
+  ]
+}

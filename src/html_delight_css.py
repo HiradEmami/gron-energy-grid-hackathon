@@ -1588,6 +1588,16 @@ UTILITY_BAR_HTML = r"""
           <span class="ml-1">Winning Ideas Lab &nearr;</span>
         </a>
 
+        <a href="hackathon-idea-prep.html" id="hackathon-prep-quick-link" class="btn-chip" style="text-decoration:none;"
+           title="Open the PowerUp Drenthe 2026 hackathon preparation guide: BuurtSynergie, DON-Kompas, MaatregelPaspoort and references">
+          <span class="ml-1">Hackathon Prep &nearr;</span>
+        </a>
+
+        <a href="hackathon-solution-draft/index.html" id="solution-drafts-quick-link" class="btn-chip" style="text-decoration:none;"
+           title="Open the three runnable solution drafts with their presentations (English, Nederlands, فارسی, Español)">
+          <span class="ml-1">Solution Drafts &nearr;</span>
+        </a>
+
         <button type="button" id="surprise-me-btn" class="btn-chip" data-action="surprise-me"
                 title="Inspect a random unvisited station, cluster, or solution (Shortcut: R)">
           <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">

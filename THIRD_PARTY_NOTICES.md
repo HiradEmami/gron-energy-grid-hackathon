@@ -2,7 +2,7 @@
 
 ## 1. Runtime Software Dependencies
 
-The canonical repository (`index.html`, `pages/start.html`, `pages/congestion_scale_dashboard.html`, `pages/grid_congestion_nl.html`, `pages/powerup_drenthe.html`, `pages/energy_market_nl.html`, `pages/grid_congestion_3d.html`, `assets/enexis_congestion_map_inline_widget.html`, `src/*.py`, `scripts/*.mjs`, `scripts/*.py`, and `server.py`) operates **100% offline with zero external CDN requests**. Python (`>= 3.10`) and Node.js (`>= 20.0.0`) scripts use standard libraries plus one locally vendored MIT-licensed physics motion engine:
+The canonical repository (`index.html`, `pages/start.html`, `pages/congestion_scale_dashboard.html`, `pages/grid_congestion_nl.html`, `pages/powerup_drenthe.html`, `pages/hackathon_winning_ideas.html`, `pages/energy_market_nl.html`, `pages/grid_congestion_3d.html`, `assets/enexis_congestion_map_inline_widget.html`, `src/*.py`, `scripts/*.mjs`, `scripts/*.py`, and `server.py`) operates **100% offline with zero external CDN requests**. Python (`>= 3.10`) and Node.js (`>= 20.0.0`) scripts use standard libraries plus one locally vendored MIT-licensed physics motion engine:
 
 1. **Motion / Framer Motion (`framer-motion` `v14.6.0` — `framer-motion/dom`)**
    - *Bundled Artifact:* `assets/vendor/framer-motion.js` (compiled deterministically via `scripts/bundle_framer_motion.mjs` with `esbuild`, exposing `window.Motion` under `'self'` CSP with `0` `eval()` / `0` `new Function()`).

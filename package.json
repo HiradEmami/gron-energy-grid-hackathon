@@ -1,7 +1,7 @@
 {
   "name": "enexis-grid-congestion-research",
   "version": "2.2.0",
-  "description": "Enexis Netbeheer Distribution Grid Congestion Research Monograph, Audited Primary-Source Datasets (119 OSM HV/MS Switchyard Stations & 20 Industrial Clusters), Multi-Voltage AC DistFlow & IEC 60076-7 Topology Pipeline, and Offline 9-Tab Interactive GIS Workbench.",
+  "description": "Enexis Netbeheer Distribution Grid Congestion Research Monograph, Audited Primary-Source Datasets (119 OSM HV/MS Switchyard Stations & 20 Industrial Clusters), Multi-Voltage AC DistFlow & IEC 60076-7 Topology Pipeline, and Offline 10-Tab Interactive GIS Workbench.",
   "type": "module",
   "private": true,
   "repository": {
@@ -18,10 +18,10 @@
     "build": "python -B scripts/build.py",
     "validate": "node scripts/quality_gate.mjs",
     "test:python": "python -B -m unittest discover -s tests -p \"test_*.py\" -v",
-    "test:node": "node --test tests/test_delight_and_motion.test.mjs tests/test_project_structure.test.mjs",
+    "test:node": "node --test tests/test_delight_and_motion.test.mjs tests/test_project_structure.test.mjs hackathon-idea-prep/tests/models.test.mjs hackathon-solution-draft/buurtsynergie/tests/model.test.mjs hackathon-solution-draft/don-kompas/tests/model.test.mjs hackathon-solution-draft/maatregelpaspoort/tests/model.test.mjs hackathon-solution-draft/tests/servers.test.mjs hackathon-solution-draft/tests/i18n.test.mjs",
     "test:live-urls": "python -B tests/test_adversarial_quality_gate.py --check-live-urls",
-    "test": "python -B -m unittest discover -s tests -p \"test_*.py\" && node --test tests/test_delight_and_motion.test.mjs tests/test_project_structure.test.mjs",
-    "quality:gate": "node scripts/quality_gate.mjs && python -B -m unittest discover -s tests -p \"test_*.py\" && node --test tests/test_delight_and_motion.test.mjs tests/test_project_structure.test.mjs",
+    "test": "python -B -m unittest discover -s tests -p \"test_*.py\" && node --test tests/test_delight_and_motion.test.mjs tests/test_project_structure.test.mjs hackathon-idea-prep/tests/models.test.mjs hackathon-solution-draft/buurtsynergie/tests/model.test.mjs hackathon-solution-draft/don-kompas/tests/model.test.mjs hackathon-solution-draft/maatregelpaspoort/tests/model.test.mjs hackathon-solution-draft/tests/servers.test.mjs hackathon-solution-draft/tests/i18n.test.mjs",
+    "quality:gate": "node scripts/quality_gate.mjs && python -B -m unittest discover -s tests -p \"test_*.py\" && node --test tests/test_delight_and_motion.test.mjs tests/test_project_structure.test.mjs hackathon-idea-prep/tests/models.test.mjs hackathon-solution-draft/buurtsynergie/tests/model.test.mjs hackathon-solution-draft/don-kompas/tests/model.test.mjs hackathon-solution-draft/maatregelpaspoort/tests/model.test.mjs hackathon-solution-draft/tests/servers.test.mjs hackathon-solution-draft/tests/i18n.test.mjs",
     "check": "npm run quality:gate"
   },
   "keywords": [

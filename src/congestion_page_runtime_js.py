@@ -31,7 +31,7 @@ CONGESTION_PAGE_RUNTIME_JS = (
       wrap.innerHTML =
         '<div class="empty-state-card">' +
           '<div class="font-bold text-sm mb-1">' + (isNl ? 'Geen bewijsrecords gevonden' : 'No matching ' + escapeHtml(itemLabel || 'records')) + '</div>' +
-          '<p class="text-xs text-muted mb-2">' + (isNl ? 'Geen treffers voor' : 'Zero matches for') + ' "<strong>' + escapeHtml(String(queryText || 'filter')) + '</strong>". All 28 primary-source claims remain intact.</p>' +
+          '<p class="text-xs text-muted mb-2">' + (isNl ? 'Geen treffers voor' : 'Zero matches for') + ' "<strong>' + escapeHtml(String(queryText || 'filter')) + '</strong>". All 28 evidence-qualified records remain available.</p>' +
           '<button type="button" class="btn-chip active" data-action="reset-active-filters">' + (isNl ? 'Herstel alle filters' : 'Reset All Filters') + '</button>' +
         '</div>';
       const ec = wrap.querySelector('.empty-state-card');
@@ -171,7 +171,7 @@ CONGESTION_PAGE_RUNTIME_JS = (
       ['cng-regions', 'cng-intl-fit', 'cng-verdict', 'cng-ledger-cat'].forEach(g => syncFlipGlider(g, true));
       syncUrlQueryCongestion();
       if (!silent) {
-        showRichToast({ title: currentLangMode === 'nl' ? 'Filters Hersteld' : 'All Filters Reset', detail: 'Showing all 6 regions, 12 NL trials & 28 primary claims', swatchColor: '#10b981', badge: 'RESET' });
+        showRichToast({ title: currentLangMode === 'nl' ? 'Filters Hersteld' : 'All Filters Reset', detail: 'Showing all 6 regions, 12 NL trials & 28 evidence-qualified records', swatchColor: '#10b981', badge: 'RESET' });
       }
     }
 
@@ -214,7 +214,7 @@ CONGESTION_PAGE_RUNTIME_JS = (
       });
       CONGESTION_DATA.nl_tried_scorecard.forEach(n => {
         if ((n.id + ' ' + n.title_ennl + ' ' + n.verdict + ' ' + n.what_happened_ennl).toLowerCase().includes(q)) {
-          res.push({ kind: 'sec', key: 'cng-sec-nltried', badge: n.verdict, badgeClass: n.verdict === 'WORKED' ? 'badge-emerald' : 'badge-amber', title: n.title_ennl, meta: n.scale_kpi });
+          res.push({ kind: 'sec', key: 'cng-sec-nltried', badge: n.verdict, badgeClass: n.verdict === 'PROMISING' ? 'badge-emerald' : 'badge-amber', title: n.title_ennl, meta: n.scale_kpi });
         }
       });
       CONGESTION_DATA.evidence_ledger.forEach((e, idx) => {
@@ -248,7 +248,7 @@ CONGESTION_PAGE_RUNTIME_JS = (
       if (kind !== 'congestion') return null;
       const ev = CONGESTION_DATA.evidence_ledger[Number(key)];
       if (!ev) return null;
-      const claimTxt = currentLangMode === 'nl' ? ev.claim_nl : ev.claim;
+      const claimTxt = (currentLangMode === 'nl' ? ev.claim_nl : ev.claim) + ' [' + (ev.evidence_status || 'unreviewed') + '] ' + (ev.evidence_note || '');
       if (e && e.altKey) return { fmt: 'JSON Record', title: ev.id, swatch: '#2563eb', text: JSON.stringify(ev, null, 2) };
       if (e && e.shiftKey) return { fmt: 'Markdown Row', title: ev.id, swatch: '#d97706', text: '| `' + ev.id + '` | **' + ev.metric + '** | ' + claimTxt + ' | [' + ev.source_title + '](' + ev.url + ') |' };
       return { fmt: 'Citation', title: ev.id, swatch: '#059669', text: ev.id + ' (' + ev.metric + '): ' + claimTxt + ' \u2014 ' + ev.source_title + ' (' + ev.url + ')' };
@@ -260,16 +260,16 @@ CONGESTION_PAGE_RUNTIME_JS = (
       const ranked = evalCongestionMcda(currentLangMode);
       const sim = evalCongestionReliefSim(false);
       if (f === 'csv') {
-        const rows = claims.map(c => ({ id: c.id, category: c.category, metric: c.metric, claim: c.claim, source: c.source_title, date: c.date, url: c.url }));
+        const rows = claims.map(c => ({ id: c.id, category: c.category, metric: c.metric, claim: c.claim, evidence_status: c.evidence_status, evidence_note: c.evidence_note, source: c.source_title, date: c.date, url: c.url }));
         return { filename: 'nl_grid_congestion_evidence_' + scope + '.csv', mime: 'text/csv;charset=utf-8', content: rowsToCSV(rows) };
       }
       if (f === 'md') {
         const t5 = ranked.map(r => r.liveRank + '. **' + r.item.title_ennl + '** (`' + r.liveScore.toFixed(1) + '/100`)').join('\n');
-        const cRows = claims.map(c => '| `' + c.id + '` | **' + c.metric + '** | ' + c.claim + ' | [' + c.source_title + '](' + c.url + ') |').join('\n');
+        const cRows = claims.map(c => '| `' + c.id + '` | **' + c.metric + '** | ' + c.claim + ' [' + c.evidence_status + '] ' + c.evidence_note + ' | [' + c.source_title + '](' + c.url + ') |').join('\n');
         return {
           filename: 'nl_grid_congestion_top5_' + scope + '.md',
           mime: 'text/markdown;charset=utf-8',
-          content: ['# Dutch Network Congestion Economics & Top-5 Solutions (' + scope.toUpperCase() + ')', '', '## Live MCDA Top-5 Ranking', t5, '', '## Simulated Coincident Relief (' + sim.horizon + ')', '- Unlocked Headroom: **+' + sim.netUnlockedGw + ' GW** | Avoided Damage: **\u20ac' + sim.avoidedMacroDamageEurBn + 'B/yr**', '', '| ID | Metric | Claim | Primary Source |', '| :--- | :--- | :--- | :--- |', cRows].join('\n')
+          content: ['# Dutch Network Congestion Economics & Top-5 Solutions (' + scope.toUpperCase() + ')', '', '## Editorial MCDA Top-5 Ranking', t5, '', '## Illustrative uncalibrated scenario (' + sim.horizon + ')', '- Unlocked Headroom: **+' + sim.netUnlockedGw + ' GW** | Avoided Damage: **\u20ac' + sim.avoidedMacroDamageEurBn + 'B/yr**', '', '| ID | Metric | Claim | Primary Source |', '| :--- | :--- | :--- | :--- |', cRows].join('\n')
         };
       }
       if (f === 'css') {

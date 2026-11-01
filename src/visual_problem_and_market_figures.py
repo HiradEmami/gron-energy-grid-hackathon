@@ -32,7 +32,7 @@ from html_energy_market_assets import (
     PRODUCER_FLEET_SHARE,
     SUPPLIER_MARKET_SHARE,
 )
-from visual_atlas_maps import DATA_DIR, FIGURES_DIR, esc, load_spatial_datasets, svg_document
+from visual_atlas_maps import DATA_DIR, FIGURES_DIR, clip_text, esc, load_spatial_datasets, svg_document, wrap_text
 
 
 def build_fig02_regional_grid_pocket_cutaway() -> str:
@@ -43,15 +43,17 @@ def build_fig02_regional_grid_pocket_cutaway() -> str:
         (28, "1. TenneT EHV / HS", "380 / 220 / 150 / 110 kV", "Upstream Lock: 115 / 119 Enexis stations sit behind TenneT Fase 2 met CM", "#991b1b", "#fef2f2"),
         (308, "2. HS/MS Verdeelstation", "119 Primary Substations", "N-1 Transformer + Switchgear Bays (12 stations have 'Tekort MS velden')", "#dc2626", "#fff1f2"),
         (588, "3. 10 / 20 kV MS Ring", "MS-T & MS-D XLPE Cables", "Operated radially via Netopeningen; feeds ~18k Grootverbruik (>3x80 A)", "#d97706", "#fffbeb"),
-        (868, "4. MS/LS Wijkstation & 400 V", "54,200+ Trafo's • 2.99M Conn.", "207 V winter sag & >253 V summer PV trip; 430 deferred Buurtaanpak areas", "#1d4ed8", "#eff6ff"),
+        (868, "4. MS/LS Wijkstation & 400 V", "Local transformers • 2.99M Conn.", "Illustrative local voltage stress; equipment response is site dependent", "#1d4ed8", "#eff6ff"),
     ]
     for x, head, sub, note, col, bg in tiers:
         p.append(f'<rect x="{x}" y="96" width="264" height="196" rx="10" fill="{bg}" stroke="{col}" stroke-width="1.6"/>')
         p.append(f'<rect x="{x}" y="96" width="264" height="28" rx="9" fill="{col}"/>')
         p.append(f'<text x="{x + 12}" y="114" class="t-lbl" fill="#ffffff">{esc(head)}</text>')
         p.append(f'<text x="{x + 12}" y="142" class="t-xs f-mono" fill="{col}">{esc(sub)}</text>')
-        p.append(f'<text x="{x + 12}" y="264" class="t-xs" fill="#334155">{esc(note[:44])}</text>')
-        p.append(f'<text x="{x + 12}" y="278" class="t-xs" fill="#475569">{esc(note[44:])}</text>')
+        note_lines = wrap_text(note, 45)
+        for li, line in enumerate(note_lines):
+            y_line = 278 - (len(note_lines) - 1 - li) * 14
+            p.append(f'<text x="{x + 12}" y="{y_line}" class="t-xs" fill="{"#334155" if li == 0 else "#475569"}">{esc(line)}</text>')
 
     # Illustrated vector icons inside the 4 tier boxes
     # Pylon in box 1
@@ -59,7 +61,7 @@ def build_fig02_regional_grid_pocket_cutaway() -> str:
     # Transformer + GTV Ghost Cage in box 2
     p.append('<rect x="372" y="154" width="136" height="90" rx="6" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3"/>')
     p.append('<text x="440" y="168" text-anchor="middle" class="t-xs f-mono" fill="#b45309">105% Contracted GTV Cage</text>')
-    p.append('<rect x="394" y="176" width="92" height="58" rx="5" fill="#dc2626" fill-opacity="0.16" stroke="#dc2626" stroke-width="2"/>')
+    p.append('<rect x="386" y="176" width="108" height="58" rx="5" fill="#dc2626" fill-opacity="0.16" stroke="#dc2626" stroke-width="2"/>')
     p.append('<circle cx="426" cy="205" r="14" fill="none" stroke="#dc2626" stroke-width="2.2"/><circle cx="450" cy="205" r="14" fill="none" stroke="#dc2626" stroke-width="2.2"/>')
     p.append('<text x="440" y="230" text-anchor="middle" class="t-xs f-mono" fill="#991b1b">64% Avg / 138% Peak</text>')
     # MS Ring + Netopening in box 3
@@ -81,15 +83,15 @@ def build_fig02_regional_grid_pocket_cutaway() -> str:
     # Bottom Section: 6 Queued & Impacted Stakeholder Archetypes
     p.append('<rect x="28" y="310" width="1104" height="316" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>')
     p.append('<text x="46" y="335" class="t-kicker">HUMAN &amp; ECONOMIC IMPACT ACROSS THE QUEUE (11,128 GROOTVERBRUIK + &gt;200,000 KLEINVERBRUIK REQUESTS)</text>')
-    p.append('<text x="46" y="355" class="t-h2">Six Real-World Stakeholder Groups Blocked or Constrained Inside a Fase 2 / Fase 3 Grid Pocket</text>')
+    p.append('<text x="46" y="355" class="t-h2">Six Stakeholder Groups Potentially Affected by Network Constraints</text>')
 
     actors = [
-        ("1. Housing & Construction", ">85k Homes Risk Delay", "#dc2626", "New residential districts need MS/LS wijkstations & temporary bouwaansluitingen; all-electric heat pumps raise simultaneous winter peak 3.5x."),
-        ("2. Schools, Hospitals & Civic", "195 MW Priority Pool", "#059669", "Public clinics, schools, water boards & defense qualify for ACM Maatschappelijk Prioriteren (1 Oct 2024 framework), bypassing FIFO queues."),
-        ("3. SME Industrial Estates", "Bedrijventerreinen Locked", "#1d4ed8", "Bakeries, cold-stores & metalworks (>3x80 A) hit hard GTV caps; solved via GTO group pooling (e.g., Pannenweg II: 1,600 kW -> 493 kW GTV)."),
-        ("4. Heavy Industry & Process", "+9,640 MW Pipeline", "#7c3aed", "E-boilers, heat pumps & furnaces stalled by 2030-2035 TenneT IBN cliff; contributed to 2024-2026 closures alongside high EU energy prices."),
+        ("1. Housing & Construction", ">85k Homes Risk Delay", "#dc2626", "Enexis reported over 85,000 planned homes without direct grid room in September 2026. Local reinforcement and demand profiles matter."),
+        ("2. Schools, Hospitals & Civic", "Conditional Priority", "#059669", "Safety and basic-needs projects may qualify under the repaired priority rules. Eligibility does not guarantee immediate capacity."),
+        ("3. SME Industrial Estates", "Bedrijventerreinen Locked", "#1d4ed8", "Eligible firms may share a GTO envelope. Pannenweg signed with 14 firms; its announcement gives no measured compression ratio."),
+        ("4. Heavy Industry & Process", "+9,640 MW Scenario", "#7c3aed", "Industrial cluster MW are authored estimates. Investment timing, grid access and economics need project-specific evidence."),
         ("5. E-Logistics & Zero-Emission", "ZE-Zones & Highway Hubs", "#d97706", "350-1,000 kW MCS e-truck plazas cannot secure firm MW; require Blokstroom night windows (00:00-06:00) + on-site BESS Charging Energy Hubs."),
-        ("6. Solar, Wind & Prosumers", "98.6% Enexis Opwek Lock", "#0284c7", "Utility PV faces ZonBalans (<30% cap loses only 3-6% kWh); 1.24M PV homes face >253 V trips and 1 Jan 2027 salderingsregeling repeal."),
+        ("6. Solar, Wind & Prosumers", "Feed-In Constraints", "#0284c7", "Curtailment and inverter behavior depend on local conditions. Net-metering ends in 2027; no universal yield-loss rate follows."),
     ]
     for idx, (name, pill, col, desc) in enumerate(actors):
         cx = 44 + (idx % 3) * 362
@@ -99,17 +101,16 @@ def build_fig02_regional_grid_pocket_cutaway() -> str:
         p.append(f'<text x="{cx + 16}" y="{cy + 22}" class="t-lbl" fill="#0f172a">{esc(name)}</text>')
         p.append(f'<rect x="{cx + 210}" y="{cy + 9}" width="124" height="18" rx="9" fill="{col}" fill-opacity="0.12"/>')
         p.append(f'<text x="{cx + 272}" y="{cy + 21}" text-anchor="middle" class="t-xs f-mono" fill="{col}">{esc(pill)}</text>')
-        for ln_i, chunk in enumerate([desc[0:56], desc[56:112], desc[112:]]):
-            if chunk.strip():
-                p.append(f'<text x="{cx + 16}" y="{cy + 44 + ln_i * 16}" class="t-xs" fill="#475569">{esc(chunk.strip())}</text>')
+        for ln_i, chunk in enumerate(wrap_text(desc, 58)):
+            p.append(f'<text x="{cx + 16}" y="{cy + 44 + ln_i * 16}" class="t-xs" fill="#475569">{esc(chunk)}</text>')
 
     return svg_document(
         1160,
         686,
         "Figure 02 • System Anatomy & Stakeholder Impact",
         "Physical Cross-Section of a Congested Dutch Grid Pocket & Six Blocked Stakeholder Groups",
-        "Architectural companion to the 3D Digital Twin (grid_congestion_3d.html): cascading EHV/HS → MS → LS limits and GTV reservations",
-        "Sources: Netbeheer Nederland, Enexis Jaarverslag & IP 2026-2035, ACM Prioriteringskader (Oct 2024) & LAN Landelijk Actieprogramma Netcongestie.",
+        "Schematic architecture with authored load/voltage examples; not a measured operating state or an access ruling for every connection",
+        "Context: Enexis IP2026, NBNL FAQ and repaired ACM priority framework. Numerical load/voltage examples are illustrative.",
         "\n    ".join(p),
     )
 
@@ -120,8 +121,8 @@ def build_fig03_diurnal_duck_curve_and_ghost_gtv() -> str:
     # Left panel: 24-hour curve (-140% reverse Opwek to +150% Afname)
     lx, ly, lw, lh = 28.0, 96.0, 684.0, 480.0
     p.append(f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="10" fill="#ffffff" stroke="#cbd5e1"/>')
-    p.append(f'<text x="{lx + 18}" y="{ly + 24}" class="t-kicker">24-HOUR BIDIRECTIONAL TRANSFORMER &amp; FEEDER REGIMES</text>')
-    p.append(f'<text x="{lx + 18}" y="{ly + 43}" class="t-h2">Pre-2018 One-Way Baseline vs. Summer Solar Tsunami &amp; Winter Dunkelflaute Peak</text>')
+    p.append(f'<text x="{lx + 18}" y="{ly + 24}" class="t-kicker">ILLUSTRATIVE 24-HOUR TRANSFORMER &amp; FEEDER PROFILES</text>')
+    p.append(f'<text x="{lx + 18}" y="{ly + 43}" class="t-h2">Authored Baseline, Summer Export and Winter Demand Curves</text>')
 
     gx, gy, gw, gh = lx + 58, ly + 68, lw - 84, lh - 112
     # Y-axis maps -150% (bottom? Let's put +150% Afname at top, 0% in middle, -150% Opwek at bottom!)
@@ -166,19 +167,19 @@ def build_fig03_diurnal_duck_curve_and_ghost_gtv() -> str:
 
     p.append(f'<text x="{x_hr(18.5)}" y="{y_pct(143)}" text-anchor="middle" class="t-xs f-mono halo" fill="#dc2626">Winter 18:30 Peak: +138% (&lt;207 V)</text>')
     p.append(f'<text x="{x_hr(12.2)}" y="{y_pct(-139)}" text-anchor="middle" class="t-xs f-mono halo" fill="#b45309">Midday Solar Surge: -129% (&gt;253 V)</text>')
-    p.append(f'<text x="{x_hr(19.0)}" y="{y_pct(56)}" class="t-xs f-mono halo" fill="#475569">Pre-2018 Peak: +49%</text>')
+    p.append(f'<text x="{x_hr(19.0)}" y="{y_pct(56)}" class="t-xs f-mono halo" fill="#475569">Illustrative baseline: +49%</text>')
 
     # Legend strip
     p.append(f'<text x="{gx}" y="{ly + lh - 12}" class="t-xs" fill="#dc2626">━━ Winter Dunkelflaute Afname (+138%)</text>')
     p.append(f'<text x="{gx + 225}" y="{ly + lh - 12}" class="t-xs" fill="#b45309">━━ Summer Solar Opwek (-129%)</text>')
-    p.append(f'<text x="{gx + 435}" y="{ly + lh - 12}" class="t-xs" fill="#475569">╌╌ Pre-2018 Passive Grid (48%)</text>')
+    p.append(f'<text x="{gx + 435}" y="{ly + lh - 12}" class="t-xs" fill="#475569">╌╌ Authored baseline (48%)</text>')
 
     # Right panel: Ghost Capacity (Spookcapaciteit) Paradox
     rx, rw = 728.0, 404.0
     p.append(f'<rect x="{rx}" y="{ly}" width="{rw}" height="{lh}" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>')
     p.append(f'<text x="{rx + 18}" y="{ly + 24}" class="t-kicker">CONTRACTUAL VS. PHYSICAL SCARCITY</text>')
     p.append(f'<text x="{rx + 18}" y="{ly + 43}" class="t-h2">The &quot;Ghost Capacity&quot; (Spookcapaciteit) Paradox</text>')
-    p.append(f'<text x="{rx + 18}" y="{ly + 61}" class="t-sm">Why stations lock at 64% physical load: 100% GTV reservation duty</text>')
+    p.append(f'<text x="{rx + 18}" y="{ly + 61}" class="t-sm">Illustrative 64% load / 105% rights; no universal reservation rule</text>')
 
     # Two side-by-side vertical columns comparing Physical Load vs Contracted GTV
     bx1, bx2, by_top, bh_max = rx + 62, rx + 232, ly + 92, 230.0
@@ -192,7 +193,7 @@ def build_fig03_diurnal_duck_curve_and_ghost_gtv() -> str:
     p.append(f'<rect x="{bx1}" y="{by_top + bh_max - h_phys:.1f}" width="108" height="{h_phys:.1f}" rx="6" fill="#2563eb"/>')
     p.append(f'<text x="{bx1 + 54}" y="{by_top + bh_max - h_phys - 8:.1f}" text-anchor="middle" class="f-mono" font-size="14" font-weight="800" fill="#1d4ed8">64%</text>')
     p.append(f'<text x="{bx1 + 54}" y="{by_top + bh_max + 18:.1f}" text-anchor="middle" class="t-lbl">Physical SCADA</text>')
-    p.append(f'<text x="{bx1 + 54}" y="{by_top + bh_max + 32:.1f}" text-anchor="middle" class="t-xs">Measured Typical Load</text>')
+    p.append(f'<text x="{bx1 + 54}" y="{by_top + bh_max + 32:.1f}" text-anchor="middle" class="t-xs">Assumed Typical Load</text>')
 
     # Bar 2: Contracted GTV Rights (105% = 64% active + 41% unused headroom)
     h_gtv = bh_max * (105.0 / 120.0)
@@ -202,24 +203,24 @@ def build_fig03_diurnal_duck_curve_and_ghost_gtv() -> str:
     p.append(f'<text x="{bx2 + 54}" y="{by_top + bh_max - h_gtv - 8:.1f}" text-anchor="middle" class="f-mono" font-size="14" font-weight="800" fill="#dc2626">105% LOCKED</text>')
     p.append(f'<text x="{bx2 + 54}" y="{by_top + bh_max - h_phys - 0.5 * h_ghost + 4:.1f}" text-anchor="middle" class="t-xs f-mono" fill="#92400e">41% Unused GTV</text>')
     p.append(f'<text x="{bx2 + 54}" y="{by_top + bh_max + 18:.1f}" text-anchor="middle" class="t-lbl">Contracted GTV</text>')
-    p.append(f'<text x="{bx2 + 54}" y="{by_top + bh_max + 32:.1f}" text-anchor="middle" class="t-xs">100% Legal Guarantee</text>')
+    p.append(f'<text x="{bx2 + 54}" y="{by_top + bh_max + 32:.1f}" text-anchor="middle" class="t-xs">Illustrative Rights Total</text>')
 
     # Mechanism note box
     ny = ly + 368
     p.append(f'<rect x="{rx + 16}" y="{ny}" width="{rw - 32}" height="96" rx="7" fill="#ffffff" stroke="#e2e8f0"/>')
-    p.append(f'<text x="{rx + 28}" y="{ny + 20}" class="t-xs" fill="#1d4ed8">REGULATORY REMEDIES UNLOCKING GHOST CAPACITY</text>')
-    p.append(f'<text x="{rx + 28}" y="{ny + 38}" class="t-xs">1. ACM GOTORK (Use-It-Or-Lose-It): Claws back Hoarded GTV.</text>')
+    p.append(f'<text x="{rx + 28}" y="{ny + 20}" class="t-xs" fill="#1d4ed8">CONTRACT OPTIONS SUBJECT TO LOCAL NETWORK ASSESSMENT</text>')
+    p.append(f'<text x="{rx + 28}" y="{ny + 38}" class="t-xs">1. ACM GOTORK (Use-It-Or-Lose-It): Can reduce unused rights after safeguards.</text>')
     p.append(f'<text x="{rx + 28}" y="{ny + 55}" class="t-xs">2. GTO Group Contracts: Pools non-coincident peaks across firms.</text>')
     p.append(f'<text x="{rx + 28}" y="{ny + 72}" class="t-xs">3. TDTR &amp; Blokstroom: Sells unused off-peak valleys (85% / night).</text>')
-    p.append(f'<text x="{rx + 28}" y="{ny + 88}" class="t-xs">4. AMvB Spitsstrook: Unlocks N-1 reserve trafo (~1,300 MW).</text>')
+    p.append(f'<text x="{rx + 28}" y="{ny + 88}" class="t-xs">4. AMvB Spitsstrook: Conditional reserve use for feed-in.</text>')
 
     return svg_document(
         1160,
         636,
-        "Figure 03 • Diurnal Physics & Contractual GTV Lock",
-        "Bidirectional Duck-Curve Overloads (+138% / -129%) & The Contracted GTV Paradox",
-        "Why simultaneous electrification breaches thermal/voltage limits at peak hours while leaving off-peak headroom trapped in static GTV rights",
-        "Sources: Enexis IP 2026-2035, ACM Codebesluit GOTORK & TDTR, Netbeheer Nederland Netbewust Laden / ZonBalans studies.",
+        "Figure 03 • Illustrative Diurnal Profiles & Contracts",
+        "Synthetic Load Curves (+138% / -129%) & Contract Illustration",
+        "Authored curves and ratios illustrate mechanisms; they are not measured historical loads or a statutory sum-of-GTV capacity test",
+        "Model: local authored profiles. Context: Enexis IP2026 and ACM contract decisions; these sources do not establish the plotted percentages.",
         "\n    ".join(p),
     )
 
@@ -230,15 +231,15 @@ def build_fig04_4quadrant_and_7operators() -> str:
     # Left panel: 2x2 Quadrant Matrix for 462,940 Dutch PC6 Postcodes (Afname)
     lx, ly, lw, lh = 28.0, 96.0, 524.0, 470.0
     p.append(f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="10" fill="#ffffff" stroke="#cbd5e1"/>')
-    p.append(f'<text x="{lx + 18}" y="{ly + 24}" class="t-kicker">4-QUADRANT TSO × DSO INTERACTION (462,940 PC6 POSTCODES)</text>')
-    p.append(f'<text x="{lx + 18}" y="{ly + 43}" class="t-h2">National Demand (Afname) Scarcity Decomposition</text>')
-    p.append(f'<text x="{lx + 18}" y="{ly + 60}" class="t-sm">93.96% (434,989 PC6) effectively locked; only 6.04% (27,951 PC6) open/yellow</text>')
+    p.append(f'<text x="{lx + 18}" y="{ly + 24}" class="t-kicker">UNVERIFIED 2026 SNAPSHOT: TSO × DSO PC6 STATUS</text>')
+    p.append(f'<text x="{lx + 18}" y="{ly + 43}" class="t-h2">Authored Postcode Aggregation Awaiting Raw Export</text>')
+    p.append(f'<text x="{lx + 18}" y="{ly + 60}" class="t-sm">93.96% flagged in unreproduced snapshot; not a connection-ban rate</text>')
 
     quads = [
-        ("Q1: TSO × DSO Double Lock", "47.30%", "218,981 PC6 Postcodes", "Both upstream TenneT EHV/HS AND local DSO MS/HS are in scarcity. Upgrading only one layer unlocks 0 MW.", "#991b1b", "#fef2f2"),
+        ("Q1: TSO × DSO Double Lock", "47.30%", "218,981 PC6 Postcodes", "Both upstream TenneT EHV/HS AND local DSO MS/HS are in scarcity. Relief depends on constraints at each layer.", "#991b1b", "#fef2f2"),
         ("Q2: Upstream TSO-Only Lock", "32.56%", "150,746 PC6 Postcodes", "Local DSO station has physical headroom (e.g., 82/83 Enexis Fase 0), but TenneT 110-380 kV blocks firm GTV.", "#dc2626", "#fff7ed"),
         ("Q3: Pure Local DSO Lock", "14.10%", "65,262 PC6 Postcodes", "TenneT backbone has headroom, but local DSO transformer or switchgear bays (Tekort MS velden) are full.", "#d97706", "#fffbeb"),
-        ("Q4: Open / Limited (Fase 0-1)", "6.04%", "27,951 PC6 Postcodes", "Remaining connectable postcodes (incl. Westland WKK cogeneration pocket & isolated coastal/northern nodes).", "#059669", "#ecfdf5"),
+        ("Q4: Open / Limited (Fase 0-1)", "6.04%", "27,951 PC6 Postcodes", "Postcodes with lower indicated scarcity (incl. Westland WKK cogeneration pocket & isolated coastal/northern nodes).", "#059669", "#ecfdf5"),
     ]
     for i, (qt, pct, cnt, desc, col, bg) in enumerate(quads):
         qx = lx + 18 + (i % 2) * 248
@@ -247,15 +248,14 @@ def build_fig04_4quadrant_and_7operators() -> str:
         p.append(f'<text x="{qx + 14}" y="{qy + 22}" class="t-lbl" fill="{col}">{esc(qt)}</text>')
         p.append(f'<text x="{qx + 14}" y="{qy + 52}" class="f-mono" font-size="24" font-weight="800" fill="{col}">{pct}</text>')
         p.append(f'<text x="{qx + 14}" y="{qy + 70}" class="t-xs f-mono" fill="#334155">{cnt}</text>')
-        for li, ch in enumerate([desc[:38], desc[38:76], desc[76:114], desc[114:]]):
-            if ch.strip():
-                p.append(f'<text x="{qx + 14}" y="{qy + 94 + li * 15}" class="t-xs" fill="#334155">{esc(ch.strip())}</text>')
+        for li, ch in enumerate(wrap_text(desc, 38)):
+            p.append(f'<text x="{qx + 14}" y="{qy + 94 + li * 15}" class="t-xs" fill="#334155">{esc(ch)}</text>')
 
     # Right panel: 7 Dutch Grid Operators Comparison Bars (Afname vs Opwek)
     rx, rw = 568.0, 564.0
     p.append(f'<rect x="{rx}" y="{ly}" width="{rw}" height="{lh}" rx="10" fill="#ffffff" stroke="#cbd5e1"/>')
     p.append(f'<text x="{rx + 18}" y="{ly + 24}" class="t-kicker">ALL SEVEN DUTCH SYSTEM OPERATORS (1 TSO + 6 RNBs)</text>')
-    p.append(f'<text x="{rx + 18}" y="{ly + 43}" class="t-h2">Operator-by-Operator Scarcity Rate: Afname vs. Opwek</text>')
+    p.append(f'<text x="{rx + 18}" y="{ly + 43}" class="t-h2">Unverified Operator Postcode Rates: Afname vs. Opwek</text>')
     p.append(f'<text x="{rx + 18}" y="{ly + 60}" class="t-sm">Red bar = Demand (Afname) lock % • Amber bar = Feed-in (Opwek) lock %</text>')
 
     ops = [
@@ -286,10 +286,10 @@ def build_fig04_4quadrant_and_7operators() -> str:
     return svg_document(
         1160,
         626,
-        "Figure 04 • National Postcode Census & 7-Operator Matrix",
+        "Figure 04 • Unverified Postcode Snapshot & Operator Matrix",
         "Four-Quadrant TSO × DSO Scarcity Lock & All Seven Dutch Grid Operators Compared",
-        "Effective postcode lock synthesis across 462,940 PC6 zones (93.96% Afname / 72.14% Opwek) and structural contrast across operators",
-        "Sources: Netbeheer Nederland Landelijke Capaciteitskaart API, TenneT, Enexis, Liander, Stedin, Coteq, RENDO & Westland Infra (2026).",
+        "Historical snapshot unavailable for reproduction; percentages count postcodes, not connections, outages or guaranteed access",
+        "Context: NBNL capacity-map FAQ. Raw dated export unavailable; displayed snapshot figures remain unverified.",
         "\n    ".join(p),
     )
 
@@ -310,8 +310,8 @@ def build_fig06_dutch_energy_value_chain() -> str:
         p.append(f'<rect x="{bx}" y="132" width="250" height="124" rx="8" fill="#ffffff" stroke="{col}" stroke-width="1.6"/>')
         p.append(f'<text x="{bx + 12}" y="154" class="t-lbl" fill="{col}">{esc(bt)}</text>')
         p.append(f'<text x="{bx + 12}" y="171" class="t-xs f-mono" fill="#334155">{esc(bsub)}</text>')
-        p.append(f'<text x="{bx + 12}" y="196" class="t-xs" fill="#475569">{esc(btxt[:38])}</text>')
-        p.append(f'<text x="{bx + 12}" y="212" class="t-xs" fill="#475569">{esc(btxt[38:])}</text>')
+        for li, line in enumerate(wrap_text(btxt, 42)):
+            p.append(f'<text x="{bx + 12}" y="{196 + li * 16}" class="t-xs" fill="#475569">{esc(line)}</text>')
     for ax in (296, 566, 836):
         p.append(f'<line x1="{ax}" y1="194" x2="{ax + 18}" y2="194" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#arr-blue)"/>')
 
@@ -333,8 +333,8 @@ def build_fig06_dutch_energy_value_chain() -> str:
         p.append(f'<rect x="{bx}" y="406" width="250" height="140" rx="8" fill="#ffffff" stroke="{col}" stroke-width="1.6"/>')
         p.append(f'<text x="{bx + 12}" y="428" class="t-lbl" fill="{col}">{esc(bt)}</text>')
         p.append(f'<text x="{bx + 12}" y="445" class="t-xs f-mono" fill="#334155">{esc(bsub)}</text>')
-        p.append(f'<text x="{bx + 12}" y="{470}" class="t-xs" fill="#475569">{esc(btxt[:38])}</text>')
-        p.append(f'<text x="{bx + 12}" y="{486}" class="t-xs" fill="#475569">{esc(btxt[38:])}</text>')
+        for li, line in enumerate(wrap_text(btxt, 42)):
+            p.append(f'<text x="{bx + 12}" y="{470 + li * 16}" class="t-xs" fill="#475569">{esc(line)}</text>')
     for ax in (296, 566, 836):
         p.append(f'<line x1="{ax}" y1="476" x2="{ax + 18}" y2="476" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>')
 
@@ -354,8 +354,8 @@ def build_fig07_edsn_mffbas_spine() -> str:
     p: List[str] = []
     # Central EDSN Core Bus
     p.append('<rect x="250" y="198" width="660" height="236" rx="12" fill="#0f172a" stroke="#1d4ed8" stroke-width="2"/>')
-    p.append('<text x="580" y="224" text-anchor="middle" class="t-kicker" fill="#60a5fa">ENERGIE DATA SERVICES NEDERLAND (EDSN) &amp; MFFBAS B2B CLEARINGHOUSE</text>')
-    p.append('<text x="580" y="244" text-anchor="middle" class="t-xs" fill="#cbd5e1">100% Jointly Owned by TenneT, GTS &amp; the 6 Regional DSOs • Connects 100+ Market Parties Across &gt;16.4M E+G EANs</text>')
+    p.append('<text x="580" y="222" text-anchor="middle" class="t-kicker" fill="#60a5fa">ENERGIE DATA SERVICES NEDERLAND (EDSN) &amp; MFFBAS B2B CLEARINGHOUSE</text>')
+    p.append('<text x="580" y="240" text-anchor="middle" class="t-xs" fill="#cbd5e1">100% Jointly Owned by TenneT, GTS &amp; the 6 Regional DSOs • Connects 100+ Market Parties Across &gt;16.4M E+G EANs</text>')
 
     modules = [
         ("C-AR Register", "18.3M EAN-18 Master", "Authoritative connection registry: supplier, BRP, tariff, switch & move workflows.", "#38bdf8"),
@@ -367,14 +367,12 @@ def build_fig07_edsn_mffbas_spine() -> str:
     ]
     for idx, (mname, mbadge, mdesc, mcol) in enumerate(modules):
         mx = 268 + (idx % 3) * 212
-        my = 260 + (idx // 3) * 80
-        p.append(f'<rect x="{mx}" y="{my}" width="200" height="70" rx="7" fill="#1e293b" stroke="{mcol}" stroke-width="1.3"/>')
-        p.append(f'<text x="{mx + 10}" y="{my + 18}" class="t-xs" fill="{mcol}" font-weight="800">{esc(mname)}</text>')
-        p.append(f'<text x="{mx + 190}" y="{my + 18}" text-anchor="end" class="t-xs f-mono" fill="#e2e8f0">{esc(mbadge)}</text>')
-        p.append(f'<text x="{mx + 10}" y="{my + 36}" class="t-xs" fill="#cbd5e1">{esc(mdesc[:33])}</text>')
-        p.append(f'<text x="{mx + 10}" y="{my + 50}" class="t-xs" fill="#94a3b8">{esc(mdesc[33:68])}</text>')
-        if len(mdesc) > 68:
-            p.append(f'<text x="{mx + 10}" y="{my + 62}" class="t-xs" fill="#94a3b8">{esc(mdesc[68:])}</text>')
+        my = 254 + (idx // 3) * 90
+        p.append(f'<rect x="{mx}" y="{my}" width="200" height="84" rx="7" fill="#1e293b" stroke="{mcol}" stroke-width="1.3"/>')
+        p.append(f'<text x="{mx + 10}" y="{my + 17}" class="t-xs" fill="{mcol}" font-weight="800">{esc(mname)}</text>')
+        p.append(f'<text x="{mx + 10}" y="{my + 30}" class="t-xs f-mono" fill="#e2e8f0">{esc(mbadge)}</text>')
+        for li, line in enumerate(wrap_text(mdesc, 34)):
+            p.append(f'<text x="{mx + 10}" y="{my + 46 + li * 12}" class="t-xs" fill="{"#cbd5e1" if li == 0 else "#94a3b8"}">{esc(line)}</text>')
 
     # Top actors feeding EDSN
     top_nodes = [
@@ -419,10 +417,10 @@ def build_fig08_market_shares_and_mix() -> str:
     """Figure 08: 4-Panel Dutch Energy Market Shares, 132.0 TWh Generation Mix & Contract Modalities."""
     p: List[str] = []
     panels = [
-        (28, 96, 542, 232, "PANEL A • RETAIL SUPPLIER PARENT GROUPS (ACM MARKET SYNTHESIS)", SUPPLIER_MARKET_SHARE, "share_pct", "%"),
+        (28, 96, 542, 232, "PANEL A • ILLUSTRATIVE SUPPLIER SHARES (UNVERIFIED)", SUPPLIER_MARKET_SHARE, "share_pct", "%"),
         (590, 96, 542, 232, "PANEL B • RECORD 2025 GENERATION MIX (132.0 TWh TOTAL — CBS)", GENERATION_MIX_2025, "share_pct", "%"),
-        (28, 344, 542, 214, "PANEL C • WHOLESALE & PRODUCER FLEET CAPACITY SHARE", PRODUCER_FLEET_SHARE, "share_pct", "%"),
-        (590, 344, 542, 214, "PANEL D • RETAIL CONTRACT MODALITIES (KV HOUSEHOLDS/SMES)", CONTRACT_MODALITY_SHARE, "pct", "%"),
+        (28, 344, 542, 214, "PANEL C • ILLUSTRATIVE PRODUCER SHARES (UNVERIFIED)", PRODUCER_FLEET_SHARE, "share_pct", "%"),
+        (590, 344, 542, 214, "PANEL D • ILLUSTRATIVE CONTRACT SHARES (UNVERIFIED)", CONTRACT_MODALITY_SHARE, "pct", "%"),
     ]
     for px, py, pw, ph, ptitle, rows, key, unit in panels:
         p.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="10" fill="#ffffff" stroke="#cbd5e1"/>')
@@ -430,7 +428,7 @@ def build_fig08_market_shares_and_mix() -> str:
         step_y = min(29, int((ph - 42) / max(len(rows), 1)))
         for idx, item in enumerate(rows):
             ry = py + 38 + idx * step_y
-            lbl = item.get("name", item.get("source_ennl", item.get("label_ennl", "")))[:36]
+            lbl = clip_text(item.get("name", item.get("source_ennl", item.get("label_ennl", ""))), 38)
             val = float(item[key])
             col = item.get("color", "#1d4ed8")
             extra = f" ({item['twh']:.1f} TWh)" if "twh" in item else ""
@@ -445,9 +443,9 @@ def build_fig08_market_shares_and_mix() -> str:
     return svg_document(
         1160,
         618,
-        "Figure 08 • Audited Market Shares & Generation Balance",
+        "Figure 08 • Market Illustrations & Generation Balance",
         "Dutch Retail Supplier Groups, CBS 2025 132.0 TWh Generation Mix & Contract Modalities",
-        "Exact market-share distributions from data/nl_energy_market_and_edsn.json (each panel sums to 100.0%)",
+        "Market shares are authored illustrations pending dated source reconciliation; summing to 100% does not verify them",
         "Sources: CBS StatLine Elektriciteitsbalans 2025 (132.0 TWh; 45.0% wind+solar, >50% renewables), ACM Energiemonitor & Annual Reports.",
         "\n    ".join(p),
     )
@@ -480,7 +478,7 @@ def build_fig12_provincial_deficits_and_ibn_cliff(stations: List[Dict[str, str]]
     # Panel B (Top-Right): Commissioning Cliff (IBN Horizon across constrained stations)
     p.append('<rect x="590" y="96" width="542" height="224" rx="10" fill="#ffffff" stroke="#cbd5e1"/>')
     p.append('<text x="608" y="119" class="t-kicker">THE 2030–2035 COMMISSIONING CLIFF (INBEDRIJFNAME / IBN)</text>')
-    p.append('<text x="608" y="138" class="t-h2">84% of Major Grid Expansions Commission in 2030–2035+</text>')
+    p.append('<text x="608" y="138" class="t-h2">Scheduled Commissioning Horizons in Repository Records</text>')
 
     buckets: List[Tuple[str, int, str]] = [
         ("2026–2027", 0, "#059669"),
@@ -541,7 +539,7 @@ def build_fig12_provincial_deficits_and_ibn_cliff(stations: List[Dict[str, str]]
         612,
         "Figure 12 • Scarcity Horizon & Commissioning Cliff",
         "Enexis 2026–2035 Deficit Growth, Post-2030 IBN Cliff & Directional MWh Flex Shift",
-        "Why bridge contracts and non-wires solutions are indispensable through 2032: 84% of HV/MS reinforcements arrive in 2030–2035+",
+        "Record-based planning aggregation; dates are scheduled, not guaranteed. Annual flex need already accounts for planned investments",
         "Sources: Enexis Netbeheer Definitief Investeringsplan 2026-2035 (Bijlage 10.2, 10.5 & 10.6; 119 station records).",
         "\n    ".join(p),
     )
@@ -553,9 +551,9 @@ def build_fig13_industrial_and_co2_triangulation(clusters: List[Dict[str, str]])
     p: List[str] = []
     # Left panel: +9,640 MW Operator Domain Attribution
     p.append('<rect x="28" y="96" width="542" height="446" rx="10" fill="#ffffff" stroke="#cbd5e1"/>')
-    p.append('<text x="46" y="119" class="t-kicker">20 REGIONAL INDUSTRIAL CLUSTERS (~2,408 MW EXISTING → +9,640 MW)</text>')
-    p.append('<text x="46" y="138" class="t-h2">Grid-Operator Domain Attribution Preventing TSO/DSO Conflation</text>')
-    p.append('<text x="46" y="156" class="t-sm">Only +880 MW (+785 MW pure Enexis MS + +95 MW RENDO corridor) hits regional MS directly</text>')
+    p.append('<text x="46" y="119" class="t-kicker">AUTHORED INDUSTRIAL ESTIMATES (~2,408 MW EXISTING; +9,640 MW)</text>')
+    p.append('<text x="46" y="138" class="t-h2">Illustrative Allocation by Grid-Operator Domain</text>')
+    p.append('<text x="46" y="156" class="t-sm">Assumed MS share: +880 MW; facility-level source calculations pending</text>')
 
     domains = [
         ("TenneT EHV / HS Direct (110–380 kV)", 3500.0, "#991b1b", "Eemshaven (+3,500 MW: offshore wind H2, data centers, Oostpolder)"),
@@ -575,14 +573,14 @@ def build_fig13_industrial_and_co2_triangulation(clusters: List[Dict[str, str]])
 
     # Right panel: Thermodynamic Process-CO2 Bias Waterfall & Agro-Food Seasonal Uplift
     p.append('<rect x="590" y="96" width="542" height="446" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>')
-    p.append('<text x="608" y="119" class="t-kicker">THERMODYNAMIC &amp; SEASONAL TRIANGULATION AUDIT</text>')
-    p.append('<text x="608" y="138" class="t-h2">Avoiding 1,975.2 MW Process-CO₂ Bias &amp; 3,200 h Agro Peaking</text>')
+    p.append('<text x="608" y="119" class="t-kicker">ILLUSTRATIVE SENSITIVITY; NOT INDEPENDENT VALIDATION</text>')
+    p.append('<text x="608" y="138" class="t-h2">Inverse Scaling of Entered MW and Assumed Operating Hours</text>')
 
     steps = [
-        ("1. Naive Uncorrected EU-ETS CO₂ Conversion", f"{tri['naive_uncorrected_equiv_mw']:,.1f} MW", "#64748b", "Treats all PRTR/ETS CO2 as natural gas at 56.6 kg/GJ (ignores calcination/feedstock)."),
-        ("2. Deduct Non-Energetic Process CO₂ (ψ_proc & EF)", f"-{tri['process_co2_and_ef_bias_avoided_mw']:,.1f} MW", "#dc2626", "Removes mineral wool/glass/NH3/cracker feedstock bias (e.g., Rockwool -49.8 MW_e)."),
-        ("3. Audited 2030–2035 Electrification Baseline", f"+{tri['total_electrification_add_mw']:,.1f} MW", "#059669", "Includes COP >= 0.50 floor for green H2 electrolyzers (η_LHV ~65%)."),
-        ("4. Autumn/Winter Agro-Campaign Peak Uplift", f"+{tri['seasonal_agro_campaign_winter_uplift_mw']:,.1f} MW", "#d97706", "Sugar-beet/starch campaigns (Cosun VVL10, Avebe) run 3,200 h/yr = 2.50x winter peak!"),
+        ("1. Inverse-Scaled Hypothetical MW", f"{tri['naive_uncorrected_equiv_mw']:,.1f} MW", "#64748b", "Derived backward from entered MW and assumed fractions; no emissions ledger used."),
+        ("2. Difference from Entered MW", f"-{tri['process_co2_and_ef_bias_avoided_mw']:,.1f} MW", "#dc2626", "Assumption-driven difference; not measured or independently avoided demand."),
+        ("3. Authored 2030–2035 MW Input", f"+{tri['total_electrification_add_mw']:,.1f} MW", "#059669", "Cluster input sum; project status, source values and coincidence remain unverified."),
+        ("4. Assumed Operating-Hours Sensitivity", f"+{tri['seasonal_agro_campaign_winter_uplift_mw']:,.1f} MW", "#d97706", "Assumed 8,000 / 3,200 hours = 2.50x average power; not a measured winter peak."),
     ]
     for idx, (st_lbl, st_val, col, desc) in enumerate(steps):
         sy = 166 + idx * 86
@@ -590,17 +588,16 @@ def build_fig13_industrial_and_co2_triangulation(clusters: List[Dict[str, str]])
         p.append(f'<rect x="608" y="{sy}" width="5" height="74" rx="2.5" fill="{col}"/>')
         p.append(f'<text x="624" y="{sy + 23}" class="t-lbl" fill="#0f172a">{esc(st_lbl)}</text>')
         p.append(f'<text x="1100" y="{sy + 23}" text-anchor="end" class="f-mono" font-size="14" font-weight="800" fill="{col}">{esc(st_val)}</text>')
-        p.append(f'<text x="624" y="{sy + 44}" class="t-xs" fill="#475569">{esc(desc[:68])}</text>')
-        if len(desc) > 68:
-            p.append(f'<text x="624" y="{sy + 58}" class="t-xs" fill="#475569">{esc(desc[68:])}</text>')
+        for li, line in enumerate(wrap_text(desc, 86)):
+            p.append(f'<text x="624" y="{sy + 44 + li * 14}" class="t-xs" fill="#475569">{esc(line)}</text>')
 
     return svg_document(
         1160,
         602,
-        "Figure 13 • Grootverbruik Industrial Triangulation",
-        "20 Industrial Clusters: Operator Domain Split (+9,640 MW) & Process-CO₂ Bias Correction",
-        "Exact output from audit_industrial_clusters_triangulation(): deducting non-fuel CO₂ (-1,975.2 MW) and modeling 3,200 h agro peaks",
-        "Sources: NEa EU-ETS Registry, PBL/TNO MIDDEN, RVO PRTR & SDE++, CES 3.0 / pMIEK & Enexis Grid Topology Pipeline (v2.2).",
+        "Figure 13 • Authored Industrial Scenario",
+        "20 Illustrative Industrial Clusters: MW Inputs and Sensitivity",
+        "Repository estimates and inverse scaling are not a verified CES/MIDDEN dataset or an independent emissions reconstruction",
+        "Input: repository industrial CSV and topology pipeline. Context: PBL CES3.0/MIDDEN; row-level calculations remain unverified.",
         "\n    ".join(p),
     )
 
@@ -645,7 +642,7 @@ def build_fig14_iec60076_dunkelflaute_curve() -> str:
 
     # Danger zone > 140 C (free-gas bubble flashover)
     p.append(f'<rect x="{gx}" y="{yp(180)}" width="{gw}" height="{yp(140) - yp(180):.1f}" fill="#fee2e2" fill-opacity="0.78"/>')
-    p.append(f'<text x="{gx + 10}" y="{yp(168)}" class="t-xs f-mono" fill="#991b1b">IEC 60076-7 EMERGENCY BUBBLE-EVOLUTION DIELECTRIC FLASHOVER ZONE (&gt;140 °C)</text>')
+    p.append(f'<text x="{gx + 10}" y="{yp(168)}" class="t-xs f-mono" fill="#991b1b">ILLUSTRATIVE &gt;140 °C REFERENCE REGION; FAILURE IS NOT PREDICTED</text>')
 
     for tc in (20, 60, 98, 120, 140, 160, 180):
         yt = yp(tc)
@@ -657,7 +654,9 @@ def build_fig14_iec60076_dunkelflaute_curve() -> str:
     for hr in range(0, 73, 12):
         xh = xp(hr)
         p.append(f'<line x1="{xh}" y1="{gy}" x2="{xh}" y2="{gy + gh}" stroke="#f1f5f9"/>')
-        p.append(f'<text x="{xh}" y="{gy + gh + 16}" text-anchor="middle" class="t-xs f-mono">t={hr}h (Day {hr // 24 + 1 if hr < 72 else 3})</text>')
+        # The final tick ends at the plot edge so it stays inside the panel.
+        anchor = "end" if hr == 72 else "middle"
+        p.append(f'<text x="{xh}" y="{gy + gh + 16}" text-anchor="{anchor}" class="t-xs f-mono">t={hr}h (Day {hr // 24 + 1 if hr < 72 else 3})</text>')
 
     p.append(f'<polyline points="{" ".join(f"{xp(t)},{yp(v)}" for t, v in pts_u)}" fill="none" stroke="#dc2626" stroke-width="2.8"/>')
     p.append(f'<polyline points="{" ".join(f"{xp(t)},{yp(v)}" for t, v in pts_h)}" fill="none" stroke="#059669" stroke-width="2.8"/>')
@@ -667,21 +666,21 @@ def build_fig14_iec60076_dunkelflaute_curve() -> str:
     # Right KPI Scorecard
     rx, rw = 816.0, 316.0
     p.append(f'<rect x="{rx}" y="96" width="{rw}" height="464" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>')
-    p.append(f'<text x="{rx + 16}" y="119" class="t-kicker">72-HOUR (-10 °C) ODE DIAGNOSTICS</text>')
-    p.append(f'<text x="{rx + 16}" y="139" class="t-h2">Unmitigated vs. Bivalent Hybrid</text>')
+    p.append(f'<text x="{rx + 16}" y="119" class="t-kicker" style="letter-spacing: 0.04em">SYNTHETIC 72-HOUR (-10 °C) THERMAL SCENARIO</text>')
+    p.append(f'<text x="{rx + 16}" y="139" class="t-h2">Prescribed High vs. Low Load Curves</text>')
 
     cards = [
         ("Unmitigated All-Electric + Bijstook", "#dc2626", [
             f"Peak Winding Hot-Spot: {res_unmit.peak_hotspot_c:.2f} °C",
             f"Peak Top-Oil Temp: {res_unmit.peak_top_oil_c:.2f} °C",
-            f"Hours >140 °C Bubble Limit: {res_unmit.hours_above_140c_bubble_limit:.2f} h",
-            f"Kraft Paper Aging Lost: {res_unmit.equivalent_aging_days_lost:,.1f} days!",
+            f"Modeled Hours >140 °C: {res_unmit.hours_above_140c_bubble_limit:.2f} h",
+            f"Modeled Equivalent Aging: {res_unmit.equivalent_aging_days_lost:,.1f} days!",
         ]),
         ("Bivalent Hybrid Gas Cutover (<= -2 °C)", "#059669", [
             f"Peak Winding Hot-Spot: {res_hyb.peak_hotspot_c:.2f} °C",
             f"Peak Top-Oil Temp: {res_hyb.peak_top_oil_c:.2f} °C",
-            f"Hours >140 °C Bubble Limit: {res_hyb.hours_above_140c_bubble_limit:.2f} h",
-            f"Kraft Paper Aging Lost: {res_hyb.equivalent_aging_days_lost:.2f} days",
+            f"Modeled Hours >140 °C: {res_hyb.hours_above_140c_bubble_limit:.2f} h",
+            f"Modeled Equivalent Aging: {res_hyb.equivalent_aging_days_lost:.2f} days",
         ]),
     ]
     for ci, (ctitle, col, lines) in enumerate(cards):
@@ -691,17 +690,17 @@ def build_fig14_iec60076_dunkelflaute_curve() -> str:
         for li, ln in enumerate(lines):
             p.append(f'<text x="{rx + 26}" y="{cy + 48 + li * 23}" class="t-xs f-mono" fill="#1e293b">{esc(ln)}</text>')
 
-    p.append(f'<text x="{rx + 16}" y="502" class="t-xs" fill="#334155">Why DTR works in mild winters (&lt;4 h peak)</text>')
-    p.append(f'<text x="{rx + 16}" y="518" class="t-xs" fill="#334155">but fails during multi-day frost: τ_oil = 3 h</text>')
-    p.append(f'<text x="{rx + 16}" y="534" class="t-xs" fill="#334155">ratchets enclosed compactstation oil temperature.</text>')
+    p.append(f'<text x="{rx + 16}" y="502" class="t-xs" fill="#334155">Assumed temperature, enclosure and load curves.</text>')
+    p.append(f'<text x="{rx + 16}" y="518" class="t-xs" fill="#334155">No KNMI weather or pilot telemetry used here.</text>')
+    p.append(f'<text x="{rx + 16}" y="534" class="t-xs" fill="#334155">Site thermal limits require equipment validation.</text>')
 
     return svg_document(
         1160,
         620,
-        "Figure 14 • IEC 60076-7 Winter Dunkelflaute Physics",
+        "Figure 14 • Synthetic Transformer Thermal Scenario",
         "72-Hour (-10 °C) Transformer Hot-Spot Ratcheting vs. Bivalent Hybrid Gas Peak-Shaving",
-        "Exact 5-minute ODE trajectory from simulate_iec60076_dunkelflaute_aging(): enclosed compactstation (+12 K) Kraft-paper aging & bubble risk",
-        "Sources: IEC 60076-7:2018 Mineral-Oil Transformer Loading Guide, TNO/NBNL Hybrid Heat Pump Studies & Enexis Topology Pipeline.",
+        "Illustrative model with prescribed loads, -10 °C air and +12 K enclosure; no field validation or outage prediction",
+        "Model: repository thermal equations and assumptions; IEC loading-guide context does not validate these site-specific temperatures.",
         "\n    ".join(p),
     )
 
@@ -712,7 +711,7 @@ def build_fig15_post2027_saldering_and_vpp_herding() -> str:
     # Left panel: LV Feeder Terminal Voltage Profile across Day (207 V .. 275 V)
     gx, gy, gw, gh = 78.0, 132.0, 640.0, 390.0
     p.append('<rect x="28" y="96" width="714" height="458" rx="10" fill="#ffffff" stroke="#cbd5e1"/>')
-    p.append('<text x="46" y="118" class="t-kicker">POST-1 JAN 2027 SALDERINGSREGELING REPEAL: LV FEEDER VOLTAGE DYNAMICS</text>')
+    p.append('<text x="46" y="118" class="t-kicker">SYNTHETIC VOLTAGE CURVES; POST-2027 POLICY CONTEXT</text>')
 
     def xh(hr: float) -> float:
         return round(gx + gw * (hr / 24.0), 1)
@@ -724,7 +723,7 @@ def build_fig15_post2027_saldering_and_vpp_herding() -> str:
     p.append(f'<rect x="{gx}" y="{yv(280)}" width="{gw}" height="{yv(253) - yv(280):.1f}" fill="#fee2e2" fill-opacity="0.72"/>')
     p.append(f'<rect x="{gx}" y="{yv(253)}" width="{gw}" height="{yv(207) - yv(253):.1f}" fill="#ecfdf5" fill-opacity="0.55"/>')
     p.append(f'<line x1="{gx}" y1="{yv(253)}" x2="{gx + gw}" y2="{yv(253)}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>')
-    p.append(f'<text x="{gx + 8}" y="{yv(253) - 5}" class="t-xs f-mono" fill="#dc2626">253.0 V Inverter Trip Ceiling (+10% EN 50160)</text>')
+    p.append(f'<text x="{gx + 8}" y="{yv(253) - 5}" class="t-xs f-mono" fill="#dc2626">253 V reference (+10%); device trip settings vary</text>')
     p.append(f'<line x1="{gx}" y1="{yv(230)}" x2="{gx + gw}" y2="{yv(230)}" stroke="#64748b" stroke-width="1.0"/>')
 
     for v in (210, 230, 253, 270):
@@ -739,34 +738,33 @@ def build_fig15_post2027_saldering_and_vpp_herding() -> str:
     p.append(f'<polyline points="{" ".join(f"{xh(t)},{yv(v)}" for t, v in uncoord)}" fill="none" stroke="#dc2626" stroke-width="2.8"/>')
     p.append(f'<polyline points="{" ".join(f"{xh(t)},{yv(v)}" for t, v in droop)}" fill="none" stroke="#059669" stroke-width="2.8"/>')
     p.append(f'<text x="{xh(10.3)}" y="{yv(261)}" class="t-xs f-mono halo" fill="#b45309">10:15 Battery Full Cliff!</text>')
-    p.append(f'<text x="{xh(18.0)}" y="{yv(275)}" text-anchor="middle" class="t-xs f-mono halo" fill="#dc2626">VPP Imbalance Herding: 272.8 V (298% I²R)</text>')
-    p.append(f'<text x="{xh(15.2)}" y="{yv(242)}" class="t-xs f-mono halo" fill="#047857">Autonomous P(U)/Q(U) Droop: &lt;= 248.8 V (2.87% loss)</text>')
+    p.append(f'<text x="{xh(18.0)}" y="{yv(275)}" text-anchor="middle" class="t-xs f-mono halo" fill="#dc2626">Authored herding curve: 272.8 V</text>')
+    p.append(f'<text x="{xh(15.2)}" y="{yv(242)}" class="t-xs f-mono halo" fill="#047857">Authored control curve: &lt;=248.8 V</text>')
 
     # Right explanation cards
     rx, rw = 758.0, 374.0
     p.append(f'<rect x="{rx}" y="96" width="{rw}" height="458" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>')
-    p.append(f'<text x="{rx + 16}" y="119" class="t-kicker">BEHAVIORAL &amp; CONTROL FAILURE MODES</text>')
-    p.append(f'<text x="{rx + 16}" y="139" class="t-h2">Why Repealing Net-Metering Needs Droop</text>')
+    p.append(f'<text x="{rx + 16}" y="119" class="t-kicker">ILLUSTRATIVE BEHAVIOR AND CONTROL SCENARIOS</text>')
+    p.append(f'<text x="{rx + 16}" y="139" class="t-h2">Local-Control Concepts Requiring Validation</text>')
     boxes = [
-        ("Failure 1: 10:15 Saturation Cliff", "#d97706", "Greedy self-consumption charges 5-10 kWh home batteries at 08:00-10:15; batteries hit 100% SoC BEFORE the 13:00 solar peak, restoring 100% export surge."),
-        ("Failure 2: EPEX / Imbalance VPP Herding", "#dc2626", "When TenneT imbalance hits +€1,800/MWh or EPEX = €0.00/MWh, thousands of dynamic-tariff batteries/EVs discharge or charge at 1.00 coincidence (272.8 V)."),
-        ("Remedy (RND-06): Mandatory P(U)/Q(U) + Envelopes", "#059669", "Local voltage-droop curves in NEN-EN 50549-1 + DSO dynamic kW envelopes cap street voltage at 248.8 V and keep LV cable losses at 2.87% without cloud lag."),
+        ("Failure 1: 10:15 Saturation Cliff", "#d97706", "Illustrative early battery charging may leave less room for midday PV. Saturation time depends on household demand, weather and controls."),
+        ("Failure 2: EPEX / Imbalance VPP Herding", "#dc2626", "An authored coincident-dispatch case illustrates possible local stress; price levels do not imply universal synchronized device behavior."),
+        ("Research Concept: Local Control + Envelopes", "#059669", "Local control and network envelopes may limit stress. The plotted ceiling is authored, not a measured HomeWizard or Zonnedimmer outcome."),
     ]
     for bi, (bt, col, bd) in enumerate(boxes):
         by = 158 + bi * 126
         p.append(f'<rect x="{rx + 14}" y="{by}" width="{rw - 28}" height="114" rx="8" fill="#ffffff" stroke="{col}" stroke-width="1.4"/>')
         p.append(f'<text x="{rx + 26}" y="{by + 22}" class="t-lbl" fill="{col}">{esc(bt)}</text>')
-        for li, ch in enumerate([bd[:48], bd[48:96], bd[96:144], bd[144:]]):
-            if ch.strip():
-                p.append(f'<text x="{rx + 26}" y="{by + 42 + li * 16}" class="t-xs" fill="#334155">{esc(ch.strip())}</text>')
+        for li, ch in enumerate(wrap_text(bd, 56)):
+            p.append(f'<text x="{rx + 26}" y="{by + 42 + li * 16}" class="t-xs" fill="#334155">{esc(ch)}</text>')
 
     return svg_document(
         1160,
         614,
         "Figure 15 • Post-2027 Saldering & VPP Synchronization",
         "Home-Battery Saturation Cliffs & Dynamic-Tariff VPP Herding vs. Autonomous P(U)/Q(U) Droop",
-        "Why price signals without local grid-voltage envelopes create artificial 1.00 coincidence spikes on 400 V Dutch feeders",
-        "Sources: Wet afbouw salderingsregeling (1 Jan 2027), NEN-EN 50549-1, Netbeheer Nederland Smart Storage & Enexis RND-06 Simulation.",
+        "Illustrative curves and ceilings are authored inputs, not measured Dutch feeder voltages or retained annual solar yield",
+        "Model: local synthetic curves. Policy context: net-metering ends 1 Jan 2027; pilot evidence does not establish the displayed voltages.",
         "\n    ".join(p),
     )
 
@@ -778,7 +776,7 @@ def build_fig16_heq_regimes_and_lorenz(stations: List[Dict[str, str]]) -> str:
     for s in stations:
         dmw = float(s["deficit_1st_yr_km_afname_mw"])
         fmwh = int(s["flex_need_2026_afname_mwh"])
-        if dmw <= 0.0:
+        if s["first_year_km_afname"] != "2026" or dmw <= 0.0 or fmwh <= 0:
             continue
         heq = fmwh / dmw
         if heq < 50.0:
@@ -792,13 +790,13 @@ def build_fig16_heq_regimes_and_lorenz(stations: List[Dict[str, str]]) -> str:
     p: List[str] = []
     # Left panel: 3-Regime Triage Distribution
     p.append('<rect x="28" y="96" width="542" height="452" rx="10" fill="#ffffff" stroke="#cbd5e1"/>')
-    p.append('<text x="46" y="119" class="t-kicker">EMPIRICAL LAW 1 — EQUIVALENT CONGESTION HOURS (H_eq = E_flex / ΔP)</text>')
-    p.append('<text x="46" y="139" class="t-h2">Three Distinct Operational Regimes Across Constrained Stations</text>')
+    p.append('<text x="46" y="119" class="t-kicker">DERIVED INTENSITY BANDS (H_eq = E_flex / ΔP; NOT EVENT DURATION)</text>')
+    p.append('<text x="46" y="139" class="t-h2">2026 First-Deficit Records with Positive MW and Flex MWh</text>')
 
     regimes = [
-        ("Regime A: Needle-Peak (H_eq < 50 h/yr)", len(needle), sum(x[2] for x in needle), "#059669", "Sharp winter/solar spikes or bay limits. Ideal for TDTR (85% hours), GOPACS IDCONS & DTR."),
-        ("Regime B: Diurnal Cyclic (50 – 400 h/yr)", len(diurnal), sum(x[2] for x in diurnal), "#d97706", "Recurring daily peaks. Solved by 4-hr BESS, Blokstroom night windows & GTO industrial hubs."),
-        ("Regime C: Chronic Structural (> 400 h/yr)", len(chronic), sum(x[2] for x in chronic), "#dc2626", "4h BESS cannot clear multi-day energy! Needs Spitsstrook N-1, Prefab Stations & H2/Gas."),
+        ("Band A: H_eq < 50 equivalent h/yr", len(needle), sum(x[2] for x in needle), "#059669", "Low annual energy-to-power ratio; event timing and suitable measures remain unknown."),
+        ("Band B: 50 – 400 equivalent h/yr", len(diurnal), sum(x[2] for x in diurnal), "#d97706", "Intermediate ratio; battery duration and recharge require chronological profiles."),
+        ("Band C: H_eq > 400 equivalent h/yr", len(chronic), sum(x[2] for x in chronic), "#dc2626", "High annual ratio does not prove multi-day events or a universal flexibility ceiling."),
     ]
     for idx, (rtitle, cnt, mwh_sum, col, desc) in enumerate(regimes):
         ry = 162 + idx * 120
@@ -809,13 +807,12 @@ def build_fig16_heq_regimes_and_lorenz(stations: List[Dict[str, str]]) -> str:
         p.append(f'<rect x="62" y="{ry + 32}" width="474" height="12" rx="4" fill="#e2e8f0"/>')
         p.append(f'<rect x="62" y="{ry + 32}" width="{max(4.74 * share, 4.0):.1f}" height="12" rx="4" fill="{col}"/>')
         p.append(f'<text x="62" y="{ry + 62}" class="t-xs f-mono" fill="#1e293b">2026 Afname Flex Volume: {mwh_sum:,} MWh / yr</text>')
-        p.append(f'<text x="62" y="{ry + 80}" class="t-xs" fill="#475569">{esc(desc[:74])}</text>')
-        if len(desc) > 74:
-            p.append(f'<text x="62" y="{ry + 94}" class="t-xs" fill="#475569">{esc(desc[74:])}</text>')
+        for li, line in enumerate(wrap_text(desc, 86)):
+            p.append(f'<text x="62" y="{ry + 80 + li * 14}" class="t-xs" fill="#475569">{esc(line)}</text>')
 
     # Right panel: Exact Lorenz Curves across all 119 stations
     p.append('<rect x="590" y="96" width="542" height="452" rx="10" fill="#ffffff" stroke="#cbd5e1"/>')
-    p.append('<text x="608" y="119" class="t-kicker">EMPIRICAL LAW 2 — EXTREME PARETO &amp; LORENZ CONCENTRATION</text>')
+    p.append('<text x="608" y="119" class="t-kicker">REPOSITORY AGGREGATION — LORENZ CONCENTRATION</text>')
     p.append('<text x="608" y="139" class="t-h2">Lorenz Curves Across All 119 Enexis Stations (MW vs. MWh)</text>')
 
     lx0, ly0, lsize = 656.0, 170.0, 320.0
@@ -839,7 +836,7 @@ def build_fig16_heq_regimes_and_lorenz(stations: List[Dict[str, str]]) -> str:
         gini = 1.0 - 2.0 * area
         return " ".join(coords), gini
 
-    pts_mw26, g_mw26 = lorenz_pts([float(s["deficit_1st_yr_km_afname_mw"]) for s in stations])
+    pts_mw26, g_mw26 = lorenz_pts([float(s["deficit_1st_yr_km_afname_mw"]) if s["first_year_km_afname"] == "2026" else 0.0 for s in stations])
     pts_flx26, g_flx26 = lorenz_pts([float(int(s["flex_need_2026_afname_mwh"]) + int(s["flex_need_2026_opwek_mwh"])) for s in stations])
     pts_flx35, g_flx35 = lorenz_pts([float(int(s["flex_need_2035_afname_mwh"]) + int(s["flex_need_2035_opwek_mwh"])) for s in stations])
 
@@ -856,10 +853,10 @@ def build_fig16_heq_regimes_and_lorenz(stations: List[Dict[str, str]]) -> str:
     return svg_document(
         1160,
         608,
-        "Figure 16 • Empirical Laws of Grid Scarcity",
-        "Bimodal Equivalent Congestion Hours (H_eq) & Lorenz Pareto Concentration (Gini 0.71–0.98)",
-        "Computed directly across all 119 Enexis HV/MS stations: why 4-hour batteries solve Diurnal hubs while Chronic stations require copper/molecules",
-        "Sources: Enexis IP 2026-2035 (Bijlage 10.2 & 10.6) & Technical Report Section 3.8 Empirical Laws.",
+        "Figure 16 • Derived Planning-Data Statistics",
+        "Equivalent-Hour Bands & Lorenz Concentration of Planning Deficits",
+        "Bands: 66 records with first deficit in 2026 and positive MW/MWh; shares use all 119 records. Emmen Weerdinge (227 MWh) excluded from bands.",
+        "Source: Enexis IP2026 pp.85/134; MW/MWh scopes differ and MWh account for investment. Ratios do not determine event duration or feasibility.",
         "\n    ".join(p),
     )
 

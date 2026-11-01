@@ -29,8 +29,12 @@ pip install -e ".[geospatial,dev]"
    - Station and cluster coordinates must fall inside their declared province polygon in [`data/nl_provinces_pdok_cbs_2024.json`](./data/nl_provinces_pdok_cbs_2024.json) and pass [`schemas/stations-row.schema.json`](./schemas/stations-row.schema.json) / [`schemas/industrial-clusters-row.schema.json`](./schemas/industrial-clusters-row.schema.json).
 
 2. **Reproducible Compilation (`scripts/build.py`):**
-   - Never hand-edit generated files ([`index.html`](./index.html), [`pages/*.html`](./pages), [`docs/reading_series/*.md`](./docs/reading_series), [`docs/reading_series/*.pdf`](./docs/reading_series), [`data/enexis_v2_data_schema_and_lineage.json`](./data/enexis_v2_data_schema_and_lineage.json), [`docs/Data_Schema_Lineage_and_Solutions_Leads.md`](./docs/Data_Schema_Lineage_and_Solutions_Leads.md), or [`ASSET_PROVENANCE.json`](./ASSET_PROVENANCE.json)).
-   - Instead, edit the modular source files in [`src/`](./src) or [`data/`](./data) and run:
+   - Never hand-edit generated files:
+     - **Pages:** [`index.html`](./index.html), [`pages/*.html`](./pages), and [`hackathon-idea-prep.html`](./hackathon-idea-prep.html) with `hackathon-idea-prep/data.js` and `hackathon-idea-prep/data/`.
+     - **Documents and figures:** [`docs/reading_series/*.md`](./docs/reading_series) and `*.pdf`, [`docs/Data_Schema_Lineage_and_Solutions_Leads.md`](./docs/Data_Schema_Lineage_and_Solutions_Leads.md), [`docs/Dutch_Energy_Industry_and_Market_Structure.md`](./docs/Dutch_Energy_Industry_and_Market_Structure.md), [`docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md`](./docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md), and [`assets/figures/*.svg`](./assets/figures).
+     - **Datasets:** every `.json` file in [`data/`](./data) except [`data/nl_provinces_pdok_cbs_2024.json`](./data/nl_provinces_pdok_cbs_2024.json), including [`data/fact_check_claims.json`](./data/fact_check_claims.json) and the `data/hackathon_review_votes*.json` panel aggregates.
+     - **Manifest:** [`ASSET_PROVENANCE.json`](./ASSET_PROVENANCE.json).
+   - Instead, edit the modular source files in [`src/`](./src), the CSV and province source data in [`data/`](./data), or the guide's sources in [`hackathon-idea-prep/`](./hackathon-idea-prep), and run:
      ```bash
      npm run build
      ```

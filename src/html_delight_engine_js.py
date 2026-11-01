@@ -252,7 +252,7 @@ DELIGHT_ENGINE_JS = r"""
   function getLocalizedAudit(item) {
     if (!item) return null;
     if (currentLangMode === 'nl' && typeof I18N_BUNDLE !== 'undefined' && I18N_BUNDLE.audit_nl && I18N_BUNDLE.audit_nl[item.id]) {
-      return { ...item, ...I18N_BUNDLE.audit_nl[item.id], validity: 'Geverifieerd (HTTP 200)' };
+      return { ...item, ...I18N_BUNDLE.audit_nl[item.id] };
     }
     if (currentLangMode === 'en') {
       return {
@@ -1208,6 +1208,7 @@ DELIGHT_ENGINE_JS = r"""
       cmpBtn.setAttribute('aria-pressed', glossaryCompareAll ? 'true' : 'false');
     }
 
+    if (typeof syncTopicNavigation === 'function') syncTopicNavigation();
     if (typeof populateQuickJump === 'function') populateQuickJump();
     if (typeof renderMapNodes === 'function') renderMapNodes();
     if (selectedItem && selectedItem.type === 'province' && typeof selectProvince === 'function') {
@@ -1359,7 +1360,9 @@ DELIGHT_ENGINE_JS = r"""
   function openModal(modalId, explicitOpener = null) {
     const backdrop = document.getElementById(modalId);
     if (!backdrop) return;
-    const opener = explicitOpener || (typeof document !== 'undefined' ? document.activeElement : null);
+    let opener = explicitOpener || (typeof document !== 'undefined' ? document.activeElement : null);
+      const closedMenu = opener && opener.closest ? opener.closest('.workspace-menu:not([open])') : null;
+      if (closedMenu) opener = closedMenu.querySelector('summary');
     const existingIdx = openModalStack.findIndex(m => m.id === modalId);
     if (existingIdx >= 0) openModalStack.splice(existingIdx, 1);
     openModalStack.push({ id: modalId, opener });
@@ -2629,7 +2632,7 @@ DELIGHT_ENGINE_JS = r"""
     if (nextEl && typeof nextEl.focus === 'function') nextEl.focus();
     if (tablist && nextEl) {
       const tId = nextEl.getAttribute('data-tab');
-      if (tId) switchTab(tId);
+      if (tId) { switchTab(tId); revealActiveTopic(); }
     } else if (langGroup && nextEl) {
       const lMode = nextEl.getAttribute('data-lang');
       if (lMode) applyLanguageMode(lMode);
@@ -2880,6 +2883,7 @@ DELIGHT_ENGINE_JS = r"""
           toggleDiagnosticMode();
         } else if (action === 'switch-tab') {
           switchTab(actEl.getAttribute('data-tab'));
+          revealActiveTopic(true);
         } else if (action === 'hero-launch') {
           const targetTab = actEl.getAttribute('data-tab') || 'tab-map';
           switchTab(targetTab);
@@ -3335,10 +3339,11 @@ DELIGHT_ENGINE_JS = r"""
       } else if (key === '0' || key === 'c' || key === 'C') {
         e.preventDefault();
         switchTab('tab-congestion');
+        revealActiveTopic(true);
       } else if (key >= '1' && key <= '9') {
         const tabIds = ['tab-map', 'tab-network', 'tab-contributors', 'tab-stations', 'tab-schema', 'tab-solutions', 'tab-audit', 'tab-glossary', 'tab-market', 'tab-congestion'];
         const tId = tabIds[parseInt(key, 10) - 1];
-        if (tId) { e.preventDefault(); switchTab(tId); }
+        if (tId) { e.preventDefault(); switchTab(tId); revealActiveTopic(true); }
       } else if (key === 'g' || key === 'G') {
         e.preventDefault();
         switchTab('tab-glossary');
@@ -3381,7 +3386,7 @@ DELIGHT_ENGINE_JS = r"""
     document.addEventListener('touchstart', (e) => {
       if (typeof window !== 'undefined' && window.innerWidth > 960) { touchValid = false; return; }
       if (!e.touches || e.touches.length !== 1) { touchValid = false; return; }
-      if (e.target && e.target.closest && e.target.closest('svg, table, .tablist, input, select, .modal-panel')) {
+      if (e.target && e.target.closest && e.target.closest('svg, table, .table-frame, .tablist, input, select, .modal-panel')) {
         touchValid = false;
         return;
       }
@@ -3400,7 +3405,7 @@ DELIGHT_ENGINE_JS = r"""
         const cur = tabIds.indexOf(workspaceState.activeTab);
         if (cur >= 0) {
           const next = dx < 0 ? Math.min(tabIds.length - 1, cur + 1) : Math.max(0, cur - 1);
-          if (next !== cur) switchTab(tabIds[next]);
+          if (next !== cur) { switchTab(tabIds[next]); revealActiveTopic(true); }
         }
       }
     }, { passive: true });

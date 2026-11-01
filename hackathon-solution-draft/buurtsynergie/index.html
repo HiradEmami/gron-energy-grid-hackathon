@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+<title data-i18n="bs.demo.pageTitle">BuurtSynergie · solution draft</title>
+<link rel="stylesheet" href="../shared/base.css">
+</head>
+<body>
+<main class="page">
+  <div class="topbar">
+    <span class="eyebrow" data-i18n="bs.demo.eyebrow">PowerUp Drenthe 2026 · Track 3 · Solution draft</span>
+    <span><span data-lang-switch></span> <a href="presentation.html" data-i18n="common.presentation">Presentation</a> · <a href="../index.html" data-i18n="common.allDrafts">All three drafts</a></span>
+  </div>
+  <h1>BuurtSynergie</h1>
+  <p class="lead" data-i18n="bs.demo.lead">Companies on one business park share an assumed grid limit. See when their combined demand fits, what moving one flexible load does, and who pays the group's kW-max charge under two allocation rules.</p>
+  <p class="legend"><span><span class="badge authored" data-i18n="common.badge.authored">Authored</span> <span data-i18n="common.legend.authored">example input</span></span><span><span class="badge measured" data-i18n="common.badge.measured">Measured</span> <span data-i18n="common.legend.measured">public data</span></span><span><span class="badge official" data-i18n="common.badge.official">Official</span> <span data-i18n="common.legend.official">a value you enter from an official source</span></span></p>
+
+  <section class="card" aria-labelledby="h-group">
+    <h2 id="h-group" data-i18n="bs.demo.h.group">1. The group</h2>
+    <div class="grid controls">
+      <div><label for="scenario"><span data-i18n="bs.demo.label.scenario">Company profiles</span> <span class="badge authored" data-i18n="common.badge.authored">Authored</span></label>
+        <select id="scenario">
+          <option value="complementary" data-i18n="bs.demo.opt.complementary">Example: different daily patterns</option>
+          <option value="synchronized" data-i18n="bs.demo.opt.synchronized">Counterexample: everyone peaks at noon</option>
+          <option value="uploaded" disabled data-i18n="bs.demo.opt.uploaded">Your uploaded profiles</option>
+        </select></div>
+      <div><label for="csv" data-i18n="bs.demo.label.csv">Upload your own profiles (CSV, 96 quarter-hours)</label><input id="csv" type="file" accept=".csv,text/csv"></div>
+      <div><label for="cap"><span data-i18n="bs.demo.label.cap">Assumed group limit:</span> <output id="cap-out"></output></label><input id="cap" type="range" min="40" max="300" step="5" value="160"></div>
+      <div><label for="rate"><span data-i18n="bs.demo.label.rate">kW-max rate, € per kW per month</span> <span class="badge official" data-i18n="common.badge.official">Official</span></label><input id="rate" type="number" min="0" step="0.01" placeholder="from the 2026 tariff sheet" data-i18n-attr="placeholder:bs.demo.placeholder.rate"></div>
+    </div>
+    <p id="csv-status" class="note" aria-live="polite"></p>
+    <div class="actions"><button class="ghost" id="template" type="button" data-i18n="bs.demo.template">Download these profiles as a CSV template</button></div>
+    <div class="table-scroll"><table id="companies"></table></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-flex">
+    <h2 id="h-flex" data-i18n="bs.demo.h.flex">2. Move one flexible load</h2>
+    <div class="grid controls">
+      <div><label for="flex-company" data-i18n="bs.demo.label.flexCompany">Company</label><select id="flex-company"></select></div>
+      <div><label for="flex-from" data-i18n="bs.demo.label.flexFrom">Now runs from (hour)</label><input id="flex-from" type="number" min="0" max="23.75" step="0.25" value="10"></div>
+      <div><label for="flex-to" data-i18n="bs.demo.label.flexTo">until (hour)</label><input id="flex-to" type="number" min="0.25" max="24" step="0.25" value="14"></div>
+      <div><label for="flex-target" data-i18n="bs.demo.label.flexTarget">Could start at (hour)</label><input id="flex-target" type="number" min="0" max="23.75" step="0.25" value="0"></div>
+      <div><label for="flex-kw" data-i18n="bs.demo.label.flexKw">Flexible power, kW</label><input id="flex-kw" type="number" min="0" step="1" value="92"></div>
+      <div><label for="fraction"><span data-i18n="bs.demo.label.fraction">Share actually moved:</span> <output id="fraction-out"></output></label><input id="fraction" type="range" min="0" max="100" step="5" value="50"></div>
+    </div>
+    <p id="flex-status" class="note" aria-live="polite"></p>
+  </section>
+
+  <div id="metrics" class="metrics" aria-live="polite"></div>
+  <section class="card chart" aria-labelledby="h-day">
+    <h2 id="h-day" data-i18n="bs.demo.h.day">The shared day</h2>
+    <div id="legend" class="legend"></div>
+    <svg id="day-chart"></svg>
+    <p id="limit-note" class="note"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-split">
+    <h2 id="h-split" data-i18n="bs.demo.h.split">3. Who pays the group's kW-max charge</h2>
+    <p id="cost-note"></p>
+    <div class="table-scroll"><table id="split"></table></div>
+    <p id="separate-note" class="note"></p>
+  </section>
+
+  <section class="card chart" aria-labelledby="h-context">
+    <h2 id="h-context"><span data-i18n="bs.demo.h.context">4. Measured context</span> <span class="badge measured" data-i18n="common.badge.measured">Measured</span></h2>
+    <div class="grid controls">
+      <div><label for="muni" data-i18n="bs.demo.label.muni">Drenthe municipality</label><select id="muni"></select></div>
+      <div><label for="profile" data-i18n="bs.demo.label.profile">Season and day type</label>
+        <select id="profile">
+          <option value="winter_weekday" data-i18n="bs.demo.opt.winterWeekday">Winter weekday (Dec–Feb)</option>
+          <option value="winter_weekend" data-i18n="bs.demo.opt.winterWeekend">Winter weekend (Dec–Feb)</option>
+          <option value="summer_weekday" data-i18n="bs.demo.opt.summerWeekday">Summer weekday (Jun–Aug)</option>
+          <option value="summer_weekend" data-i18n="bs.demo.opt.summerWeekend">Summer weekend (Jun–Aug)</option>
+        </select></div>
+    </div>
+    <svg id="context-chart"></svg>
+    <p id="context-note" class="note"></p>
+  </section>
+
+  <section class="grid two">
+    <div class="card"><h2 data-i18n="common.checks">Checks</h2><ul id="checks" class="checks"></ul></div>
+    <div class="card"><h2 data-i18n="common.assumptions">Assumptions and limits</h2>
+      <ul class="plain">
+        <li data-i18n="bs.demo.assume.profiles">The example profiles are authored, shaped like measured midday peaks in Drenthe. They are not measurements of any company. Upload authorized profiles to replace them.</li>
+        <li data-i18n="bs.demo.assume.limit">The group limit is an assumed scenario value. The demo creates no capacity, transport right or contract.</li>
+        <li data-i18n="bs.demo.assume.month">One day stands in for the month: the kW-max charge assumes this day sets the month's highest quarter hour.</li>
+        <li data-i18n="bs.demo.assume.tariff">No tariff is supplied. Other group-contract costs (contracted kW, metering, energy management, the legal entity, the feasibility study) are not included.</li>
+        <li data-i18n="bs.demo.assume.flex">Moving load assumes the flexibility is available. The demo controls no real equipment.</li>
+        <li data-i18n="bs.demo.assume.rules">Both allocation rules are conventions; neither is the only fair one. Leftover cents go to the largest remainders.</li>
+        <li data-i18n="bs.demo.assume.gto">An Enexis group transport agreement (GTO) requires, among other things, connections above 3 × 80 A at the same voltage level and transport station, a legal entity, telemetry meters and a written agreement.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="export-json" type="button" data-i18n="bs.demo.exportJson">Export inputs and results (JSON)</button>
+    <button id="export-csv" class="ghost" type="button" data-i18n="bs.demo.exportCsv">Export the day (CSV)</button>
+    <a class="button ghost" href="presentation.html" data-i18n="common.openPresentation">Open the presentation</a>
+  </div>
+
+  <footer class="sources" id="sources"></footer>
+</main>
+<script src="../shared/i18n.js"></script>
+<script src="../shared/chart.js"></script>
+<script src="strings.js"></script>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

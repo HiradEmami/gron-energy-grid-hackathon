@@ -7,7 +7,7 @@ Single source of truth for:
   3. Companion Markdown monograph `docs/Dutch_Energy_Industry_and_Market_Structure.md`.
   4. Read-only JSON API endpoint `/api/market` on `scripts/dev_server.mjs` and `server.py`.
 
-All primary-source URLs are verified HTTP 200 against official Dutch statutory, statistical,
+Sources include official Dutch statutory, statistical,
 regulatory, and grid-operator portals (`cbs.nl`, `acm.nl`, `edsn.nl`, `mffbas.nl`,
 `netbeheernederland.nl`, `capaciteitskaart.netbeheernederland.nl`, `gopacs.eu`, `epexspot.com`).
 """
@@ -18,6 +18,8 @@ import html
 import json
 import math
 from typing import Any, Dict, List, Tuple
+
+from link_policy import source_link_html
 
 # Cartographic projection matching `build_interactive_html_demo.py` (phi_0 = 52.145 deg N)
 _LAT_MIN, _LAT_MAX = 50.72, 53.57
@@ -65,7 +67,7 @@ DSO_MARKET_SHARE: List[Dict[str, Any]] = [
         "name": "Enexis Netbeheer B.V.",
         "share_pct": 33.6,
         "connections_m": 2.99,
-        "total_ean_m": 5.35,
+        "total_ean_m": 5.236,
         "provinces": "Groningen, Drenthe, Overijssel, Noord-Brabant, Limburg",
         "provinces_nl": "Groningen, Drenthe, Overijssel, Noord-Brabant, Limburg",
         "color": "#1d4ed8",
@@ -135,7 +137,7 @@ SUPPLIER_MARKET_SHARE: List[Dict[str, Any]] = [
         "brands": "Greenchoice, KiesZon",
         "share_pct": 7.5,
         "customers_est": "~0.70M customers",
-        "hq_owner": "Coöperatie / Eneco 30% minority (Rotterdam, NL)",
+        "hq_owner": "Energie Concurrent B.V. 70% / Eneco Consumenten B.V. 30% (Rotterdam, NL)",
         "color": "#0f766e",
     },
     {
@@ -261,7 +263,7 @@ PRODUCER_FLEET_SHARE: List[Dict[str, Any]] = [
     },
     {
         "id": "ep_nl",
-        "name": "EP Netherlands (EPH Group)",
+        "name": "TTEP Netherlands (formerly EP NL; TotalEnergies / EPH)",
         "share_pct": 9.0,
         "assets": "Sloecentrale (870 MW), Rijnmond (800 MW), MaasStroom (426 MW), Enecogen 50% (~2.6 GW flexible gas fleet)",
         "color": "#dc2626",
@@ -282,9 +284,9 @@ PRODUCER_FLEET_SHARE: List[Dict[str, Any]] = [
     },
     {
         "id": "epz_borssele",
-        "name": "EPZ / PZEM (Kerncentrale Borssele)",
+        "name": "N.V. EPZ (Kerncentrale Borssele)",
         "share_pct": 4.0,
-        "assets": "Borssele PWR nuclear station (485 MW net; PZEM 70% / Essent 30%; ~4.0 TWh baseload)",
+        "assets": "Borssele PWR nuclear station (485 MW net; ZEH Energy B.V. 70% / Energy Resources Holding B.V. [RWE] 30%; proposed state acquisition of ZEH Energy still conditional at 30 Oct 2026)",
         "color": "#64748b",
     },
 ]
@@ -311,9 +313,9 @@ EDSN_PLATFORMS: List[Dict[str, str]] = [
         "title_ennl": "Allocatie 2.0 & cSMA (15-Min Smart-Meter Settlement)",
         "title_nl": "Allocatie 2.0 & cSMA (Kwartierallocatie Slimme Meter)",
         "title_en": "Allocation 2.0 & cSMA (15-Min Smart-Meter Settlement)",
-        "body_ennl": "Multi-tranche market overhaul culminating in Tranche 4 (1 May 2026): migrates ~6.9M smart-metered Kleinverbruik connections from synthetic profile curves to actual 15-minute interval allocation, cutting financial reconciliation from 21 months to 4 months.",
-        "body_nl": "Gefaseerde marktherziening met Tranche 4 live op 1 mei 2026: zet ~6,9 mln slim-bemeten kleinverbruikaansluitingen over van statische profielen naar werkelijke kwartierstanden (cSMA) en verkort de financiële reconciliatie van 21 naar 4 maanden.",
-        "body_en": "Multi-stage settlement reform culminating in Tranche 4 (1 May 2026): migrates ~6.9M smart-metered small-consumer connections from synthetic load profiles to actual 15-minute smart-meter readings, shortening financial reconciliation from 21 to 4 months.",
+        "body_ennl": "Multi-tranche market overhaul culminating in Tranche 4 (1 May 2026): migrates ~6.9M smart-metered Kleinverbruik connections from synthetic profile curves to actual 15-minute interval allocation, cutting financial reconciliation from 21 months to 4 months. Allocation supports settlement; access to household data or device control requires a separate lawful basis and authorisation.",
+        "body_nl": "Gefaseerde marktherziening met Tranche 4 live op 1 mei 2026: zet ~6,9 mln slim-bemeten kleinverbruikaansluitingen over van statische profielen naar werkelijke kwartierstanden (cSMA) en verkort de financiële reconciliatie van 21 naar 4 maanden. Allocatie dient de verrekening; toegang tot huishoudelijke gegevens of apparaatsturing vereist een eigen grondslag en bevoegdheid.",
+        "body_en": "Multi-stage settlement reform culminating in Tranche 4 (1 May 2026): migrates ~6.9M smart-metered small-consumer connections from synthetic load profiles to actual 15-minute smart-meter readings, shortening financial reconciliation from 21 to 4 months. Allocation supports settlement; access to household data or device control requires a separate lawful basis and authorisation.",
     },
     {
         "code": "MFFBAS",
@@ -321,19 +323,19 @@ EDSN_PLATFORMS: List[Dict[str, str]] = [
         "title_ennl": "MFFBAS — Market Facilitation Forum & Code Governance",
         "title_nl": "MFFBAS — Marktfaciliteringsforum & Beheerder Afsprakenstelsel",
         "title_en": "MFFBAS — Market Facilitation Forum & Data Governance",
-        "body_ennl": "Statutory governance body under the 2026 Energiewet uniting Netbeheerders, suppliers, BRPs, and metering firms to define binding B2B message standards (SOAP/REST/XML), release calendars, and privacy-compliant data exchange.",
-        "body_nl": "Wettelijk samenwerkingsorgaan onder de Energiewet (2026) waarin netbeheerders, leveranciers, PV's en MV's bindende afspraken maken over berichtstandaarden, ketenreleases en veilige gegevensuitwisseling.",
-        "body_en": "Statutory governance body under the 2026 Energy Act uniting grid operators, suppliers, BRPs, and metering companies to govern binding B2B message standards, sector IT releases, and privacy-safe data exchange.",
+        "body_ennl": "Statutory governance body under the 2026 Energiewet uniting Netbeheerders, suppliers, BRPs, and metering firms to define B2B message standards and release calendars. Each use of personal data still needs an appropriate legal basis, purpose limitation and authorised access.",
+        "body_nl": "Wettelijk samenwerkingsorgaan onder de Energiewet (2026) waarin netbeheerders, leveranciers, PV's en MV's afspraken maken over berichtstandaarden en ketenreleases. Elk gebruik van persoonsgegevens vereist een passende grondslag, doelbinding en bevoegde toegang.",
+        "body_en": "Statutory governance body under the 2026 Energy Act uniting grid operators, suppliers, BRPs, and metering companies to govern B2B message standards and sector IT releases. Each use of personal data still needs an appropriate legal basis, purpose limitation and authorised access.",
     },
     {
         "code": "P4 / MV Spine",
-        "badge": "9.3B+ Msgs / Yr",
+        "badge": "Authorised data access",
         "title_ennl": "P4 Smart-Meter Gateway & Grootverbruik MV Clearing",
         "title_nl": "P4 Slimme-Meterpoort & Grootverbruik-Meetketen (MV)",
         "title_en": "P4 Smart-Meter Gateway & Commercial Metering Spine",
-        "body_ennl": "Routes >9.3 billion encrypted market messages annually: DSOs collect Kleinverbruik smart-meter intervals via the P4 port (with explicit customer consent) while ACM-certified Meetverantwoordelijken (MVs) submit telemetry for >3x80 A Grootverbruikers.",
-        "body_nl": "Verwerkt jaarlijks >9,3 miljard versleutelde marktberichten: netbeheerders lezen kleinverbruik-slimmemeters uit via de P4-poort (op basis van klantmandaat), terwijl gecertificeerde meetverantwoordelijken (MV's) kwartierdata voor >3x80 A aanleveren.",
-        "body_en": "Processes >9.3 billion encrypted market messages per year: DSOs retrieve small-consumer smart-meter intervals via the P4 port (subject to consumer consent) while certified metering companies submit 15-minute telemetry for >3x80 A commercial sites.",
+        "body_ennl": "P4 supports authorised access to consumption readings; statutory DSO processing and consent-based third-party access have different legal bases. Technical voltage/asymmetry data for Slim Netbeheer require approved use cases, privacy assessment and controlled access. No public P4 voltage feed is established here; aggregation at k>=10 alone does not establish anonymity or permission. Commercial metering follows its own authorised data processes.",
+        "body_nl": "P4 ondersteunt bevoegde toegang tot verbruiksstanden; wettelijke verwerking door netbeheerders en toegang door derden met toestemming hebben verschillende grondslagen. Technische spannings- en asymmetriegegevens voor Slim Netbeheer vereisen goedgekeurde usecases, een privacytoets en toegangsbeheer. Een openbare P4-spanningsfeed is hier niet aangetoond; aggregatie bij k>=10 bewijst op zichzelf geen anonimiteit of toestemming. Grootverbruikmeting kent eigen bevoegde gegevensprocessen.",
+        "body_en": "P4 supports authorised access to consumption readings; statutory DSO processing and consent-based third-party access have different legal bases. Technical voltage/asymmetry data for grid management require approved use cases, privacy assessment and controlled access. No public P4 voltage feed is established here; aggregation at k>=10 alone does not establish anonymity or permission. Commercial metering follows its own authorised data processes.",
     },
     {
         "code": "CER & Switching",
@@ -414,10 +416,10 @@ MARKET_ENTITIES: List[Dict[str, str]] = [
         "ownership_nl": "100% Publiek (provincies NB 30,8%, OV 19,7%, LB 16,1%, GR 6,6%, DR 2,4% + >85 gemeenten)",
         "share_metric": "33.6% NL Electricity DSO (#2 — 2.99M E-connections)",
         "share_metric_nl": "33,6% NL Elektriciteits-DSO (#2 — 2,99 mln E-aansl.)",
-        "footprint": "117,900 km active electricity grid (48,400 km MS + 69,400 km LS + 100 km TS), 118 physical HS/MS sites, ~5.35M E+G EANs across 5 provinces.",
-        "footprint_nl": "117.900 km elektriciteitsnet (48.400 km MS + 69.400 km LS + 100 km TS), 118 fysieke HS/MS-locaties en ~5,35 mln E+G EAN's in 5 provincies.",
-        "congestion_role": "Subject of this Atlas: 1,252.6 MW '26 Afname deficit, 596.4 GWh flex need, €6.91B '26–'28 CAPEX, Blokstroom, FUN (542 MW) & 1st NL regular GTO.",
-        "congestion_role_nl": "Kernobject van deze Atlas: 1.252,6 MW afnametekort ('26), 596,4 GWh flexbehoefte, €6,91 mrd investeringsplan '26–'28, Blokstroom, FUN en eerste reguliere GTO.",
+        "footprint": "117,900 km active electricity grid (48,400 km MS + 69,400 km LS + 100 km TS), 118 physical HS/MS sites, ~5.24M E+G (2025) EANs across 5 provinces.",
+        "footprint_nl": "117.900 km elektriciteitsnet (48.400 km MS + 69.400 km LS + 100 km TS), 118 fysieke HS/MS-locaties en ~5,24 mln E+G (2025) EAN's in 5 provincies.",
+        "congestion_role": "Subject of this Atlas: 1,252.6 MW '26 Afname deficit, 596.4 GWh flex need, €6.91B '26–'28 CAPEX, Blokstroom, FUN (542 MW) & Enexis first GTO.",
+        "congestion_role_nl": "Kernobject van deze Atlas: 1.252,6 MW afnametekort ('26), 596,4 GWh flexbehoefte, €6,91 mrd investeringsplan '26–'28, Blokstroom, FUN en eerste GTO van Enexis.",
         "url": "https://www.enexisgroep.nl/",
     },
     {
@@ -487,8 +489,8 @@ MARKET_ENTITIES: List[Dict[str, str]] = [
         "share_metric_nl": "100% Landelijk dataknooppunt (16,4 mln+ EAN's • 9,3 mrd+ ber./jr)",
         "footprint": "Central IT & data backbone (Amersfoort): operates C-AR, CER, P4 smart-meter gateway, switching hub (>2.7M/yr), and Allocatie 2.0 (cSMA).",
         "footprint_nl": "Centrale IT- en datruggengraat (Amersfoort): beheert C-AR, CER, P4-poort, switchverkeer (>2,7 mln/jr) en Allocatie 2.0 (cSMA).",
-        "congestion_role": "Delivers 15-min smart-meter allocation (Tranche 4 live 1 May 2026), MLOEA multi-supplier routing, and GOPACS EAN validation.",
-        "congestion_role_nl": "Levert kwartierallocatie (Tranche 4 per 1 mei 2026), MLOEA-faciliteringsprocessen en EAN-validatie voor GOPACS-congestiemanagement.",
+        "congestion_role": "Supports 15-min smart-meter allocation (Tranche 4 live 1 May 2026), MLOEA and EAN validation. Settlement data do not confer public access to household voltage telemetry or device control; each use requires appropriate authorisation and privacy assessment.",
+        "congestion_role_nl": "Ondersteunt kwartierallocatie (Tranche 4 per 1 mei 2026), MLOEA en EAN-validatie. Verrekengegevens geven geen openbare toegang tot huishoudelijke spanningstelemetrie of apparaatsturing; elk gebruik vereist passende bevoegdheid en privacytoetsing.",
         "url": "https://www.edsn.nl/",
     },
     {
@@ -523,8 +525,8 @@ MARKET_ENTITIES: List[Dict[str, str]] = [
         "id": "MKT-12",
         "role": "Data & Market Hub",
         "name": "EPEX SPOT, ICE Endex & GOPACS",
-        "ownership": "Euronext / EEX Group (PEX) & Joint NL Grid Operators (GOPACS)",
-        "ownership_nl": "Euronext / EEX Group (beurzen) & Gezamenlijke NL netbeheerders (GOPACS)",
+        "ownership": "EPEX SPOT: EEX Group 51% / HGRT (TSOs) 49%; ICE Endex: Intercontinental Exchange 100%; GOPACS: Dutch grid operators",
+        "ownership_nl": "EPEX SPOT: EEX Group 51% / HGRT (TSO's) 49%; ICE Endex: Intercontinental Exchange 100%; GOPACS: Nederlandse netbeheerders",
         "share_metric": "Day-Ahead / 15-min Intraday Spot, TTF/Power Futures & IDCONS",
         "share_metric_nl": "Day-Ahead / Intraday spotbeurs, futures & GOPACS IDCONS",
         "footprint": "EPEX SPOT clears Dutch Day-Ahead & Intraday electricity (coupled across EU SDAC/SIDC); ICE Endex (Amsterdam) clears power & TTF futures; GOPACS links intraday orders to EAN grid zones.",
@@ -594,15 +596,15 @@ MARKET_ENTITIES: List[Dict[str, str]] = [
         "id": "MKT-17",
         "role": "Supplier",
         "name": "Greenchoice",
-        "ownership": "70% Energie Beheer Nederland Cooperatives / Founders & 30% Eneco (Rotterdam)",
-        "ownership_nl": "70% Duurzame coöperaties/oprichters & 30% minderheidsbelang Eneco (Rotterdam)",
+        "ownership": "Energie Concurrent B.V. 70% / Eneco Consumenten B.V. 30% (2025 annual accounts)",
+        "ownership_nl": "Energie Concurrent B.V. 70% / Eneco Consumenten B.V. 30% (jaarrekening 2025)",
         "share_metric": "~7.5% NL Retail Share (#5 — ~700k Green Customers)",
         "share_metric_nl": "~7,5% NL Retail-marktaandeel (#5 — ~700k groene klanten)",
         "footprint": "100% renewable-focused supplier partnering with >130 local Dutch citizen energy cooperatives (*energiecoöperaties*) and home-battery programs.",
         "footprint_nl": "100% groene leverancier en partner van >130 lokale burger-energiecoöperaties, zonneparken en thuisbatterijprojecten.",
         "congestion_role": "Active partner in Enexis residential flexibility & home-battery/inverter curtailment pilots to relieve 0.4 kV LS voltage rise.",
         "congestion_role_nl": "Actieve partner in Enexis-pilots met thuisbatterijen en slimme omvormers tegen spanningsopdrijving op het 0,4 kV LS-net.",
-        "url": "https://www.greenchoice.nl/",
+        "url": "https://jaarverslag.greenchoice.nl/jaarverslag-2025/onze-jaarcijfers/toelichting-op-de-enkelvoudige-balans-per-31-december-2025/eigen-vermogen",
     },
     {
         "id": "MKT-18",
@@ -614,8 +616,8 @@ MARKET_ENTITIES: List[Dict[str, str]] = [
         "share_metric_nl": "~8,0% Gezamenlijk aandeel (~12% KV op dynamische contracten)",
         "footprint": "Pass through direct EPEX SPOT hourly/15-min wholesale prices + fixed procurement fee, paired with P1 dongles, EV apps, and home batteries.",
         "footprint_nl": "Berekenen directe EPEX SPOT uur-/kwartierprijzen door zonder risicomarge voor vaste contracten, gekoppeld aan P1-dongles, laadapps en thuisaccu's.",
-        "congestion_role": "Fastest-growing ACM segment; Allocatie 2.0 (1 May 2026) allows dynamic BRPs to settle actual 15-min household EV & battery steering directly.",
-        "congestion_role_nl": "Snelst groeiende ACM-categorie; dankzij Allocatie 2.0 (1 mei 2026) wordt werkelijke kwartiersturing van EV's en thuisaccu's direct verrekend.",
+        "congestion_role": "Allocatie 2.0 (1 May 2026) supports settlement using measured electricity flows. Access to household readings and EV/battery control requires its own lawful basis and authorisation; settlement is not a public control feed.",
+        "congestion_role_nl": "Allocatie 2.0 (1 mei 2026) ondersteunt verrekening op basis van gemeten elektriciteitsstromen. Toegang tot huishoudelijke standen en EV-/batterijsturing vereist een eigen grondslag en bevoegdheid; allocatie is geen openbare stuurfeed.",
         "url": "https://www.epexspot.com/en",
     },
     # --- ELECTRICITY PRODUCERS & FLEET OPERATORS (6) ---
@@ -636,16 +638,16 @@ MARKET_ENTITIES: List[Dict[str, str]] = [
     {
         "id": "MKT-20",
         "role": "Producer",
-        "name": "EP Netherlands B.V. (EP NL / EPH Group)",
-        "ownership": "Energetický a průmyslový holding (EPH, Czechia)",
-        "ownership_nl": "Energetický a průmyslový holding (EPH, Tsjechië)",
+        "name": "TTEP Netherlands B.V. (formerly EP NL)",
+        "ownership": "TTEP: TotalEnergies 50% / EPH 50%; transaction completed 29 April 2026",
+        "ownership_nl": "TTEP: TotalEnergies 50% / EPH 50%; transactie afgerond op 29 april 2026",
         "share_metric": "~9.0% NL Generation Share (~2.6 GW Flexible Gas CCGTs)",
         "share_metric_nl": "~9,0% NL Productieaandeel (~2,6 GW flexibele STEG-gasvloot)",
         "footprint": "Second-largest gas-fired operator in NL following 2023–2024 acquisitions: Sloecentrale (870 MW, Zeeland), Rijnmond (800 MW), MaasStroom (426 MW), and 50% of Enecogen (870 MW).",
         "footprint_nl": "Op één na grootste gasproducent in NL met Sloecentrale (870 MW), Rijnmond Energie (800 MW), MaasStroom (426 MW) en 50% van Enecogen (870 MW).",
-        "congestion_role": "Provides rapid ramp-up dispatch during Dunkelflaute wind dips and 2025's record 132 TWh export surges to Germany & Belgium.",
+        "congestion_role": "Provides rapid ramp-up dispatch during Dunkelflaute wind dips and 2025 exports (30.355 TWh gross nationally; CBS preliminary), including Germany and Belgium.",
         "congestion_role_nl": "Levert snel opregelbaar gasvermogen tijdens windluwe periodes (Dunkelflaute) en de recordexport van 2025 (132 TWh nationale productie).",
-        "url": "https://epnl.nl/",
+        "url": "https://ttep.nl/ep-nl-wordt-ttep/",
     },
     {
         "id": "MKT-21",
@@ -678,16 +680,16 @@ MARKET_ENTITIES: List[Dict[str, str]] = [
     {
         "id": "MKT-23",
         "role": "Producer",
-        "name": "EPZ N.V. / PZEM (Kerncentrale Borssele)",
-        "ownership": "70% PZEM Energy Company B.V. & 30% Essent / E.ON (Zeeland)",
-        "ownership_nl": "70% PZEM Energy Company & 30% Essent / E.ON (Borssele, Zeeland)",
+        "name": "N.V. EPZ (Kerncentrale Borssele)",
+        "ownership": "ZEH Energy B.V. 70% / Energy Resources Holding B.V. (RWE) 30%; proposed state acquisition of ZEH Energy remained conditional at 30 October 2026",
+        "ownership_nl": "ZEH Energy B.V. 70% / Energy Resources Holding B.V. (RWE) 30%; voorgenomen staatsovername van ZEH Energy was op 30 oktober 2026 nog voorwaardelijk",
         "share_metric": "~3.4%–4.0% NL Electricity (~4.0–4.5 TWh CO2-Free Baseload)",
         "share_metric_nl": "~3,4%–4,0% NL Stroomproductie (~4,0–4,5 TWh CO2-vrije basislast)",
         "footprint": "Operates the Netherlands' sole commercial nuclear power plant at Borssele (485 MW net PWR, operating license extension & two new 1+ GW reactor studies underway).",
         "footprint_nl": "Exploiteert de enige commerciële kerncentrale van Nederland in Borssele (485 MW netto drukwaterreactor; bedrijfsduurverlenging & nieuwbouwstudies lopen).",
         "congestion_role": "Shares the Borssele 380 kV TenneT hub with >1.5 GW offshore wind farms, requiring tight TenneT/Stedin Zeeland export corridor management.",
         "congestion_role_nl": "Deelt het 380 kV-station Borssele met >1,5 GW wind op zee, cruciaal voor het congestiebeheer op de Zeeuwse/Brabantse 380 kV-corridor.",
-        "url": "https://epz.nl/",
+        "url": "https://www.epz.nl/wie-wij-zijn/over-ons/bestuur/",
     },
     {
         "id": "MKT-24",
@@ -925,8 +927,8 @@ def build_value_chain_svg() -> str:
   <text x="405" y="286" fill="var(--blue-text)" font-size="9.2" font-weight="600" text-anchor="middle">6.9M KV on 15-min smart meter • 21→4 mo</text>
 
   <rect x="546" y="252" width="244" height="48" rx="6" fill="var(--subcard)" stroke="var(--border-strong)" stroke-width="1.1" />
-  <text x="668" y="271" fill="var(--fg)" font-size="10.5" font-weight="650" text-anchor="middle">P4 Smart-Meter &amp; MV Telemetry</text>
-  <text x="668" y="286" fill="var(--muted)" font-size="9.2" text-anchor="middle">DSO P4 gateway (KV) + Certified MV (GV)</text>
+  <text x="668" y="271" fill="var(--fg)" font-size="10.5" font-weight="650" text-anchor="middle">Authorised Meter-Data Exchange</text>
+  <text x="668" y="286" fill="var(--muted)" font-size="9.2" text-anchor="middle">P4 consumption / separate grid-data access</text>
 
   <rect x="806" y="252" width="230" height="48" rx="6" fill="var(--subcard)" stroke="var(--border-strong)" stroke-width="1.1" />
   <text x="921" y="271" fill="var(--fg)" font-size="10.5" font-weight="650" text-anchor="middle">MFFBAS &amp; Energie Datahub</text>
@@ -963,13 +965,13 @@ def build_market_section_html(prov_geo: Dict[str, Any], standalone: bool = False
     dso_donut = build_svg_donut(
         [(r["name"], r["share_pct"], r["color"]) for r in DSO_MARKET_SHARE],
         "8.95M",
-        "E-Connections",
+        "Est. E-Connections",
         "Dutch Regional DSO Electricity Connection Market Share Donut",
     )
     sup_donut = build_svg_donut(
         [(r["name"], r["share_pct"], r["color"]) for r in SUPPLIER_MARKET_SHARE],
         "72.0%",
-        "Big 3 Share",
+        "Illustrative Share",
         "Dutch Retail Energy Suppliers Market Share Donut",
     )
     prod_donut = build_svg_donut(
@@ -1072,6 +1074,7 @@ def build_market_section_html(prov_geo: Dict[str, Any], standalone: bool = False
     return f"""
     <!-- PART 1: EXECUTIVE ARCHITECTURE & VALUE CHAIN -->
     <div id="sec-arch" class="card mb-4">
+{'<h2><span class="ui-en">From generation to your meter</span><span class="ui-nl">Van opwekking tot je meter</span></h2><details class="reading-details market-context"><summary><span class="ui-en">Sector context &amp; key figures</span><span class="ui-nl">Sectorcontext &amp; kerncijfers</span></summary>' if standalone else ''}
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
           <div class="section-kicker" data-i18n="mktKicker">Dutch Power Sector Reference &bull; Energiewet (1 Jan 2026), EDSN, ACM &amp; CBS</div>
@@ -1087,6 +1090,7 @@ def build_market_section_html(prov_geo: Dict[str, Any], standalone: bool = False
       </div>
 
       <!-- 4-COLUMN INDUSTRY KPI STRIP -->
+      <p class="section-description">Evidence note / Bronstatus: CBS 2025 output is preliminary. DSO, supplier, contract and producer shares are illustrative estimates with unmatched definitions/as-of dates, not an audited market census. Corporate directory counts require dated sources. / Marktverdelingen zijn illustratieve schattingen, geen geverifieerde telling.</p>
       <div class="hero-kpi-strip mb-4" style="margin-top:8px; padding-top:16px;">
         <div class="kpi-card">
           <div class="kpi-label" data-i18n="mktKpi1Lbl">NL Electricity Output (2025)</div>
@@ -1111,6 +1115,7 @@ def build_market_section_html(prov_geo: Dict[str, Any], standalone: bool = False
       </div>
 
       <!-- WIDE ARCHITECTURAL SVG: 3 PARALLEL FLOWS -->
+{'</details>' if standalone else ''}
       <div class="subcard mb-3" style="padding:14px 16px;">
         {value_chain_svg}
       </div>
@@ -1145,8 +1150,8 @@ def build_market_section_html(prov_geo: Dict[str, Any], standalone: bool = False
           </p>
         </div>
         <div class="flex items-center gap-1">
-          <a href="https://www.edsn.nl/" target="_blank" rel="noopener noreferrer" class="btn-chip">edsn.nl &nearr;</a>
-          <a href="https://www.mffbas.nl/" target="_blank" rel="noopener noreferrer" class="btn-chip">mffbas.nl &nearr;</a>
+          {source_link_html("https://www.edsn.nl/", "edsn.nl", 'class="btn-chip"')}
+          {source_link_html("https://www.mffbas.nl/", "mffbas.nl", 'class="btn-chip"')}
         </div>
       </div>
 
@@ -1319,7 +1324,7 @@ def build_market_section_html(prov_geo: Dict[str, Any], standalone: bool = False
     <div id="sec-dir" class="card" data-scroll-reveal>
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <div class="section-kicker" data-i18n="mktDirKicker">Institutional &amp; Corporate Directory &bull; Primary-Source Verified</div>
+          <div class="section-kicker" data-i18n="mktDirKicker">Institutional &amp; Corporate Directory &bull; Source-linked; quantitative estimates identified below</div>
           <h2 data-i18n="mktDirTitle">Major Dutch Energy Actors: TSOs, DSOs, EDSN, Suppliers &amp; Producers (24)</h2>
           <p class="text-xs text-muted" data-i18n-html="mktDirSubHtml">
             Filter by market layer, search any company, brand (<em>Vandebron, Oxxio, Magnum, Sloe, C-AR</em>), or shareholder, use <code>Click / Shift+Click / Alt+Click</code> to copy citations, or export the full CSV.
@@ -1367,6 +1372,8 @@ def get_market_api_payload() -> Dict[str, Any]:
     """Serializable JSON payload for `/api/market` and data provenance."""
     return {
         "reference_framework": "Dutch Energiewet (effective 1 Jan 2026), EDSN Allocatie 2.0 Tranche 4 (1 May 2026), ACM Retail Monitor & CBS 2025 Electricity Balance (132 TWh)",
+        "evidence_status": "mixed_primary_statistics_and_unverified_market_estimates",
+        "share_methodology": "Illustrative shares: no matched-date audited denominator. Do not treat supplier customer counts, EAN connections, generation and fleet capacity as interchangeable.",
         "dso_market_share": DSO_MARKET_SHARE,
         "supplier_market_share": SUPPLIER_MARKET_SHARE,
         "contract_modality_share": CONTRACT_MODALITY_SHARE,

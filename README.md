@@ -1,6 +1,8 @@
 # Enexis Netbeheer Distribution Grid Congestion Research & Interactive GIS Suite (`v2.2.0`)
 
-Publication-grade technical research monograph, audited primary-source datasets (`119/119` OpenStreetMap HV/MS physical switchyard footprints + `20` industrial clusters), multi-voltage spatial-graph & exact per-tree nominal-voltage radial AC DistFlow solver, `IEC 60076-7` `72 h` *Dunkelflaute* transformer aging ODE, process-$\text{CO}_2$-corrected industrial electrification triangulation pipeline, and offline-ready 10-tab trilingual (`nl` | `en` | `en-nl`) interactive GIS workbench (`index.html` on root + `pages/start.html`, `pages/congestion_scale_dashboard.html`, `pages/grid_congestion_nl.html`, `pages/energy_market_nl.html`, `pages/grid_congestion_3d.html`, `pages/powerup_drenthe.html`, `pages/hackathon_winning_ideas.html`) investigating **distribution grid congestion across Groningen, Drenthe, Overijssel, Noord-Brabant, and Limburg** within the complete 7-operator Dutch power system.
+An educational research and interactive GIS suite for Dutch grid congestion, with 119 station records, 20 illustrative industrial clusters, engineering models, eight offline pages, a hackathon preparation guide and seven reading volumes.
+
+**Fact check completed 30 October 2026:** read the [findings, corrections and remaining evidence limits](./docs/fact-check/FINAL_REPORT.md). The review covers 76 compound ledger entries and reconciles 1,900 planning-table fields. Industrial estimates, historical postcode snapshots, market shares and simulated outcomes have different evidence limits; source links and passing software tests do not establish factual accuracy by themselves.
 
 ---
 
@@ -9,6 +11,7 @@ Publication-grade technical research monograph, audited primary-source datasets 
 ```text
 gron-energy-grid-hackathon/
 ├── index.html                        # Root 10-tab interactive GIS, AC DistFlow, Market & Congestion suite
+├── hackathon-idea-prep.html          # Generated hackathon preparation guide; the only other root HTML file
 ├── pages/                            # Organized standalone interactive pages, Bento Dashboard & 3D Twin
 │   ├── start.html                    # Standalone flagship Hero starting page & 12-province portal (/start)
 │   ├── congestion_scale_dashboard.html # Standalone Congestion Cost & Scale Bento Dashboard (/dashboard)
@@ -16,7 +19,19 @@ gron-energy-grid-hackathon/
 │   ├── energy_market_nl.html         # Standalone 1-page interactive Dutch Energy Industry & EDSN guide (/market)
 │   ├── grid_congestion_3d.html       # Standalone 60-FPS WebGL 3D Grid Congestion Digital Twin (/3d)
 │   ├── powerup_drenthe.html          # Standalone PowerUp Drenthe 2026 Hackathon 5-Track Matrix & DON-Regio Beslismodel (/powerup)
-│   └── hackathon_winning_ideas.html  # Standalone PowerUp Drenthe Winning Ideas Lab, Jury Simulator & 30h Blueprints (/ideas)
+│   └── hackathon_winning_ideas.html  # Standalone Hackathon Ideas Lab: concept comparison, separate panel votes & 30h demo plans (/ideas)
+├── hackathon-idea-prep/              # Source, data snapshots, tests & QA for hackathon-idea-prep.html
+│   ├── build.py                      # Generates the root guide, data.js & local evidence snapshots
+│   ├── content.json                  # Written deep dives & reference descriptions
+│   ├── template.html, styles.css, app.js  # Page structure, design & accessible interactions
+│   ├── models.js                     # Authored worked-example models shared with the regression tests
+│   ├── data/                         # Copied panel votes, three-station extract & source hashes
+│   ├── tests/                        # models.test.mjs (in the gate) & browser-check.js (Playwright CLI)
+│   └── qa/                           # Browser review notes & screenshots
+├── hackathon-solution-draft/         # Three runnable solution drafts with HTML presentations, in EN/NL/FA/ES-MX (see its README)
+│   ├── buurtsynergie/                # Track 3: shared limit, flexible load & kW-max charge split
+│   ├── don-kompas/                   # Track 5: work-package selection & exact break-even weights
+│   └── maatregelpaspoort/            # Track 2: station evidence cards & investigation brief
 ├── server.py                         # Zero-dependency Python companion HTTP & JSON API server (127.0.0.1)
 ├── package.json                      # Workspace scripts (start, build, sync, cli, validate, test, check)
 ├── pyproject.toml                    # PEP 621 Python package & tooling configuration (>=3.10)
@@ -47,18 +62,27 @@ gron-energy-grid-hackathon/
 ├── assets/
 │   ├── figures/                                  # 28 vector GIS maps, architectures & physics plates (fig01..fig28)
 │   ├── vendor/framer-motion.js                   # Locally bundled Motion engine (strict 'self' CSP)
+│   ├── design-tokens.json                        # Three-layer W3C DTCG design & motion tokens
+│   ├── readability.css                           # Shared reading layout embedded in index.html & all pages/*.html
 │   └── enexis_congestion_map_inline_widget.html  # Standalone embeddable PDOK province/station widget
 ├── data/
-│   ├── enexis_hs_ms_stations_ip2026_matrix.csv           # 119 HS/MS station records (118 sites, 0.0m OSM)
+│   ├── enexis_hs_ms_stations_ip2026_matrix.csv           # 119 planning records with approximate map anchors
 │   ├── enexis_grootverbruikers_industrial_clusters.csv   # 20 regional industrial clusters
 │   ├── nl_provinces_pdok_cbs_2024.json                   # 12 Dutch province polygons (Kadaster/CBS)
 │   ├── enexis_v2_data_schema_and_lineage.json            # 65-column formal data dictionary & lineage
 │   ├── nl_energy_market_and_edsn.json                    # Audited Dutch energy market shares, EDSN & 24 actors
 │   ├── nl_grid_congestion_economics_and_solutions.json   # €10B–€40B/yr macro economics, Top-5 MCDA & CNG-01..28
 │   ├── powerup_drenthe_hackathon_tracks.json             # PowerUp Drenthe 5 tracks, 43 stations & DON-01..10
-│   └── powerup_winning_ideas.json                        # 10 jury-calibrated winning hackathon blueprints (WIN-01..WIN-10)
+│   ├── powerup_winning_ideas.json                        # 10 bounded hackathon concepts & preserved reviewer assessments (WIN-01..WIN-10)
+│   ├── fact_check_claims.json                            # Reviewed dispositions for all 76 ledger entries (src/build_fact_check_register.py)
+│   ├── hackathon_review_votes.json                       # Astra panel: 3 reviewer ballots & rank-sum aggregate
+│   ├── hackathon_review_votes_argon.json                 # Argon panel: 4 reviewer ballots & aggregate (never pooled)
+│   └── hackathon_review_votes_fable.json                 # Fable panel: 1 solo ballot & aggregate (never pooled)
 ├── docs/
 │   ├── reading_series/                                   # 7 Markdown + 7 matching 1:1 A4 Vector PDFs (77 pages)
+│   ├── fact-check/                                       # 30 Oct 2026 fact check: domain reports, evidence & FINAL_REPORT.md
+│   │   └── hackathon/                                    # Hackathon idea review: Astra ballots, argon/ & fable/ panels
+│   ├── ui-review/                                        # Before/after screenshots from the UI readability review rounds
 │   ├── Enexis_Grid_Congestion_Technical_Report.md        # Full 4-part technical research monograph (incl. §3.8 8 Laws)
 │   ├── Data_Schema_Lineage_and_Solutions_Leads.md        # 65-col schema, 33 solutions & 48-source core ledger
 │   ├── Dutch_Energy_Industry_and_Market_Structure.md     # Dutch Energy Industry, EDSN & Market-Share monograph
@@ -86,17 +110,26 @@ gron-energy-grid-hackathon/
 │   ├── build_hackathon_ideas_page.py         # Deterministic compiler for pages/hackathon_winning_ideas.html & WIN JSON
 │   ├── build_visual_figures.py               # Generator for all 28 vector SVG plates (fig01..fig28)
 │   ├── build_reading_series.py               # Deterministic 7-volume Markdown + 1:1 A4 Vector PDF compiler
+│   ├── build_fact_check_register.py          # Writes data/fact_check_claims.json from the AUD & CNG ledgers
+│   ├── hackathon_review.py                   # Validates ballots & aggregates each review panel separately
+│   ├── html_readability.py                   # Embeds the shared navigation disclosure & readability stylesheet
+│   ├── markdown_katex_utils.py               # KaTeX & GFM math normalizer for generated Markdown
 │   └── ...                                   # Modular assets, i18n bundles, simulators & ledgers
 ├── scripts/
 │   ├── build.py                      # Reproducible build & SHA-256 provenance compiler
+│   ├── bundle_framer_motion.mjs      # Rebuilds assets/vendor/framer-motion.js with esbuild (npm run bundle:motion)
 │   ├── cli.py                        # Terminal CLI for stations, clusters, DistFlow & CO2 queries
 │   ├── dev_server.mjs                # Hardened Node.js HTTP & read-only REST server (127.0.0.1)
 │   └── quality_gate.mjs              # Repository hygiene, JSON Schema, link & SHA-256 validator
 └── tests/
     ├── test_topology_and_distflow.py         # Unit tests for graph topology, AC DistFlow, CO2 & CLI
     ├── test_adversarial_quality_gate.py      # 8-pillar spatial, math, referential, schema & CSP suite
+    ├── test_fact_check_evidence.py           # Claim dispositions, planning-table reconciliation & scenario-scope regressions
+    ├── test_hackathon_review.py              # Ballot provenance & separate Astra/Argon/Fable panel aggregates
+    ├── test_pdf_math_rendering.py            # Degree & implication rendering in the reading-series PDFs
     ├── test_delight_and_motion.test.mjs      # Headless node:vm DOM, AC DistFlow JS, WCAG & export suite
-    └── test_project_structure.test.mjs       # Governance, JSON Schema, server security & E2E API tests
+    ├── test_project_structure.test.mjs       # Governance, JSON Schema, server security & E2E API tests
+    └── ui_*.js                               # Optional real-browser reviews (Playwright CLI; not in the gate)
 ```
 
 ---
@@ -129,7 +162,14 @@ python -B scripts/cli.py --triangulate --co2-kg 220000000 --psi 0.26 --ef 74.0 -
 
 # 5. Optional: Run live network HTTP 200 verification across all 105 external primary-source URLs
 npm run test:live-urls
+
+# 6. Assemble the public site exactly as GitHub Pages publishes it (into _site/, git-ignored) and check its links
+node scripts/build_pages_site.mjs
 ```
+
+### Published Site (GitHub Pages)
+
+[`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes the suite as this repository's project site, `https://<owner>.github.io/<repo>/`, on every push to `main`. It runs `npm run quality:gate` first and publishes nothing if the gate fails. The site holds what the local servers serve (`index.html`, `hackathon-idea-prep.html`, `pages/`, `assets/`, `data/`, `docs/`, `schemas/`, `hackathon-idea-prep/`, `hackathon-solution-draft/`), without code or tests. The main index links to the hackathon preparation guide and the solution drafts. The site publishes Energiegebiedsprofielen data, whose terms do not allow links to grid operators or the data portal without permission, so every page names those sources instead of linking them; the single host list is [`src/link_policy.py`](./src/link_policy.py), and `tests/test_link_policy.py` fails the gate if such a link returns. One-time setup: **Settings → Pages → Source: GitHub Actions**. A private repository needs a paid plan for Pages, and the published site is public either way.
 
 ---
 
@@ -137,27 +177,31 @@ npm run test:live-urls
 
 1. **[Technical Research Monograph (`docs/Enexis_Grid_Congestion_Technical_Report.md`)](./docs/Enexis_Grid_Congestion_Technical_Report.md)**
    - **Section 1 — Structural Diagnosis:** Enexis *Investeringsplan 2026–2035* (`Koersvaste Middenweg` vs. `Eigen Vermogen`), 11,128-request *grootverbruik* queue, >200,000 *kleinverbruik* queue integration, 27 critical winter-peak bottlenecks, and TenneT–Enexis coupling (`82/83` Enexis `Fase 0` stations blocked upstream by TenneT `Fase 2 met CM`).
-   - **Section 2 — Mathematical Graph & Load Modeling:** Planarized multi-voltage topology $G = (V, E)$ in `EPSG:28992` satisfying the multi-root cyclomatic identity $\nu(\hat{G}_{\text{phys}}) = |E_{\text{MS}}| - |V_{\text{MS}}| + |V_{\text{HS/MS}}| = |E_{\text{open}}|$, and process-$\text{CO}_2$-corrected industrial triangulation deducting calcination/feedstock $\psi_{\text{proc},k}$ across 20 clusters.
+   - **Section 2 — Mathematical Graph & Load Modeling:** Planarized multi-voltage topology $G = (V, E)$ in `EPSG:28992` satisfying the multi-root cyclomatic identity $\nu(\hat{G}_{\text{phys}}) = \lvert E_{\text{MS}} \rvert - \lvert V_{\text{MS}} \rvert + \lvert V_{\text{HS/MS}} \rvert = \lvert E_{\text{open}} \rvert$, and process-$\text{CO}_2$-corrected industrial triangulation deducting calcination/feedstock $\psi_{\text{proc},k}$ across 20 clusters.
    - **Section 3 — Quantified Solutions:** €6.91B (2026–2028) / >€22B (2026–2035) physical grid reinforcement, ACM congestion contracts (`TDTR`, `CBC`, `Blokstroom`, `GTO`, *Energiewet* Art. 3.109 Cable Pooling), GOPACS intraday redispatch, exact radial AC DistFlow *netopeningen* reconfiguration (`112.8% / 204.0 kW` $\rightarrow$ `67.5% / 95.0 kW`), and IEC 60076-7 dynamic transformer rating.
    - **Section 4 — Master Bibliography:** 105 primary-source institutional links across Enexis, TenneT, Netbeheer Nederland, ACM, Kadaster/PDOK, CBS, PBL/TNO, NEa, and RVO.
 
 2. **[Audited Primary-Source Datasets (`data/`)](./data)**
    - [`enexis_hs_ms_stations_ip2026_matrix.csv`](./data/enexis_hs_ms_stations_ip2026_matrix.csv): All **119 HS/MS primary-station assessment records** (**118 physical substations**, with co-located `Vierverlaten 10` & `Vierverlaten 20`) from `Bijlage 10.2–10.6` of Enexis *Definitief Investeringsplan 2026–2035*, geocoded in `EPSG:4326` and `EPSG:28992`.
-   - [`enexis_grootverbruikers_industrial_clusters.csv`](./data/enexis_grootverbruikers_industrial_clusters.csv): **20 regional industrial clusters** (~2,408 MW existing baseload with `10/20-regel` ranges; +9,640 MW projected 2030–2035 electrification demand stratified by `grid_operator_domain`).
+   - [`enexis_grootverbruikers_industrial_clusters.csv`](./data/enexis_grootverbruikers_industrial_clusters.csv): **20 regional industrial clusters** with authored inputs totaling ~2,408 MW existing and +9,640 MW additional load. These are unvalidated estimates, not facility measurements or a verified demand forecast.
    - [`nl_provinces_pdok_cbs_2024.json`](./data/nl_provinces_pdok_cbs_2024.json): Official **Kadaster / CBS `gebiedsindelingen:provincie_gegeneraliseerd` (2024 WFS)** multi-polygon geometry (`0/119` stations and `0/20` clusters outside declared province).
    - [`enexis_v2_data_schema_and_lineage.json`](./data/enexis_v2_data_schema_and_lineage.json): Machine-readable **65-column formal data dictionary and primary-source lineage**.
 
-3. **[Interactive 10-Tab GIS, AC DistFlow, Market & Congestion Workbench (`index.html`)](./index.html)** & **Organized Standalone Pages (`pages/`)**: **[Project Starting Page (`pages/start.html`)](./pages/start.html)**, **[Cost & Scale Bento (`pages/congestion_scale_dashboard.html`)](./pages/congestion_scale_dashboard.html)**, **[Network Congestion Economics & Top-5 Solutions (`pages/grid_congestion_nl.html`)](./pages/grid_congestion_nl.html)**, **[Dutch Energy Industry & EDSN Guide (`pages/energy_market_nl.html`)](./pages/energy_market_nl.html)**, **[3D WebGL Substation Twin (`pages/grid_congestion_3d.html`)](./pages/grid_congestion_3d.html)**, **[PowerUp Drenthe 2026 Hackathon Hub (`pages/powerup_drenthe.html`)](./pages/powerup_drenthe.html)** & **[PowerUp Winning Ideas Lab (`pages/hackathon_winning_ideas.html`)](./pages/hackathon_winning_ideas.html)**
+3. **[Interactive 10-Tab GIS, AC DistFlow, Market & Congestion Workbench (`index.html`)](./index.html)** & **Organized Standalone Pages (`pages/`)**: **[Project Starting Page (`pages/start.html`)](./pages/start.html)**, **[Cost & Scale Bento (`pages/congestion_scale_dashboard.html`)](./pages/congestion_scale_dashboard.html)**, **[Network Congestion Economics & Top-5 Solutions (`pages/grid_congestion_nl.html`)](./pages/grid_congestion_nl.html)**, **[Dutch Energy Industry & EDSN Guide (`pages/energy_market_nl.html`)](./pages/energy_market_nl.html)**, **[3D WebGL Substation Twin (`pages/grid_congestion_3d.html`)](./pages/grid_congestion_3d.html)**, **[PowerUp Drenthe 2026 Hackathon Hub (`pages/powerup_drenthe.html`)](./pages/powerup_drenthe.html)** & **[Hackathon Ideas Lab (`pages/hackathon_winning_ideas.html`)](./pages/hackathon_winning_ideas.html)**
    - Self-contained, offline-ready (`0` external CDN requests, strict CSP, `0` inline event handlers, WCAG 2.2 AA & `prefers-reduced-motion` compliant) interactive applications featuring zoomable/pannable PDOK province & substation cartography, an in-browser Farivar–Low radial AC DistFlow simulator on `Zwolle Hessenweg (ZLH)` $\leftrightarrow$ `Zwolle Frankhuis (ZLF)`, searchable 119-station and 20-cluster registers, 65-column schema explorer (`7` Draft 2020-12 schemas), 33-entry solutions catalog + MCDA Top-5 simulator, 76 audited primary-source claims (`48` core + `28` macro/international), 112-term trilingual glossary (`nl` / `en` / `en-nl`), PowerUp Drenthe `DON-regio` smart prioritization *beslismodel*, and a complete visual breakdown of the **Dutch Energy Industry, EDSN / MFFBAS (`C-AR`, `Allocatie 2.0` 15-min settlement), TSOs/DSOs, retail suppliers, electricity producers, and market-share distributions** ([companion monograph](./docs/Dutch_Energy_Industry_and_Market_Structure.md)).
 
 4. **7-Volume Illustrated Research & Print Reading Series (`docs/reading_series/` — `7 × Markdown` + `7 × Matching A4 Vector PDF` [`77` pages] + `28` Geospatial/Engineering SVG Plates in `assets/figures/`)**
    - **Volume 01 — Problem Description, €25B/yr Economics & National Scarcity:** [`Markdown`](./docs/reading_series/01_Problem_Description_and_National_Grid_Scarcity.md) · [`Matching PDF`](./docs/reading_series/01_Problem_Description_and_National_Grid_Scarcity.pdf) *(12-province PDOK lock map, grid pocket cutaway, 6 stakeholder archetypes, duck-curve + GTV ghost-capacity chart, 4-quadrant PC6 census & €10B–€40B/yr macro cost + 75.98 GW queue synthesis)*
    - **Volume 02 — Dutch Energy Industry, Market Unbundling & EDSN:** [`Markdown`](./docs/reading_series/02_Dutch_Energy_Market_EDSN_and_Sector_Architecture.md) · [`Matching PDF`](./docs/reading_series/02_Dutch_Energy_Market_EDSN_and_Sector_Architecture.pdf) *(6-DSO concession geography incl. RENDO/Coteq enclaves, Wet VET & 2026 Energiewet architecture, EDSN/MFFBAS Allocatie 2.0 spine, CBS 132.0 TWh mix & 24-entity directory)*
    - **Volume 03 — Regional GIS Congestion Atlas, PowerUp Drenthe DON-Regio & 119 Substations:** [`Markdown`](./docs/reading_series/03_Regional_GIS_Congestion_Atlas_5_Provinces_119_Stations.md) · [`Matching PDF`](./docs/reading_series/03_Regional_GIS_Congestion_Atlas_5_Provinces_119_Stations.pdf) *(Full 119 OSM switchyard map, Regio Zuid & Regio Noord plates, 2026–2035 deficit/IBN cliff, PowerUp Drenthe 5-track + DON-regio 10-package Beslismodel & complete 119-station register)*
-   - **Volume 04 — Root Causes: Industry, *Dunkelflaute* & Post-*Saldering* Herding:** [`Markdown`](./docs/reading_series/04_Root_Causes_Industrial_Electrification_and_Dunkelflaute.md) · [`Matching PDF`](./docs/reading_series/04_Root_Causes_Industrial_Electrification_and_Dunkelflaute.pdf) *(20 industrial clusters +9,640 MW & process-CO₂ correction, exact 72h -10 °C IEC 60076-7 thermal ODE, VPP battery herding vs P(U)/Q(U) droop & H_eq / Lorenz laws)*
-   - **Volume 05 — Multi-Voltage Network Physics, AC DistFlow & Power Electronics:** [`Markdown`](./docs/reading_series/05_Network_Topology_AC_DistFlow_and_Power_Electronics.md) · [`Matching PDF`](./docs/reading_series/05_Network_Topology_AC_DistFlow_and_Power_Electronics.pdf) *(5-tier hierarchy & cyclomatic theorem, Zwolle ZLH–ZLF 6-switch sweep 112.8%→67.5%, 10→20 kV scaling, SiC SOPs, LV RDT/4-leg balancers & NPR 9090 DC microgrids)*
-   - **Volume 06 — Solutions Compendium: Benchmarks, MCDA Top-5 & 33 Interventions:** [`Markdown`](./docs/reading_series/06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.md) · [`Matching PDF`](./docs/reading_series/06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.pdf) *(6-country peer benchmarks, MCDA Top-5 portfolio & ≤52% non-copper ceiling, 12 NL verdicts, TDTR/Blokstroom/Spitsstrook, GTO hubs, GOPACS IDCONS & all 33 interventions)*
-   - **Volume 07 — Data Governance, 7 JSON Schemas, 76 Audited Claims & Trilingual Glossary:** [`Markdown`](./docs/reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.md) · [`Matching PDF`](./docs/reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.pdf) *(4-layer open-data lineage, 10/20-regel privacy, 12 quality gates, 7 JSON Schemas [65 core cols], 76 HTTP-200 verified claims & 112-term NL/EN/EN+NL glossary)*
+   - **Volume 04 — Root Causes: Industry, *Dunkelflaute* & Post-*Saldering* Herding:** [`Markdown`](./docs/reading_series/04_Root_Causes_Industrial_Electrification_and_Dunkelflaute.md) · [`Matching PDF`](./docs/reading_series/04_Root_Causes_Industrial_Electrification_and_Dunkelflaute.pdf) *(20 industrial clusters +9,640 MW & process-$\text{CO}_2$ correction, exact 72h $-10\,^\circ\text{C}$ IEC 60076-7 thermal ODE, VPP battery herding vs $P(U)/Q(U)$ droop & $H_{\text{eq}}$ / Lorenz laws)*
+   - **Volume 05 — Multi-Voltage Network Physics, AC DistFlow & Power Electronics:** [`Markdown`](./docs/reading_series/05_Network_Topology_AC_DistFlow_and_Power_Electronics.md) · [`Matching PDF`](./docs/reading_series/05_Network_Topology_AC_DistFlow_and_Power_Electronics.pdf) *(5-tier hierarchy & cyclomatic theorem, Zwolle ZLH–ZLF 6-switch sweep $112.8\% \to 67.5\%$, $10 \to 20\text{ kV}$ scaling, SiC SOPs, LV RDT/4-leg balancers & NPR 9090 DC microgrids)*
+   - **Volume 06 — Solutions Compendium: Benchmarks, MCDA Top-5 & 33 Interventions:** [`Markdown`](./docs/reading_series/06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.md) · [`Matching PDF`](./docs/reading_series/06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.pdf) *(6-country peer benchmarks, MCDA Top-5 portfolio & $\le 52\%$ non-copper ceiling, 12 NL verdicts, TDTR/Blokstroom/Spitsstrook, GTO hubs, GOPACS IDCONS & all 33 interventions)*
+   - **Volume 07 — Data Governance, Schemas, Evidence Review & Trilingual Glossary:** [`Markdown`](./docs/reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.md) · [`Matching PDF`](./docs/reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.pdf) *(data lineage, disclosure limits, 12 software quality gates, 8 JSON schemas, 76 compound claim dispositions and glossary)*
+
+5. **[Hackathon Preparation Guide (`hackathon-idea-prep.html`)](./hackathon-idea-prep.html)** & **[Hackathon Idea Review](./docs/fact-check/hackathon/FINAL_REPORT.md)**
+   - Offline four-tab guide for the PowerUp Drenthe hackathon (12–13 November 2026): BuurtSynergie (`WIN-03`), DON-Kompas (`WIN-01`), MaatregelPaspoort (`WIN-04`) and references, with worked examples and their stated limits. Rebuild only the guide with `python -B hackathon-idea-prep/build.py`; see [`hackathon-idea-prep/README.md`](./hackathon-idea-prep/README.md).
+   - Three reviewer panels stay separate and are never pooled: Astra (3 reviewers), [Argon](./docs/fact-check/hackathon/argon/FINAL_REPORT.md) (4) and [Fable](./docs/fact-check/hackathon/fable/PANEL_REPORT.md) (1). All three rank BuurtSynergie first. Confidence is ordinal certainty in a recommendation, not a winning probability.
 
 ---
 
@@ -167,6 +211,7 @@ npm run test:live-urls
 - **Automated Quality Gates:** [`QUALITY-GATES.md`](./QUALITY-GATES.md)
 - **Data Dictionary & Solutions Catalog:** [`docs/Data_Schema_Lineage_and_Solutions_Leads.md`](./docs/Data_Schema_Lineage_and_Solutions_Leads.md)
 - **Adversarial Audit Log:** [`docs/Adversarial_Audit_and_Revision_Log.md`](./docs/Adversarial_Audit_and_Revision_Log.md)
+- **Fact Check & Hackathon Review:** [`docs/fact-check/FINAL_REPORT.md`](./docs/fact-check/FINAL_REPORT.md) · [`docs/fact-check/hackathon/FINAL_REPORT.md`](./docs/fact-check/hackathon/FINAL_REPORT.md)
 - **Contributor Guide:** [`CONTRIBUTING.md`](./CONTRIBUTING.md)
 - **Security, Privacy & Accessibility:** [`SECURITY.md`](./SECURITY.md) · [`PRIVACY.md`](./PRIVACY.md) · [`ACCESSIBILITY.md`](./ACCESSIBILITY.md)
 - **Provenance & Open-Data Notices:** [`ASSET_PROVENANCE.md`](./ASSET_PROVENANCE.md) · [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) · [`LICENSE`](./LICENSE)

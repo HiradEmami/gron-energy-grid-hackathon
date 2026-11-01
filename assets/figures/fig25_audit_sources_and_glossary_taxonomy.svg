@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 592" width="1160" height="592" role="img" aria-label="7 JSON Schema Contracts (65 Core Columns), 76 Audited Claims &amp; Trilingual Glossary">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 592" width="1160" height="592" role="img" aria-label="8 JSON Schema Contracts, 76 Claim Records and Trilingual Glossary">
   <defs>
     <style>
       .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -56,8 +56,8 @@
   <rect x="1" y="1" width="1158" height="5" rx="3" fill="url(#hdr-band)"/>
   <g class="f-sans">
     <text x="24" y="27" class="t-kicker">Figure 25 • Reference Governance &amp; Trilingual Lexicon</text>
-    <text x="24" y="49" class="t-title">7 JSON Schema Contracts (65 Core Columns), 76 Audited Claims &amp; Trilingual Glossary</text>
-    <text x="24" y="68" class="t-sub">Complete reference architecture underpinning Volume 07 across Dutch (NL), IEEE English (EN) &amp; Bilingual (EN+NL) registers</text>
+    <text x="24" y="49" class="t-title">8 JSON Schema Contracts, 76 Claim Records and Trilingual Glossary</text>
+    <text x="24" y="68" class="t-sub">Ledger size and URL availability do not imply every claim is supported; consult individual evidence verdicts</text>
     <line x1="24" y1="80" x2="1136" y2="80" stroke="#e2e8f0" stroke-width="1"/>
     <rect x="28" y="96" width="356" height="436" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
     <text x="44" y="119" class="t-kicker">65-COLUMN DICTIONARY • 7 JSON SCHEMAS</text>
@@ -65,36 +65,37 @@
     <rect x="44" y="154" width="324" height="63" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
     <text x="56" y="173" class="t-lbl" fill="#1d4ed8">DS-01</text>
     <text x="356" y="173" text-anchor="end" class="t-xs f-mono" font-weight="800">119 × 30</text>
-    <text x="56" y="191" class="t-xs" fill="#334155">Enexis HS/MS Primary Substations Bottleneck,</text>
-    <text x="56" y="207" class="t-xs f-mono" fill="#64748b">CRS: EPSG:4326 (WGS84) &amp; EPSG:28992 (RD</text>
+    <text x="56" y="191" class="t-xs" fill="#334155">Enexis HS/MS Primary Substations Bottleneck, Scarcity…</text>
+    <text x="56" y="207" class="t-xs f-mono" fill="#64748b">CRS: EPSG:4326 (WGS84) &amp; EPSG:28992 (RD New…</text>
     <rect x="44" y="226" width="324" height="63" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
     <text x="56" y="245" class="t-lbl" fill="#1d4ed8">DS-02</text>
     <text x="356" y="245" text-anchor="end" class="t-xs f-mono" font-weight="800">20 × 22</text>
-    <text x="56" y="263" class="t-xs" fill="#334155">Triangulated Grootverbruiker (&gt;3x80A) &amp; EHV/</text>
-    <text x="56" y="279" class="t-xs f-mono" fill="#64748b">CRS: EPSG:4326 (WGS84) &amp; EPSG:28992 (RD</text>
+    <text x="56" y="263" class="t-xs" fill="#334155">Authored Grootverbruiker and EHV/GDS Industrial Cluster…</text>
+    <text x="56" y="279" class="t-xs f-mono" fill="#64748b">CRS: EPSG:4326 (WGS84) &amp; EPSG:28992 (RD New)</text>
     <rect x="44" y="298" width="324" height="63" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
     <text x="56" y="317" class="t-lbl" fill="#1d4ed8">DS-03</text>
     <text x="356" y="317" text-anchor="end" class="t-xs f-mono" font-weight="800">12 × 4</text>
-    <text x="56" y="335" class="t-xs" fill="#334155">Official Kadaster / CBS Dutch Provincial Mul</text>
-    <text x="56" y="351" class="t-xs f-mono" fill="#64748b">CRS: EPSG:4326 (converted from Kadaster</text>
+    <text x="56" y="335" class="t-xs" fill="#334155">Official Kadaster / CBS Dutch Provincial MultiPolygon…</text>
+    <text x="56" y="351" class="t-xs f-mono" fill="#64748b">CRS: EPSG:4326 (converted from Kadaster/CBS EPSG:28992…</text>
     <rect x="44" y="370" width="324" height="63" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
     <text x="56" y="389" class="t-lbl" fill="#1d4ed8">DS-04</text>
     <text x="356" y="389" text-anchor="end" class="t-xs f-mono" font-weight="800">81 × 9</text>
-    <text x="56" y="407" class="t-xs" fill="#334155">Primary-Source Data Audit Ledger (48 Sources</text>
-    <text x="56" y="423" class="t-xs f-mono" fill="#64748b">CRS: N/A (Relational Provenance Metadat</text>
+    <text x="56" y="407" class="t-xs" fill="#334155">Primary-Source Data Audit Ledger (48 Sources) &amp; 3-Tier…</text>
+    <text x="56" y="423" class="t-xs f-mono" fill="#64748b">CRS: N/A (Relational Provenance Metadata)</text>
     <rect x="44" y="446" width="324" height="72" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
-    <text x="56" y="465" class="t-lbl" fill="#1e40af">+ 3 Companion Suite Schemas (7 Total)</text>
+    <text x="56" y="465" class="t-lbl" fill="#1e40af">+ 4 Companion Suite Schemas (8 Total)</text>
     <text x="56" y="483" class="t-xs" fill="#1e293b">• congestion-economics.schema.json (CNG-01..28)</text>
     <text x="56" y="499" class="t-xs" fill="#1e293b">• powerup-drenthe.schema.json (DON-01..10 &amp; Tracks)</text>
     <text x="56" y="514" class="t-xs" fill="#475569">• asset-provenance.schema.json (SHA-256 manifest)</text>
+    <text x="56" y="530" class="t-xs" fill="#475569">• winning-ideas.schema.json (authored proposals)</text>
     <rect x="402" y="96" width="356" height="436" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
-    <text x="418" y="119" class="t-kicker">76-CLAIM HTTP-200 AUDIT LEDGER</text>
+    <text x="418" y="119" class="t-kicker">76-CLAIM EVIDENCE REVIEW LEDGER</text>
     <text x="418" y="139" class="t-h2">48 Core + 28 Macro/Benchmark Claims</text>
     <text x="418" y="176" class="t-xs" font-weight="700" fill="#0f172a">Enexis Netbeheer (IP 2026-2035, GTO, Blokstroom)</text>
     <rect x="418" y="184" width="256" height="14" rx="4" fill="#f1f5f9"/>
     <rect x="418" y="184" width="156" height="14" rx="4" fill="#1d4ed8"/>
     <text x="742" y="195" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#1d4ed8">13 claims</text>
-    <text x="418" y="244" class="t-xs" font-weight="700" fill="#0f172a">TenneT TSO &amp; Netbeheer NL (Capaciteitskaart, H1 </text>
+    <text x="418" y="244" class="t-xs" font-weight="700" fill="#0f172a">TenneT TSO &amp; Netbeheer NL (Capaciteitskaart, H1 &#x27;26)</text>
     <rect x="418" y="252" width="256" height="14" rx="4" fill="#f1f5f9"/>
     <rect x="418" y="252" width="192" height="14" rx="4" fill="#dc2626"/>
     <text x="742" y="263" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#dc2626">16 claims</text>
@@ -106,7 +107,7 @@
     <rect x="418" y="388" width="256" height="14" rx="4" fill="#f1f5f9"/>
     <rect x="418" y="388" width="168" height="14" rx="4" fill="#059669"/>
     <text x="742" y="399" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#059669">14 claims</text>
-    <text x="418" y="448" class="t-xs" font-weight="700" fill="#0f172a">PDOK, EDSN, GOPACS &amp; International Peers (DE/AU/</text>
+    <text x="418" y="448" class="t-xs" font-weight="700" fill="#0f172a">PDOK, EDSN, GOPACS &amp; International Peers (DE/AU/UK)</text>
     <rect x="418" y="456" width="256" height="14" rx="4" fill="#f1f5f9"/>
     <rect x="418" y="456" width="168" height="14" rx="4" fill="#7c3aed"/>
     <text x="742" y="467" text-anchor="end" class="t-xs f-mono" font-weight="800" fill="#7c3aed">14 claims</text>

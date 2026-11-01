@@ -160,26 +160,26 @@ CHAPTERS_DATA = [
             "en": "Unlocking the Queue: DistFlow + Smart Flex",
             "nl": "Wachtrij Vrijspelen: DistFlow + Slimme Flex",
         },
-        "tag": {"en-nl": "138% → 79% • Queue Live ✓", "en": "138% → 79% • Queue Live ✓", "nl": "138% → 79% • Wachtrij Open ✓"},
+        "tag": {"en-nl": "138% → 79% • Illustrative Queue", "en": "138% → 79% • Illustrative Queue", "nl": "138% → 79% • Illustratieve Wachtrij"},
         "explain": {
             "en-nl": (
                 "Building new HV substations takes <strong>5&ndash;10 years</strong> (permitting, nitrogen, technician "
-                "shortage). Before new copper arrives, 4 immediate levers drop peak loading from <strong>138% &rarr; 79%</strong>: "
-                "<strong>AC DistFlow <em>netopening</em> shift</strong> (&minus;45.3 pp in Zwolle), <strong>TDTR/Blokstroom</strong> "
+                "shortage). In this illustrative scenario, 4 assumed levers reduce loading from <strong>138% &rarr; 79%</strong>: "
+                "<strong>feeder transfer</strong> (separate synthetic DistFlow benchmark: &minus;45.3 pp), <strong>TDTR/Blokstroom</strong> "
                 "off-peak rights (~9.1 GW), <strong>GTO Energy Hubs + 48 MWh BESS</strong>, and <strong>Spitsstrook</strong> dynamic N-1 (+1.3 GW) "
                 "— watch the queued homes, school &amp; factory light up!"
             ),
             "en": (
                 "Building greenfield HV substations takes <strong>5&ndash;10 years</strong>. Before new copper arrives, "
-                "four non-wires levers cut peak loading from <strong>138% &rarr; 79%</strong>: <strong>AC DistFlow tie-switch "
-                "reconfiguration</strong> (&minus;45.3 pp in Zwolle), <strong>TDTR off-peak contracts</strong> (~9.1 GW), "
+                "four assumed levers illustrate loading from <strong>138% &rarr; 79%</strong>: <strong>feeder-transfer "
+                "scenario</strong> (separate synthetic DistFlow benchmark: &minus;45.3 pp), <strong>TDTR off-peak contracts</strong> (~9.1 GW), "
                 "<strong>group energy hubs + 48 MWh BESS</strong>, and <strong>dynamic N-1 reserve release</strong> (+1.3 GW) "
                 "— materializing the queued housing, school &amp; factory in 3D!"
             ),
             "nl": (
                 "Nieuwe HS/MS-stations bouwen duurt <strong>5&ndash;10 jaar</strong> (vergunningen, stikstof, tekort aan "
-                "monteurs). Vier directe interventies verlagen de piek van <strong>138% &rarr; 79%</strong>: "
-                "<strong>AC DistFlow-<em>netopening</em> verplaatsen</strong> (&minus;45,3 pp in Zwolle), <strong>TDTR/Blokstroom</strong> (~9,1 GW), "
+                "monteurs). Vier aangenomen interventies illustreren een piek van <strong>138% &rarr; 79%</strong>: "
+                "<strong>illustratieve lastoverdracht</strong> (afzonderlijke synthetische DistFlow-proef: &minus;45,3 pp), <strong>TDTR/Blokstroom</strong> (~9,1 GW), "
                 "<strong>Groeps-TO + 48 MWh batterijhub</strong> en <strong>Spitsstrook</strong> dynamische N-1 (+1,3 GW) "
                 "— zie hoe de wachtende woonwijk, school en e-boiler direct aansluiten!"
             ),
@@ -208,25 +208,25 @@ ZONES_DATA = [
         },
         "how": {
             "en-nl": (
-                "Steps 150/110 kV down to 20/10 kV under strict N-1 redundancy (if TR-1 fails, TR-2 must carry 100% of peak "
-                "within IEC 60076-7 thermal inertia limits, τ_oil ≈ 2.5 h). Faces <strong>1,252.6 MW</strong> Afname scarcity in 2026 "
+                "Steps 150/110 kV down to 20/10 kV. N-1 capability depends on station design and operating limits; "
+                "the 2.5 h thermal time constant here is assumed. IP2026 sums <strong>1,252.6 MW</strong> Afname scarcity in 2026 "
                 "(growing to <strong>2,852.8 MW</strong> by 2035) and <strong>596,385 MWh</strong> flexibility need."
             ),
             "en": (
-                "Steps 150/110 kV down to 20/10 kV under strict N-1 redundancy (if one transformer trips, its twin must carry "
-                "100% of load within IEC 60076-7 thermal limits, τ_oil ≈ 2.5 h). Faces <strong>1,252.6 MW</strong> 2026 demand deficit "
+                "Steps 150/110 kV down to 20/10 kV. N-1 capability depends on station design and operating limits; "
+                "the 2.5 h thermal time constant here is assumed. IP2026 sums <strong>1,252.6 MW</strong> 2026 demand deficit "
                 "(rising to <strong>2,852.8 MW</strong> by 2035) and <strong>596,385 MWh</strong> annual flex need."
             ),
             "nl": (
-                "Transformeert 150/110 kV naar 20/10 kV met strikte N-1-reserve (valt één trafo uit, dan vangt de tweede "
-                "100% op binnen IEC 60076-7 thermische traagheid, τ_oil ≈ 2,5 u). Kent <strong>1.252,6 MW</strong> afnametekort in 2026 "
+                "Transformeert 150/110 kV naar 20/10 kV. N-1-vermogen hangt af van stationsontwerp en bedrijfsgrenzen; "
+                "de thermische tijdconstante van 2,5 u is hier aangenomen. IP2026 telt <strong>1.252,6 MW</strong> afnametekort in 2026 "
                 "(oplopend naar <strong>2.852,8 MW</strong> in 2035) en <strong>596.385 MWh</strong> flexbehoefte."
             ),
         },
         "fix": {
-            "en-nl": "Spitsstrook (+1.3 GW temporary N-1 release), IEC 60076-7 DTR (+15–25% winter rating) & €22B+ grid expansion.",
-            "en": "Dynamic N-1 reserve release (+1.3 GW), IEC 60076-7 dynamic thermal rating (+15–25% winter) & €22B+ CapEx.",
-            "nl": "Spitsstrook (+1,3 GW tijdelijke N-1-vrijgave), IEC 60076-7 DTR (+15–25% winterruimte) & €22+ mrd netuitbreiding.",
+            "en-nl": "Spitsstrook, asset-specific dynamic thermal rating assessment, and grid expansion; local capacity gains require engineering studies.",
+            "en": "Reserve-release arrangements, asset-specific dynamic thermal rating assessment, and grid expansion; capacity gains require engineering studies.",
+            "nl": "Spitsstrook, trafo-specifieke beoordeling van dynamische belastbaarheid en netuitbreiding; lokale winst vereist technisch onderzoek.",
         },
     },
     {
@@ -546,9 +546,9 @@ ZONES_DATA = [
             ),
         },
         "fix": {
-            "en-nl": "AC DistFlow optimal reconfiguration (Zwolle ZLH–ZLF benchmark: drops peak 112.8% → 67.5%, −53.4% I²R losses).",
-            "en": "AC DistFlow tie-switch optimization (Zwolle benchmark: cuts loading 112.8% → 67.5% and I²R losses −53.4%).",
-            "nl": "AC DistFlow herconfiguratie van netopeningen (Zwolle ZLH–ZLF: verlaagt piek van 112,8% → 67,5%, −53,4% verlies).",
+            "en-nl": "Synthetic DistFlow example with ZLH–ZLF labels: 112.8% → 67.5% loading, −53.4% I²R losses. No real Zwolle feeder validation.",
+            "en": "Synthetic DistFlow example with ZLH–ZLF labels: 112.8% → 67.5% loading, −53.4% I²R losses. No real Zwolle feeder validation.",
+            "nl": "Synthetisch DistFlow-voorbeeld met ZLH–ZLF-labels: 112,8% → 67,5% belasting, −53,4% verlies. Geen validatie van een echte Zwolse kabelring.",
         },
     },
 ]
@@ -576,30 +576,30 @@ UI_STRINGS_3D = {
         "zcatCivic": "Civic (3)",
         "leftKicker": "How Grid Congestion Happens",
         "leftTitle": "Interactive 3D Story & Physics Controls",
-        "slidersHead": "Live Grid Stress & Diurnal Controls",
+        "slidersHead": "Illustrative Grid Stress & Diurnal Controls",
         "lblHour": "Time of Day (24h Cycle)",
         "btnPlay": "Play 24h",
         "btnPause": "Pause",
         "lblSolar": "Solar PV & Wind Output",
         "lblDemand": "EVs, Heat Pumps & Industry",
         "mitHead": "Grid Mitigation & Contract Levers (Click to Toggle)",
-        "mit1": "AC DistFlow Netopening Shift (−18 pp)",
+        "mit1": "Assumed Feeder Transfer (11.5%)",
         "mit2": "TDTR / Blokstroom + Netbewust EV (−17 pp)",
         "mit3": "GTO Energy Hub + 48 MWh BESS (−15 pp)",
         "mit4": "Spitsstrook N-1 + CBC Peak Cap (+15% cap)",
         "mitGhost": "Contracted GTV Lock / Spookcapaciteit (105% Booked)",
-        "rightKicker": "Live Substation Telemetry & Who It Affects",
+        "rightKicker": "Simulated Station Values & Who It Affects",
         "kpiLoadLbl": "HS/MS Transformer Peak",
-        "kpiTempLbl": "IEC 60076-7 Top-Oil / LV Volt",
-        "voltOver": ">253V PV Inverter Trip!",
-        "voltUnder": "<207V EN 50160 Voltage Sag!",
-        "voltNominal": "EN 50160 Nominal (207–253 V)",
+        "kpiTempLbl": "Model Top-Oil / LV Voltage",
+        "voltOver": ">253V Model Comparison Level",
+        "voltUnder": "<207V Model Comparison Level",
+        "voltNominal": "Model Reference Range (207–253 V)",
         "queueLocked": "LOCKED • 11,128 GV + >85k Homes Queued",
-        "queueOpen": "UNLOCKED • Queue Connecting Live in 3D ✓",
+        "queueOpen": "ILLUSTRATIVE QUEUE RELEASE • 3D Scenario",
         "chartLbl": "Scrubbable 24h Envelope (Click/Drag Time)",
         "whoHead": "Who It Affects — Click Any Actor or 3D Zone",
         "whoHowLbl": "How Congestion Hits:",
-        "whoFixLbl": "Verified Solution:",
+        "whoFixLbl": "Candidate Intervention:",
         "hintBar": "Drag Orbit • Right-Drag Pan • Scroll Zoom • Drag 24h Chart to Scrub • Keys: 1–5 Chapters, Space Play, H Cinema, R Random, E Export, ? Help",
     },
     "en": {
@@ -624,30 +624,30 @@ UI_STRINGS_3D = {
         "zcatCivic": "Civic (3)",
         "leftKicker": "How Grid Congestion Happens",
         "leftTitle": "Interactive 3D Story & Physics Controls",
-        "slidersHead": "Live Grid Stress & Diurnal Controls",
+        "slidersHead": "Illustrative Grid Stress & Diurnal Controls",
         "lblHour": "Time of Day (24h Cycle)",
         "btnPlay": "Play 24h",
         "btnPause": "Pause",
         "lblSolar": "Solar PV & Wind Output",
         "lblDemand": "EVs, Heat Pumps & Industry",
         "mitHead": "Non-Wires Mitigation & Contract Levers",
-        "mit1": "AC DistFlow Tie-Switch Shift (−18 pp)",
+        "mit1": "Assumed Feeder Transfer (11.5%)",
         "mit2": "Time-Bound Tariffs + Smart EV (−17 pp)",
         "mit3": "Group Energy Hub + 48 MWh BESS (−15 pp)",
         "mit4": "Dynamic N-1 Reserve + Solar Cap (+15% cap)",
         "mitGhost": "Contracted GTV Reservation Lock (105% Booked)",
-        "rightKicker": "Live Substation Telemetry & Who It Affects",
+        "rightKicker": "Simulated Station Values & Who It Affects",
         "kpiLoadLbl": "HV/MV Transformer Peak",
-        "kpiTempLbl": "IEC 60076-7 Top-Oil / LV Volt",
-        "voltOver": ">253V PV Inverter Trip!",
-        "voltUnder": "<207V EN 50160 Voltage Sag!",
-        "voltNominal": "EN 50160 Nominal (207–253 V)",
+        "kpiTempLbl": "Model Top-Oil / LV Voltage",
+        "voltOver": ">253V Model Comparison Level",
+        "voltUnder": "<207V Model Comparison Level",
+        "voltNominal": "Model Reference Range (207–253 V)",
         "queueLocked": "LOCKED • 11,128 Firms + >85k Homes Queued",
-        "queueOpen": "UNLOCKED • Queue Connecting Live in 3D ✓",
+        "queueOpen": "ILLUSTRATIVE QUEUE RELEASE • 3D Scenario",
         "chartLbl": "Scrubbable 24h Envelope (Click/Drag Time)",
         "whoHead": "Who It Affects — Click Any Actor or 3D Zone",
         "whoHowLbl": "How Congestion Hits:",
-        "whoFixLbl": "Verified Solution:",
+        "whoFixLbl": "Candidate Intervention:",
         "hintBar": "Drag Orbit • Right-Drag Pan • Scroll Zoom • Drag 24h Chart to Scrub • Keys: 1–5 Chapters, Space Play, H Cinema, R Random, E Export, ? Help",
     },
     "nl": {
@@ -672,26 +672,26 @@ UI_STRINGS_3D = {
         "zcatCivic": "Wijk (3)",
         "leftKicker": "Hoe Netcongestie Ontstaat",
         "leftTitle": "Interactief 3D-Verhaal & Fysica-Regelaars",
-        "slidersHead": "Live Netbelasting & Dagritme (24u)",
+        "slidersHead": "Illustratieve Netbelasting & Dagritme (24u)",
         "lblHour": "Tijdstip op de Dag (24u-cyclus)",
         "btnPlay": "Speel 24u",
         "btnPause": "Pauze",
         "lblSolar": "Zon-PV & Windproductie",
         "lblDemand": "EV's, Warmtepompen & Industrie",
         "mitHead": "Netoplossingen & Contractknoppen (Klik aan/uit)",
-        "mit1": "AC DistFlow Netopening Verleggen (−18 pp)",
+        "mit1": "Aangenomen Lastoverdracht (11,5%)",
         "mit2": "TDTR / Blokstroom + Netbewust Laden (−17 pp)",
         "mit3": "Groeps-TO Energiehub + 48 MWh BESS (−15 pp)",
         "mit4": "Spitsstrook N-1 + CBC Aftopping (+15% ruimte)",
         "mitGhost": "Gecontracteerd GTV-Slot / Spookcapaciteit (105%)",
-        "rightKicker": "Live Stationstelemetrie & Wie Wordt Geraakt",
+        "rightKicker": "Gesimuleerde Stationswaarden & Gevolgen",
         "kpiLoadLbl": "HS/MS-Transformatorpiek",
-        "kpiTempLbl": "IEC 60076-7 Olietemp / Wijkspanning",
-        "voltOver": ">253V Omvormer-uitval!",
-        "voltUnder": "<207V EN 50160 Spanningsdip!",
-        "voltNominal": "EN 50160 Nominaal (207–253 V)",
+        "kpiTempLbl": "Model Olietemp / Wijkspanning",
+        "voltOver": ">253V Modelvergelijkingsniveau",
+        "voltUnder": "<207V Modelvergelijkingsniveau",
+        "voltNominal": "Modelreferentie (207–253 V)",
         "queueLocked": "OP SLOT • 11.128 GV + >85k Woningen in Wachtrij",
-        "queueOpen": "VRIJGESPEELD • Wachtrij Sluit Live Aan in 3D ✓",
+        "queueOpen": "ILLUSTRATIEVE VRIJGAVE • 3D-scenario",
         "chartLbl": "24-Uurs Profiel (Klik/Sleep Tijd op Grafiek)",
         "whoHead": "Wie Wordt Geraakt — Klik op Doelgroep of 3D-Object",
         "whoHowLbl": "Impact van Congestie:",
@@ -898,13 +898,14 @@ html, body {
     border-color var(--dur-fast) ease,
     box-shadow var(--dur-fast) ease;
 }
+/* Leader line: the engine sets --stem-x/--stem-h so it still reaches the anchor after a label is nudged or clamped. */
 .pin-3d::after {
   content: "";
   position: absolute;
-  left: 50%;
-  bottom: -7px;
+  left: var(--stem-x, 50%);
+  top: 100%;
   width: 1.5px;
-  height: 7px;
+  height: var(--stem-h, 8px);
   transform: translateX(-50%);
   background: var(--border-strong);
   pointer-events: none;
@@ -918,7 +919,8 @@ html, body {
 .pin-3d.is-overload {
   border-color: var(--red);
 }
-.pin-3d.is-occluded {
+.pin-3d.is-occluded,
+.pin-3d.is-crowded {
   opacity: 0 !important;
   pointer-events: none !important;
 }
@@ -1481,6 +1483,106 @@ input[type="range"].sim-range {
   #cinema-telemetry-pill,
   .hud-bottom-hint { display: none !important; }
   .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   CINEMATIC HUD LAYER: slim layered glass so the 3D scene leads.
+   body.readable-ui outranks the shared readability layer; text stays at 12 px or more.
+   ========================================================================== */
+body.readable-ui .hud-side-panel {
+  width: 318px;
+  padding: 14px 14px 16px;
+  gap: 12px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 140px), var(--card);
+  background-color: color-mix(in srgb, var(--card) 80%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 28px 64px -28px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+}
+body.readable-ui #panel-right { width: 328px; }
+body.readable-ui .hud-topbar {
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0)), var(--card);
+  background-color: color-mix(in srgb, var(--card) 80%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 48px -24px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+}
+body.readable-ui .hud-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; }
+body.readable-ui .hud-h2 { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.22; }
+
+body.readable-ui .chapter-list { gap: 2px; }
+body.readable-ui .chapter-btn {
+  grid-template-columns: 26px minmax(0, 1fr);
+  padding: 9px 10px;
+  gap: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+}
+body.readable-ui .chapter-btn:hover { background: rgba(148, 163, 184, 0.08); border-color: var(--border); }
+body.readable-ui .chapter-btn.is-active {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.24), rgba(59, 130, 246, 0.03));
+  border-color: rgba(96, 165, 250, 0.45);
+  box-shadow: inset 3px 0 0 var(--blue), 0 0 26px -10px rgba(59, 130, 246, 0.75);
+}
+body.readable-ui .ch-num {
+  grid-row: span 2;
+  align-self: start;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 12px;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--fg-soft);
+}
+body.readable-ui .chapter-btn.is-active .ch-num { background: var(--blue); color: #ffffff; box-shadow: 0 0 16px rgba(59, 130, 246, 0.75); }
+body.readable-ui .ch-title { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+body.readable-ui .ch-tag { justify-self: start; padding: 0; background: transparent; font-size: 12px; font-weight: 600; color: var(--muted); }
+body.readable-ui .chapter-btn.is-active .ch-tag { color: var(--blue-text); }
+body.readable-ui .chapter-narrative {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border-left: 2px solid var(--blue);
+  background: rgba(148, 163, 184, 0.07);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+body.readable-ui .ctrl-block { padding: 12px; border-radius: 13px; border-color: rgba(148, 163, 184, 0.14); background: rgba(148, 163, 184, 0.06); }
+body.readable-ui .mit-toggle { padding: 8px 10px; border-radius: 10px; font-size: 13px; }
+body.readable-ui .mit-toggle.is-on { box-shadow: 0 0 20px -8px rgba(16, 185, 129, 0.8); }
+
+body.readable-ui .telemetry-grid { gap: 8px; }
+body.readable-ui .tel-box { padding: 11px 12px; border-radius: 13px; border-color: rgba(148, 163, 184, 0.14); background: rgba(148, 163, 184, 0.07); }
+body.readable-ui .tel-val { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+body.readable-ui .tel-meter-track { height: 6px; }
+body.readable-ui .queue-banner { padding: 10px 12px; border-radius: 11px; font-size: 13px; letter-spacing: 0.01em; }
+body.readable-ui .actor-chip { padding: 6px 10px; border-radius: 999px; font-size: 12.5px; background: rgba(148, 163, 184, 0.08); }
+body.readable-ui .actor-dossier { border-radius: 13px; }
+body.readable-ui .hud-bottom-hint { font-size: 12px; opacity: 0.82; }
+
+body.readable-ui .pin-3d {
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.75);
+}
+body.readable-ui .pin-3d.is-overload {
+  border-color: rgba(239, 68, 68, 0.7);
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35), 0 0 28px -6px rgba(239, 68, 68, 0.75);
+}
+
+/* Dark studios: status numbers glow in their own colour, like instrument readouts. */
+:is(html:not([data-studio-theme]), [data-studio-theme="control-dark"], [data-studio-theme="nordic-slate"], [data-studio-theme="midnight-oled"]) body.readable-ui .tel-val {
+  text-shadow: 0 0 22px color-mix(in srgb, currentColor 45%, transparent);
+}
+
+@media (max-width: 1180px) and (min-width: 961px) {
+  body.readable-ui .hud-side-panel { width: 284px; }
+  body.readable-ui #panel-right { width: 292px; }
 }
 
 /* D-40: Print-Ready Executive Briefing Stylesheet */

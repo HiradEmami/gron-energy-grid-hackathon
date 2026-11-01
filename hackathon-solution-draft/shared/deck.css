@@ -1,0 +1,128 @@
+/* Slide decks: fixed 16:9 stage scaled to the window; every slide prints on its own page. */
+body.deck { margin: 0; background: #0e1311; color: var(--ink); overflow: hidden; }
+.deck .stage {
+  position: absolute; left: 50%; top: calc(50% - 22px); width: 1280px; height: 720px;
+  transform-origin: center center; background: var(--surface); border-radius: 6px; overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+}
+.deck .slide { position: absolute; inset: 0; padding: 64px 80px 56px; display: flex; flex-direction: column; }
+.deck .slide[hidden] { display: none; }
+.deck .slide h1 { font-size: 64px; line-height: 1.04; margin: 10px 0 20px; letter-spacing: -.02em; }
+.deck .slide h2 { font-size: 40px; line-height: 1.12; margin: 0 0 22px; letter-spacing: -.01em; }
+.deck .slide h3 { font-size: 18px; margin: 0 0 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.deck .slide p, .deck .slide li { font-size: 26px; line-height: 1.42; }
+.deck .slide .eyebrow { font-size: 16px; }
+.deck .slide .small, .deck .slide .small li, .deck .slide .small p { font-size: 20px; }
+.deck .slide .note { font-size: 16px; }
+.deck .slide ul { margin: 0; padding-inline-start: 30px; }
+.deck .slide li { margin: 8px 0; }
+.deck .slide li::marker { color: var(--accent); }
+/* Titles stay at the top; the body sits centred in the space below, so short slides do not hug the title. */
+.deck .slide:not(.title-slide) > h2 + * { margin-top: auto; }
+.deck .slide:not(.title-slide) > :nth-last-child(2):not(h2):not(.eyebrow) { margin-bottom: auto; }
+.deck .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; min-height: 0; }
+.deck .cols.wide-left { grid-template-columns: 1.4fr 1fr; }
+.deck .cols > table { align-self: start; }
+.deck .big { font-size: 72px; font-weight: 800; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.deck .big.warn { color: var(--warn); }
+.deck .stat { margin-bottom: 28px; }
+.deck .stat span { display: block; font-size: 20px; color: var(--muted); margin-top: 8px; }
+.deck .footer-line { margin-top: auto; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; gap: 20px; }
+.deck .checks li { font-size: 28px; margin: 14px 0; padding-inline-start: 46px; }
+.deck .checks li::before { top: 1px; font-size: 26px; }
+
+/* Title slide: the idea's illustration on the right, as on the prep guide's cover. */
+.deck .title-slide {
+  display: grid; grid-template-columns: minmax(0, 1fr) 460px; column-gap: 64px; align-content: center; align-items: center;
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface) 62%);
+}
+.deck .title-slide > * { grid-column: 1; }
+.deck .title-slide > .title-art { grid-column: 2; grid-row: 1 / span 4; }
+.deck .title-slide .lead { font-size: 28px; line-height: 1.38; max-width: 24ch; color: var(--ink); }
+.deck .title-slide .note { margin-top: 18px; }
+.deck .title-art { margin: 0; padding: 26px 26px 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
+.deck .title-art figcaption { margin-top: 8px; font-size: 13px; letter-spacing: .04em; text-align: end; color: var(--muted); }
+.deck .motif { display: block; width: 100%; height: auto; }
+.deck .motif .m-axis { stroke: var(--muted); stroke-width: 1.5; opacity: .5; }
+.deck .motif .m-cap { stroke: var(--warn); stroke-width: 2; stroke-dasharray: 7 6; }
+.deck .motif .m-label { font-size: 12px; fill: var(--muted); }
+.deck .motif .m-line { fill: none; stroke-width: 3; stroke-linecap: round; }
+.deck .motif .m-1 { stroke: var(--c1); }
+.deck .motif .m-2 { stroke: var(--c2); }
+.deck .motif .m-3 { stroke: var(--c3); }
+.deck .motif .m-4 { stroke: var(--c4); }
+.deck .motif .m-edge { stroke: var(--accent); stroke-width: 2.5; }
+.deck .motif .m-arrowhead { fill: var(--accent); }
+.deck .motif .m-node { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+.deck .motif .m-open { stroke-dasharray: 5 4; }
+.deck .motif .m-gate { fill: none; stroke: var(--c5); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.deck .motif .m-text { font-size: 17px; font-weight: 700; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.deck .motif .m-card { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.deck .motif .m-head { fill: var(--accent); }
+.deck .motif .m-dot { fill: var(--surface); }
+.deck .motif .m-bar { fill: var(--muted); opacity: .35; }
+.deck .motif .m-light { fill: var(--surface); opacity: .6; }
+.deck .motif .m-tick { fill: none; stroke: var(--ok); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.deck .motif .m-missing { fill: var(--authored-bg); stroke: var(--c5); stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+.deck .demo-frame { flex: 1; width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.deck .demo-blocked { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+.deck .demo-blocked .button { font-size: 24px; padding: 14px 28px; }
+.deck .chart-box { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.deck .chart-box svg { width: 100%; height: auto; max-height: 470px; }
+.deck .chart-box text { font-size: 18px; fill: var(--muted); }
+.deck .legend { gap: 8px 26px; margin: 12px 0 0; font-size: 18px; color: var(--muted); }
+.deck .legend .swatch { width: 28px; height: 4px; margin-inline-end: 8px; }
+.deck .legend .swatch.total { height: 6px; background: var(--ink); }
+.deck .legend .swatch.excess { height: 16px; background: var(--warn); opacity: .45; }
+.deck table th, .deck table td { font-size: 20px; padding: 8px 12px; }
+
+/* DON-Kompas: crew-hour budget bars for the chosen set and the runner-up. */
+.deck .budget { display: grid; grid-template-columns: 150px minmax(0, 1fr) 220px; gap: 16px 20px; align-items: center; margin-bottom: 30px; }
+.deck .budget-label { font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.deck .budget-label.best { color: var(--accent); }
+.deck .budget-bar {
+  display: flex; height: 60px; border-radius: 10px; overflow: hidden;
+  background: repeating-linear-gradient(135deg, var(--line) 0 8px, transparent 8px 16px); outline: 1px solid var(--line);
+}
+.deck .budget-bar .seg { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--accent-ink); font-size: 20px; white-space: nowrap; border-inline-end: 2px solid var(--surface); }
+.deck .budget-bar .seg b { font-size: 24px; }
+.deck .budget-total { font-size: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.deck .budget-scale { grid-column: 2; display: flex; justify-content: space-between; font-size: 16px; color: var(--muted); margin-top: -8px; }
+
+.deck .notes {
+  display: none; position: fixed; left: 0; right: 0; bottom: 44px; max-height: 32vh; overflow: auto;
+  background: #fffdf2; color: #222; padding: 14px 20px; font-size: 16px; line-height: 1.5; border-top: 3px solid var(--c5); z-index: 5;
+}
+body.deck.show-notes .slide:not([hidden]) .notes { display: block; }
+/* deck.js writes the time budget in the page language. */
+body.deck.pitch .notes[data-budget]::before { content: attr(data-budget) " · "; font-weight: 700; }
+.deck-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #0e1311; color: #cfd8d3; font-size: 14px; z-index: 6;
+}
+.deck-nav button { background: transparent; color: #cfd8d3; border: 1px solid #3a4540; padding: 4px 12px; font-size: 14px; }
+.deck-nav button[aria-pressed="true"] { background: #ff9b66; border-color: #ff9b66; color: #0e1311; font-weight: 700; }
+.deck-nav a { color: #9fd9c4; }
+.deck-nav .lang-select { background: transparent; color: #cfd8d3; border: 1px solid #3a4540; border-radius: 6px; font-size: 14px; }
+.deck-nav .lang-select option { background: #0e1311; color: #cfd8d3; }
+.deck-timer { min-width: 11ch; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
+.deck-timer.late { color: #f2c14e; }
+.deck-timer.over { color: #ff8e7c; }
+.deck-progress { position: fixed; inset-inline-start: 0; bottom: 44px; height: 3px; background: var(--c4); transition: width .2s; z-index: 6; }
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  /* Paper is white, so a handout always uses the light palette, whatever the screen's colour scheme. */
+  body.deck {
+    color-scheme: light;
+    --bg: #fff; --surface: #fff; --ink: #1c2421; --muted: #5a6560; --line: #dfddd4;
+    --accent: #1f5e4f; --accent-ink: #ffffff; --accent-soft: #e2eee8; --warn: #a8372a; --warn-soft: #f8e2dd; --ok: #2e6b39;
+    --c1: #2563eb; --c2: #0f8b84; --c3: #7c3aed; --c4: #d35f24; --c5: #b8860b; --c6: #be185d; --c7: #4b5563; --c8: #0369a1;
+    --authored-bg: #fff3d1; --authored-ink: #6f5300; --measured-bg: #dff0e8; --measured-ink: #1f5e4f; --official-bg: #e4eaff; --official-ink: #2a3f99;
+  }
+  body.deck { overflow: visible; background: #fff; }
+  .deck .stage { position: static; transform: none !important; box-shadow: none; border-radius: 0; width: 1280px; height: auto; }
+  .deck .slide, .deck .slide[hidden] { position: relative; display: flex !important; height: 720px; break-after: page; }
+  .deck .slide.title-slide, .deck .slide.title-slide[hidden] { display: grid !important; }
+  .deck-nav, .deck-progress, .deck .notes { display: none !important; }
+}

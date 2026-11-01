@@ -658,145 +658,300 @@ SCALE_DASHBOARD_CSS = r"""
 }
 """
 
-SCALE_DASHBOARD_UI_STRINGS: Dict[str, Dict[str, str]] = {
-    "en-nl": {
-        "sdBackAtlas": "\u2190 10-Tab Grid Atlas",
-        "sdNavCongestion": "Congestion & Top-5",
-        "sdNavMarket": "NL Energy Market",
-        "sdNav3d": "3D Substation Twin",
-        "sdHeroTitle": "Dutch Grid Congestion: Cost & Scale Bento",
-        "sdHeroSub": "Audited NL & Enexis Financial + Physical Scarcity Ledger (2019–2035)",
-        "sdStreamTitle": "Annual National Congestion Cost & Queue Scale",
-        "sdLegInd": "Industry & SMEs (44%)",
-        "sdLegHsg": "Housing & LV (24%)",
-        "sdLegSys": "Curtailment & Diesel (32%)",
-        "sdGaugeTitle": "National PC6 Scarcity Lock",
-        "sdGaugeSub": "462,940 Dutch PC6 Postcodes (Q1 2026)",
-        "sdKpiCapexCap": "2040 System Grid CapEx (IBO)",
-        "sdKpiCapexChip": "+€8B–€30B/yr fast-build gain",
-        "sdKpiBacklogCap": "GV Queue & 2030 IBN Cliff",
-        "sdKpiLedgerCap": "Unit Welfare & Tariff Ledger",
-        "sdKpiReliefCap": "Non-Copper Relief & Execution",
-        "sdWavesTitle": "Seasonal Stress: Afname (\u2191) vs. Opwek (\u2193)",
-        "sdWavesSub": "Winter Dunkelflaute deficit vs. summer solar/EPEX curtailment",
-        "sdRegionsTitle": "Regional Exposure & 2035 Surge",
-        "sdCapsulesTitle": "Top-5 Relief Yield",
-        "sdCompHeading": "Macroeconomic & Physical Scale Benchmarks — How Big Is €10B–€40B/yr?",
-        "sdCompSub": "Click any card to copy summary • Shift+Click for Markdown citation • Alt+Click for JSON record",
-        "sdLedgerHeading": "Primary-Source Financial & Physical Scale Ledger (28 Audited Claims)",
-        "sdFootHtml": (
-            "Part of the <strong>Netherlands &amp; Enexis Grid Congestion Atlas (v2.2)</strong> &bull; "
-            "<a href=\"../index.html\">Open Full 10-Tab Interactive Atlas</a> &bull; "
-            "<a href=\"grid_congestion_nl.html\">Congestion Economics &amp; Top-5 Guide</a> &bull; "
-            "<a href=\"energy_market_nl.html\">NL Energy Market &amp; EDSN</a> &bull; "
-            "<a href=\"grid_congestion_3d.html\">3D Substation Twin</a> &bull; "
-            "<a href=\"../docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md\">Read Markdown Monograph</a> &bull; "
-            "<a href=\"../data/nl_grid_congestion_economics_and_solutions.json\">Download Audited JSON</a>"
-        ),
-    },
-    "nl": {
-        "sdBackAtlas": "\u2190 10-Tab Netatlas",
-        "sdNavCongestion": "Congestie & Top-5",
-        "sdNavMarket": "NL Energiemarkt",
-        "sdNav3d": "3D-Onderstation",
-        "sdHeroTitle": "Schaal & Kosten van Netcongestie",
-        "sdHeroSub": "Geverifieerde NL & Enexis Economische + Fysieke Schaarstebalans (2019–2035)",
-        "sdStreamTitle": "Jaarlijkse Maatschappelijke Congestieschade & Wachtrijschaal",
-        "sdLegInd": "Industrie & MKB (44%)",
-        "sdLegHsg": "Woningbouw & LS (24%)",
-        "sdLegSys": "Afregeling & Diesel (32%)",
-        "sdGaugeTitle": "Landelijk PC6-Schaarsteslot",
-        "sdGaugeSub": "462.940 Nederlandse PC6-Postcodes (Q1 2026)",
-        "sdKpiCapexCap": "2040 Systeem-Netinvestering (IBO)",
-        "sdKpiCapexChip": "+€8–€30 mld/jr versnellingswinst",
-        "sdKpiBacklogCap": "GV-Wachtrij & 2030 IBN-Klif",
-        "sdKpiLedgerCap": "Welvaartsverlies & Nettarief",
-        "sdKpiReliefCap": "Kopervrije Ruimte & Uitvoering",
-        "sdWavesTitle": "Seizoensprofiel: Afname (\u2191) vs. Opwek (\u2193)",
-        "sdWavesSub": "Winter Dunkelflaute-tekort vs. zomer zon-afregeling & negatieve EPEX",
-        "sdRegionsTitle": "Regionale Blootstelling & 2035 Groei",
-        "sdCapsulesTitle": "Top-5 Oplossingsrendement",
-        "sdCompHeading": "Macro-Economische & Fysieke Schaalvergelijking — Hoe Groot Is €10–€40 mld/jr?",
-        "sdCompSub": "Klik voor samenvatting • Shift+Klik voor Markdown-citaat • Alt+Klik voor JSON-record",
-        "sdLedgerHeading": "Primaire Bronnen: Financiële & Fysieke Schaalbalans (28 Claims)",
-        "sdFootHtml": (
-            "Onderdeel van de <strong>Nederland &amp; Enexis Netcongestie-Atlas (v2.2)</strong> &bull; "
-            "<a href=\"../index.html\">Open Volledige Atlas (10 Tabbladen)</a> &bull; "
-            "<a href=\"grid_congestion_nl.html\">Congestie-Economie &amp; Top-5</a> &bull; "
-            "<a href=\"energy_market_nl.html\">NL Energiemarkt &amp; EDSN</a> &bull; "
-            "<a href=\"grid_congestion_3d.html\">3D-Onderstation Twin</a> &bull; "
-            "<a href=\"../docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md\">Lees Markdown-Monografie</a> &bull; "
-            "<a href=\"../data/nl_grid_congestion_economics_and_solutions.json\">Download Geverifieerde JSON</a>"
-        ),
-    },
-    "en": {
-        "sdBackAtlas": "\u2190 10-Tab Grid Atlas",
-        "sdNavCongestion": "Congestion & Top-5",
-        "sdNavMarket": "NL Energy Market",
-        "sdNav3d": "3D Substation Twin",
-        "sdHeroTitle": "Dutch Grid Congestion: Cost & Scale Bento",
-        "sdHeroSub": "Audited Netherlands & Enexis Financial + Physical Scarcity Ledger (2019–2035)",
-        "sdStreamTitle": "Annual National Congestion Cost & Queue Scale",
-        "sdLegInd": "Industry & Commercial (44%)",
-        "sdLegHsg": "Housing & LV Grid (24%)",
-        "sdLegSys": "Curtailment & Diesel (32%)",
-        "sdGaugeTitle": "National Postcode Scarcity Lock",
-        "sdGaugeSub": "462,940 Dutch 6-Digit Postcodes (Q1 2026)",
-        "sdKpiCapexCap": "2040 Cumulative Grid CapEx (IBO)",
-        "sdKpiCapexChip": "+€8B–€30B/yr fast-build gain",
-        "sdKpiBacklogCap": "Large-User Queue & 2030 Cliff",
-        "sdKpiLedgerCap": "Unit Welfare & Tariff Ledger",
-        "sdKpiReliefCap": "Non-Wire Relief & Execution",
-        "sdWavesTitle": "Seasonal Stress: Demand (\u2191) vs. Export (\u2193)",
-        "sdWavesSub": "Winter cold-spell deficit vs. summer solar curtailment & negative prices",
-        "sdRegionsTitle": "Regional Exposure & 2035 Surge",
-        "sdCapsulesTitle": "Top-5 Portfolio Yield",
-        "sdCompHeading": "Macroeconomic & Physical Scale Benchmarks — How Large Is €10B–€40B/yr?",
-        "sdCompSub": "Click any card to copy summary • Shift+Click for Markdown citation • Alt+Click for JSON record",
-        "sdLedgerHeading": "Primary-Source Financial & Physical Scale Ledger (28 Audited Claims)",
-        "sdFootHtml": (
-            "Part of the <strong>Netherlands &amp; Enexis Grid Congestion Atlas (v2.2)</strong> &bull; "
-            "<a href=\"../index.html\">Open Full 10-Tab Interactive Atlas</a> &bull; "
-            "<a href=\"grid_congestion_nl.html\">Congestion Economics &amp; Top-5 Guide</a> &bull; "
-            "<a href=\"energy_market_nl.html\">NL Energy Market &amp; EDSN</a> &bull; "
-            "<a href=\"grid_congestion_3d.html\">3D Substation Twin</a> &bull; "
-            "<a href=\"../docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md\">Read Markdown Monograph</a> &bull; "
-            "<a href=\"../data/nl_grid_congestion_economics_and_solutions.json\">Download Audited JSON</a>"
-        ),
-    },
-}
+SCALE_DASHBOARD_UI_STRINGS = {'en-nl': {'sdBackAtlas': '← 10-Tab Grid Atlas',
+           'sdNavCongestion': 'Congestion & Top-5',
+           'sdNavMarket': 'NL Energy Market',
+           'sdNav3d': '3D Substation Twin',
+           'sdHeroTitle': 'Dutch Grid Congestion: Cost & Scale Bento',
+           'sdHeroSub': 'Source evidence and illustrative scenarios — reviewed 30 October 2026',
+           'sdStreamTitle': 'Illustrative annual cost and queue scenarios',
+           'sdLegInd': 'Industry (assumed share)',
+           'sdLegHsg': 'Housing (assumed share)',
+           'sdLegSys': 'Other (assumed share)',
+           'sdGaugeTitle': 'Unverified postcode snapshot',
+           'sdGaugeSub': 'Archived values; raw snapshot not reproduced',
+           'sdKpiCapexCap': 'Historical 2025 IBO forecast to 2040',
+           'sdKpiCapexChip': 'Ecorys modeled fast-build benefit',
+           'sdKpiBacklogCap': 'Queue counts and assumed timing',
+           'sdKpiLedgerCap': 'Unit Welfare & Tariff Ledger',
+           'sdKpiReliefCap': 'Assumed relief and execution',
+           'sdWavesTitle': 'Illustrative seasonal profiles',
+           'sdWavesSub': 'Authored shapes; no measured station time series',
+           'sdRegionsTitle': 'Illustrative regional trajectories',
+           'sdCapsulesTitle': 'Assumed portfolio yields',
+           'sdCompHeading': 'Study estimates and scope comparisons',
+           'sdCompSub': 'Click any card to copy summary • Shift+Click for Markdown citation • Alt+Click for JSON '
+                        'record',
+           'sdLedgerHeading': '28 reviewed claims — evidence status and limitations',
+           'sdFootHtml': 'Part of the <strong>Netherlands &amp; Enexis Grid Congestion Atlas (v2.2)</strong> &bull; <a '
+                         'href="../index.html">Open Full 10-Tab Interactive Atlas</a> &bull; <a '
+                         'href="grid_congestion_nl.html">Congestion Economics &amp; Top-5 Guide</a> &bull; <a '
+                         'href="energy_market_nl.html">NL Energy Market &amp; EDSN</a> &bull; <a '
+                         'href="grid_congestion_3d.html">3D Substation Twin</a> &bull; <a '
+                         'href="../docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md">Read Markdown '
+                         'Monograph</a> &bull; <a '
+                         'href="../data/nl_grid_congestion_economics_and_solutions.json">Download Audited JSON</a>'},
+ 'nl': {'sdBackAtlas': '← 10-Tab Netatlas',
+        'sdNavCongestion': 'Congestie & Top-5',
+        'sdNavMarket': 'NL Energiemarkt',
+        'sdNav3d': '3D-Onderstation',
+        'sdHeroTitle': 'Schaal & Kosten van Netcongestie',
+        'sdHeroSub': 'Bronbevindingen en illustratieve scenario’s — controle 30 oktober 2026',
+        'sdStreamTitle': 'Illustratieve jaarlijkse kosten- en wachtrijscenario’s',
+        'sdLegInd': 'Industrie (aangenomen aandeel)',
+        'sdLegHsg': 'Wonen (aangenomen aandeel)',
+        'sdLegSys': 'Overig (aangenomen aandeel)',
+        'sdGaugeTitle': 'Ongeverifieerde postcodemomentopname',
+        'sdGaugeSub': 'Bewaarde waarden; bronexport niet gereproduceerd',
+        'sdKpiCapexCap': 'Historische IBO-raming uit 2025 tot 2040',
+        'sdKpiCapexChip': 'Ecorys-model: voordeel van sneller bouwen',
+        'sdKpiBacklogCap': 'Wachtrij en aangenomen planning',
+        'sdKpiLedgerCap': 'Welvaartsverlies & Nettarief',
+        'sdKpiReliefCap': 'Aangenomen verlichting en uitvoering',
+        'sdWavesTitle': 'Illustratieve seizoensprofielen',
+        'sdWavesSub': 'Zelfgekozen patronen; geen gemeten stationsreeksen',
+        'sdRegionsTitle': 'Illustratieve regionale paden',
+        'sdCapsulesTitle': 'Aangenomen portefeuilleresultaten',
+        'sdCompHeading': 'Onderzoeksramingen en vergelijkingen',
+        'sdCompSub': 'Klik voor samenvatting • Shift+Klik voor Markdown-citaat • Alt+Klik voor JSON-record',
+        'sdLedgerHeading': '28 beoordeelde claims — bronstatus en beperkingen',
+        'sdFootHtml': 'Onderdeel van de <strong>Nederland &amp; Enexis Netcongestie-Atlas (v2.2)</strong> &bull; <a '
+                      'href="../index.html">Open Volledige Atlas (10 Tabbladen)</a> &bull; <a '
+                      'href="grid_congestion_nl.html">Congestie-Economie &amp; Top-5</a> &bull; <a '
+                      'href="energy_market_nl.html">NL Energiemarkt &amp; EDSN</a> &bull; <a '
+                      'href="grid_congestion_3d.html">3D-Onderstation Twin</a> &bull; <a '
+                      'href="../docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md">Lees '
+                      'Markdown-Monografie</a> &bull; <a '
+                      'href="../data/nl_grid_congestion_economics_and_solutions.json">Download JSON met bronstatus</a>'},
+ 'en': {'sdBackAtlas': '← 10-Tab Grid Atlas',
+        'sdNavCongestion': 'Congestion & Top-5',
+        'sdNavMarket': 'NL Energy Market',
+        'sdNav3d': '3D Substation Twin',
+        'sdHeroTitle': 'Dutch Grid Congestion: Cost & Scale Bento',
+        'sdHeroSub': 'Source evidence and illustrative scenarios — reviewed 30 October 2026',
+        'sdStreamTitle': 'Illustrative annual cost and queue scenarios',
+        'sdLegInd': 'Industry (assumed share)',
+        'sdLegHsg': 'Housing (assumed share)',
+        'sdLegSys': 'Other (assumed share)',
+        'sdGaugeTitle': 'Unverified postcode snapshot',
+        'sdGaugeSub': 'Archived values; raw snapshot not reproduced',
+        'sdKpiCapexCap': 'Historical 2025 IBO forecast to 2040',
+        'sdKpiCapexChip': 'Ecorys modeled fast-build benefit',
+        'sdKpiBacklogCap': 'Queue counts and assumed timing',
+        'sdKpiLedgerCap': 'Unit Welfare & Tariff Ledger',
+        'sdKpiReliefCap': 'Assumed relief and execution',
+        'sdWavesTitle': 'Illustrative seasonal profiles',
+        'sdWavesSub': 'Authored shapes; no measured station time series',
+        'sdRegionsTitle': 'Illustrative regional trajectories',
+        'sdCapsulesTitle': 'Assumed portfolio yields',
+        'sdCompHeading': 'Study estimates and scope comparisons',
+        'sdCompSub': 'Click any card to copy summary • Shift+Click for Markdown citation • Alt+Click for JSON record',
+        'sdLedgerHeading': '28 reviewed claims — evidence status and limitations',
+        'sdFootHtml': 'Part of the <strong>Netherlands &amp; Enexis Grid Congestion Atlas (v2.2)</strong> &bull; <a '
+                      'href="../index.html">Open Full 10-Tab Interactive Atlas</a> &bull; <a '
+                      'href="grid_congestion_nl.html">Congestion Economics &amp; Top-5 Guide</a> &bull; <a '
+                      'href="energy_market_nl.html">NL Energy Market &amp; EDSN</a> &bull; <a '
+                      'href="grid_congestion_3d.html">3D Substation Twin</a> &bull; <a '
+                      'href="../docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md">Read Markdown '
+                      'Monograph</a> &bull; <a href="../data/nl_grid_congestion_economics_and_solutions.json">Download '
+                      'Audited JSON</a>'}}
 
 
 def build_scale_dashboard_payload() -> Dict[str, Any]:
-    """
-    Build the deterministic JSON data payload for `pages/congestion_scale_dashboard.html`.
-    Every anchor year (2026, 2030, 2035) reconciles strictly with audited BCG/NBNL,
-    TNO, Ecorys/VNO-NCW, IBO Netcongestie, TenneT, and Enexis IP2026 figures:
-      - 2026 central macro cost: €25.0B/yr (44% ind €11.0B + 24% hsg €6.0B + 32% sys €8.0B)
-        within the official €10B–€40B/yr BCG / Netbeheer Nederland range (`CNG-07`).
-      - 2026 gross queue: 75.98 GW (44.19 GW Afname + 31.79 GW Opwek; ~14.0 GW net physical, `CNG-02`).
-      - NL Household denominator: 8.40 million households (CBS StatLine 2025/2026).
+    """Build illustrative cost/queue trajectories and explicitly scoped source comparisons.
+
+    Annual paths, shares, seasonal waves, model relief and household denominator are
+    authored assumptions, not measured history, calibrated forecasts or confidence intervals.
+    The linked evidence ledger supplies separately verified source scope and dates.
     """
     # 17 annual milestones (2019..2035) tracing historical Dutch congestion onset -> 2030/2032 pre-IBN peak -> 2035
-    history_series: List[Dict[str, Any]] = [
-        {"year": 2019, "label": "2019", "ind_b": 0.7, "hsg_b": 0.3, "sys_b": 0.8, "mit_factor": 0.92, "queue_gw": 6.4, "enexis_mw": 140.0, "note": "Initial rural PV Opwek pockets (Drenthe / Groningen)"},
-        {"year": 2020, "label": "2020", "ind_b": 1.4, "hsg_b": 0.6, "sys_b": 1.3, "mit_factor": 0.90, "queue_gw": 11.8, "enexis_mw": 245.0, "note": "Utility SDE+ solar boom + first MV export queues"},
-        {"year": 2021, "label": "2021", "ind_b": 2.9, "hsg_b": 1.3, "sys_b": 2.2, "mit_factor": 0.88, "queue_gw": 21.5, "enexis_mw": 420.0, "note": "Post-COVID industrial rebound & Noord-Brabant MV pinch"},
-        {"year": 2022, "label": "2022", "ind_b": 5.1, "hsg_b": 2.6, "sys_b": 3.8, "mit_factor": 0.84, "queue_gw": 34.8, "enexis_mw": 690.0, "note": "June 2022 Noord-Brabant / Limburg + FGU TenneT HV Afname lock"},
-        {"year": 2023, "label": "2023", "ind_b": 7.2, "hsg_b": 3.8, "sys_b": 5.1, "mit_factor": 0.78, "queue_gw": 48.2, "enexis_mw": 890.0, "note": "Gas-crisis heat-pump & rooftop PV surge (24 GWp)"},
-        {"year": 2024, "label": "2024", "ind_b": 8.7, "hsg_b": 4.7, "sys_b": 6.3, "mit_factor": 0.70, "queue_gw": 60.4, "enexis_mw": 1065.0, "note": "Randstad / Utrecht warnings; CBb priority review initiated"},
-        {"year": 2025, "label": "2025", "ind_b": 10.0, "hsg_b": 5.4, "sys_b": 7.2, "mit_factor": 0.60, "queue_gw": 69.1, "enexis_mw": 1170.0, "note": "584 negative-EPEX hours; >70 GW speculative BESS queue"},
-        {"year": 2026, "label": "2026", "ind_b": 11.0, "hsg_b": 6.0, "sys_b": 8.0, "mit_factor": 0.48, "queue_gw": 75.98, "enexis_mw": 1252.6, "note": "93.96% PC6 Afname lock • €25.0B/yr central (€10B–€40B range)"},
-        {"year": 2027, "label": "2027", "ind_b": 12.1, "hsg_b": 6.7, "sys_b": 8.8, "mit_factor": 0.46, "queue_gw": 81.4, "enexis_mw": 1490.0, "note": "1 Jan 2027 Salderingsregeling repeal & LV home-battery noon cliff"},
-        {"year": 2028, "label": "2028", "ind_b": 13.2, "hsg_b": 7.3, "sys_b": 9.4, "mit_factor": 0.44, "queue_gw": 86.2, "enexis_mw": 1760.0, "note": "ACM time-differentiated peak tariffs & ZES freight corridor ramp"},
-        {"year": 2029, "label": "2029", "ind_b": 14.0, "hsg_b": 7.7, "sys_b": 9.9, "mit_factor": 0.43, "queue_gw": 89.5, "enexis_mw": 2020.0, "note": "Pre-2030 substation commissioning bottleneck crest"},
-        {"year": 2030, "label": "2030", "ind_b": 14.4, "hsg_b": 7.9, "sys_b": 10.5, "mit_factor": 0.42, "queue_gw": 91.2, "enexis_mw": 2260.0, "note": "2030 Climate Target • First wave of 84% >=2030 HV/MS IBN stations"},
-        {"year": 2031, "label": "2031", "ind_b": 14.1, "hsg_b": 7.6, "sys_b": 10.2, "mit_factor": 0.40, "queue_gw": 88.6, "enexis_mw": 2410.0, "note": "380 kV TenneT & modular Enexis FUN stations begin relieving queues"},
-        {"year": 2032, "label": "2032", "ind_b": 13.6, "hsg_b": 7.3, "sys_b": 9.8, "mit_factor": 0.39, "queue_gw": 84.9, "enexis_mw": 2545.0, "note": "Industrial cluster electrification wave vs. HV bay deliveries"},
-        {"year": 2033, "label": "2033", "ind_b": 13.1, "hsg_b": 7.0, "sys_b": 9.5, "mit_factor": 0.38, "queue_gw": 81.0, "enexis_mw": 2660.0, "note": "10->20 kV MV uprating & GTO 2.0 industrial parks at scale"},
-        {"year": 2034, "label": "2034", "ind_b": 12.7, "hsg_b": 6.8, "sys_b": 9.2, "mit_factor": 0.37, "queue_gw": 77.4, "enexis_mw": 2765.0, "note": "Offshore wind + hydrogen backbone partial load-shedding"},
-        {"year": 2035, "label": "2035", "ind_b": 12.5, "hsg_b": 6.8, "sys_b": 9.1, "mit_factor": 0.36, "queue_gw": 74.2, "enexis_mw": 2852.8, "note": "Enexis IP2026 horizon: 2,852.8 MW Afname + 2,228.3 MW Opwek unmitigated"},
-    ]
+    history_series = [{'year': 2019,
+      'label': '2019',
+      'ind_b': 0.7,
+      'hsg_b': 0.3,
+      'sys_b': 0.8,
+      'mit_factor': 0.92,
+      'queue_gw': 6.4,
+      'enexis_mw': 140.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. Initial rural PV Opwek pockets (Drenthe / '
+              'Groningen)',
+      'evidence_status': 'illustrative'},
+     {'year': 2020,
+      'label': '2020',
+      'ind_b': 1.4,
+      'hsg_b': 0.6,
+      'sys_b': 1.3,
+      'mit_factor': 0.9,
+      'queue_gw': 11.8,
+      'enexis_mw': 245.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. Utility SDE+ solar boom + first MV export '
+              'queues',
+      'evidence_status': 'illustrative'},
+     {'year': 2021,
+      'label': '2021',
+      'ind_b': 2.9,
+      'hsg_b': 1.3,
+      'sys_b': 2.2,
+      'mit_factor': 0.88,
+      'queue_gw': 21.5,
+      'enexis_mw': 420.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. Post-COVID industrial rebound & '
+              'Noord-Brabant MV pinch',
+      'evidence_status': 'illustrative'},
+     {'year': 2022,
+      'label': '2022',
+      'ind_b': 5.1,
+      'hsg_b': 2.6,
+      'sys_b': 3.8,
+      'mit_factor': 0.84,
+      'queue_gw': 34.8,
+      'enexis_mw': 690.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. June 2022 Noord-Brabant / Limburg + FGU '
+              'TenneT HV Afname lock',
+      'evidence_status': 'illustrative'},
+     {'year': 2023,
+      'label': '2023',
+      'ind_b': 7.2,
+      'hsg_b': 3.8,
+      'sys_b': 5.1,
+      'mit_factor': 0.78,
+      'queue_gw': 48.2,
+      'enexis_mw': 890.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. Gas-crisis heat-pump & rooftop PV surge '
+              '(24 GWp)',
+      'evidence_status': 'illustrative'},
+     {'year': 2024,
+      'label': '2024',
+      'ind_b': 8.7,
+      'hsg_b': 4.7,
+      'sys_b': 6.3,
+      'mit_factor': 0.7,
+      'queue_gw': 60.4,
+      'enexis_mw': 1065.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. Randstad / Utrecht warnings; CBb priority '
+              'review initiated',
+      'evidence_status': 'illustrative'},
+     {'year': 2025,
+      'label': '2025',
+      'ind_b': 10.0,
+      'hsg_b': 5.4,
+      'sys_b': 7.2,
+      'mit_factor': 0.6,
+      'queue_gw': 69.1,
+      'enexis_mw': 1170.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. 584 negative-EPEX hours; >70 GW '
+              'speculative BESS queue',
+      'evidence_status': 'illustrative'},
+     {'year': 2026,
+      'label': '2026',
+      'ind_b': 11.0,
+      'hsg_b': 6.0,
+      'sys_b': 8.0,
+      'mit_factor': 0.48,
+      'queue_gw': 75.98,
+      'enexis_mw': 1252.6,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. 93.96% PC6 Afname lock • €25.0B/yr '
+              'central (€10B–€40B range)',
+      'evidence_status': 'illustrative'},
+     {'year': 2027,
+      'label': '2027',
+      'ind_b': 12.1,
+      'hsg_b': 6.7,
+      'sys_b': 8.8,
+      'mit_factor': 0.46,
+      'queue_gw': 81.4,
+      'enexis_mw': 1490.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. 1 Jan 2027 Salderingsregeling repeal & LV '
+              'home-battery noon cliff',
+      'evidence_status': 'illustrative'},
+     {'year': 2028,
+      'label': '2028',
+      'ind_b': 13.2,
+      'hsg_b': 7.3,
+      'sys_b': 9.4,
+      'mit_factor': 0.44,
+      'queue_gw': 86.2,
+      'enexis_mw': 1760.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. ACM time-differentiated peak tariffs & '
+              'ZES freight corridor ramp',
+      'evidence_status': 'illustrative'},
+     {'year': 2029,
+      'label': '2029',
+      'ind_b': 14.0,
+      'hsg_b': 7.7,
+      'sys_b': 9.9,
+      'mit_factor': 0.43,
+      'queue_gw': 89.5,
+      'enexis_mw': 2020.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. Pre-2030 substation commissioning '
+              'bottleneck crest',
+      'evidence_status': 'illustrative'},
+     {'year': 2030,
+      'label': '2030',
+      'ind_b': 14.4,
+      'hsg_b': 7.9,
+      'sys_b': 10.5,
+      'mit_factor': 0.42,
+      'queue_gw': 91.2,
+      'enexis_mw': 2260.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. 2030 Climate Target • First wave of 84% '
+              '>=2030 HV/MS IBN stations',
+      'evidence_status': 'illustrative'},
+     {'year': 2031,
+      'label': '2031',
+      'ind_b': 14.1,
+      'hsg_b': 7.6,
+      'sys_b': 10.2,
+      'mit_factor': 0.4,
+      'queue_gw': 88.6,
+      'enexis_mw': 2410.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. 380 kV TenneT & modular Enexis FUN '
+              'stations begin relieving queues',
+      'evidence_status': 'illustrative'},
+     {'year': 2032,
+      'label': '2032',
+      'ind_b': 13.6,
+      'hsg_b': 7.3,
+      'sys_b': 9.8,
+      'mit_factor': 0.39,
+      'queue_gw': 84.9,
+      'enexis_mw': 2545.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. Industrial cluster electrification wave '
+              'vs. HV bay deliveries',
+      'evidence_status': 'illustrative'},
+     {'year': 2033,
+      'label': '2033',
+      'ind_b': 13.1,
+      'hsg_b': 7.0,
+      'sys_b': 9.5,
+      'mit_factor': 0.38,
+      'queue_gw': 81.0,
+      'enexis_mw': 2660.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. 10->20 kV MV uprating & GTO 2.0 '
+              'industrial parks at scale',
+      'evidence_status': 'illustrative'},
+     {'year': 2034,
+      'label': '2034',
+      'ind_b': 12.7,
+      'hsg_b': 6.8,
+      'sys_b': 9.2,
+      'mit_factor': 0.37,
+      'queue_gw': 77.4,
+      'enexis_mw': 2765.0,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. Offshore wind + hydrogen backbone partial '
+              'load-shedding',
+      'evidence_status': 'illustrative'},
+     {'year': 2035,
+      'label': '2035',
+      'ind_b': 12.5,
+      'hsg_b': 6.8,
+      'sys_b': 9.1,
+      'mit_factor': 0.36,
+      'queue_gw': 74.2,
+      'enexis_mw': 2852.8,
+      'note': 'Authored scenario, not an observed or calibrated annual estimate. Enexis IP2026 horizon: 2,852.8 MW Afname '
+              '+ 2,228.3 MW Opwek unmitigated',
+      'evidence_status': 'illustrative'}]
 
     pc6_quadrants = [
         {
@@ -988,63 +1143,67 @@ def build_scale_dashboard_payload() -> Dict[str, Any]:
             }
         )
 
-    scale_comparators = [
-        {
-            "id": "CMP-GDP",
-            "claim_id": "CNG-07",
-            "badge": "MACRO GDP",
-            "kpi": "~2.2% of NL GDP",
-            "sub_kpi": "€10B–€40B / yr (BCG / NBNL)",
-            "title_ennl": "15× Enexis's Entire Annual Grid CapEx Lost Every Year",
-            "title_nl": "15× Enexis' Totale Jaarlijkse Netinvestering per Jaar Verloren",
-            "title_en": "15× Enexis's Annual Grid Investment Lost Every Single Year",
-            "body_ennl": "Central €25.0B/yr national damage equals ~2.2% of Dutch GDP (~€1.14T) — roughly 15 times Enexis's record €1.67B gross 2025 grid CapEx.",
-            "body_nl": "De centrale schade van €25,0 mld/jr bedraagt ~2,2% van het Nederlandse bbp — circa 15 keer de bruto jaarlijkse netinvestering van Enexis (€1,67 mld).",
-            "body_en": "Central €25.0B/yr national damage equals ~2.2% of Dutch GDP — roughly 15 times Enexis's €1.67B annual grid capital expenditure.",
-        },
-        {
-            "id": "CMP-GW",
-            "claim_id": "CNG-02",
-            "badge": "QUEUE RATIO",
-            "kpi": "3.8× NL Peak Load",
-            "sub_kpi": "75.98 GW Gross • ~14 GW Net",
-            "title_ennl": "National Queue Exceeds 3.8× Total Dutch Peak Demand",
-            "title_nl": "Bruto Wachtrij Is Ruim 3,8× de Totale Nederlandse Piekvraag",
-            "title_en": "Gross Queue Equals 3.8× Entire National Peak Load",
-            "body_ennl": "44.19 GW Afname + 31.79 GW Opwek gross requests vs. ~20 GW Dutch peak load; purging >70 GW duplicate BESS leaves ~14.0 GW hard physical deficit.",
-            "body_nl": "44,19 GW afname + 31,79 GW opwek tegenover ~20 GW landelijke pieklast; na schrapping van >70 GW dubbele BESS-claims resteert ~14,0 GW fysiek tekort.",
-            "body_en": "44.19 GW demand + 31.79 GW generation queued against ~20 GW national peak demand (~14.0 GW net physical deficit after BESS deduplication).",
-        },
-        {
-            "id": "CMP-HOMES",
-            "claim_id": "CNG-11",
-            "badge": "HOUSING",
-            "kpi": ">180,000 Homes",
-            "sub_kpi": ">85,000 in Enexis Territory",
-            "title_ennl": "Equivalent to Freezing Construction of an Entire Major City",
-            "title_nl": "Gelijk aan een Bouwstop voor een Volledige Grote Stad",
-            "title_en": "Equivalent to Stalling Housing Across an Entire Major City",
-            "body_ennl": "Housing & LV Buurtaanpak bottlenecks (€2.4B–€9.6B/yr) stall >180k Dutch homes — equal to all households in Eindhoven or Groningen.",
-            "body_nl": "Woningbouw- en LS-knelpunten (€2,4–€9,6 mld/jr) vertragen >180.000 woningen — vergelijkbaar met alle huishoudens in Eindhoven of Groningen.",
-            "body_en": "Housing and LV transformer bottlenecks (€2.4B–€9.6B/yr) stall >180,000 homes — comparable to a city the size of Eindhoven.",
-        },
-        {
-            "id": "CMP-PARETO",
-            "claim_id": "CNG-03",
-            "badge": "PARETO 80/10",
-            "kpi": "12 / 119 Stations",
-            "sub_kpi": "78.79% of Enexis Flex MWh",
-            "title_ennl": "10% of Substations Hold Nearly Four-Fifths of Deficit Energy",
-            "title_nl": "10% van de Stations Veroorzaakt Bijna Vier Vijfde van Alle MWh",
-            "title_en": "10% of Substations Drive Nearly 80% of Deficit Energy",
-            "body_ennl": "Just 12 chronic baseload stations (>400 h/yr, led by Moerdijk 1,884 h) drive 461.9 GWh of Enexis's 596.4 GWh flex volume; 54 peaky stations (<400 h) are flex-curable now.",
-            "body_nl": "Slechts 12 chronische basislaststations (>400 u/jr, zoals Moerdijk 1.884 u) veroorzaken 461,9 GWh van Enexis' 596,4 GWh; 54 piekstations (<400 u) zijn direct flexibel oplosbaar.",
-            "body_en": "Just 12 chronic baseload substations (>400 h/yr, led by Moerdijk 1,884 h) account for 461.9 GWh of 596.4 GWh; 54 peaky stations are flex-curable today.",
-        },
-    ]
+    scale_comparators = [{'id': 'CMP-GDP',
+      'claim_id': 'CNG-07',
+      'badge': 'EVIDENCE SCOPE',
+      'kpi': 'Study midpoint',
+      'sub_kpi': 'Illustrative EUR 25 billion',
+      'title_ennl': 'BCG range is a study estimate',
+      'title_nl': 'BCG range is a study estimate',
+      'title_en': 'BCG range is a study estimate',
+      'body_ennl': "The EUR 25 billion midpoint is illustrative, not measured 2026 net welfare damage. BCG's 2024 "
+                   'potential estimate excludes some substitution and implementation constraints.',
+      'body_nl': "The EUR 25 billion midpoint is illustrative, not measured 2026 net welfare damage. BCG's 2024 potential "
+                 'estimate excludes some substitution and implementation constraints.',
+      'body_en': "The EUR 25 billion midpoint is illustrative, not measured 2026 net welfare damage. BCG's 2024 potential "
+                 'estimate excludes some substitution and implementation constraints.'},
+     {'id': 'CMP-GW',
+      'claim_id': 'CNG-02',
+      'badge': 'EVIDENCE SCOPE',
+      'kpi': '15,498 requests',
+      'sub_kpi': '9.986 GW regional demand',
+      'title_ennl': 'Queue rights are not peak load',
+      'title_nl': 'Queue rights are not peak load',
+      'title_en': 'Queue rights are not peak load',
+      'body_ennl': 'LAN H1 2026: regional demand 9.986 GW; TenneT demand 34.2 GW and feed-in 26.1 GW. No verified '
+                   'net-demand deduction or peak-load equivalent is available.',
+      'body_nl': 'LAN H1 2026: regional demand 9.986 GW; TenneT demand 34.2 GW and feed-in 26.1 GW. No verified net-demand '
+                 'deduction or peak-load equivalent is available.',
+      'body_en': 'LAN H1 2026: regional demand 9.986 GW; TenneT demand 34.2 GW and feed-in 26.1 GW. No verified net-demand '
+                 'deduction or peak-load equivalent is available.'},
+     {'id': 'CMP-HOMES',
+      'claim_id': 'CNG-11',
+      'badge': 'EVIDENCE SCOPE',
+      'kpi': '>85,000 homes',
+      'sub_kpi': 'Enexis September 2026 report',
+      'title_ennl': 'Homes without immediate capacity',
+      'title_nl': 'Homes without immediate capacity',
+      'title_en': 'Homes without immediate capacity',
+      'body_ennl': 'Enexis reported over 85,000 new-build homes without immediate connection capacity. The former national '
+                   '180,000 extrapolation is unverified.',
+      'body_nl': 'Enexis reported over 85,000 new-build homes without immediate connection capacity. The former national '
+                 '180,000 extrapolation is unverified.',
+      'body_en': 'Enexis reported over 85,000 new-build homes without immediate connection capacity. The former national '
+                 '180,000 extrapolation is unverified.'},
+     {'id': 'CMP-PARETO',
+      'claim_id': 'CNG-03',
+      'badge': 'EVIDENCE SCOPE',
+      'kpi': '12 selected records',
+      'sub_kpi': '78.8% of demand-flex MWh',
+      'title_ennl': 'Annual energy concentration',
+      'title_nl': 'Annual energy concentration',
+      'title_en': 'Annual energy concentration',
+      'body_ennl': 'Selected records account for 461.9 GWh of 586.18 GWh demand-flex energy. Equivalent hours do not '
+                   'establish event duration, recharge windows or a physical flexibility cap.',
+      'body_nl': 'Selected records account for 461.9 GWh of 586.18 GWh demand-flex energy. Equivalent hours do not '
+                 'establish event duration, recharge windows or a physical flexibility cap.',
+      'body_en': 'Selected records account for 461.9 GWh of 586.18 GWh demand-flex energy. Equivalent hours do not '
+                 'establish event duration, recharge windows or a physical flexibility cap.'}]
 
     return {
         "dataset_id": "nl_congestion_scale_and_cost_bento",
+        "evidence_status": "illustrative_trajectories_with_separate_source_ledger",
+        "evidence_note": "Annual cost, queue, regional, seasonal and relief paths are authored scenarios; postcode percentages are an unreproduced historical snapshot. No net physical backlog is established.",
         "version": "2.2.0",
         "households_nl_millions": 8.40,
         "national_kpis": NATIONAL_KPIS,

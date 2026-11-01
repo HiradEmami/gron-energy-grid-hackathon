@@ -1,0 +1,128 @@
+{
+  "reviewer": "judge",
+  "model": "gpt-6-astra",
+  "effort": "ultra",
+  "assumptions": [
+    "Independent initial ballot frozen before reading the critic or skeptic hackathon ballots; REVIEW_BRIEF.md, ideas-before.json, requirements.md, claims.md and the prior project FINAL_REPORT.md were read.",
+    "Decision is which bounded MVP deserves a 30-hour hackathon by three or four web/data developers using public data and the existing repository, with no equipment deployment, privileged telemetry, assured operator access or prearranged pilot.",
+    "The bounded MVPs in REVIEW_BRIEF.md control this ballot. Original quantified benefits, legal conclusions, operational capabilities, B/C ratios and competition scores are not endorsed by a support vote.",
+    "Synthetic inputs are legitimate for these demonstrations. They must be visible, reproducible and include counterexamples; their synthetic status alone is not a reason to oppose.",
+    "Public event questions are verified, but detailed challenges arrive at kickoff. Existing-work eligibility, AI-use policy and exact submission requirements remain unresolved; no eligibility permission or prohibition is inferred.",
+    "Confidence is an ordinal recommendation judgement, not a probability of winning. Evidence readiness concerns the bounded demonstration's inputs, not proven deployment impact. Rankings consider incremental product value as well as ease of building.",
+    "No other reviewers' hackathon ballots were consulted. Separate same-model reviews do not constitute independent human experts or empirical validation."
+  ],
+  "ballots": [
+    {
+      "id": "WIN-01",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 2,
+      "reason": "Three to five explicit work packages make a small, explainable decision problem with visible budget and dependency trade-offs. It fits the public Track 5 question directly and can show a non-obvious ordering change without pretending to allocate connection rights. Its weaker point against WIN-03 is that the useful objective, work hours and package effects are predominantly authored rather than established user inputs.",
+      "blocker": "The public planning table does not verify actual crew effort, marginal benefit or all upstream dependencies. A weight slider can manufacture a preferred answer unless provenance, unknown dependencies and the baseline ordering remain visible.",
+      "vote_change_test": "Retain support if a five-package fixture can be exhaustively checked and shows both a justified ranking reversal and an unresolved dependency. Downgrade if the demo equates chosen weights with statutory priority, merges Riegmeer and Wijster project ownership, or cannot explain an ordering without invented unlocked homes/MW."
+    },
+    {
+      "id": "WIN-02",
+      "vote": "conditional",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 6,
+      "reason": "A comparison of corridor sketches and evidence gaps can make spatial trade-offs understandable and fits Track 4. Public protected-area layers exist, but the benefit beyond an existing map viewer depends on an actionable comparison, correct local layer versions and a usable checklist. Those prerequisites are less settled than the already reconciled station inputs.",
+      "blocker": "A generic national layer is not the full applicable local evidence. The Drenthe NNN map had a proposed change under consultation through 29 October 2026; the reviewed public notice does not establish final adoption. A low-overlap route is not necessarily a better or permitted route.",
+      "vote_change_test": "Upgrade to support if the first few hours produce one reproducible local extract with source/version/status, two sketches with meaningfully different trade-offs, and a checklist that names the next evidence needed for each. Oppose if delivery depends on nationwide routing or an inferred permit/nitrogen answer."
+    },
+    {
+      "id": "WIN-03",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 1,
+      "reason": "The four-profile comparison offers the clearest closed decision loop: change coincidence or flexibility, inspect breaches and energy balance, then see who pays under an explicit allocation rule. Public Enexis material establishes both the shared-capacity use case and the need for internal cost agreements. This produces a credible Track 3 conversation tool with a short, understandable demonstration and no need for hidden telemetry.",
+      "blocker": "Complementary synthetic profiles can bake in the conclusion. Cost allocation is a negotiated convention, and a net group cap does not establish internal feeder safety or GTO eligibility.",
+      "vote_change_test": "Retain support if aligned-peak and participant-loss cases remain visible, shifted energy is conserved, cap violations are reported and allocations reconcile to the assumed bill. Downgrade if every fixture necessarily wins, the allocation is called uniquely fair, or the output claims a contract or physical capacity gain."
+    },
+    {
+      "id": "WIN-04",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 5,
+      "build_feasibility": 5,
+      "rank": 3,
+      "reason": "This has the strongest reusable evidence base: source-linked planning records and reconciled fields already exist. Separating MW, annual MWh, dates and hardware flags prevents real interpretive mistakes. It is a credible, low-risk hackathon build, but its incremental product value is thinner than WIN-03 or WIN-01 unless the missing-information list changes a user's next action.",
+      "blocker": "A repackaged station dashboard can be accurate without helping anyone choose a next investigation. The narrowed passport cannot answer which intervention will work or offer a connection route.",
+      "vote_change_test": "Raise it to first choice if a rapid user task shows the card helps someone identify a consequential missing input and next owner faster or more accurately than the existing repository. Downgrade if it simply repeats existing tables, derives event chronology from annual MWh/MW, or silently prescribes measures."
+    },
+    {
+      "id": "WIN-05",
+      "vote": "oppose",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 3,
+      "rank": 10,
+      "reason": "The bounded educational model is possible, but validating useful power-flow and control comparisons consumes scarce time for a web/data team. Once the unsupported protection, stability and retrofit claims are removed, its pitch is largely an architecture lesson. The other options offer clearer user decisions at lower modelling risk.",
+      "blocker": "Communication loss has little evidential value if autonomous success is hard-coded into the model; an offline browser or converged steady state does not demonstrate a stable real grid.",
+      "vote_change_test": "Reconsider to conditional if a small, independently checked reference model is available at the start and the demo exposes a genuine trade-off or failed assumption under communication loss. Otherwise prefer the higher-ranked decision tools."
+    },
+    {
+      "id": "WIN-06",
+      "vote": "conditional",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 3,
+      "rank": 7,
+      "reason": "A measurement-first triage worksheet can teach an important distinction between voltage, phase and thermal constraints. It is more useful than a hardware miracle pitch, but the value depends on technically correct examples and a meaningful cannot-diagnose outcome. Per-phase modelling and explanatory validation are a larger burden than WIN-01's small planning exercise.",
+      "blocker": "A few scalar voltage/current values may not identify the cause, and several constraints can coexist. The team must avoid encoding a false one-symptom/one-remedy classifier.",
+      "vote_change_test": "Upgrade if the fixture includes mixed constraints and two superficially similar cases that need different additional measurements, checked against an explicit circuit calculation. Oppose if the worksheet always recommends equipment from sparse synthetic observations."
+    },
+    {
+      "id": "WIN-07",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 4,
+      "build_feasibility": 4,
+      "rank": 4,
+      "reason": "A chronological heat/storage/backup balance answers an understandable question: when does a proposed charging schedule fail to meet heat demand, and what must cover the gap? This has useful Track 3 content and can demonstrate why annual availability alone is insufficient. It needs more implementation and explanation than WIN-03 but remains credible within the stated scope.",
+      "blocker": "An attractive result can come entirely from generous assumed availability, storage power or fuel supply. Stored thermal energy must be distinguished from useful delivered heat and required charging electricity.",
+      "vote_change_test": "Retain support if identical annual available hours arranged differently produce different backup or unmet-heat outcomes, with explicit power limits, losses and end-of-run storage accounting. Downgrade if a free initial store or universal 85% access silently supplies the result."
+    },
+    {
+      "id": "WIN-08",
+      "vote": "oppose",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 5,
+      "rank": 9,
+      "reason": "The synthetic readiness workflow is straightforward and defensible, but its domain value is largely untested form processing. Without access to actual workflow rules, it is hard to show a consequential improvement over a generic dossier checklist. Removing queue-cleansing and capacity claims is correct; it also leaves a weaker hackathon proposition than the higher-ranked options.",
+      "blocker": "There is no verified request schema, accepted reviewer decision or documented bottleneck showing that this missing-evidence workflow is the useful next product. High software feasibility does not establish useful administrative impact.",
+      "vote_change_test": "Reconsider to conditional if public application requirements can anchor a specific completeness decision and an operator or applicant task validates a concrete benefit, including a false-positive case. No live customer data or rights removal is required to pass that test."
+    },
+    {
+      "id": "WIN-09",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 5,
+      "reason": "Comparing a few illustrative designs while preserving concerns and producing a consultation summary is a coherent end-to-end web product. It fits the human part of Track 4, is understandable in a short demo and avoids the modelling load of WIN-02. Its uncertain point is uptake, not whether the bounded interaction can be delivered.",
+      "blocker": "A visual preference tool can suppress disagreement or suggest that participants control choices which remain illustrative. A prettier mockup is not evidence of better participation or fewer objections.",
+      "vote_change_test": "Retain support if a brief usability exercise lets users identify what is changeable, record an unresolved concern and find it unchanged in the export. Downgrade if the summary flattens minority views into approval or implies that an illustrative choice is an authorized commitment."
+    },
+    {
+      "id": "WIN-10",
+      "vote": "oppose",
+      "confidence": 3,
+      "evidence_readiness": 4,
+      "build_feasibility": 4,
+      "rank": 8,
+      "reason": "The bounded hourly comparison is feasible and the Dalen pilot supplies local motivation. However, replacing electric heat with fuel predictably lowers electrical demand; without a sharper decision, the demo risks rediscovering that trade-off through chosen assumptions. WIN-07 makes chronological limits and unmet demand more distinctive, while WIN-03 has a clearer prospective user action.",
+      "blocker": "No specific comparison threshold or user decision makes this more than a sensitivity calculator. A simplified comfort proxy can conceal which service is being sacrificed for the lower electric peak.",
+      "vote_change_test": "Reconsider to support if the demo identifies a non-obvious switch boundary under equal delivered heat and explicit comfort, fuel and cost assumptions, including a case where hybrid is not preferred. Do not require or imply hydrogen access or transformer-safety validation."
+    }
+  ],
+  "top_pick": "WIN-03",
+  "runner_up": "WIN-01"
+}

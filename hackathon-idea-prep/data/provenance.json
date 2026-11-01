@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "source": "data/hackathon_review_votes.json",
+      "snapshot": "data/astra-votes.json",
+      "sha256": "d28db5367735ab5ac0a3caeab445e1c42d65da3bb1eb85db35aebdb813eac95c"
+    },
+    {
+      "source": "data/hackathon_review_votes_argon.json",
+      "snapshot": "data/argon-votes.json",
+      "sha256": "e47634a4062f3e8b60ebd585fe650de0de6fbe887c6092afc17403f097f9fe52"
+    },
+    {
+      "source": "data/hackathon_review_votes_fable.json",
+      "snapshot": "data/fable-votes.json",
+      "sha256": "c4a1692da2a913b2f022c8255da438a8e3ff3281f639bebd76a18a3cf6c2cdaa"
+    },
+    {
+      "source": "data/enexis_hs_ms_stations_ip2026_matrix.csv",
+      "snapshot": "data/stations.json",
+      "sha256": "90e44112dd76d4fe907c984510ebc6f633d3fc6c4ade8c7ec38c41a69d4ba9e4",
+      "method": "Exact row subset; original field strings retained; id derived from demand bottleneck ID."
+    }
+  ],
+  "review_date": "2026-10-30",
+  "runtime": "Offline; fixtures are illustrative and do not create operational rights."
+}

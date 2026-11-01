@@ -1,6 +1,6 @@
 # Accessibility Conformance Statement (`ACCESSIBILITY.md`)
 
-The **Enexis Grid Congestion Interactive GIS & AC DistFlow Workbench** ([`index.html`](./index.html)) and all six standalone applications in [`pages/`](./pages) are engineered and tested against **WCAG 2.2 Level AA** and **EN 301 549** technical requirements.
+The **Enexis Grid Congestion Interactive GIS & AC DistFlow Workbench** ([`index.html`](./index.html)) and all seven standalone applications in [`pages/`](./pages) are engineered and tested against **WCAG 2.2 Level AA** and **EN 301 549** technical requirements.
 
 ---
 

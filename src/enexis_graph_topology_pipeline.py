@@ -1,14 +1,15 @@
 """
 Enexis Netbeheer Multi-Voltage Spatial Graph Reconstruction, Radial DistFlow Reconfiguration
-& Grootverbruiker Process-CO2 Triangulation Pipeline (v2.0 — Post-Adversarial Audit)
+& Illustrative Industrial Electrification Pipeline
 =============================================================================================
 Coordinate Reference System: EPSG:28992 (Amersfoort / RD New - Rijksdriehoeksstelsel)
 
-This module implements the four-layer data fusion, mathematical graph modeling, radial
-DistFlow switch reconfiguration, and process-CO2-corrected industrial triangulation pipeline
-described in Section 2 & Section 3 of the Enexis Grid Congestion Technical Report (v2.0):
+This module contains prototype GIS ingestion and illustrative engineering calculations.
+The executable benchmark uses authored topology, loads and cable parameters; it is not
+a reconstruction or validation of Enexis's operational Zwolle network. Industrial and
+thermal results are conditional scenarios, not measured facility loads or failure forecasts.
 
-  1. Ingestion & O(|E|) Spatial-Index Planarization of Enexis Open Asset Data
+  1. Prototype endpoint snapping of supplied Enexis-style asset geometries
      (`Liggingsgegevens elektriciteitsnet`) across all six GIS sub-layers (`HS_MS_station`,
      `MS_station`, `MS_verbinding`, `MS_LS_station`, `LS_station`, `LS_verbinding`).
   2. Multi-Root Super-Source Spanning Forest & Cyclomatic Number Verification:
@@ -17,8 +18,8 @@ described in Section 2 & Section 3 of the Enexis Grid Congestion Technical Repor
      multi-root cyclomatic identity:
          nu(G_hat_phys) = |E_MS| - |V_MS| + |V_{HS/MS}| = |E_open|
   3. Executable Radial DistFlow Backward/Forward Sweep & Dynamic `Netopeningen`
-     Switch Reconfiguration Benchmark on a coupled 10 kV Enexis MS ring between
-     Zwolle Hessenweg (`ZLH`) and Zwolle Frankhuis (`ZLF`).
+     switch reconfiguration benchmark on a synthetic 10 kV ring using
+     Zwolle Hessenweg (`ZLH`) and Zwolle Frankhuis (`ZLF`) as illustrative root labels.
   4. Privacy-Preserving Grootverbruiker (>3x80A) Load Triangulation with explicit
      deduction of non-fuel process/calcination/feedstock CO2 (`psi_proc_k`) and
      fuel-specific emission factors (`EF_fuel_k`).
@@ -61,12 +62,12 @@ except ImportError:
 
 
 # ============================================================================
-# 1. PHYSICAL & ELECTRICAL CONSTANTS (ENEXIS STANDARD BUILDING BLOCKS)
+# 1. ASSUMED ELECTRICAL PARAMETERS FOR THE ILLUSTRATIVE BENCHMARK
 # ============================================================================
 
 CRS_RD_NEW = "EPSG:28992"
 
-# Standard underground XLPE/PILC cable electrical parameters per km (10 kV & 20 kV)
+# Representative assumed cable parameters; not verified Enexis asset/nameplate data.
 STANDARD_MS_CABLE_IMPEDANCE = {
     "10kV_MS_T_240Al": {"r_ohm_per_km": 0.125, "x_ohm_per_km": 0.085, "i_max_a": 410.0, "s_nom_mva": 7.10},
     "10kV_MS_D_150Al": {"r_ohm_per_km": 0.206, "x_ohm_per_km": 0.092, "i_max_a": 305.0, "s_nom_mva": 5.28},
@@ -294,8 +295,11 @@ def solve_radial_distflow(
     tol_pu: float = 1e-10,
 ) -> RadialDistFlowResult:
     """
-    Solves exact radial AC branch power flow (Baran & Wu / Farivar & Low DistFlow
-    backward/forward sweep) across a multi-root radial forest rooted at V_{HS/MS}.
+    Iterates balanced radial AC branch-flow equations using backward/forward sweeps.
+    This omits phase unbalance, shunts, controls and protection. Exactness describes
+    the unrelaxed equations, not verified field accuracy or guaranteed convergence.
+    The 0.25 squared-voltage floor and iteration limit are numerical safeguards;
+    results that activate them require separate convergence/feasibility assessment.
 
     Equations (in per-unit on S_base = 10 MVA and per-tree nominal root voltage
     V_base = V_nom(root(j)) -> Z_base(j) = V_base^2 / S_base, e.g. 10 Ohm at 10 kV
@@ -450,25 +454,25 @@ def solve_radial_distflow(
 
 def run_enexis_ms_reconfiguration_benchmark() -> Dict[str, RadialDistFlowResult]:
     """
-    Demonstrates dynamic `netopeningen` switch reconfiguration on a stylized canonical
-    `7.30 km` 10 kV Enexis MS transport/distribution ring coupling two HS/MS roots:
+    Demonstrates dynamic `netopeningen` on a synthetic `7.30 km` 10 kV ring.
+    Loads, intermediate buses, cable ratings and lengths are authored inputs. Root
+    coordinates use the project's geocoded station anchors, not an electrical model:
       - Station `ZLH` (Zwolle Hessenweg, OSM switchyard way/1210561778: RD 209255.7, 505126.7)
       - Station `ZLF` (Zwolle Frankhuis, OSM switchyard way/165894267: RD 200961.3, 504055.0)
 
     Note on physical corridor vs. canonical feeder benchmark:
       - The physical Euclidean chord between the `ZLH` and `ZLF` 110/10 kV switchyards is
         `8.363 km` (`~11.04 km` routed trench length at `1.32x` urban tortuosity), and
-        live switching across separate TenneT 110 kV pockets (`Zwolle Hessenweg` vs. Red-locked
-        `Zwolle West` at `128.7%` peak utilization) requires upstream TSO headroom clearance plus
-        `ANSI 25` synchro-check relays or a back-to-back SiC Soft Open Point (`SOP`) — enforced
-        explicitly in `evaluate_reconfiguration_guardrails()`.
+        neither the `1.32x` route factor nor the example upstream loading/angle is measured.
+        `evaluate_reconfiguration_guardrails()` illustrates selected constraints; it does not
+        provide operational clearance or a complete switching/protection study.
       - Segment impedances here are held on the canonical `7.30 km` benchmark ring (`1.4 + 1.1 +
         1.2 + 1.3 + 1.2 + 1.1 km`) for exact analytical reproducibility across `SOL-07`/`RND-04`:
         1. Baseline static `netopening` (`E_TIE_4_5` open): `ZLH` feeds `N1`..`N4`, overloading
-           feeder `E_ZLH_1` at `112.8%` (`204.0 kW` I^2*R loss, `V_min = 0.9613 p.u.`).
+           feeder `E_ZLH_1` at `112.8%` (`204.0 kW` I^2*R loss, `V_min = 0.9586 p.u.`).
         2. Reconfigured optimal `netopening` (`E_RING_2_3` open, `E_TIE_4_5` closed): shifts `N3`
            and `N4` (`3.4 MW`) to `ZLF`, dropping peak loading to `67.5%` and cutting I^2*R loss
-           by `-53.4%` (`95.0 kW`, `V_min = 0.9854 p.u.`).
+           by `-53.4%` (`95.0 kW`, `V_min = 0.9813 p.u.`).
     """
     spec_t = STANDARD_MS_CABLE_IMPEDANCE["10kV_MS_T_240Al"]
     spec_d = STANDARD_MS_CABLE_IMPEDANCE["10kV_MS_D_150Al"]
@@ -529,7 +533,7 @@ def run_enexis_ms_reconfiguration_benchmark() -> Dict[str, RadialDistFlowResult]
 
 @dataclass
 class ReconfigurationGuardrailResult:
-    """Operational TSO-DSO & protection guardrails for live MS ring tie-switch closure."""
+    """Illustrative guardrail flags; not operational switching authorization."""
 
     is_cleared_for_live_close: bool
     requires_ansi25_or_sop: bool
@@ -552,15 +556,17 @@ def evaluate_reconfiguration_guardrails(
     has_sic_sop_converter: bool = False,
 ) -> ReconfigurationGuardrailResult:
     """
-    Validates operational preconditions before shifting MS load across HS/MS roots
-    (e.g., `ZLH -> ZLF` across TenneT 110 kV `Zwolle Hessenweg` vs. Red-locked `Zwolle West`):
+    Evaluates a few illustrative preconditions for transfer between abstract roots.
+    Default 128.7% loading, 4.2-degree angle and 0.5-degree threshold are scenario
+    assumptions. Protection coordination, short-circuit studies, actual topology,
+    transfer sequences and operator authorization remain outside this function.
 
       1. Upstream TSO pocket headroom: blocks firm load transfer into an already overloaded
-         TenneT 110/150 kV pocket (`utilization_pct >= 100%`) unless decoupled via a SiC SOP
-         with coordinated TSO redispatch.
+         upstream pocket (`utilization_pct >= 100%`). An SOP does not create upstream
+         capacity; this function continues to block overload even when an SOP is present.
       2. Cross-pocket loop current: if `|phase_angle_diff_deg| > 0.5 deg`, make-before-break
-         tie closure requires either an `ANSI 25` synchro-check relay or a back-to-back SiC SOP
-         to prevent >500 A circulating fault/loop currents.
+         tie closure is flagged for synchronization or controlled coupling assessment.
+         No circulating-current magnitude or fault-current calculation is performed.
       3. Spatial corridor realism: flags wormhole geometries where `routed_ring_km` is shorter
          than the physical Euclidean switchyard chord `||x_src - x_tgt||_2`.
     """
@@ -603,8 +609,8 @@ def evaluate_reconfiguration_guardrails(
 
 class EnexisSpatialGraphBuilder:
     """
-    Constructs a multi-voltage attributed mathematical multigraph G = (V, E) from
-    Enexis `Liggingsgegevens elektriciteitsnet` and NBNL `Capaciteitskaart`.
+    Prototype graph from supplied station and cable geometries. Geographic proximity
+    does not establish electrical connectivity, switch state or protection boundaries.
     """
 
     def __init__(self, config: Optional[EnexisGraphConfig] = None) -> None:
@@ -660,9 +666,10 @@ class EnexisSpatialGraphBuilder:
         ms_cables_gdf: "gpd.GeoDataFrame",
     ) -> "nx.MultiGraph":
         """
-        Constructs multigraph G = (V, E) using SpatialGridIndex2D O(|E|) endpoint snapping,
-        preserving parallel MS-T trunk feeders (`nx.MultiGraph`) and unpacking multi-branch
-        `MultiLineString` T-joint geometries instead of dropping 3-branch junctions.
+        Constructs a multigraph using nearest-station endpoint snapping and assumed
+        impedances. Parallel accepted edges are retained. No junction nodes are created;
+        segments whose endpoints lack a nearby station are skipped. This is not complete
+        electrical planarization or a verified reconstruction of branched T-joints.
         """
         if nx is None:
             raise ImportError("networkx is required for graph construction.")
@@ -773,16 +780,17 @@ def triangulate_facility_electrification_mw(
     sde_eboiler_plus_hp_mw: float = 0.0,
 ) -> Dict[str, float]:
     """
-    Computes process-CO2-corrected thermal fuel input and projected electrical peak load
-    addition for a single industrial facility or cluster:
+    Computes a conditional thermal fuel-replacement estimate for supplied facility inputs:
 
         E_fuel_GJ = ((1 - psi_proc) * M_CO2_total_kg) / EF_fuel_kg_per_GJ
         P_th_MW   = (E_fuel_GJ * eta_th) / (3.6 * H_op)
         Delta P_elec_MW = max(P_th_MW / COP_process, P_SDE_eboiler_MW + P_SDE_hp_MW)
 
-    Supports sub-unity electro-chemical conversion efficiencies (`0.50 <= COP_process < 1.0`,
-    e.g. `eta_LHV = 0.68` PEM/alkaline electrolyzers) as well as seasonal campaign operating
-    hours (`H_op = 3,200 h/yr` for sugar-beet and potato-starch autumn/winter campaigns).
+    CO2 input is kg/year, emission factor kg/GJ, and 1 MWh = 3.6 GJ. Dividing by
+    operating hours produces average demand during those hours, not a measured peak.
+    Taking the maximum with an SDE input is an illustrative aggregation rule. The code
+    accepts sub-unity conversion factors, but a chemical/feedstock process requires its
+    own material and energy balance; replacing a heat-pump COP is not sufficient.
     """
     psi = min(max(process_co2_fraction_psi, 0.0), 0.95)
     ef = max(fuel_ef_kg_per_gj, 1.0)
@@ -812,9 +820,10 @@ def audit_industrial_clusters_triangulation(
     cluster_rows: Iterable[Dict[str, str]],
 ) -> Dict[str, object]:
     """
-    Actively evaluates `process_co2_fraction_psi` and `fuel_ef_kg_per_gj` across all 20
-    industrial clusters, quantifying process-CO2 bias removal, seasonal agro-campaign
-    winter peaking (`3,200 h/yr` vs `8,000 h/yr`), and Enexis MS vs N.V. RENDO enclave splits.
+    Summarizes authored cluster scenarios. The inverse mapping below starts from
+    assumed added MW, not source CO2 observations: its bias metric is a sensitivity
+    calculation, not independently verified avoided error. Seasonal and operator splits
+    likewise depend on the CSV assumptions and are not verified coincident network loads.
     """
     rows = list(cluster_rows)
     total_add_mw = 0.0
@@ -866,7 +875,7 @@ def audit_industrial_clusters_triangulation(
 
 @dataclass
 class DunkelflauteThermalResult:
-    """IEC 60076-7 ONAN MV/LV distribution transformer 72-hour Dunkelflaute aging summary."""
+    """Illustrative thermal scenario; legacy field names do not imply failure prediction."""
 
     mode: str
     peak_top_oil_c: float
@@ -885,17 +894,23 @@ def simulate_iec60076_dunkelflaute_aging(
     dt_minutes: int = 5,
 ) -> DunkelflauteThermalResult:
     """
-    Integrates the IEC 60076-7 two-time-constant ONAN mineral-oil transformer thermal
-    model (`tau_oil = 180 min`, `tau_w = 7 min`) and Kraft-paper thermal aging rate
+    Integrates a simplified IEC-inspired thermal scenario with assumed parameters
+    (`tau_oil = 180 min`, `tau_w = 7 min`) and conventional-paper relative aging rate
     `V(theta_hs) = 2^((theta_hs - 98.0) / 6.0)` across a 72-hour `-10 C` freezing
-    `Dunkelflaute` inside an enclosed Dutch concrete `compactstation`:
+    event. No asset calibration, measured weather/load input or insulation moisture
+    model is provided; enclosure heating is an assumed constant:
 
       - `bivalent_hybrid_gas_cutover=False`: COP collapse + resistive `bijstook` + EV
         evening coincidence sustain `1.18 p.u.` frost baseload and `1.72 p.u.` evening peaks
         (`17:00-21:00`), ratcheting Day-3 oil temperature and driving winding hot-spots past
-        the `140 C` free-gas bubble flashover threshold.
-      - `bivalent_hybrid_gas_cutover=True`: automatic hybrid gas boiler cutover below `-2 C`
-        caps LV transformer loading at `0.78 p.u.`, holding hot-spots safely below `85 C`.
+        a `140 C` comparison threshold. Exceedance does not prove bubbles or flashover.
+      - `bivalent_hybrid_gas_cutover=True`: selects a prescribed lower load profile
+        capped at `0.78 p.u.`; this function does not model heat demand, gas consumption,
+        or an automatic outdoor-temperature cutover controller.
+
+    Equivalent aging is a relative exposure metric, not measured remaining life or
+    a forecast of transformer burnout. The legacy result key containing `bubble_limit`
+    is retained for callers but means only hours above the chosen comparison threshold.
     """
     dt_h = dt_minutes / 60.0
     tau_oil_h = 3.0
@@ -907,7 +922,7 @@ def simulate_iec60076_dunkelflaute_aging(
     wind_exp_m = 1.6
 
     eff_amb_c = ambient_temp_c + compactstation_enclosure_delta_k
-    # Initial steady-state oil rise at pre-event 0.85 p.u. winter load
+    # Assumed initial oil rise; mode-dependent initial load and 0.85 scaling factor.
     k0 = 0.70 if bivalent_hybrid_gas_cutover else 1.15
     dtheta_oil = dtheta_oil_r * (((1.0 + loss_ratio_r * k0 * k0) / (1.0 + loss_ratio_r)) ** oil_exp_n) * 0.85
     dtheta_hs = dtheta_hs_r * (k0 ** wind_exp_m)

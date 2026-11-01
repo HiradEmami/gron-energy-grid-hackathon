@@ -2,7 +2,7 @@
 Self-Contained WebGL + GLSL 3D Dutch Grid Congestion Engine (`CONGESTION_3D_ENGINE_JS`).
 
 Zero external CDN dependencies, strict CSP compliant, 60 FPS MSAA WebGL with:
-  1. Calibrated 24-hour Dutch sectoral feeder balance, IEC 60076-7 Top-Oil/Hot-Spot ODE & energy-conserving 48 MWh BESS
+  1. Illustrative 24-hour sectoral feeder balance, simplified thermal response & 48 MWh BESS scenario
   2. Lit 3D architectural mesh shader (5 studio lighting atmospheres + sun/moon + GI + fog + Fresnel rim)
   3. Per-feeder 3D catenary & underground power-tube shader (`uLinkDir[10]`, `uLinkSpeed[10]`, `uLinkLoad[10]` + fog)
   4. Volumetric halo shader (daylight-safe alpha vs dark-mode HDR additive) & 3D ground selection ring
@@ -24,7 +24,7 @@ CONGESTION_3D_ENGINE_JS = r"""
   let delightCtrl = null;
 
   // ==========================================================================
-  // 1. CALIBRATED 24-HOUR SECTORAL FEEDER, IEC 60076-7 ODE & BESS PHYSICS
+  // 1. ILLUSTRATIVE FEEDER SCENARIO; NOT MEASURED TELEMETRY OR A VALIDATED GRID MODEL
   // ==========================================================================
   const state = {
     lang: 'en-nl',
@@ -70,7 +70,7 @@ CONGESTION_3D_ENGINE_JS = r"""
     let oilC = 44.0;
     let steps = [];
 
-    // 2 periodic 24-hour passes (96 half-hour steps) for diurnal steady-state BESS SoC & IEC 60076-7 Top-Oil
+    // Two illustrative daily passes; no convergence guarantee or asset calibration.
     for (let passIdx = 0; passIdx < 2; passIdx++) {
       const prevStep0Bess = steps.length > 0 ? steps[0].bessMw : 0.0;
       steps = [];
@@ -111,7 +111,7 @@ CONGESTION_3D_ENGINE_JS = r"""
           indMw = indMw * (1.0 - 0.19 * eveW) + dScale * 4.0 * nightW;
         }
 
-        // 2) Spitsstrook dynamic N-1 (+15% firm rating) + CBC solar curtailment cap
+        // 2) Assumed +15% usable-capacity scenario and solar cap; not verified firm/N-1 capability.
         const firmCap = mit.spitsstrook ? 115.0 : 100.0;
         const utilPvEff = mit.spitsstrook ? Math.min(utilPvMw, 68.0) : utilPvMw;
 
@@ -139,7 +139,7 @@ CONGESTION_3D_ENGINE_JS = r"""
           }
         }
 
-        // 4) AC DistFlow netopening reconfiguration: transfers overloaded radial ring load to adjacent feeder
+        // 4) Assumed 11.5% feeder transfer; no AC DistFlow solution is evaluated in this 3D model.
         const rawDemand = indMw + smeMw + evMw + resGrossMw + Math.max(0.0, bessMw);
         const rawGen = rooftopPvMw + utilPvEff + windMw + Math.max(0.0, -bessMw);
         const netBeforeTie = rawDemand - rawGen;
@@ -148,7 +148,7 @@ CONGESTION_3D_ENGINE_JS = r"""
 
         const physicalLoadingPct = (Math.abs(netFlow) / firmCap) * 100.0;
 
-        // IEC 60076-7 Top-Oil thermal inertia ODE (ambient + no-load core loss + K^1.55 copper loss)
+        // Simplified first-order thermal illustration; not an IEC 60076-7 compliance calculation.
         const ambC = 12.0 + 6.0 * sScale + 3.0 * sunElev;
         const ssOilC = ambC + 19.5 + 50.5 * Math.pow(physicalLoadingPct / 100.0, 1.55);
         if (i < 48) {
@@ -157,7 +157,7 @@ CONGESTION_3D_ENGINE_JS = r"""
         }
         const hotSpotC = oilC + 14.5 * Math.pow(physicalLoadingPct / 100.0, 1.6);
 
-        // LV 0.4 kV Feeder voltage (nominal 230 V; EN 50160 statutory band 207 V .. 253 V)
+        // Authored linear voltage proxy. 207/253 V are comparison levels, not instant trip settings.
         const resNetMw = resGrossMw - rooftopPvMw;
         const lvVolt = 230.0 - netFlow * 0.142 - resNetMw * 0.195;
 
@@ -348,6 +348,14 @@ CONGESTION_3D_ENGINE_JS = r"""
     return out;
   }
 
+  // Orthographic projection for the sun's shadow camera (column-major, like the other helpers).
+  function mat4Ortho(l, r, b, t, n, f) {
+    const o = new Float32Array(16);
+    o[0] = 2 / (r - l); o[5] = 2 / (t - b); o[10] = -2 / (f - n);
+    o[12] = -(r + l) / (r - l); o[13] = -(t + b) / (t - b); o[14] = -(f + n) / (f - n); o[15] = 1;
+    return o;
+  }
+
   function mat4LookAt(eye, center, up) {
     let zx = eye[0] - center[0], zy = eye[1] - center[1], zz = eye[2] - center[2];
     let len = Math.hypot(zx, zy, zz) || 1;
@@ -459,9 +467,9 @@ CONGESTION_3D_ENGINE_JS = r"""
       let bestZone = null;
       let bestT = 1e9;
       for (const z of ZONES_DATA) {
-        const ocx = pNear[0] - z.pos[0];
+        const ocx = pNear[0] - wpos(z)[0];
         const ocy = pNear[1] - (z.pos[1] * 0.65);
-        const ocz = pNear[2] - z.pos[2];
+        const ocz = pNear[2] - wpos(z)[2];
         const rad = (z.radius || 6.0) * 0.86;
         const b = ocx * dx + ocy * dy + ocz * dz;
         const c = (ocx * ocx + ocy * ocy + ocz * ocz) - rad * rad;
@@ -480,7 +488,7 @@ CONGESTION_3D_ENGINE_JS = r"""
     // Screen-space projected fallback for edge grazing clicks
     let hitZone = null, bestD = 46.0;
     for (const z of ZONES_DATA) {
-      const sp = projectWorldToScreen(mvp, z.pos[0], z.pos[1], z.pos[2], width, height);
+      const sp = projectWorldToScreen(mvp, wpos(z)[0], z.pos[1], wpos(z)[2], width, height);
       if (sp) {
         const d = Math.hypot(sp.x - mx, sp.y - my);
         if (d < bestD) { bestD = d; hitZone = z; }
@@ -491,8 +499,12 @@ CONGESTION_3D_ENGINE_JS = r"""
 
   // Vertex layout for LIT_MESH: [x, y, z, nx, ny, nz, r, g, b, emissive, zoneIdx] = 11 floats
   class MeshBuilder {
+    // ox/oz shift everything added afterwards; asset modules use it (via api.at) to move a zone's content
+    // to its spread anchor without rewriting the zone's own coordinates.
     constructor() {
       this.verts = [];
+      this.ox = 0;
+      this.oz = 0;
     }
     pushTri(p1, p2, p3, col, emis, zIdx, customNormal) {
       let nx, ny, nz;
@@ -508,7 +520,7 @@ CONGESTION_3D_ENGINE_JS = r"""
         nx /= l; ny /= l; nz /= l;
       }
       for (const p of [p1, p2, p3]) {
-        this.verts.push(p[0], p[1], p[2], nx, ny, nz, col[0], col[1], col[2], emis, zIdx);
+        this.verts.push(p[0] + this.ox, p[1], p[2] + this.oz, nx, ny, nz, col[0], col[1], col[2], emis, zIdx);
       }
     }
     pushQuad(p1, p2, p3, p4, col, emis = 0.0, zIdx = -1) {
@@ -538,12 +550,12 @@ CONGESTION_3D_ENGINE_JS = r"""
       this.pushTri(a0, b0, r0, col, emis, zIdx);
       this.pushTri(b1, a1, r1, col, emis, zIdx);
       if (pvSide) {
-        const pvCol = [0.09, 0.22, 0.48];
+        const pvCol = [0.11, 0.17, 0.30];
         const p0 = [cx - hx * 0.82, yBase + roofH * 0.22 + 0.06, cz + hz * 0.78];
         const p1 = [cx + hx * 0.82, yBase + roofH * 0.22 + 0.06, cz + hz * 0.78];
         const p2 = [cx + hx * 0.82, yBase + roofH * 0.86 + 0.06, cz + hz * 0.14];
         const p3 = [cx - hx * 0.82, yBase + roofH * 0.86 + 0.06, cz + hz * 0.14];
-        this.pushQuad(p0, p1, p2, p3, pvCol, 0.15, zIdx);
+        this.pushQuad(p0, p1, p2, p3, pvCol, 0.03, zIdx);
       }
     }
     addCylinder(cx, y0, cz, rBot, rTop, h, segs, col, emis = 0.0, zIdx = -1) {
@@ -555,8 +567,23 @@ CONGESTION_3D_ENGINE_JS = r"""
         const b1 = [cx + c1 * rBot, y0, cz + s1 * rBot];
         const t1 = [cx + c1 * rTop, y0 + h, cz + s1 * rTop];
         const t0 = [cx + c0 * rTop, y0 + h, cz + s0 * rTop];
-        this.pushQuad(b0, b1, t1, t0, col, emis, zIdx);
+        // Wound so the computed normal points outward (it used to point into the mesh).
+        this.pushQuad(b1, b0, t0, t1, col, emis, zIdx);
         this.pushTri([cx, y0 + h, cz], t0, t1, col, emis, zIdx, [0, 1, 0]);
+      }
+    }
+    // Faceted low-poly sphere (flat normals per triangle), used for stylized tree crowns and tanks.
+    addSphere(cx, cy, cz, r, rings, segs, col, emis = 0.0, zIdx = -1, squash = 1.0) {
+      const pt = (i, j) => {
+        const v = (i / rings) * Math.PI, u = (j / segs) * Math.PI * 2;
+        return [cx + Math.sin(v) * Math.cos(u) * r, cy + Math.cos(v) * r * squash, cz + Math.sin(v) * Math.sin(u) * r];
+      };
+      for (let i = 0; i < rings; i++) {
+        for (let j = 0; j < segs; j++) {
+          const a = pt(i, j), b = pt(i + 1, j), c = pt(i + 1, j + 1), d = pt(i, j + 1);
+          if (i > 0) this.pushTri(a, d, c, col, emis, zIdx);
+          if (i < rings - 1) this.pushTri(a, c, b, col, emis, zIdx);
+        }
       }
     }
     addRing(cx, y0, cz, rInner, rOuter, segs, col, emis = 0.85, zIdx = -1) {
@@ -628,6 +655,13 @@ CONGESTION_3D_ENGINE_JS = r"""
           for (const [p, uVal] of [[r00, a[3]], [r01, a[3]], [r11, b[3]], [r00, a[3]], [r11, b[3]], [r10, b[3]]]) {
             out.push(p[0], p[1], p[2], uVal * lnk.pulseRepeats, 1.0, lIdx);
           }
+          // End caps, so a tube that starts inside a yard or kiosk never shows a hollow hexagon.
+          const caps = [];
+          if (i === 0) caps.push([a, r00, r01]);
+          if (i === steps - 1) caps.push([b, r10, r11]);
+          caps.forEach(([c, p0, p1]) => {
+            for (const p of [c, p0, p1]) out.push(p[0], p[1], p[2], c[3] * lnk.pulseRepeats, 1.0, lIdx);
+          });
         }
       }
     });
@@ -640,18 +674,56 @@ CONGESTION_3D_ENGINE_JS = r"""
   const ZONE_INDEX_MAP = {};
   ZONES_DATA.forEach((z, idx) => { ZONE_INDEX_MAP[z.id] = idx; });
 
-  const WIND_TURBINES = [
+  // Spread layout: zones move outward by SPREAD while objects keep their size, so the map breathes.
+  // wpos() is a zone's rendered position; DELTA[id] is how far its content moves from the data coordinates.
+  const SPREAD = 1.45;
+  const MAP = Object.freeze({ w: 124, d: 112 });
+  const wpos = z => [z.pos[0] * SPREAD, z.pos[1], z.pos[2] * SPREAD];
+  const DELTA = Object.freeze(Object.fromEntries(ZONES_DATA.map(z => [z.id, [z.pos[0] * (SPREAD - 1), z.pos[2] * (SPREAD - 1)]])));
+  const LAYOUT = Object.freeze({
+    highwayZ: 28.4,
+    townStreetZ: 40.0,
+    canalZ: -8.8,
+    canal2X: 31.0,
+    northRoadX: 4.5 * SPREAD,
+    ringGap: [2.5 * SPREAD - 2.4, 2.5 * SPREAD + 2.4]
+  });
+  // Triangles each asset module added (or why it failed); read with Congestion3DDev.assets().
+  const ASSET_STATS = {};
+  // Shared palette for the asset modules.
+  const PALETTE = Object.freeze({
+      grass: [0.45, 0.63, 0.34],
+      road: [0.31, 0.33, 0.38], walk: [0.76, 0.75, 0.71], mark: [0.96, 0.94, 0.86],
+      water: [0.27, 0.58, 0.77], bank: [0.66, 0.62, 0.50],
+      trunk: [0.47, 0.34, 0.23],
+      leaf: [[0.34, 0.59, 0.29], [0.42, 0.66, 0.31], [0.29, 0.51, 0.27], [0.50, 0.69, 0.33]],
+      wall: [[0.82, 0.46, 0.33], [0.74, 0.40, 0.31], [0.88, 0.60, 0.42], [0.93, 0.87, 0.75], [0.66, 0.36, 0.30]],
+      roof: [[0.33, 0.35, 0.42], [0.74, 0.33, 0.25], [0.27, 0.29, 0.34], [0.58, 0.28, 0.22]],
+      win: [1.0, 0.90, 0.68], winDark: [0.30, 0.37, 0.46], door: [0.38, 0.25, 0.19],
+      glass: [0.90, 0.88, 0.80], shed: [0.80, 0.82, 0.85], band: [0.30, 0.52, 0.80]
+    });
+
+  const RAW_TURBINES = [
     { x: -23.0, z: -17.5, h: 11.2, phase: 0.0 },
     { x: -17.0, z: -19.2, h: 10.6, phase: 2.1 },
-    { x: -11.5, z: -17.8, h: 10.2, phase: 4.2 }
+    { x: -11.5, z: -17.8, h: 10.2, phase: 4.2 },
+    // Outer wind farm (scenery; the simulation's wind feeder starts at the second turbine above).
+    { x: -31.0, z: -15.0, h: 11.0, phase: 1.1 },
+    { x: -37.0, z: -24.5, h: 10.8, phase: 3.3 },
+    { x: -24.5, z: -29.5, h: 10.4, phase: 5.0 }
   ];
+  // The first three stand in the TenneT zone and move with it; the outer farm spreads with the map.
+  const WIND_TURBINES = RAW_TURBINES.map((t, i) => (i < 3
+    ? { ...t, x: t.x + DELTA.tennet_ehv[0], z: t.z + DELTA.tennet_ehv[1] }
+    : { ...t, x: t.x * SPREAD, z: t.z * SPREAD }));
 
-  const POWER_LINKS = [
+  const RAW_LINKS = [
     // 0: Wind -> Pylon 1 -> 1: Pylon 2 -> HS/MS Substation (Overhead 380/150 kV)
     { p0: [-17.0, 10.4, -19.2], ctrl: [-15.5, 9.2, -14.5], p1: [-14.0, 8.8, -10.5], radius: 0.14, pulseRepeats: 4.0, kind: 'wind' },
     { p0: [-14.0, 8.8, -10.5],  ctrl: [-8.5, 6.8, -6.2],   p1: [-2.8, 4.4, -2.5],   radius: 0.17, pulseRepeats: 5.0, kind: 'ehv' },
     // 2: Substation <-> Solar Park (10/20 kV Renewable Feeder - reverses strongly on sunny midday, 0 at night!)
-    { p0: [-0.8, 0.35, -2.2],   ctrl: [7.0, 0.25, -10.0],  p1: [14.8, 0.45, -15.2], radius: 0.16, pulseRepeats: 6.0, kind: 'solar' },
+    // Bowed west so it crosses the main canal at x ≈ 1.1, clear of both bridges.
+    { p0: [-0.8, 0.35, -2.2],   ctrl: [0.0, 0.25, -13.0],  p1: [14.8, 0.45, -15.2], radius: 0.16, pulseRepeats: 6.0, kind: 'solar' },
     // 3: Substation -> Heavy Industrial Cluster
     { p0: [-3.4, 0.35, -0.8],   ctrl: [-11.0, 0.25, 3.0],  p1: [-18.2, 0.45, 7.8],  radius: 0.17, pulseRepeats: 6.0, kind: 'ind' },
     // 4: Substation <-> MS Ring Switch Vault (Primary MS Feeder A)
@@ -667,75 +739,88 @@ CONGESTION_3D_ENGINE_JS = r"""
     // 9: Existing E-ruimte -> Blocked New-Build Housing Queue
     { p0: [5.2, 0.35, 14.0],    ctrl: [11.5, 0.22, 13.8],  p1: [17.2, 0.38, 13.5],  radius: 0.15, pulseRepeats: 4.5, kind: 'queue' }
   ];
+  // Each link's ends move with the zones they connect; the control point takes the average.
+  const LINK_ZONES = [['tennet_ehv', 'tennet_ehv'], ['tennet_ehv', 'hs_ms_substation'], ['hs_ms_substation', 'solar_park'],
+    ['hs_ms_substation', 'industrial_cluster'], ['hs_ms_substation', 'ms_ring_switch'], ['hs_ms_substation', 'sme_hub'],
+    ['sme_hub', 'ms_ring_switch'], ['ms_ring_switch', 'ev_plaza'], ['ms_ring_switch', 'neighborhood'], ['neighborhood', 'housing_queue']];
+  const POWER_LINKS = RAW_LINKS.map((l, i) => {
+    const a = DELTA[LINK_ZONES[i][0]], b = DELTA[LINK_ZONES[i][1]];
+    return { ...l, p0: [l.p0[0] + a[0], l.p0[1], l.p0[2] + a[1]], p1: [l.p1[0] + b[0], l.p1[1], l.p1[2] + b[1]],
+      ctrl: [l.ctrl[0] + (a[0] + b[0]) / 2, l.ctrl[1], l.ctrl[2] + (a[1] + b[1]) / 2] };
+  });
 
   function buildStaticDioramaMeshes() {
     const main = new MeshBuilder();
     const queue = new MeshBuilder();
     const blade = new MeshBuilder();
+    const car = new MeshBuilder();
     const gtvCage = new MeshBuilder();
     const ring = new MeshBuilder();
+    const moved = [main, queue];
+    // Occupancy for scenery placement: roads and canals as bands, zone footprints as discs, power links as sampled
+    // curves, plus anything a module claims. clear(x, z, r) says whether a disc of radius r fits there.
+    const claims = [];
+    const zoneDiscs = ZONES_DATA.map(z => { const p = wpos(z); return [p[0], p[2], (z.radius || 6) * 0.95]; });
+    const linkPts = [];
+    POWER_LINKS.forEach(l => {
+      for (let t = 0; t <= 1.0001; t += 0.04) {
+        const o = 1 - t;
+        linkPts.push([o * o * l.p0[0] + 2 * o * t * l.ctrl[0] + t * t * l.p1[0], o * o * l.p0[2] + 2 * o * t * l.ctrl[2] + t * t * l.p1[2]]);
+      }
+    });
+    const bands = [
+      ['z', LAYOUT.highwayZ, 2.4, -MAP.w / 2, MAP.w / 2], ['z', LAYOUT.townStreetZ, 1.9, -MAP.w / 2, MAP.w / 2],
+      ['z', LAYOUT.canalZ, 2.0, -MAP.w / 2, MAP.w / 2], ['x', LAYOUT.northRoadX, 1.8, -MAP.d / 2, LAYOUT.highwayZ],
+      ['x', LAYOUT.canal2X, 1.8, -MAP.d / 2, LAYOUT.canalZ], ['x', -24.0, 1.6, LAYOUT.highwayZ, LAYOUT.townStreetZ],
+      ['x', 16.0, 1.6, LAYOUT.highwayZ, LAYOUT.townStreetZ]
+    ];
+    const clear = (x, z, r = 0, opts = {}) => {
+      if (Math.abs(x) > MAP.w / 2 - 1.0 - r || Math.abs(z) > MAP.d / 2 - 1.0 - r) return false;
+      for (const [axis, c, hw, a, b] of bands) {
+        const along = axis === 'z' ? x : z, across = axis === 'z' ? z : x;
+        if (along >= a - r && along <= b + r && Math.abs(across - c) < hw + r) return false;
+      }
+      if (opts.zones !== false && zoneDiscs.some(([zx, zz, R]) => Math.hypot(x - zx, z - zz) < R + r)) return false;
+      if (opts.links !== false && linkPts.some(([lx, lz]) => Math.hypot(x - lx, z - lz) < 0.9 + r)) return false;
+      return !claims.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr + r);
+    };
+    // Asset modules (html_3d_assets_*.py) each get this API. main: static lit scene; queue: translucent queued
+    // buildings; blade: one rotor in local space (spins about z); car: one vehicle in local space (length along x).
+    // at(zoneId) shifts main and queue so a zone's original coordinates land on its spread anchor; shift(dx, dz)
+    // does the same for scenery groups; reset() clears it. Module order: energy, buildings, vehicles, nature, so
+    // scenery placed last (trees, hedges) can fill around everything already claimed.
+    const api = Object.freeze({
+      main, queue, blade, car, MeshBuilder,
+      Z: ZONE_INDEX_MAP, C: PALETTE, SPREAD, MAP, LAYOUT,
+      turbines: WIND_TURBINES,
+      links: POWER_LINKS,
+      zonePos: id => wpos(ZONES_DATA.find(z => z.id === id)),
+      at(id) { const d = DELTA[id] || [0, 0]; moved.forEach(b => { b.ox = d[0]; b.oz = d[1]; }); },
+      shift(dx, dz) { moved.forEach(b => { b.ox = dx; b.oz = dz; }); },
+      reset() { moved.forEach(b => { b.ox = 0; b.oz = 0; }); },
+      clear,
+      claim(x, z, r) { claims.push([x, z, r]); },
+      rng(seed) { let s = (seed >>> 0) || 1; return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296); }
+    });
+    const lib = (typeof window !== 'undefined' && window.G3DAssets) || {};
+    const tris = () => [main, queue, blade, car].reduce((n, b) => n + b.verts.length / 33, 0);
+    ['energy', 'buildings', 'vehicles', 'nature'].forEach(key => {
+      if (typeof lib[key] !== 'function') return;
+      const before = tris();
+      try {
+        lib[key](api);
+        ASSET_STATS[key] = Math.round(tris() - before);
+      } catch (err) {
+        ASSET_STATS[key] = 'failed: ' + (err && err.message);
+        if (typeof console !== 'undefined') console.warn('3D assets: the ' + key + ' module failed; the scene draws without it.', err);
+      }
+      api.reset();
+    });
+    if (!car.verts.length) car.addBox(0, 0.34, 0, 1.55, 0.44, 0.86, [0.92, 0.95, 0.99], 0.35, ZONE_INDEX_MAP['ev_plaza']);
 
-    // Diorama Architectural Plinth, Polder Dykes & Subtle 6m Grid Lines
-    main.addBox(0, -1.35, 0, 54.0, 2.2, 48.0, [0.11, 0.15, 0.22], 0.0, -1);
-    main.addBox(0, -0.14, 0, 52.4, 0.28, 46.4, [0.17, 0.26, 0.21], 0.0, -1);
-    main.addBox(0, 0.24, -22.8, 52.2, 0.48, 0.85, [0.22, 0.31, 0.24], 0.0, -1);
-    for (let gx = -24; gx <= 24; gx += 8) {
-      main.addBox(gx, 0.01, 0, 0.04, 0.02, 46.0, [0.24, 0.33, 0.28], 0.04, -1);
-    }
-    for (let gz = -20; gz <= 20; gz += 8) {
-      main.addBox(0, 0.01, gz, 52.0, 0.02, 0.04, [0.24, 0.33, 0.28], 0.04, -1);
-    }
-
-    // Dutch Polder Canal + Bridge
-    main.addBox(-4.0, 0.02, -8.2, 48.0, 0.06, 2.6, [0.10, 0.32, 0.52], 0.14, -1, 0.12);
-    main.addBox(-1.8, 0.16, -8.0, 3.2, 0.24, 3.4, [0.34, 0.38, 0.44], 0.0, -1, 0.12);
-
-    // Asphalt Highway & Neighborhood Roadways
-    main.addBox(0, 0.03, 19.6, 51.0, 0.06, 2.6, [0.14, 0.16, 0.20], 0.0, -1);
-    for (let x = -22; x <= 22; x += 4.5) {
-      main.addBox(x, 0.07, 19.6, 1.8, 0.02, 0.14, [0.75, 0.78, 0.84], 0.18, -1);
-    }
-    main.addBox(4.5, 0.03, 8.5, 2.0, 0.05, 22.0, [0.17, 0.19, 0.24], 0.0, -1);
-
-    // Zone 1: TenneT EHV Pylons & Wind Tower Masts
-    const zEhv = ZONE_INDEX_MAP['tennet_ehv'];
-    main.addPylon(-14.0, -10.5, 10.2, zEhv);
-    main.addPylon(-7.5, -5.8, 9.4, zEhv);
-    for (const wt of WIND_TURBINES) {
-      main.addCylinder(wt.x, 0.0, wt.z, 0.46, 0.24, wt.h, 10, [0.88, 0.91, 0.95], 0.04, zEhv);
-      main.addBox(wt.x, wt.h + 0.22, wt.z + 0.15, 0.65, 0.58, 1.35, [0.92, 0.94, 0.98], 0.05, zEhv);
-    }
-    // Clean 3-blade rotor with hub cone & 120-deg symmetry
-    blade.addCylinder(0, -0.15, 0.26, 0.28, 0.10, 0.36, 8, [0.94, 0.96, 0.99], 0.08, zEhv);
-    for (let b = 0; b < 3; b++) {
-      const a = (b / 3) * Math.PI * 2;
-      const ca = Math.cos(a), sa = Math.sin(a);
-      const nx = -sa, ny = ca;
-      const r0 = 0.2, r1 = 4.8, w0 = 0.24, w1 = 0.07;
-      const p1 = [ca * r0 - nx * w0, sa * r0 - ny * w0, 0.28];
-      const p2 = [ca * r0 + nx * w0, sa * r0 + ny * w0, 0.24];
-      const p3 = [ca * r1 + nx * w1, sa * r1 + ny * w1, 0.20];
-      const p4 = [ca * r1 - nx * w1, sa * r1 - ny * w1, 0.22];
-      blade.pushQuad(p1, p2, p3, p4, [0.92, 0.95, 0.99], 0.08, zEhv);
-      blade.pushQuad(p2, p1, p4, p3, [0.86, 0.90, 0.96], 0.06, zEhv);
-    }
-
-    // Zone 2: Primary Enexis HS/MS Substation
     const zSub = ZONE_INDEX_MAP['hs_ms_substation'];
-    main.addBox(-2.0, 0.16, -1.5, 9.6, 0.32, 7.8, [0.28, 0.32, 0.38], 0.0, zSub);
-    main.addBox(-4.6, 1.45, -2.6, 3.2, 2.3, 4.2, [0.44, 0.50, 0.58], 0.04, zSub);
-    main.addBox(-4.6, 1.75, -0.46, 2.2, 0.45, 0.08, [0.35, 0.72, 0.98], 0.85, zSub);
-    for (const tz of [-3.0, 0.2]) {
-      main.addBox(-0.6, 1.35, tz, 2.5, 2.1, 1.9, [0.34, 0.39, 0.46], 0.05, zSub);
-      for (let f = -0.9; f <= 0.9; f += 0.45) {
-        main.addBox(-0.6 + f, 1.30, tz + 1.02, 0.14, 1.65, 0.22, [0.26, 0.31, 0.38], 0.0, zSub);
-      }
-      for (const bx of [-1.2, -0.6, 0.0]) {
-        main.addCylinder(bx, 2.4, tz - 0.35, 0.12, 0.07, 1.05, 6, [0.76, 0.58, 0.46], 0.08, zSub);
-      }
-    }
-    main.addBox(1.4, 2.2, -1.5, 0.22, 3.8, 5.6, [0.56, 0.62, 0.70], 0.0, zSub);
-
+    gtvCage.ox = DELTA.hs_ms_substation[0];
+    gtvCage.oz = DELTA.hs_ms_substation[1];
     // Architectural Wireframe Amber "Ghost GTV" Reservation Cage (12 struts so transformers stay visible inside!)
     const gCol = [0.98, 0.68, 0.14];
     const gx = -0.6, gy = 3.2, gz = -1.4, gsx = 5.4, gsy = 4.6, gsz = 5.6, gt = 0.16;
@@ -751,89 +836,6 @@ CONGESTION_3D_ENGINE_JS = r"""
       gtvCage.addBox(gx, gy - gsy * 0.5, gz + sz * gsz * 0.5, gsx, gt, gt, gCol, 0.88, zSub);
     }
 
-    // Zone 3: Utility-Scale Solar Park
-    const zSol = ZONE_INDEX_MAP['solar_park'];
-    main.addBox(15.0, 0.06, -15.5, 12.6, 0.12, 9.6, [0.14, 0.26, 0.18], 0.0, zSol);
-    for (let r = 0; r < 4; r++) {
-      for (let c = 0; c < 5; c++) {
-        const px = 10.4 + c * 2.3;
-        const pz = -18.8 + r * 2.2;
-        main.addBox(px, 0.45, pz, 0.14, 0.85, 0.14, [0.55, 0.60, 0.66], 0.0, zSol);
-        const p0 = [px - 0.98, 0.48, pz + 0.72], p1 = [px + 0.98, 0.48, pz + 0.72];
-        const p2 = [px + 0.98, 1.18, pz - 0.62], p3 = [px - 0.98, 1.18, pz - 0.62];
-        main.pushQuad(p0, p1, p2, p3, [0.08, 0.26, 0.58], 0.24, zSol);
-      }
-    }
-
-    // Zone 4: Heavy Industrial Cluster & Queued E-Boiler
-    const zInd = ZONE_INDEX_MAP['industrial_cluster'];
-    main.addBox(-18.5, 0.12, 8.0, 11.4, 0.24, 10.4, [0.24, 0.27, 0.32], 0.0, zInd);
-    main.addBox(-20.4, 2.2, 6.4, 5.4, 4.0, 5.6, [0.42, 0.46, 0.52], 0.03, zInd);
-    main.addBox(-20.4, 2.6, 9.25, 3.8, 0.55, 0.08, [0.96, 0.76, 0.38], 0.85, zInd);
-    main.addCylinder(-22.2, 4.2, 4.6, 0.48, 0.34, 5.4, 8, [0.68, 0.70, 0.74], 0.0, zInd);
-    main.addCylinder(-22.2, 8.8, 4.6, 0.36, 0.34, 0.85, 8, [0.88, 0.24, 0.22], 0.35, zInd);
-    main.addCylinder(-15.2, 0.24, 5.2, 1.25, 1.25, 3.2, 10, [0.56, 0.61, 0.68], 0.02, zInd);
-    queue.addBox(-15.4, 1.85, 10.2, 4.2, 3.3, 3.8, [0.22, 0.76, 0.58], 0.45, zInd);
-
-    // Zone 5: SME Business Park & GTO Containerized Battery Hub
-    const zSme = ZONE_INDEX_MAP['sme_hub'];
-    main.addBox(15.8, 0.10, -1.5, 11.2, 0.20, 9.4, [0.25, 0.29, 0.35], 0.0, zSme);
-    main.addBox(17.4, 1.75, -3.4, 6.2, 3.2, 3.8, [0.48, 0.53, 0.60], 0.02, zSme);
-    main.addBox(17.4, 3.40, -3.4, 5.2, 0.08, 2.8, [0.09, 0.24, 0.52], 0.18, zSme);
-    main.addBox(17.4, 1.95, -1.46, 4.4, 0.45, 0.08, [0.95, 0.80, 0.44], 0.82, zSme);
-    main.addBox(12.2, 1.05, 0.8, 2.8, 1.7, 1.3, [0.86, 0.92, 0.96], 0.12, zSme);
-    main.addBox(12.2, 1.05, 2.5, 2.8, 1.7, 1.3, [0.86, 0.92, 0.96], 0.12, zSme);
-    main.addBox(10.76, 1.15, 0.8, 0.10, 0.85, 0.75, [0.12, 0.88, 0.64], 0.92, zSme);
-    main.addBox(10.76, 1.15, 2.5, 0.10, 0.85, 0.75, [0.12, 0.88, 0.64], 0.92, zSme);
-
-    // Zone 6: 10/20 kV Underground MS Ring & Netopening Vault
-    const zRing = ZONE_INDEX_MAP['ms_ring_switch'];
-    main.addBox(4.5, 0.14, 2.5, 4.2, 0.28, 4.2, [0.20, 0.25, 0.34], 0.06, zRing);
-    main.addBox(4.5, 1.05, 2.5, 1.9, 1.65, 1.9, [0.22, 0.52, 0.86], 0.32, zRing);
-
-    // Zone 7: Highway EV Fast-Charging Canopy & Fleet Plaza
-    const zEv = ZONE_INDEX_MAP['ev_plaza'];
-    main.addBox(-13.5, 0.08, 16.2, 10.4, 0.16, 4.8, [0.22, 0.25, 0.31], 0.0, zEv);
-    main.addBox(-13.5, 2.65, 15.8, 8.8, 0.22, 3.4, [0.12, 0.32, 0.64], 0.32, zEv);
-    main.addBox(-16.8, 1.35, 15.8, 0.28, 2.5, 0.28, [0.64, 0.70, 0.78], 0.0, zEv);
-    main.addBox(-10.2, 1.35, 15.8, 0.28, 2.5, 0.28, [0.64, 0.70, 0.78], 0.0, zEv);
-    for (let i = 0; i < 4; i++) {
-      const ex = -16.2 + i * 1.85;
-      main.addBox(ex, 0.85, 14.7, 0.42, 1.45, 0.34, [0.88, 0.92, 0.96], 0.15, zEv);
-      main.addBox(ex, 1.15, 14.89, 0.24, 0.48, 0.06, [0.18, 0.85, 0.96], 0.95, zEv);
-      main.addBox(ex, 0.42, 16.4, 0.98, 0.48, 1.95, [0.22 + i * 0.12, 0.46, 0.78], 0.05, zEv);
-      main.addBox(ex, 0.78, 16.3, 0.84, 0.36, 1.05, [0.72, 0.84, 0.96], 0.25, zEv);
-    }
-
-    // Zone 8: Existing Dutch Row-House Neighborhood, PV & Heat Pumps
-    const zHome = ZONE_INDEX_MAP['neighborhood'];
-    main.addBox(4.5, 0.85, 12.6, 1.65, 1.55, 1.35, [0.24, 0.56, 0.38], 0.14, zHome);
-    const brickCols = [[0.68, 0.34, 0.26], [0.62, 0.38, 0.30], [0.72, 0.44, 0.32], [0.56, 0.32, 0.26]];
-    for (let r = 0; r < 2; r++) {
-      for (let h = 0; h < 4; h++) {
-        const hx = -1.2 + h * 2.1 + (h >= 2 ? 3.4 : 0.0);
-        const hz = 12.8 + r * 3.8;
-        const bCol = brickCols[(h + r) % brickCols.length];
-        main.addBox(hx, 1.05, hz, 1.92, 2.0, 2.35, bCol, 0.0, zHome);
-        main.addGableRoof(hx, 2.05, hz, 1.96, 1.15, 2.45, [0.24, 0.26, 0.32], 0.0, zHome, true);
-        main.addBox(hx, 1.05, hz + 1.19, 1.10, 0.62, 0.06, [1.0, 0.82, 0.44], 0.95, zHome);
-        main.addBox(hx + 0.65, 0.36, hz - 1.28, 0.48, 0.58, 0.28, [0.88, 0.90, 0.94], 0.05, zHome);
-      }
-    }
-
-    // Zone 9: Blocked New-Build Housing, School & Clinic Queue
-    const zQueue = ZONE_INDEX_MAP['housing_queue'];
-    main.addBox(17.6, 0.06, 13.5, 10.6, 0.12, 8.6, [0.24, 0.26, 0.30], 0.0, zQueue);
-    queue.addBox(15.2, 1.65, 11.2, 4.4, 3.1, 3.2, [0.84, 0.88, 0.94], 0.28, zQueue);
-    queue.addBox(15.2, 2.05, 12.84, 3.4, 0.65, 0.08, [0.98, 0.84, 0.48], 0.95, zQueue);
-    for (let h = 0; h < 3; h++) {
-      const qx = 14.6 + h * 2.5;
-      const qz = 15.6;
-      queue.addBox(qx, 1.15, qz, 2.15, 2.1, 2.4, [0.76, 0.46, 0.34], 0.22, zQueue);
-      queue.addGableRoof(qx, 2.20, qz, 2.2, 1.1, 2.5, [0.22, 0.30, 0.42], 0.18, zQueue, true);
-      queue.addBox(qx, 1.15, qz + 1.22, 1.2, 0.62, 0.06, [1.0, 0.85, 0.48], 0.95, zQueue);
-    }
-
     // Unit Ground Selection Ring (scaled per selected/hovered zone radius)
     ring.addRing(0, 0.12, 0, 0.86, 1.0, 28, [0.24, 0.64, 1.0], 0.95, -9);
 
@@ -841,6 +843,7 @@ CONGESTION_3D_ENGINE_JS = r"""
       mainVerts: main.toFloat32(),
       queueVerts: queue.toFloat32(),
       bladeVerts: blade.toFloat32(),
+      carVerts: car.toFloat32(),
       gtvVerts: gtvCage.toFloat32(),
       ringVerts: ring.toFloat32(),
       tubeVerts: buildPowerTubes(POWER_LINKS)
@@ -858,11 +861,13 @@ CONGESTION_3D_ENGINE_JS = r"""
     attribute float aZone;
     uniform mat4 uMVP;
     uniform mat4 uModel;
+    uniform mat4 uLightMVP;
     varying vec3 vNorm;
     varying vec3 vWorldPos;
     varying vec3 vCol;
     varying float vEmis;
     varying float vZone;
+    varying vec4 vShadowPos;
     void main() {
       vec4 wp = uModel * vec4(aPos, 1.0);
       vWorldPos = wp.xyz;
@@ -870,17 +875,25 @@ CONGESTION_3D_ENGINE_JS = r"""
       vCol = aCol;
       vEmis = aEmis;
       vZone = aZone;
+      vShadowPos = uLightMVP * wp;
       gl_Position = uMVP * wp;
     }
   `;
 
+  // Vertex colours are authored as display (sRGB) colours: light in linear space, tone-map, then encode.
+  // Sun shadows come from a packed-depth shadow map; uShadowOn = 0 keeps the unshadowed look on weak GPUs.
   const FS_LIT = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
     precision mediump float;
+    #endif
     varying vec3 vNorm;
     varying vec3 vWorldPos;
     varying vec3 vCol;
     varying float vEmis;
     varying float vZone;
+    varying vec4 vShadowPos;
     uniform vec3 uSunDir;
     uniform vec3 uSunCol;
     uniform vec3 uSkyCol;
@@ -892,31 +905,152 @@ CONGESTION_3D_ENGINE_JS = r"""
     uniform float uAlpha;
     uniform vec3 uTintCol;
     uniform float uTintMix;
+    uniform sampler2D uShadowMap;
+    uniform float uShadowOn;
+    uniform float uShadowTexel;
+    uniform float uExposure;
+    // Local lights (street lamps, substation, chargers, homes). Built with 10 and, if a GPU rejects that, with 0.
+    #define LOCAL_LIGHTS __LOCAL_LIGHTS__
+    #if LOCAL_LIGHTS > 0
+    uniform vec3 uLightPos[LOCAL_LIGHTS];
+    uniform vec3 uLightCol[LOCAL_LIGHTS];
+    #endif
+
+    float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float vnoise(vec2 p) {
+      vec2 i = floor(p);
+      vec2 f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash2(i), hash2(i + vec2(1.0, 0.0)), f.x), mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), f.x), f.y);
+    }
+
+    vec3 toLinear(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }
+    vec3 toDisplay(vec3 c) { return pow(max(c, vec3(0.0)), vec3(1.0 / 2.2)); }
+    vec3 filmic(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
+    float unpackDepth(vec4 rgba) { return dot(rgba, vec4(1.0, 1.0 / 255.0, 1.0 / 65025.0, 1.0 / 16581375.0)); }
+
+    float shadowTap(vec3 sc, vec2 offset, float bias) {
+      return (sc.z - bias > unpackDepth(texture2D(uShadowMap, sc.xy + offset * uShadowTexel))) ? 0.0 : 1.0;
+    }
+
+    // Five-tap soft shadow; faces turned away from the sun skip the lookups (their sun term is zero anyway).
+    float sunVisibility(float ndl) {
+      if (uShadowOn < 0.5 || ndl <= 0.0) return 1.0;
+      vec3 sc = vShadowPos.xyz / vShadowPos.w * 0.5 + 0.5;
+      if (sc.x <= 0.0 || sc.x >= 1.0 || sc.y <= 0.0 || sc.y >= 1.0 || sc.z >= 1.0) return 1.0;
+      // Slope-scaled bias, and faces at a grazing angle to the sun fade out of the lookup (that is where acne streaks).
+      float slope = sqrt(max(1.0 - ndl * ndl, 0.0)) / max(ndl, 0.08);
+      float bias = clamp(0.0005 + 0.0005 * slope, 0.0006, 0.0036);
+      float lit = shadowTap(sc, vec2(0.0), bias) * 2.0;
+      lit += shadowTap(sc, vec2(-1.2, -1.2), bias) + shadowTap(sc, vec2(1.2, -1.2), bias);
+      lit += shadowTap(sc, vec2(-1.2, 1.2), bias) + shadowTap(sc, vec2(1.2, 1.2), bias);
+      return mix(1.0, lit / 6.0, smoothstep(0.03, 0.22, ndl));
+    }
+
     void main() {
       vec3 N = normalize(vNorm);
       vec3 V = normalize(uCamPos - vWorldPos);
       float ndl = max(dot(N, uSunDir), 0.0);
       vec3 H = normalize(uSunDir + V);
-      float spec = pow(max(dot(N, H), 0.0), 28.0) * 0.28;
+      float sunVis = sunVisibility(ndl);
+      float spec = pow(max(dot(N, H), 0.0), 36.0) * 0.22 * sunVis;
       float hemi = N.y * 0.5 + 0.5;
-      vec3 base = mix(vCol, uTintCol, uTintMix);
-      vec3 lit = base * (uSkyCol * (0.38 + 0.36 * hemi) + uSunCol * ndl * 0.88) + uSunCol * spec;
 
-      float winGlow = vEmis * (0.28 + 0.92 * uNightMix);
+      // Contact darkening: wall bottoms meet the ground; up-facing surfaces stay open to the sky.
+      float contact = mix(0.52, 1.0, smoothstep(0.0, 1.7, vWorldPos.y));
+      float ao = mix(contact, 1.0, max(N.y, 0.0));
+
+      vec3 base = toLinear(mix(vCol, uTintCol, uTintMix));
+      // Ground and roofs get a soft two-scale mottle so large flat areas read as material, not paint.
+      if (N.y > 0.8 && uTintMix < 0.5) {
+        float g = vnoise(vWorldPos.xz * 0.42) * 0.62 + vnoise(vWorldPos.xz * 2.6) * 0.38;
+        base *= 0.84 + 0.30 * g;
+      }
+      vec3 sky = toLinear(uSkyCol);
+      vec3 bounce = sky * vec3(0.62, 0.56, 0.46);
+      vec3 sun = toLinear(uSunCol);
+      vec3 ambient = mix(bounce, sky, hemi) * ao;
+      vec3 lit = base * (ambient * 0.86 + sun * ndl * sunVis * 1.72) + sun * spec;
+      // Camera-side fill: both wall faces an isometric camera sees get some light, so walls turned from the sun keep
+      // their colour instead of sinking to charcoal. The sun still separates the two faces.
+      vec3 Vh = normalize(vec3(V.x, 0.0, V.z) + vec3(0.0001, 0.0, 0.0));
+      float fill = max(dot(N, Vh), 0.0) * (1.0 - abs(N.y));
+      lit += base * (sky * 0.5 + sun * 0.12) * fill * 0.42 * ao;
+
+      float winGlow = vEmis * (0.22 + 2.1 * uNightMix);
       lit += base * winGlow;
+
+      #if LOCAL_LIGHTS > 0
+      vec3 local = vec3(0.0);
+      for (int i = 0; i < LOCAL_LIGHTS; i++) {
+        vec3 Ld = uLightPos[i] - vWorldPos;
+        float d2 = dot(Ld, Ld);
+        float att = 1.0 / (1.0 + d2 * 0.09);
+        float wrap = max(dot(N, Ld * inversesqrt(d2 + 0.0001)), 0.0) * 0.75 + 0.25;
+        local += uLightCol[i] * att * att * wrap;
+      }
+      lit += base * min(local, vec3(1.6)) * ao;
+      #endif
 
       float isSel = (abs(vZone - uSelZone) < 0.25) ? 1.0 : 0.0;
       float isHov = (abs(vZone - uHovZone) < 0.25) ? 1.0 : 0.0;
       if (isSel > 0.5 || isHov > 0.5) {
         float rim = pow(1.0 - max(dot(N, V), 0.0), 2.2);
-        vec3 rimCol = (isSel > 0.5) ? vec3(0.28, 0.68, 1.0) : vec3(0.76, 0.88, 1.0);
-        lit += rimCol * (0.20 + 0.58 * rim);
+        vec3 rimCol = (isSel > 0.5) ? vec3(0.10, 0.42, 1.0) : vec3(0.55, 0.75, 1.0);
+        lit += rimCol * (0.08 + 0.55 * rim);
       }
 
+      vec3 display = toDisplay(filmic(lit * uExposure));
       float dist = length(uCamPos - vWorldPos);
-      float fog = clamp(1.0 - exp(-max(dist - 30.0, 0.0) * 0.013), 0.0, 0.80);
-      vec3 finalCol = mix(lit, uFogCol, fog);
-      gl_FragColor = vec4(finalCol, uAlpha);
+      float fog = clamp(1.0 - exp(-max(dist - 76.0, 0.0) * 0.008), 0.0, 0.6);
+      gl_FragColor = vec4(mix(display, uFogCol, fog), uAlpha);
+    }
+  `;
+
+  // Depth-only pass from the sun; depth is packed into RGBA so it works without depth-texture extensions.
+  const VS_SHADOW = `
+    attribute vec3 aPos;
+    uniform mat4 uLightMVP;
+    uniform mat4 uModel;
+    void main() {
+      gl_Position = uLightMVP * uModel * vec4(aPos, 1.0);
+    }
+  `;
+
+  const FS_SHADOW = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
+    precision mediump float;
+    #endif
+    void main() {
+      vec4 enc = fract(vec4(1.0, 255.0, 65025.0, 16581375.0) * gl_FragCoord.z);
+      enc -= enc.yzww * vec4(1.0 / 255.0, 1.0 / 255.0, 1.0 / 255.0, 0.0);
+      gl_FragColor = enc;
+    }
+  `;
+
+  // Full-screen backdrop: a vertical sky gradient with a soft vignette, drawn behind the diorama.
+  const VS_SKY = `
+    attribute vec2 aCorner;
+    varying vec2 vUv;
+    void main() {
+      vUv = aCorner * 0.5 + 0.5;
+      gl_Position = vec4(aCorner, 0.0, 1.0);
+    }
+  `;
+
+  const FS_SKY = `
+    precision mediump float;
+    varying vec2 vUv;
+    uniform vec3 uTop;
+    uniform vec3 uHorizon;
+    uniform float uVignette;
+    void main() {
+      vec3 col = mix(uHorizon, uTop, smoothstep(0.05, 1.0, vUv.y));
+      vec2 d = vUv - vec2(0.5, 0.42);
+      col *= 1.0 - uVignette * smoothstep(0.25, 0.95, length(d * vec2(1.0, 1.25)));
+      gl_FragColor = vec4(col, 1.0);
     }
   `;
 
@@ -978,19 +1112,31 @@ CONGESTION_3D_ENGINE_JS = r"""
       }
 
       float colMix = 0.08;
+      float hot = 0.0;
       if (spd > 0.02) {
         float phase = fract(vU * (-dir) + uTime * spd);
         float head = smoothstep(0.55, 0.96, phase) * smoothstep(1.0, 0.94, phase);
         float tail = smoothstep(0.15, 0.72, phase) * 0.32;
         colMix = clamp(0.24 + head * 0.95 + tail, 0.0, 1.0);
+        hot = head;
+        // An overloaded feeder flickers along its whole length, not only at the pulse heads.
+        if (load > 0.98) {
+          float flick = 0.5 + 0.5 * sin(uTime * 21.0 + vU * 37.0);
+          colMix = max(colMix, 0.58 + 0.30 * flick);
+          hot = max(hot, 0.35 * flick);
+        }
       } else if (abs(vLink - 9.0) < 0.3 && uQueueOpen < 0.5) {
         baseCable = vec3(0.42, 0.20, 0.22);
         colMix = 0.05;
       }
 
       vec3 col = mix(baseCable, pulseCol, colMix);
+      // Bright cores at the pulse heads feed the glow pass; paper themes keep them subtler.
+      float coreGain = 1.0 - uIsLight * 0.65;
+      col += pulseCol * hot * 0.85 * coreGain;
+      col = mix(col, vec3(1.0), hot * 0.38 * coreGain);
       float dist = length(uCamPos - vWorldPos);
-      float fog = clamp(1.0 - exp(-max(dist - 30.0, 0.0) * 0.013), 0.0, 0.78);
+      float fog = clamp(1.0 - exp(-max(dist - 76.0, 0.0) * 0.008), 0.0, 0.6);
       gl_FragColor = vec4(mix(col, uFogCol, fog), 0.96);
     }
   `;
@@ -1027,6 +1173,97 @@ CONGESTION_3D_ENGINE_JS = r"""
     }
   `;
 
+  // Number of local lights compiled into FS_LIT (see localLights()).
+  const LOCAL_LIGHT_COUNT = 10;
+
+  // Post-processing: the scene renders off-screen (multisampled on WebGL2), its bright parts are blurred at
+  // half and quarter resolution for glow, and one composite pass grades the image. All three reuse VS_SKY.
+  const FS_BRIGHT = `
+    precision mediump float;
+    varying vec2 vUv;
+    uniform sampler2D uScene;
+    uniform vec2 uTexel;
+    uniform float uThreshold;
+    uniform float uKnee;
+    void main() {
+      vec3 c = texture2D(uScene, vUv + uTexel * vec2(-0.5, -0.5)).rgb;
+      c += texture2D(uScene, vUv + uTexel * vec2(0.5, -0.5)).rgb;
+      c += texture2D(uScene, vUv + uTexel * vec2(-0.5, 0.5)).rgb;
+      c += texture2D(uScene, vUv + uTexel * vec2(0.5, 0.5)).rgb;
+      c *= 0.25;
+      float l = max(dot(c, vec3(0.2126, 0.7152, 0.0722)), max(c.r, max(c.g, c.b)) * 0.82);
+      float soft = clamp(l - uThreshold + uKnee, 0.0, 2.0 * uKnee);
+      soft = soft * soft / (4.0 * uKnee + 0.0001);
+      float w = max(soft, l - uThreshold) / max(l, 0.0001);
+      gl_FragColor = vec4(c * w, 1.0);
+    }
+  `;
+
+  const FS_BLUR = `
+    precision mediump float;
+    varying vec2 vUv;
+    uniform sampler2D uSrc;
+    uniform vec2 uDir;
+    void main() {
+      vec3 c = texture2D(uSrc, vUv).rgb * 0.2270270270;
+      c += (texture2D(uSrc, vUv + uDir * 1.3846153846).rgb + texture2D(uSrc, vUv - uDir * 1.3846153846).rgb) * 0.3162162162;
+      c += (texture2D(uSrc, vUv + uDir * 3.2307692308).rgb + texture2D(uSrc, vUv - uDir * 3.2307692308).rgb) * 0.0702702703;
+      gl_FragColor = vec4(c, 1.0);
+    }
+  `;
+
+  const FS_COMPOSITE = `
+    precision mediump float;
+    varying vec2 vUv;
+    uniform sampler2D uScene;
+    uniform sampler2D uBloomA;
+    uniform sampler2D uBloomB;
+    uniform vec2 uTexel;
+    uniform float uFxaa;
+    uniform float uBloom;
+    uniform float uSat;
+    uniform vec3 uLift;
+    uniform vec3 uGain;
+    uniform float uVignette;
+    uniform float uGrain;
+    uniform float uTime;
+    const vec3 LUMA = vec3(0.299, 0.587, 0.114);
+
+    // FXAA (simple form) for WebGL1, where the off-screen scene cannot be multisampled.
+    vec3 fxaa(vec2 uv) {
+      vec3 nw = texture2D(uScene, uv + vec2(-1.0, -1.0) * uTexel).rgb;
+      vec3 ne = texture2D(uScene, uv + vec2(1.0, -1.0) * uTexel).rgb;
+      vec3 sw = texture2D(uScene, uv + vec2(-1.0, 1.0) * uTexel).rgb;
+      vec3 se = texture2D(uScene, uv + vec2(1.0, 1.0) * uTexel).rgb;
+      vec3 m = texture2D(uScene, uv).rgb;
+      float lNW = dot(nw, LUMA), lNE = dot(ne, LUMA), lSW = dot(sw, LUMA), lSE = dot(se, LUMA), lM = dot(m, LUMA);
+      float lMin = min(lM, min(min(lNW, lNE), min(lSW, lSE)));
+      float lMax = max(lM, max(max(lNW, lNE), max(lSW, lSE)));
+      vec2 dir = vec2(-((lNW + lNE) - (lSW + lSE)), (lNW + lSW) - (lNE + lSE));
+      float reduce = max((lNW + lNE + lSW + lSE) * 0.03125, 0.0078125);
+      dir = clamp(dir / (min(abs(dir.x), abs(dir.y)) + reduce), vec2(-8.0), vec2(8.0)) * uTexel;
+      vec3 a = 0.5 * (texture2D(uScene, uv + dir * (1.0 / 3.0 - 0.5)).rgb + texture2D(uScene, uv + dir * (2.0 / 3.0 - 0.5)).rgb);
+      vec3 b = a * 0.5 + 0.25 * (texture2D(uScene, uv - dir * 0.5).rgb + texture2D(uScene, uv + dir * 0.5).rgb);
+      float lB = dot(b, LUMA);
+      return (lB < lMin || lB > lMax) ? a : b;
+    }
+
+    void main() {
+      vec3 col = uFxaa > 0.5 ? fxaa(vUv) : texture2D(uScene, vUv).rgb;
+      vec3 glow = texture2D(uBloomA, vUv).rgb * 0.7 + texture2D(uBloomB, vUv).rgb * 1.05;
+      col = 1.0 - (1.0 - col) * (1.0 - clamp(glow * uBloom, 0.0, 1.0));
+      float l = dot(col, LUMA);
+      col = mix(vec3(l), col, uSat);
+      col = col * uGain + uLift * (1.0 - col);
+      col = mix(col, col * col * (3.0 - 2.0 * col), 0.18);
+      vec2 d = vUv - vec2(0.5, 0.47);
+      col *= mix(1.0 - uVignette, 1.0, smoothstep(0.86, 0.28, length(d * vec2(1.0, 0.86))));
+      float n = fract(sin(dot(gl_FragCoord.xy + uTime * 61.0, vec2(12.9898, 78.233))) * 43758.5453);
+      col += (n - 0.5) * uGrain;
+      gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+    }
+  `;
+
   function compileProgram(gl, vsSrc, fsSrc) {
     const compile = (type, src) => {
       const sh = gl.createShader(type);
@@ -1049,20 +1286,24 @@ CONGESTION_3D_ENGINE_JS = r"""
     return prog;
   }
 
+  // Isometric camera: true-isometric elevation (35.26°) seen from the south-west; the projection is orthographic,
+  // so cam.radius sets the zoom. Presets keep their focus point and zoom; dragging still orbits freely.
+  const ISO_THETA = -Math.PI / 4;
+  const ISO_PHI = Math.acos(1 / Math.sqrt(3));
   const cam = {
-    theta: -0.35, phi: 0.54, radius: 58.0, tx: -2.0, ty: 1.8, tz: 4.0,
-    goalTheta: -0.35, goalPhi: 0.54, goalRadius: 58.0, goalTx: -2.0, goalTy: 1.8, goalTz: 4.0,
+    theta: ISO_THETA, phi: ISO_PHI, radius: 58.0, tx: -2.0, ty: 1.8, tz: 4.0,
+    goalTheta: ISO_THETA, goalPhi: ISO_PHI, goalRadius: 58.0, goalTx: -2.0, goalTy: 1.8, goalTz: 4.0,
     eye: [0, 28, 52],
     mvp: mat4Identity()
   };
 
   function setCameraGoal(preset) {
-    cam.goalTheta = preset.theta;
-    cam.goalPhi = preset.phi;
-    cam.goalRadius = preset.radius;
-    cam.goalTx = preset.tx;
+    cam.goalTheta = ISO_THETA;
+    cam.goalPhi = ISO_PHI;
+    cam.goalRadius = preset.radius * 1.2;
+    cam.goalTx = preset.tx * SPREAD;
     cam.goalTy = preset.ty;
-    cam.goalTz = preset.tz;
+    cam.goalTz = preset.tz * SPREAD;
     if (!canAnimate()) {
       cam.theta = cam.goalTheta; cam.phi = cam.goalPhi; cam.radius = cam.goalRadius;
       cam.tx = cam.goalTx; cam.ty = cam.goalTy; cam.tz = cam.goalTz;
@@ -1739,11 +1980,11 @@ CONGESTION_3D_ENGINE_JS = r"""
         ghost_gtv: state.ghostGtv,
         mitigations: { ...state.mitigations }
       };
-      if (isAlt) return { fmt: 'JSON Record', title: 'Live Substation Telemetry', swatch: '#8b5cf6', text: JSON.stringify(rec, null, 2) };
+      if (isAlt) return { fmt: 'JSON Record', title: 'Simulated Station Values', swatch: '#8b5cf6', text: JSON.stringify(rec, null, 2) };
       if (isShift) {
         return {
           fmt: 'Markdown Row',
-          title: 'Live Substation Telemetry',
+          title: 'Simulated Station Values',
           swatch: '#3b82f6',
           text: '| **' + rec.clock + '** | ' + rec.loading_pct + '% | ' + rec.phase + ' | ' + rec.top_oil_c + '\u00b0C / ' + rec.lv_volt_v + 'V | ' + (rec.queue_unlocked ? 'UNLOCKED' : 'LOCKED') + ' |'
         };
@@ -1824,8 +2065,8 @@ CONGESTION_3D_ENGINE_JS = r"""
         '',
         '- **Active Story Chapter:** `' + state.chapterId + '` (' + formatClock(state.hour) + ', Solar ' + Math.round(state.solarPct) + '%, Demand ' + Math.round(state.demandPct) + '%)',
         '- **HS/MS Transformer Loading:** ' + summary.cur.gtvContractedPct.toFixed(1) + '% (Physical: ' + summary.cur.physicalLoadingPct.toFixed(1) + '% \u2022 ' + summary.cur.phase + ')',
-        '- **IEC 60076-7 Top-Oil / Hot-Spot / LV Voltage:** ' + summary.cur.topOilC.toFixed(1) + ' \u00b0C / ' + summary.cur.hotSpotC.toFixed(1) + ' \u00b0C / ' + summary.cur.lvVolt.toFixed(1) + ' V',
-        '- **Waiting Queue Status:** ' + (summary.queueUnlocked ? 'UNLOCKED (Live in 3D)' : 'LOCKED (11,128 GV + >85k Homes)'),
+        '- **Illustrative Top-Oil / Hot-Spot / LV Voltage:** ' + summary.cur.topOilC.toFixed(1) + ' \u00b0C / ' + summary.cur.hotSpotC.toFixed(1) + ' \u00b0C / ' + summary.cur.lvVolt.toFixed(1) + ' V',
+        '- **Waiting Queue Status:** ' + (summary.queueUnlocked ? 'ILLUSTRATIVE RELEASE (3D scenario)' : 'LOCKED (11,128 GV + >85k Homes)'),
         '- **Active Mitigations:** ' + (Object.entries(state.mitigations).filter(([, v]) => v).map(([k]) => k).join(', ') || 'None'),
         '',
         '## 3D Grid Zones & Affected Stakeholders (' + zoneRows.length + ')',
@@ -1888,6 +2129,8 @@ CONGESTION_3D_ENGINE_JS = r"""
 
     const jsonObj = {
       suite: 'Netherlands & Enexis Grid Congestion Research Suite v2.2',
+      evidence_status: 'illustrative_uncalibrated_scenario',
+      model_scope: 'Authored load profiles, 11.5% transfer factor, first-order thermal response and linear voltage proxy. No operational telemetry, solved AC network or connection approval.',
       page: 'grid_congestion_3d.html',
       scope,
       studio_theme: state.theme,
@@ -2019,7 +2262,7 @@ CONGESTION_3D_ENGINE_JS = r"""
       }
     });
     const mitDefs = [
-      { key: 'distflow', title: 'AC DistFlow Netopening Shift', meta: '-18 pp feeder balance' },
+      { key: 'distflow', title: 'Assumed Feeder Transfer', meta: '11.5% illustrative transfer factor' },
       { key: 'tdtr', title: 'TDTR / Blokstroom + Netbewust EV', meta: '-17 pp night valley shift' },
       { key: 'gtoBess', title: 'GTO Energy Hub + 48 MWh BESS', meta: '-15 pp energy-balanced peak shave' },
       { key: 'spitsstrook', title: 'Spitsstrook N-1 + CBC Peak Cap', meta: '+15% dynamic N-1 headroom' },
@@ -2339,7 +2582,7 @@ CONGESTION_3D_ENGINE_JS = r"""
         const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
         if (lastPinchDist > 8 && dist > 8) {
           const ratio = lastPinchDist / dist;
-          cam.goalRadius = M.clamp(20.0, 96.0, cam.goalRadius * ratio);
+          cam.goalRadius = M.clamp(18.0, 160.0, cam.goalRadius * ratio);
         }
         lastPinchDist = dist;
         return;
@@ -2412,7 +2655,7 @@ CONGESTION_3D_ENGINE_JS = r"""
 
     canvas.addEventListener('wheel', e => {
       e.preventDefault();
-      cam.goalRadius = M.clamp(20.0, 96.0, cam.goalRadius * (1.0 + e.deltaY * 0.001));
+      cam.goalRadius = M.clamp(18.0, 160.0, cam.goalRadius * (1.0 + e.deltaY * 0.001));
     }, { passive: false });
   }
 
@@ -2426,7 +2669,8 @@ CONGESTION_3D_ENGINE_JS = r"""
   function initWebGLResources() {
     if (!gl) return null;
     const meshes = buildStaticDioramaMeshes();
-    const progLit = compileProgram(gl, VS_LIT, FS_LIT);
+    const progLit = compileProgram(gl, VS_LIT, FS_LIT.replace('__LOCAL_LIGHTS__', String(LOCAL_LIGHT_COUNT))) ||
+                    compileProgram(gl, VS_LIT, FS_LIT.replace('__LOCAL_LIGHTS__', '0'));
     const progTube = compileProgram(gl, VS_TUBE, FS_TUBE);
     const progHalo = compileProgram(gl, VS_HALO, FS_HALO);
     if (!progLit || !progTube || !progHalo) return null;
@@ -2442,14 +2686,57 @@ CONGESTION_3D_ENGINE_JS = r"""
     pillarBuilder.addCylinder(0, 0, 0, 0.72, 0.72, 1.0, 10, [1.0, 1.0, 1.0], 0.65, ZONE_INDEX_MAP['hs_ms_substation']);
     const pillarVerts = pillarBuilder.toFloat32();
 
-    const carBuilder = new MeshBuilder();
-    carBuilder.addBox(0, 0.34, 0, 1.55, 0.44, 0.86, [0.92, 0.95, 0.99], 0.35, ZONE_INDEX_MAP['ev_plaza']);
-    const carVerts = carBuilder.toFloat32();
+    const carVerts = meshes.carVerts;
+
+    // Smooth ring for the overload shockwave; it is scaled up to ~14 units, so it needs many segments.
+    const shockBuilder = new MeshBuilder();
+    shockBuilder.addRing(0, 0.06, 0, 0.9, 1.0, 96, [1.0, 0.24, 0.20], 0.35, -9);
+    const shockVerts = shockBuilder.toFloat32();
+
+    // Optional extras: the page still renders (unshadowed, flat backdrop) if any of these fail.
+    const progSky = compileProgram(gl, VS_SKY, FS_SKY);
+    let shadow = null;
+    const highp = gl.getShaderPrecisionFormat && gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
+    const progShadow = highp && highp.precision > 0 ? compileProgram(gl, VS_SHADOW, FS_SHADOW) : null;
+    if (progShadow) {
+      const size = Math.min(2048, gl.getParameter(gl.MAX_TEXTURE_SIZE) || 1024);
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, size, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      const depth = gl.createRenderbuffer();
+      gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
+      gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, size, size);
+      const fbo = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) shadow = { prog: progShadow, tex, fbo, size };
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.bindTexture(gl.TEXTURE_2D, null);
+    }
+
+    // Glow and grading; render targets are made per canvas size in ensurePostTargets().
+    let post = null;
+    const progBright = compileProgram(gl, VS_SKY, FS_BRIGHT);
+    const progBlur = compileProgram(gl, VS_SKY, FS_BLUR);
+    const progComposite = compileProgram(gl, VS_SKY, FS_COMPOSITE);
+    if (progBright && progBlur && progComposite) {
+      const isGL2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
+      post = { progBright, progBlur, progComposite, isGL2, samples: isGL2 ? Math.min(4, gl.getParameter(gl.MAX_SAMPLES) || 0) : 0, w: 0, h: 0, failed: false };
+    }
 
     return {
+      post,
+      shockBuf: makeBuf(shockVerts),        shockCount: shockVerts.length / 11,
       progLit,
       progTube,
       progHalo,
+      progSky,
+      shadow,
       haloBuf: makeBuf(haloCorners),
       mainBuf: makeBuf(meshes.mainVerts),   mainCount: meshes.mainVerts.length / 11,
       queueBuf: makeBuf(meshes.queueVerts), queueCount: meshes.queueVerts.length / 11,
@@ -2481,6 +2768,205 @@ CONGESTION_3D_ENGINE_JS = r"""
         if (gl) glRes = initWebGLResources();
       });
     }
+  }
+
+  function makeTarget(w, h, withDepth, internalFormat) {
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    let depth = null;
+    if (withDepth) {
+      depth = gl.createRenderbuffer();
+      gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
+      gl.renderbufferStorage(gl.RENDERBUFFER, withDepth === true ? gl.DEPTH_COMPONENT16 : withDepth, w, h);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
+    }
+    const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    return { tex, fbo, depth, w, h, ok };
+  }
+
+  function releasePostTargets(post) {
+    ['scene', 'halfA', 'halfB', 'quarterA', 'quarterB'].forEach(key => {
+      const t = post[key];
+      if (!t) return;
+      gl.deleteTexture(t.tex);
+      gl.deleteFramebuffer(t.fbo);
+      if (t.depth) gl.deleteRenderbuffer(t.depth);
+      post[key] = null;
+    });
+    if (post.msaaFbo) {
+      gl.deleteFramebuffer(post.msaaFbo);
+      gl.deleteRenderbuffer(post.msaaColor);
+      gl.deleteRenderbuffer(post.msaaDepth);
+      post.msaaFbo = null;
+    }
+  }
+
+  // Off-screen targets follow the canvas size. Any incomplete framebuffer switches post-processing off for good,
+  // and the frame is then drawn straight to the canvas as before.
+  function ensurePostTargets(post, w, h) {
+    if (!post || post.failed) return null;
+    if (post.scene && post.w === w && post.h === h) return post;
+    releasePostTargets(post);
+    const internal = post.isGL2 ? gl.RGBA8 : gl.RGBA;
+    // WebGL2 gets a 24-bit depth buffer: the 420-unit orthographic range leaves 16 bits only ~0.006 per step,
+    // too coarse for the 0.02 decal layers on vehicles and facades.
+    const depthFormat = post.isGL2 ? gl.DEPTH_COMPONENT24 : gl.DEPTH_COMPONENT16;
+    post.scene = makeTarget(w, h, depthFormat, internal);
+    post.halfA = makeTarget(Math.max(1, w >> 1), Math.max(1, h >> 1), false, internal);
+    post.halfB = makeTarget(Math.max(1, w >> 1), Math.max(1, h >> 1), false, internal);
+    post.quarterA = makeTarget(Math.max(1, w >> 2), Math.max(1, h >> 2), false, internal);
+    post.quarterB = makeTarget(Math.max(1, w >> 2), Math.max(1, h >> 2), false, internal);
+    if (post.samples > 0) {
+      post.msaaColor = gl.createRenderbuffer();
+      gl.bindRenderbuffer(gl.RENDERBUFFER, post.msaaColor);
+      gl.renderbufferStorageMultisample(gl.RENDERBUFFER, post.samples, gl.RGBA8, w, h);
+      post.msaaDepth = gl.createRenderbuffer();
+      gl.bindRenderbuffer(gl.RENDERBUFFER, post.msaaDepth);
+      gl.renderbufferStorageMultisample(gl.RENDERBUFFER, post.samples, depthFormat, w, h);
+      post.msaaFbo = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, post.msaaFbo);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, post.msaaColor);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, post.msaaDepth);
+      const msaaOk = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.bindRenderbuffer(gl.RENDERBUFFER, null);
+      if (!msaaOk) {
+        gl.deleteFramebuffer(post.msaaFbo);
+        gl.deleteRenderbuffer(post.msaaColor);
+        gl.deleteRenderbuffer(post.msaaDepth);
+        post.msaaFbo = null;
+        post.samples = 0;
+      }
+    }
+    if (![post.scene, post.halfA, post.halfB, post.quarterA, post.quarterB].every(t => t.ok)) {
+      releasePostTargets(post);
+      post.failed = true;
+      return null;
+    }
+    post.w = w;
+    post.h = h;
+    return post;
+  }
+
+  function drawFullQuad(prog) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, glRes.haloBuf);
+    const loc = gl.getAttribLocation(prog, 'aCorner');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 8, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  }
+
+  function blurInto(post, src, dst, dx, dy) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fbo);
+    gl.viewport(0, 0, dst.w, dst.h);
+    gl.useProgram(post.progBlur);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, src.tex);
+    gl.uniform1i(gl.getUniformLocation(post.progBlur, 'uSrc'), 0);
+    gl.uniform2f(gl.getUniformLocation(post.progBlur, 'uDir'), dx / src.w, dy / src.h);
+    drawFullQuad(post.progBlur);
+  }
+
+  // Resolve, glow (bright pass, then a tight half-resolution blur and a wide quarter-resolution blur), composite.
+  function runPostProcess(post, look, timeSeed) {
+    gl.disable(gl.DEPTH_TEST);
+    gl.disable(gl.BLEND);
+    gl.depthMask(false);
+    if (post.msaaFbo) {
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, post.msaaFbo);
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, post.scene.fbo);
+      gl.blitFramebuffer(0, 0, post.w, post.h, 0, 0, post.w, post.h, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    }
+    const pb = post.progBright;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, post.halfA.fbo);
+    gl.viewport(0, 0, post.halfA.w, post.halfA.h);
+    gl.useProgram(pb);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, post.scene.tex);
+    gl.uniform1i(gl.getUniformLocation(pb, 'uScene'), 0);
+    gl.uniform2f(gl.getUniformLocation(pb, 'uTexel'), 1 / post.w, 1 / post.h);
+    gl.uniform1f(gl.getUniformLocation(pb, 'uThreshold'), look.threshold);
+    gl.uniform1f(gl.getUniformLocation(pb, 'uKnee'), look.knee);
+    drawFullQuad(pb);
+    blurInto(post, post.halfA, post.halfB, 1, 0);
+    blurInto(post, post.halfB, post.halfA, 0, 1);
+    blurInto(post, post.halfA, post.quarterA, 1.5, 0);
+    blurInto(post, post.quarterA, post.quarterB, 0, 1.5);
+    blurInto(post, post.quarterB, post.quarterA, 3, 0);
+    blurInto(post, post.quarterA, post.quarterB, 0, 3);
+
+    const pc = post.progComposite;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.useProgram(pc);
+    [[post.scene, 'uScene'], [post.halfA, 'uBloomA'], [post.quarterB, 'uBloomB']].forEach(([t, name], unit) => {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, t.tex);
+      gl.uniform1i(gl.getUniformLocation(pc, name), unit);
+    });
+    gl.uniform2f(gl.getUniformLocation(pc, 'uTexel'), 1 / post.w, 1 / post.h);
+    gl.uniform1f(gl.getUniformLocation(pc, 'uFxaa'), post.msaaFbo ? 0.0 : 1.0);
+    gl.uniform1f(gl.getUniformLocation(pc, 'uBloom'), look.bloom);
+    gl.uniform1f(gl.getUniformLocation(pc, 'uSat'), look.sat);
+    gl.uniform3f(gl.getUniformLocation(pc, 'uLift'), look.lift[0], look.lift[1], look.lift[2]);
+    gl.uniform3f(gl.getUniformLocation(pc, 'uGain'), look.gain[0], look.gain[1], look.gain[2]);
+    gl.uniform1f(gl.getUniformLocation(pc, 'uVignette'), look.vignette);
+    gl.uniform1f(gl.getUniformLocation(pc, 'uGrain'), look.grain);
+    gl.uniform1f(gl.getUniformLocation(pc, 'uTime'), timeSeed);
+    drawFullQuad(pc);
+    [2, 1, 0].forEach(unit => {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, null);
+    });
+    gl.depthMask(true);
+    gl.enable(gl.DEPTH_TEST);
+  }
+
+  // FS_LIT's local lights: positions plus linear colour × intensity. Lamps and homes follow darkness;
+  // the substation light follows its state, and the battery light shows only when GTO BESS is on.
+  function localLights(cur, atmo, nightMix, motionOk) {
+    const night = atmo.isLight ? nightMix * 0.55 : nightMix;
+    const pulse = cur.isCongested && motionOk ? 0.5 + 0.5 * Math.sin(state.simTime * 5.2) : 0.5;
+    const subCol = cur.isCongested ? [1.0, 0.22, 0.20] : (cur.gtvContractedPct > 78 ? [1.0, 0.62, 0.16] : [0.16, 0.90, 0.60]);
+    const pos = [];
+    const col = [];
+    const add = (p, c, k) => {
+      pos.push(p[0], p[1], p[2]);
+      c.forEach(v => col.push(Math.pow(v, 2.2) * k));
+    };
+    [-15, -9, -3, 3, 9, 15].forEach(x => add([x * SPREAD, 1.9, LAYOUT.highwayZ + 1.15], [1.0, 0.74, 0.42], 2.6 * night));
+    add([-0.6 + DELTA.hs_ms_substation[0], 3.4, -1.4 + DELTA.hs_ms_substation[1]], subCol, cur.isCongested ? 1.5 + 1.1 * pulse : 0.9);
+    add([-13.5 + DELTA.ev_plaza[0], 1.6, 16.5 + DELTA.ev_plaza[1]], [0.30, 0.82, 1.0], 0.5 + 1.8 * night);
+    add([4.5 + DELTA.neighborhood[0], 1.4, 14.5 + DELTA.neighborhood[1]], [1.0, 0.68, 0.36], 1.9 * night);
+    add([12.2 + DELTA.sme_hub[0], 1.6, 1.65 + DELTA.sme_hub[1]], [0.20, 0.95, 0.62], state.mitigations.gtoBess ? 1.8 : 0.0);
+    return { pos: new Float32Array(pos), col: new Float32Array(col) };
+  }
+
+  // Per-theme grade: dark studios get strong glow, teal shadows and warm highlights; paper themes stay clean.
+  function postLook(atmo, nightMix) {
+    if (atmo.isLight) {
+      return { threshold: 0.84, knee: 0.14, bloom: 0.34, sat: 1.05, lift: [0, 0, 0], gain: [1.0, 1.0, 1.0], vignette: 0.07, grain: 0.010 };
+    }
+    return {
+      threshold: 0.54 - 0.06 * nightMix,
+      knee: 0.22,
+      bloom: 0.80 + 0.45 * nightMix,
+      sat: 1.12,
+      lift: [0.004, 0.013, 0.028],
+      gain: [1.03, 1.0, 0.965],
+      vignette: 0.24,
+      grain: 0.016
+    };
   }
 
   function bindLitBuffer(buf) {
@@ -2586,7 +3072,10 @@ CONGESTION_3D_ENGINE_JS = r"""
       canvas.height = Math.round(cssH * dpr);
     }
 
-    const proj = mat4Perspective(0.68, Math.max(0.4, cssW / Math.max(1, cssH)), 1.0, 260.0);
+    // Orthographic isometric projection; narrow (portrait) views widen so the map is not cropped to a sliver.
+    const aspect = Math.max(0.4, cssW / Math.max(1, cssH));
+    const halfH = cam.radius * 0.36 * Math.max(1.0, 1.25 / aspect);
+    const proj = mat4Ortho(-halfH * aspect, halfH * aspect, -halfH, halfH, -160.0, 260.0);
     const view = mat4LookAt(cam.eye, [cam.tx, cam.ty, cam.tz], [0, 1, 0]);
     cam.mvp = mat4Mul(proj, view);
 
@@ -2594,32 +3083,55 @@ CONGESTION_3D_ENGINE_JS = r"""
     const isDesktop = cssW > 960;
     const leftPanelOpen = isDesktop && !state.cinemaMode && !state.leftCollapsed;
     const rightPanelOpen = isDesktop && !state.cinemaMode && !state.rightCollapsed;
-    const leftGuardX = leftPanelOpen ? 370 : 0;
-    const rightGuardX = rightPanelOpen ? (cssW - 384) : cssW;
+    const leftGuardX = leftPanelOpen ? (cssW <= 1180 ? 318 : 352) : 0;
+    const rightGuardX = rightPanelOpen ? (cssW - (cssW <= 1180 ? 326 : 362)) : cssW;
 
-    const placedPins = [];
+    // Labels: project every anchor, measure the visible labels in one read, then place them as rectangles
+    // that stay inside the view and step clear of labels already placed (the selected zone is placed first).
     const orderedZones = [...ZONES_DATA].sort((a, b) => (a.id === state.selectedZoneId ? -1 : (b.id === state.selectedZoneId ? 1 : 0)));
-    orderedZones.forEach(z => {
+    const anchors = orderedZones.map(z => {
       const el = pinEls[z.id];
-      if (!el) return;
-      const scr = projectWorldToScreen(cam.mvp, z.pos[0], z.pos[1] + 2.3, z.pos[2], cssW, cssH);
-      if (!scr || scr.x < 14 || scr.x > cssW - 14 || scr.y < 58 || scr.y > cssH - 28) {
-        el.style.display = 'none';
-      } else {
-        let py = scr.y;
-        if (z.id !== state.selectedZoneId) {
-          for (let k = 0; k < placedPins.length; k++) {
-            const o = placedPins[k];
-            if (Math.abs(scr.x - o.x) < 68 && Math.abs(py - o.y) < 24) {
-              py = py >= o.y ? Math.min(cssH - 28, o.y + 24) : Math.max(58, o.y - 24);
-            }
+      if (!el) return null;
+      const scr = projectWorldToScreen(cam.mvp, wpos(z)[0], z.pos[1] + 2.3, wpos(z)[2], cssW, cssH);
+      const shown = !!scr && scr.x >= 14 && scr.x <= cssW - 14 && scr.y >= 58 && scr.y <= cssH - 28;
+      el.style.display = shown ? 'inline-flex' : 'none';
+      return shown ? { z, el, scr } : null;
+    }).filter(Boolean);
+    anchors.forEach(a => { a.w = a.el.offsetWidth || 120; a.h = a.el.offsetHeight || 30; });
+    const placedRects = [];
+    // The floating cinema-mode status pill is an obstacle too, so labels never slide underneath it.
+    const cinemaPill = state.cinemaMode && document.getElementById('cinema-pill-text');
+    const pillBox = cinemaPill && cinemaPill.parentElement && cinemaPill.parentElement.getBoundingClientRect
+      ? cinemaPill.parentElement.getBoundingClientRect() : null;
+    if (pillBox && pillBox.width > 0) placedRects.push({ left: pillBox.left, top: pillBox.top, w: pillBox.width, h: pillBox.height });
+    anchors.forEach(({ z, el, scr, w, h }) => {
+      const selected = z.id === state.selectedZoneId;
+      const underSidePanel = (scr.x < leftGuardX || scr.x > rightGuardX) && !selected;
+      const clampLeft = l => Math.max(8, Math.min(cssW - w - 8, l));
+      const clampTop = t => Math.max(isDesktop ? 84 : 58, Math.min(cssH - h - 28, t));
+      const free = (l, t) => !placedRects.some(r => l < r.left + r.w + 6 && l + w + 6 > r.left && t < r.top + r.h + 4 && t + h + 4 > r.top);
+      let left = clampLeft(scr.x - w / 2);
+      let top = clampTop(scr.y - h - 8);
+      let crowded = false;
+      if (!free(left, top)) {
+        // Nearest free slot: rows above and below the preferred spot, then small sideways shifts.
+        // A label with no free slot fades out (the zone list still reaches it); the selected one always stays.
+        const preferred = scr.y - h - 8;
+        crowded = !selected;
+        search: for (const k of [-1, 1, -2, 2, -3, 3, -4, 4]) {
+          for (const dx of [0, -0.6, 0.6]) {
+            const l = clampLeft(scr.x - w / 2 + dx * w), t = clampTop(preferred + k * (h + 6));
+            if (free(l, t)) { left = l; top = t; crowded = false; break search; }
           }
         }
-        placedPins.push({ x: scr.x, y: py });
-        el.style.display = 'inline-flex';
-        el.style.transform = 'translate(' + scr.x.toFixed(1) + 'px, ' + py.toFixed(1) + 'px) translate(-50%, -100%)';
-        el.style.zIndex = z.id === state.selectedZoneId ? '90' : String(Math.max(10, Math.min(80, Math.round(120 - scr.depth))));
-        const underSidePanel = (scr.x < leftGuardX || scr.x > rightGuardX) && z.id !== state.selectedZoneId;
+      }
+      el.classList.toggle('is-crowded', crowded);
+      if (!underSidePanel && !crowded) placedRects.push({ left, top, w, h });
+      el.style.transform = 'translate(' + left.toFixed(1) + 'px, ' + top.toFixed(1) + 'px)';
+      el.style.setProperty('--stem-x', Math.max(10, Math.min(w - 10, scr.x - left)).toFixed(1) + 'px');
+      el.style.setProperty('--stem-h', Math.max(0, scr.y - (top + h)).toFixed(1) + 'px');
+      {
+        el.style.zIndex = selected ? '90' : String(Math.max(10, Math.min(80, Math.round(120 - scr.depth))));
         el.classList.toggle('is-occluded', underSidePanel);
         el.classList.toggle('is-selected', z.id === state.selectedZoneId);
         el.classList.toggle('is-overload', cur.isCongested && (z.id === 'hs_ms_substation' || z.id === 'housing_queue'));
@@ -2638,23 +3150,97 @@ CONGESTION_3D_ENGINE_JS = r"""
       const atmo = getStudioAtmosphere(state.theme, dayFactor);
       const [bgR, bgG, bgB] = atmo.bg;
 
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(bgR, bgG, bgB, 1.0);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.enable(gl.DEPTH_TEST);
-      gl.disable(gl.BLEND);
-
       const sunAz = ((state.hour - 12.0) / 12.0) * Math.PI * 0.85;
       const sunY = Math.max(0.22, cur.sunElev * 0.95);
       const sunX = Math.sin(sunAz) * 0.75;
       const sunZ = Math.cos(sunAz) * 0.65;
       const sLen = Math.hypot(sunX, sunY, sunZ) || 1;
+      const sunDir = [sunX / sLen, sunY / sLen, sunZ / sLen];
+
+      // Moving parts, computed once for the shadow pass and the lit pass.
+      const spinRate = 0.22 + cur.windMw * 0.36;
+      const bladeMats = WIND_TURBINES.map(wt => mat4TranslateRotateZ(wt.x, wt.h + 0.22, wt.z + 0.78, 0.0, -(state.simTime * spinRate + wt.phase)));
+      const carMats = [0, 1, 2, 3, 4, 5].map(c => {
+        const dir = (c % 2 === 0) ? 1 : -1;
+        const cx = ((((state.simTime * 6.2 * dir) + c * 13.0) % MAP.w + MAP.w) % MAP.w) - MAP.w / 2;
+        return mat4TranslateRotateZ(cx, 0.06, LAYOUT.highwayZ + (dir > 0 ? 0.55 : -0.55), 0, 0);
+      });
+      const hScale = Math.max(0.6, Math.min(7.0, (cur.physicalLoadingPct / 100.0) * 4.2));
+      const mPillar = mat4Identity();
+      mPillar[5] = hScale;
+      mPillar[12] = -0.6 + DELTA.hs_ms_substation[0]; mPillar[13] = 2.6; mPillar[14] = -1.4 + DELTA.hs_ms_substation[1];
+
+      // 0) Sun shadow map: an orthographic camera looking along the sun direction at the diorama.
+      const lightMVP = mat4Mul(
+        mat4Ortho(-72, 72, -72, 72, 10, 240),
+        mat4LookAt([sunDir[0] * 100, sunDir[1] * 100, sunDir[2] * 100], [0, 0, 0], Math.abs(sunDir[1]) > 0.97 ? [0, 0, 1] : [0, 1, 0])
+      );
+      const sh = glRes.shadow;
+      if (sh) {
+        gl.bindTexture(gl.TEXTURE_2D, null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, sh.fbo);
+        gl.viewport(0, 0, sh.size, sh.size);
+        gl.clearColor(1, 1, 1, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST);
+        gl.disable(gl.BLEND);
+        gl.useProgram(sh.prog);
+        gl.uniformMatrix4fv(gl.getUniformLocation(sh.prog, 'uLightMVP'), false, lightMVP);
+        const locShadowPos = gl.getAttribLocation(sh.prog, 'aPos');
+        const castShadow = (buf, count, model) => {
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.enableVertexAttribArray(locShadowPos);
+          gl.vertexAttribPointer(locShadowPos, 3, gl.FLOAT, false, 11 * 4, 0);
+          gl.uniformMatrix4fv(gl.getUniformLocation(sh.prog, 'uModel'), false, model);
+          gl.drawArrays(gl.TRIANGLES, 0, count);
+        };
+        castShadow(glRes.mainBuf, glRes.mainCount, mat4Identity());
+        castShadow(glRes.queueBuf, glRes.queueCount, mat4Identity());
+        bladeMats.forEach(m => castShadow(glRes.bladeBuf, glRes.bladeCount, m));
+        carMats.forEach(m => castShadow(glRes.carBuf, glRes.carCount, m));
+        castShadow(glRes.pillarBuf, glRes.pillarCount, mPillar);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      }
+
+      const post = ensurePostTargets(glRes.post, canvas.width, canvas.height);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, post ? (post.msaaFbo || post.scene.fbo) : null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(bgR, bgG, bgB, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.disable(gl.BLEND);
+
+      // Backdrop gradient behind the diorama.
+      if (glRes.progSky) {
+        const ps = glRes.progSky;
+        gl.disable(gl.DEPTH_TEST);
+        gl.depthMask(false);
+        gl.useProgram(ps);
+        const top = atmo.isLight ? atmo.bg.map((v, i) => v * 0.9 + atmo.sky[i] * 0.1) : atmo.bg.map(v => v * 0.55);
+        const horizon = atmo.isLight ? atmo.bg.map(v => Math.min(1, v * 1.03)) : atmo.bg.map(v => Math.min(1, v * 1.45 + 0.012));
+        gl.uniform3f(gl.getUniformLocation(ps, 'uTop'), top[0], top[1], top[2]);
+        gl.uniform3f(gl.getUniformLocation(ps, 'uHorizon'), horizon[0], horizon[1], horizon[2]);
+        gl.uniform1f(gl.getUniformLocation(ps, 'uVignette'), atmo.isLight ? 0.10 : 0.42);
+        gl.bindBuffer(gl.ARRAY_BUFFER, glRes.haloBuf);
+        const locSky = gl.getAttribLocation(ps, 'aCorner');
+        gl.enableVertexAttribArray(locSky);
+        gl.vertexAttribPointer(locSky, 2, gl.FLOAT, false, 8, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.depthMask(true);
+      }
+      gl.enable(gl.DEPTH_TEST);
 
       const p = glRes.progLit;
       gl.useProgram(p);
       gl.uniformMatrix4fv(gl.getUniformLocation(p, 'uMVP'), false, cam.mvp);
       gl.uniformMatrix4fv(gl.getUniformLocation(p, 'uModel'), false, mat4Identity());
-      gl.uniform3f(gl.getUniformLocation(p, 'uSunDir'), sunX / sLen, sunY / sLen, sunZ / sLen);
+      gl.uniformMatrix4fv(gl.getUniformLocation(p, 'uLightMVP'), false, lightMVP);
+      gl.uniform1f(gl.getUniformLocation(p, 'uShadowOn'), sh ? 1.0 : 0.0);
+      gl.uniform1f(gl.getUniformLocation(p, 'uShadowTexel'), sh ? 1.0 / sh.size : 0.0);
+      gl.uniform1f(gl.getUniformLocation(p, 'uExposure'), atmo.isLight ? 1.15 : 1.0);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, sh ? sh.tex : null);
+      gl.uniform1i(gl.getUniformLocation(p, 'uShadowMap'), 0);
+      gl.uniform3f(gl.getUniformLocation(p, 'uSunDir'), sunDir[0], sunDir[1], sunDir[2]);
       gl.uniform3f(
         gl.getUniformLocation(p, 'uSunCol'),
         0.55 + 0.45 * dayFactor,
@@ -2665,11 +3251,15 @@ CONGESTION_3D_ENGINE_JS = r"""
       gl.uniform3f(gl.getUniformLocation(p, 'uFogCol'), bgR, bgG, bgB);
       gl.uniform3f(gl.getUniformLocation(p, 'uCamPos'), cam.eye[0], cam.eye[1], cam.eye[2]);
       gl.uniform1f(gl.getUniformLocation(p, 'uNightMix'), atmo.isLight ? (nightMix * 0.38) : nightMix);
-      gl.uniform1f(gl.getUniformLocation(p, 'uSelZone'), ZONE_INDEX_MAP[state.selectedZoneId] ?? -9);
-      gl.uniform1f(gl.getUniformLocation(p, 'uHovZone'), state.hoveredZoneId ? (ZONE_INDEX_MAP[state.hoveredZoneId] ?? -9) : -9);
+      // -99 means "none": ring meshes use zone -9, so -9 here would rim-light every ring as if hovered.
+      gl.uniform1f(gl.getUniformLocation(p, 'uSelZone'), ZONE_INDEX_MAP[state.selectedZoneId] ?? -99);
+      gl.uniform1f(gl.getUniformLocation(p, 'uHovZone'), state.hoveredZoneId ? (ZONE_INDEX_MAP[state.hoveredZoneId] ?? -99) : -99);
       gl.uniform1f(gl.getUniformLocation(p, 'uAlpha'), 1.0);
       gl.uniform3f(gl.getUniformLocation(p, 'uTintCol'), 1.0, 1.0, 1.0);
       gl.uniform1f(gl.getUniformLocation(p, 'uTintMix'), 0.0);
+      const lights = localLights(cur, atmo, nightMix, motionOk);
+      gl.uniform3fv(gl.getUniformLocation(p, 'uLightPos'), lights.pos);
+      gl.uniform3fv(gl.getUniformLocation(p, 'uLightCol'), lights.col);
 
       // 1) Main Static Polder & Infrastructure
       bindLitBuffer(glRes.mainBuf);
@@ -2677,29 +3267,20 @@ CONGESTION_3D_ENGINE_JS = r"""
 
       // 2) Rotating Wind Turbine Blades (calm in Dunkelflaute when windMw is low!)
       bindLitBuffer(glRes.bladeBuf);
-      const spinRate = 0.22 + cur.windMw * 0.36;
-      WIND_TURBINES.forEach(wt => {
-        const mBlade = mat4TranslateRotateZ(wt.x, wt.h + 0.22, wt.z + 0.78, 0.0, -(state.simTime * spinRate + wt.phase));
+      bladeMats.forEach(mBlade => {
         gl.uniformMatrix4fv(gl.getUniformLocation(p, 'uModel'), false, mBlade);
         gl.drawArrays(gl.TRIANGLES, 0, glRes.bladeCount);
       });
 
       // 3) Animated Highway EVs
       bindLitBuffer(glRes.carBuf);
-      for (let c = 0; c < 4; c++) {
-        const dir = (c % 2 === 0) ? 1 : -1;
-        const cx = ((((state.simTime * 6.2 * dir) + c * 13.0) % 48.0 + 48.0) % 48.0) - 24.0;
-        const cz = 19.6 + (dir > 0 ? 0.55 : -0.55);
-        gl.uniformMatrix4fv(gl.getUniformLocation(p, 'uModel'), false, mat4TranslateRotateZ(cx, 0.06, cz, 0, 0));
+      carMats.forEach(mCar => {
+        gl.uniformMatrix4fv(gl.getUniformLocation(p, 'uModel'), false, mCar);
         gl.drawArrays(gl.TRIANGLES, 0, glRes.carCount);
-      }
+      });
 
       // 4) Dynamic Substation Load Thermal Pillar
       bindLitBuffer(glRes.pillarBuf);
-      const hScale = Math.max(0.6, Math.min(7.0, (cur.physicalLoadingPct / 100.0) * 4.2));
-      const mPillar = mat4Identity();
-      mPillar[5] = hScale;
-      mPillar[12] = -0.6; mPillar[13] = 2.6; mPillar[14] = -1.4;
       gl.uniformMatrix4fv(gl.getUniformLocation(p, 'uModel'), false, mPillar);
       const pCol = cur.isCongested ? [0.96, 0.20, 0.22] : (cur.gtvContractedPct > 78 ? [0.96, 0.65, 0.14] : [0.10, 0.82, 0.56]);
       gl.uniform3f(gl.getUniformLocation(p, 'uTintCol'), pCol[0], pCol[1], pCol[2]);
@@ -2746,14 +3327,34 @@ CONGESTION_3D_ENGINE_JS = r"""
         const mRing = mat4Identity();
         mRing[0] = rScale;
         mRing[10] = rScale;
-        mRing[12] = selZoneObj.pos[0];
+        mRing[12] = wpos(selZoneObj)[0];
         mRing[13] = 0.04;
-        mRing[14] = selZoneObj.pos[2];
+        mRing[14] = wpos(selZoneObj)[2];
         gl.uniformMatrix4fv(gl.getUniformLocation(p, 'uModel'), false, mRing);
         gl.uniform1f(gl.getUniformLocation(p, 'uAlpha'), 0.82);
         gl.uniform3f(gl.getUniformLocation(p, 'uTintCol'), 0.24, 0.64, 1.0);
         gl.uniform1f(gl.getUniformLocation(p, 'uTintMix'), 0.85);
         gl.drawArrays(gl.TRIANGLES, 0, glRes.ringCount);
+      }
+
+      // Overload shockwave: two rings keep rolling out from the substation while it is congested.
+      if (cur.isCongested) {
+        bindLitBuffer(glRes.shockBuf);
+        gl.uniform3f(gl.getUniformLocation(p, 'uTintCol'), 1.0, 0.24, 0.20);
+        gl.uniform1f(gl.getUniformLocation(p, 'uTintMix'), 0.96);
+        [0.0, 0.5].forEach(offset => {
+          const phase = motionOk ? ((state.simTime * 0.42 + offset) % 1.0) : 0.3 + offset * 0.5;
+          const s = 3.4 + phase * 12.0;
+          const mShock = mat4Identity();
+          mShock[0] = s;
+          mShock[10] = s;
+          mShock[12] = -0.6 + DELTA.hs_ms_substation[0];
+          mShock[13] = 0.03;
+          mShock[14] = -1.4 + DELTA.hs_ms_substation[1];
+          gl.uniformMatrix4fv(gl.getUniformLocation(p, 'uModel'), false, mShock);
+          gl.uniform1f(gl.getUniformLocation(p, 'uAlpha'), 0.95 * Math.pow(1.0 - phase, 1.3));
+          gl.drawArrays(gl.TRIANGLES, 0, glRes.shockCount);
+        });
       }
 
       gl.uniformMatrix4fv(gl.getUniformLocation(p, 'uModel'), false, mat4Identity());
@@ -2794,16 +3395,17 @@ CONGESTION_3D_ENGINE_JS = r"""
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       };
       const pulseBeat = cur.isCongested ? (0.68 + 0.24 * Math.sin(state.simTime * 5.2)) : 0.46;
-      drawHalo(-0.6, 3.2 + hScale * 0.5, -1.4, 5.2 + hScale * 0.5, pCol[0], pCol[1], pCol[2], pulseBeat);
-      drawHalo(sunX * 42.0, 14.0 + cur.sunElev * 22.0, -28.0, 9.5, dayFactor > 0.15 ? 0.98 : 0.45, dayFactor > 0.15 ? 0.78 : 0.65, dayFactor > 0.15 ? 0.30 : 0.98, 0.58);
+      drawHalo(-0.6 + DELTA.hs_ms_substation[0], 3.2 + hScale * 0.5, -1.4 + DELTA.hs_ms_substation[1], 5.2 + hScale * 0.5, pCol[0], pCol[1], pCol[2], pulseBeat);
+      drawHalo(sunX * 60.0, 14.0 + cur.sunElev * 22.0, -40.0, 9.5, dayFactor > 0.15 ? 0.98 : 0.45, dayFactor > 0.15 ? 0.78 : 0.65, dayFactor > 0.15 ? 0.30 : 0.98, 0.58);
       if (state.mitigations.gtoBess) {
-        drawHalo(12.2, 1.8, 1.65, 4.2, 0.10, 0.86, 0.62, 0.60);
+        drawHalo(12.2 + DELTA.sme_hub[0], 1.8, 1.65 + DELTA.sme_hub[1], 4.2, 0.10, 0.86, 0.62, 0.60);
       }
       if (state.mitigations.distflow) {
-        drawHalo(4.5, 1.5, 2.5, 3.6, 0.20, 0.66, 0.98, 0.58);
+        drawHalo(4.5 + DELTA.ms_ring_switch[0], 1.5, 2.5 + DELTA.ms_ring_switch[1], 3.6, 0.20, 0.66, 0.98, 0.58);
       }
       gl.depthMask(true);
       gl.disable(gl.BLEND);
+      if (post) runPostProcess(post, postLook(atmo, nightMix), motionOk ? state.simTime : 0.0);
     } else if (ctx2d) {
       // Labeled Theme-Aware Perspective 2D Schematic Fallback when WebGL is Unavailable
       const isLight = state.theme === 'academic-light' || state.theme === 'solar-paper';
@@ -2825,7 +3427,7 @@ CONGESTION_3D_ENGINE_JS = r"""
         }
       });
       ZONES_DATA.forEach(z => {
-        const sp = projectWorldToScreen(cam.mvp, z.pos[0], z.pos[1], z.pos[2], canvas.width, canvas.height);
+        const sp = projectWorldToScreen(cam.mvp, wpos(z)[0], z.pos[1], wpos(z)[2], canvas.width, canvas.height);
         if (sp) {
           ctx2d.fillStyle = z.id === state.selectedZoneId ? '#3b82f6' : (isLight ? '#1e293b' : '#e2e8f0');
           ctx2d.beginPath();
@@ -2849,7 +3451,7 @@ CONGESTION_3D_ENGINE_JS = r"""
     version: '2.2.0-delight50',
     help() {
       const cmds = [
-        'Congestion3DDev.stats()                      -> Live 3D substation, IEC 60076-7, BESS, feeder & timer telemetry',
+        'Congestion3DDev.stats()                      -> Simulated 3D station, thermal, BESS, feeder & timer values',
         'Congestion3DDev.themes()                     -> List all 5 studio lighting themes',
         'Congestion3DDev.theme(id)                    -> Switch studio lighting theme',
         'Congestion3DDev.langs()                      -> List ["nl", "en", "en-nl"] language modes',
@@ -2893,6 +3495,18 @@ CONGESTION_3D_ENGINE_JS = r"""
       }
     },
     selectZone: zid => select3DZone(zid, { silent: false }),
+    // Point the camera anywhere (world coordinates); used for close-up checks of the scenery.
+    camera: (o = {}) => {
+      ['theta', 'phi', 'radius', 'tx', 'ty', 'tz'].forEach(k => {
+        if (typeof o[k] === 'number') {
+          const g = 'goal' + k[0].toUpperCase() + k.slice(1);
+          cam[g] = o[k];
+          if (!canAnimate()) cam[k] = o[k];
+        }
+      });
+      return { theta: cam.goalTheta, phi: cam.goalPhi, radius: cam.goalRadius, tx: cam.goalTx, ty: cam.goalTy, tz: cam.goalTz };
+    },
+    assets: () => ({ ...ASSET_STATS }),
     filterZones({ cat, q } = {}) {
       if (cat && ['ALL', 'GRID', 'BIZ', 'CIVIC'].includes(cat)) state.activeZoneCat = cat;
       if (typeof q === 'string') {

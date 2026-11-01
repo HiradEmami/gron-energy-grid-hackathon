@@ -57,7 +57,7 @@
   <g class="f-sans">
     <text x="24" y="27" class="t-kicker">Figure 05 • Dutch Distribution Concessions &amp; Enclaves</text>
     <text x="24" y="49" class="t-title">Geography of the Six Dutch Regional DSOs (RNBs), Net-op-Net Enclaves &amp; Industrial GDS</text>
-    <text x="24" y="68" class="t-sub">Official Kadaster/CBS provincial concessions paired with embedded municipal DSOs (Westland, Coteq, RENDO) and industrial GDS hubs</text>
+    <text x="24" y="68" class="t-sub">Provincial boundaries are not concession polygons; operator areas, enclave rings and industrial anchors are schematic</text>
     <line x1="24" y1="80" x2="1136" y2="80" stroke="#e2e8f0" stroke-width="1"/>
     <clipPath id="clip-nl05"><rect x="24.0" y="94.0" width="610.0" height="610.0" rx="10"/></clipPath>
     <rect x="24.0" y="94.0" width="610.0" height="610.0" rx="10" fill="url(#sea-grad)" stroke="#cbd5e1"/>
@@ -122,12 +122,12 @@
     <text x="193.3" y="403.9" class="t-xs halo" fill="#7c3aed" font-weight="800">Westland Infra N.V.</text>
     <circle cx="497.8" cy="357.1" r="11" fill="#dc2626" fill-opacity="0.16" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>
     <circle cx="497.8" cy="357.1" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.3"/>
-    <line x1="497.8" y1="357.1" x2="459.6" y2="333.1" stroke="#dc2626" stroke-width="1.1"/>
-    <text x="457.0" y="336.1" class="t-xs halo" fill="#dc2626" font-weight="800">Coteq Netbeheer B.V.</text>
+    <line x1="497.8" y1="357.1" x2="471.7" y2="381.1" stroke="#dc2626" stroke-width="1.1"/>
+    <text x="470.0" y="384.1" class="t-xs halo" fill="#dc2626" font-weight="800">Coteq Netbeheer B.V.</text>
     <circle cx="474.6" cy="283.4" r="11" fill="#ea580c" fill-opacity="0.16" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="3,2"/>
     <circle cx="474.6" cy="283.4" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.3"/>
-    <line x1="474.6" y1="283.4" x2="431.9" y2="261.4" stroke="#ea580c" stroke-width="1.1"/>
-    <text x="429.0" y="264.4" class="t-xs halo" fill="#ea580c" font-weight="800">N.V. RENDO</text>
+    <line x1="474.6" y1="283.4" x2="424.2" y2="261.4" stroke="#ea580c" stroke-width="1.1"/>
+    <text x="420.8" y="264.4" class="t-xs halo" fill="#ea580c" font-weight="800">N.V. RENDO</text>
     <circle cx="393.8" cy="632.2" r="11" fill="#0f172a" fill-opacity="0.16" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="3,2"/>
     <circle cx="393.8" cy="632.2" r="4.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.3"/>
     <line x1="393.8" y1="632.2" x2="342.1" y2="654.2" stroke="#0f172a" stroke-width="1.1"/>
@@ -142,51 +142,51 @@
     <text x="468.5" y="150.8" class="t-xs halo" fill="#0f172a" font-weight="800">Delfzijl Oosterhorn GDS</text>
     </g>
     <rect x="654.0" y="94.0" width="482.0" height="610.0" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
-    <text x="672.0" y="119.0" class="t-kicker">STATUTORY REGIONAL FRANCHISES (WET VET &amp; ENERGIEWET 2026)</text>
+    <text x="672.0" y="119.0" class="t-kicker">SCHEMATIC REGIONAL SERVICE AREAS AND ENCLAVES</text>
     <text x="672.0" y="139.0" class="t-h2">Public Distribution Concessions &amp; Net-op-Net Enclaves</text>
-    <text x="672.0" y="156.0" class="t-sm">100% provincial/municipal public ownership across ~8.93M electricity connections (~16.4M E+G EANs)</text>
+    <text x="672.0" y="156.0" class="t-sm">Province fills are approximate service-area context, not legal concession boundaries</text>
     <rect x="670.0" y="172.0" width="450.0" height="65" rx="7" fill="#ecfdf5" stroke="#e2e8f0"/>
     <rect x="670.0" y="172.0" width="5" height="65" rx="2.5" fill="#059669"/>
     <text x="684.0" y="192.0" class="t-lbl" fill="#059669">Liander N.V. (Alliander)</text>
-    <text x="1108.0" y="192.0" text-anchor="end" class="t-xs f-mono" fill="#334155">37.6% share • 3.36M E-conn (5.90M E+G)</text>
-    <text x="684.0" y="212.0" class="t-sm" fill="#334155">Noord-Holland, Gelderland, Flevoland, Friesland &amp; parts of Zuid-Holland (Alphen/Le</text>
-    <text x="684.0" y="226.0" class="t-sm" fill="#475569">iden).</text>
+    <text x="1108.0" y="192.0" text-anchor="end" class="t-xs f-mono" fill="#334155">Regional network operator</text>
+    <text x="684.0" y="212.0" class="t-sm" fill="#334155">Noord-Holland, Gelderland, Flevoland, Friesland &amp; parts of Zuid-Holland</text>
+    <text x="684.0" y="226.0" class="t-sm" fill="#475569">(Alphen/Leiden).</text>
     <rect x="670.0" y="246.0" width="450.0" height="65" rx="7" fill="#eff6ff" stroke="#e2e8f0"/>
     <rect x="670.0" y="246.0" width="5" height="65" rx="2.5" fill="#1d4ed8"/>
     <text x="684.0" y="266.0" class="t-lbl" fill="#1d4ed8">Enexis Netbeheer B.V.</text>
-    <text x="1108.0" y="266.0" text-anchor="end" class="t-xs f-mono" fill="#334155">33.6% share • 2.99M E-conn (5.35M E+G)</text>
-    <text x="684.0" y="286.0" class="t-sm" fill="#334155">Groningen, Drenthe, Overijssel, Noord-Brabant &amp; Limburg (119 HV/MS records; 148,70</text>
-    <text x="684.0" y="300.0" class="t-sm" fill="#475569">0 km grid).</text>
+    <text x="1108.0" y="266.0" text-anchor="end" class="t-xs f-mono" fill="#334155">2.990M E / 5.236M E+G (2025)</text>
+    <text x="684.0" y="286.0" class="t-sm" fill="#334155">Groningen, Drenthe, Overijssel, Noord-Brabant &amp; Limburg (119 HV/MS assessment</text>
+    <text x="684.0" y="300.0" class="t-sm" fill="#475569">records).</text>
     <rect x="670.0" y="320.0" width="450.0" height="65" rx="7" fill="#fffbeb" stroke="#e2e8f0"/>
     <rect x="670.0" y="320.0" width="5" height="65" rx="2.5" fill="#d97706"/>
     <text x="684.0" y="340.0" class="t-lbl" fill="#d97706">Stedin Netbeheer B.V.</text>
-    <text x="1108.0" y="340.0" text-anchor="end" class="t-xs f-mono" fill="#334155">26.4% share • 2.36M E-conn (4.55M E+G)</text>
-    <text x="684.0" y="360.0" class="t-sm" fill="#334155">Zuid-Holland (Rotterdam/The Hague), Utrecht, Zeeland, Amstelland &amp; Kennemerland po</text>
-    <text x="684.0" y="374.0" class="t-sm" fill="#475569">ckets.</text>
+    <text x="1108.0" y="340.0" text-anchor="end" class="t-xs f-mono" fill="#334155">Regional network operator</text>
+    <text x="684.0" y="360.0" class="t-sm" fill="#334155">Zuid-Holland (Rotterdam/The Hague), Utrecht, Zeeland, Amstelland &amp; Kennemerland</text>
+    <text x="684.0" y="374.0" class="t-sm" fill="#475569">pockets.</text>
     <rect x="670.0" y="394.0" width="450.0" height="65" rx="7" fill="#f5f3ff" stroke="#e2e8f0"/>
     <rect x="670.0" y="394.0" width="5" height="65" rx="2.5" fill="#7c3aed"/>
     <text x="684.0" y="414.0" class="t-lbl" fill="#7c3aed">Westland Infra N.V.</text>
-    <text x="1108.0" y="414.0" text-anchor="end" class="t-xs f-mono" fill="#334155">0.8% share • ~66k E-conn</text>
-    <text x="684.0" y="434.0" class="t-sm" fill="#334155">Greenhouse horticulture WKK cluster (Westland &amp; Midden-Delfland); 0.0% Afname lock</text>
-    <text x="684.0" y="448.0" class="t-sm" fill="#475569">, 87.7% Opwek.</text>
+    <text x="1108.0" y="414.0" text-anchor="end" class="t-xs f-mono" fill="#334155">Regional network operator</text>
+    <text x="684.0" y="434.0" class="t-sm" fill="#334155">Westland and Midden-Delfland; site capacity and connection conditions require</text>
+    <text x="684.0" y="448.0" class="t-sm" fill="#475569">operator assessment.</text>
     <rect x="670.0" y="468.0" width="450.0" height="65" rx="7" fill="#fef2f2" stroke="#e2e8f0"/>
     <rect x="670.0" y="468.0" width="5" height="65" rx="2.5" fill="#dc2626"/>
     <text x="684.0" y="488.0" class="t-lbl" fill="#dc2626">Coteq Netbeheer B.V.</text>
-    <text x="1108.0" y="488.0" text-anchor="end" class="t-xs f-mono" fill="#334155">0.7% share • ~60k E-conn (Twente)</text>
-    <text x="684.0" y="508.0" class="t-sm" fill="#334155">Net-op-net enclave fed via Enexis Almelo Mosterdpot, Almelo Urenco, Goor &amp; Oldenza</text>
-    <text x="684.0" y="522.0" class="t-sm" fill="#475569">al.</text>
+    <text x="1108.0" y="488.0" text-anchor="end" class="t-xs f-mono" fill="#334155">Twente service areas</text>
+    <text x="684.0" y="508.0" class="t-sm" fill="#334155">Net-op-net enclave fed via Enexis Almelo Mosterdpot, Almelo Urenco, Goor &amp;</text>
+    <text x="684.0" y="522.0" class="t-sm" fill="#475569">Oldenzaal.</text>
     <rect x="670.0" y="542.0" width="450.0" height="65" rx="7" fill="#fff7ed" stroke="#e2e8f0"/>
     <rect x="670.0" y="542.0" width="5" height="65" rx="2.5" fill="#ea580c"/>
     <text x="684.0" y="562.0" class="t-lbl" fill="#ea580c">N.V. RENDO</text>
-    <text x="1108.0" y="562.0" text-anchor="end" class="t-xs f-mono" fill="#334155">0.5% share • ~36k E-conn (S-DR / N-OV)</text>
-    <text x="684.0" y="582.0" class="t-sm" fill="#334155">Hoogeveen (OS Riegmeer / Buitenvaart) &amp; Steenwijk enclave coupled to Enexis/TenneT</text>
-    <text x="684.0" y="596.0" class="t-sm" fill="#475569"> 110 kV.</text>
+    <text x="1108.0" y="562.0" text-anchor="end" class="t-xs f-mono" fill="#334155">South Drenthe / North Overijssel</text>
+    <text x="684.0" y="582.0" class="t-sm" fill="#334155">Hoogeveen (OS Riegmeer / Buitenvaart) &amp; Steenwijk enclave coupled to</text>
+    <text x="684.0" y="596.0" class="t-sm" fill="#475569">Enexis/TenneT 110 kV.</text>
     <rect x="670.0" y="616.0" width="450.0" height="65" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
     <rect x="670.0" y="616.0" width="5" height="65" rx="2.5" fill="#0f172a"/>
     <text x="684.0" y="636.0" class="t-lbl" fill="#0f172a">TenneT TSO + Private GDS</text>
-    <text x="1108.0" y="636.0" text-anchor="end" class="t-xs f-mono" fill="#334155">0.4% direct/GDS • &gt;= 110 kV &amp; Industrial</text>
-    <text x="684.0" y="656.0" class="t-sm" fill="#334155">100% Dutch State TSO (271 areas + 2 GW Net op Zee) &amp; ACM-exempt industrial GDS sit</text>
-    <text x="684.0" y="670.0" class="t-sm" fill="#475569">es.</text>
+    <text x="1108.0" y="636.0" text-anchor="end" class="t-xs f-mono" fill="#334155">Transmission and private networks</text>
+    <text x="684.0" y="656.0" class="t-sm" fill="#334155">National transmission context and separately regulated private industrial</text>
+    <text x="684.0" y="670.0" class="t-sm" fill="#475569">networks.</text>
     <line x1="24" y1="718" x2="1136" y2="718" stroke="#e2e8f0" stroke-width="1"/>
     <text x="24" y="738" class="t-foot">Sources: ACM Energiemonitor, EDSN C-AR Register, Netbeheer Nederland, Kadaster/CBS 2024 WFS &amp; Enexis Bijlage 10.2-10.4.</text>
     <text x="1136" y="738" text-anchor="end" class="t-foot f-mono">Enexis Grid Congestion Research • v2.2</text>

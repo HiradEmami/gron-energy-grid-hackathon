@@ -19,6 +19,7 @@ import csv
 import html
 import json
 import math
+import textwrap
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Sequence, Tuple
 
@@ -28,7 +29,7 @@ FIGURES_DIR = ROOT_DIR / "assets" / "figures"
 
 ENEXIS_PROVINCES = {"Groningen", "Drenthe", "Overijssel", "Noord-Brabant", "Limburg"}
 
-# Audited provincial effective PC6 lock rates (Netbeheer Nederland / TenneT / DSO synthesis)
+# Unverified historical postcode snapshot; raw export unavailable for reproduction.
 PROVINCE_LOCK_META: Dict[str, Dict[str, Any]] = {
     "Utrecht": {"dso": "Stedin", "afname_pct": 100.0, "opwek_pct": 41.2, "label_ll": (52.08, 5.16)},
     "Flevoland": {"dso": "Liander", "afname_pct": 99.8, "opwek_pct": 94.5, "label_ll": (52.53, 5.52)},
@@ -98,6 +99,104 @@ TENNET_380KV_EDGES: List[Tuple[str, str]] = [
 
 def esc(text: Any) -> str:
     return html.escape(str(text), quote=True)
+
+
+def wrap_text(text: Any, width: int) -> List[str]:
+    """Breaks text at word boundaries into lines of at most `width` characters."""
+    return textwrap.wrap(str(text), width=width, break_long_words=False, break_on_hyphens=False) or [""]
+
+
+def clip_text(text: Any, width: int) -> str:
+    """Shortens a one-line label at a word boundary and marks the cut with an ellipsis."""
+    line = " ".join(str(text).split())
+    if len(line) <= width:
+        return line
+    kept = ""
+    for word in line.split(" "):
+        candidate = f"{kept} {word}".strip()
+        if len(candidate) > width - 1:
+            break
+        kept = candidate
+    if not kept:
+        return line[: width - 1] + "…"
+    return kept.rstrip(" -–—&,;:/(") + "…"
+
+
+Box = Tuple[float, float, float, float]
+
+
+def text_box(x: float, y: float, text: str, char_w: float, anchor: str = "start") -> Box:
+    """Estimates the box of one 9–11 px text line so labels can be kept apart."""
+    width = len(text) * char_w
+    left = x - width / 2.0 if anchor == "middle" else (x - width if anchor == "end" else x)
+    return (left, y - 9.0, left + width, y + 3.0)
+
+
+def overlap_area(a: Box, b: Box) -> float:
+    return max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+
+
+def place_label(
+    x: float,
+    y: float,
+    text: str,
+    char_w: float,
+    taken: List[Box],
+    candidates: Sequence[Tuple[float, float, str]],
+    frame: Box,
+) -> Tuple[float, float, str]:
+    """Picks the first offset whose label stays inside the frame and clear of placed boxes,
+    otherwise the offset with the least overlap."""
+    best: Tuple[float, float, float, str, Box] | None = None
+    for dx, dy, anchor in candidates:
+        box = text_box(x + dx, y + dy, text, char_w, anchor)
+        inside = frame[0] <= box[0] and box[2] <= frame[2] and frame[1] <= box[1] and box[3] <= frame[3]
+        overlap = sum(overlap_area(box, other) for other in taken)
+        if inside and overlap == 0.0:
+            taken.append(box)
+            return x + dx, y + dy, anchor
+        score = overlap + (0.0 if inside else 1e6)
+        if best is None or score < best[0]:
+            best = (score, dx, dy, anchor, box)
+    assert best is not None
+    _, dx, dy, anchor, box = best
+    taken.append(box)
+    return x + dx, y + dy, anchor
+
+
+def station_label_offsets(rad: float) -> Tuple[Tuple[float, float, str], ...]:
+    """Right of the marker first, then the other sides, all clear of the marker itself."""
+    return (
+        (rad + 3.0, 3.0, "start"), (-(rad + 3.0), 3.0, "end"),
+        (rad + 1.0, -rad - 2.0, "start"), (rad + 1.0, rad + 10.0, "start"),
+        (-(rad + 1.0), -rad - 2.0, "end"), (-(rad + 1.0), rad + 10.0, "end"),
+    )
+
+
+# Cluster labels prefer the spot above their marker, then the nearest free alternative.
+CLUSTER_LABEL_OFFSETS = (
+    (0.0, -8.0, "middle"), (0.0, 16.0, "middle"), (8.0, 3.0, "start"), (-8.0, 3.0, "end"),
+    (6.0, -9.0, "start"), (-6.0, -9.0, "end"), (6.0, 16.0, "start"), (-6.0, 16.0, "end"),
+    (0.0, -20.0, "middle"), (0.0, 28.0, "middle"),
+)
+
+
+def cluster_map_label(cluster: Dict[str, str]) -> str:
+    add_mw = float(cluster["electrification_add_mw_2030_2035"])
+    return f'▪ {clip_text(cluster["cluster_or_park_name"].split("(")[0], 26)} (+{add_mw:.0f}MW)'
+
+
+def place_station_labels(
+    pending: List[Tuple[float, float, float, str, float]],
+    taken: List[Box],
+    frame: Box,
+) -> List[str]:
+    """Places station labels largest deficit first, each beside its own marker."""
+    out: List[str] = []
+    for x, y, rad, lbl, _ in sorted(pending, key=lambda item: -item[4]):
+        lx, ly, anchor = place_label(x, y, lbl, 5.4, taken, station_label_offsets(rad), frame)
+        out.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">{esc(lbl)}</text>')
+    return out
 
 
 def load_spatial_datasets() -> Tuple[Dict[str, Any], List[Dict[str, str]], List[Dict[str, str]]]:
@@ -371,9 +470,9 @@ def build_fig01_nl_12_provinces_map(
     parts.append(f'<rect x="{rx}" y="{my}" width="{rw}" height="122" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>')
     parts.append(f'<text x="{rx + 16}" y="{my + 22}" class="t-kicker">NATIONAL POSTCODE CENSUS (462,940 PC6)</text>')
     kpis = [
-        ("93.96%", "434,989 PC6 Locked", "Effective Afname (Demand)", "#dc2626"),
-        ("72.14%", "333,944 PC6 Locked", "Effective Opwek (Feed-in)", "#d97706"),
-        ("47.30%", "218,981 PC6 Zones", "TSO × DSO Double Lock", "#7c3aed"),
+        ("93.96%", "434,989 PC6 (unverified)", "Snapshot Demand Flag", "#dc2626"),
+        ("72.14%", "333,944 PC6 (unverified)", "Snapshot Feed-In Flag", "#d97706"),
+        ("47.30%", "218,981 PC6 (unverified)", "Snapshot Both-Layer Flag", "#7c3aed"),
         ("1,252.6 MW", "596,385 MWh Flex", "Enexis 2026 Afname Deficit", "#1d4ed8"),
     ]
     for idx, (val, sub1, sub2, col) in enumerate(kpis):
@@ -390,7 +489,7 @@ def build_fig01_nl_12_provinces_map(
     th = mh - 136
     parts.append(f'<rect x="{rx}" y="{ty}" width="{rw}" height="{th}" rx="10" fill="#ffffff" stroke="#cbd5e1"/>')
     parts.append(f'<text x="{rx + 16}" y="{ty + 23}" class="t-h2">12-Province Effective Scarcity &amp; Primary DSO Matrix</text>')
-    parts.append(f'<text x="{rx + 16}" y="{ty + 38}" class="t-sm">Combined TenneT EHV/HS + Regional DSO (RNB) transport status across all Dutch provinces</text>')
+    parts.append(f'<text x="{rx + 16}" y="{ty + 38}" class="t-sm">Unverified 2026 PC6 snapshot; red does not rule out every new request</text>')
     parts.append(f'<rect x="{rx + 12}" y="{ty + 48}" width="{rw - 24}" height="22" rx="4" fill="#f1f5f9"/>')
     parts.append(f'<text x="{rx + 20}" y="{ty + 63}" class="t-xs" fill="#334155">PROVINCE</text>')
     parts.append(f'<text x="{rx + 152}" y="{ty + 63}" class="t-xs" fill="#334155">PRIMARY DSO (RNB)</text>')
@@ -419,9 +518,9 @@ def build_fig01_nl_12_provinces_map(
         1160,
         760,
         "Figure 01 • National Cartographic Overview",
-        "Netherlands 12-Province Grid Congestion Lock, TenneT 380 kV Ring & Enexis Footprint",
-        "Official Kadaster / CBS 2024 provincial polygons (EPSG:4326) overlaid with TenneT 380 kV corridors and 119 Enexis HV/MS switchyards",
-        "Sources: Kadaster/CBS Gebiedsindelingen 2024 WFS, Netbeheer Nederland Landelijke Capaciteitskaart (462,940 PC6), Enexis IP 2026-2035 & OpenStreetMap.",
+        "Dutch Postcode Snapshot, Schematic HV Corridors and Enexis Anchors",
+        "Province boundaries with schematic corridors and station anchors; snapshot percentages remain unverified and do not count connections",
+        "Sources: CBS/PDOK polygons, Enexis IP2026 and OSM anchors. NBNL postcode export inaccessible; status percentages not independently reproduced.",
         "\n    ".join(parts),
     )
 
@@ -463,9 +562,9 @@ def build_fig05_nl_dso_concession_map(provinces: Dict[str, Any]) -> str:
 
     # Embedded regional DSO enclaves & private industrial GDS nodes
     enclaves = [
-        ("Westland Infra N.V.", 51.99, 4.22, "#7c3aed", "Westland & Midden-Delfland (~66k E-EAN; 0.0% Afname lock via WKK)", -10, -28),
-        ("Coteq Netbeheer B.V.", 52.35, 6.67, "#dc2626", "Almelo, Oldenzaal & Goor (~60k E-EAN; net-op-net behind Enexis)", -85, -24),
-        ("N.V. RENDO", 52.72, 6.48, "#ea580c", "Hoogeveen & Steenwijkerland (~36k E-EAN; OS Riegmeer enclave)", -95, -22),
+        ("Westland Infra N.V.", 51.99, 4.22, "#7c3aed", "Westland & Midden-Delfland (illustrative service-area anchor)", -10, -28),
+        ("Coteq Netbeheer B.V.", 52.35, 6.67, "#dc2626", "Almelo, Oldenzaal & Goor (~60k E-EAN; net-op-net behind Enexis)", -58, 24),
+        ("N.V. RENDO", 52.72, 6.48, "#ea580c", "Hoogeveen & Steenwijkerland (~36k E-EAN; OS Riegmeer enclave)", -112, -22),
         ("Chemelot GDS (USG)", 50.97, 5.82, "#0f172a", "Private Industrial GDS (Geleen; coupled to TenneT 150/380 kV)", -115, 22),
         ("EMMTEC GDS (Emmen)", 52.77, 6.93, "#0f172a", "Private Industrial Polymer/H2 GDS (coupled to BGM/EMW)", -120, 20),
         ("Delfzijl Oosterhorn GDS", 53.31, 6.96, "#0f172a", "Chemport Chemical Park GDS (Weiwerd HS/MS interface)", -135, -18),
@@ -482,18 +581,18 @@ def build_fig05_nl_dso_concession_map(provinces: Dict[str, Any]) -> str:
     # Right-hand Concession Governance & Share Cards
     rx, rw = 654.0, 482.0
     parts.append(f'<rect x="{rx}" y="{my}" width="{rw}" height="{mh}" rx="10" fill="#ffffff" stroke="#cbd5e1"/>')
-    parts.append(f'<text x="{rx + 18}" y="{my + 25}" class="t-kicker">STATUTORY REGIONAL FRANCHISES (WET VET &amp; ENERGIEWET 2026)</text>')
+    parts.append(f'<text x="{rx + 18}" y="{my + 25}" class="t-kicker">SCHEMATIC REGIONAL SERVICE AREAS AND ENCLAVES</text>')
     parts.append(f'<text x="{rx + 18}" y="{my + 45}" class="t-h2">Public Distribution Concessions &amp; Net-op-Net Enclaves</text>')
-    parts.append(f'<text x="{rx + 18}" y="{my + 62}" class="t-sm">100% provincial/municipal public ownership across ~8.93M electricity connections (~16.4M E+G EANs)</text>')
+    parts.append(f'<text x="{rx + 18}" y="{my + 62}" class="t-sm">Province fills are approximate service-area context, not legal concession boundaries</text>')
 
     cards = [
-        ("Liander N.V. (Alliander)", "37.6% share • 3.36M E-conn (5.90M E+G)", "#059669", "#ecfdf5", "Noord-Holland, Gelderland, Flevoland, Friesland & parts of Zuid-Holland (Alphen/Leiden)."),
-        ("Enexis Netbeheer B.V.", "33.6% share • 2.99M E-conn (5.35M E+G)", "#1d4ed8", "#eff6ff", "Groningen, Drenthe, Overijssel, Noord-Brabant & Limburg (119 HV/MS records; 148,700 km grid)."),
-        ("Stedin Netbeheer B.V.", "26.4% share • 2.36M E-conn (4.55M E+G)", "#d97706", "#fffbeb", "Zuid-Holland (Rotterdam/The Hague), Utrecht, Zeeland, Amstelland & Kennemerland pockets."),
-        ("Westland Infra N.V.", "0.8% share • ~66k E-conn", "#7c3aed", "#f5f3ff", "Greenhouse horticulture WKK cluster (Westland & Midden-Delfland); 0.0% Afname lock, 87.7% Opwek."),
-        ("Coteq Netbeheer B.V.", "0.7% share • ~60k E-conn (Twente)", "#dc2626", "#fef2f2", "Net-op-net enclave fed via Enexis Almelo Mosterdpot, Almelo Urenco, Goor & Oldenzaal."),
-        ("N.V. RENDO", "0.5% share • ~36k E-conn (S-DR / N-OV)", "#ea580c", "#fff7ed", "Hoogeveen (OS Riegmeer / Buitenvaart) & Steenwijk enclave coupled to Enexis/TenneT 110 kV."),
-        ("TenneT TSO + Private GDS", "0.4% direct/GDS • >= 110 kV & Industrial", "#0f172a", "#f8fafc", "100% Dutch State TSO (271 areas + 2 GW Net op Zee) & ACM-exempt industrial GDS sites."),
+        ("Liander N.V. (Alliander)", "Regional network operator", "#059669", "#ecfdf5", "Noord-Holland, Gelderland, Flevoland, Friesland & parts of Zuid-Holland (Alphen/Leiden)."),
+        ("Enexis Netbeheer B.V.", "2.990M E / 5.236M E+G (2025)", "#1d4ed8", "#eff6ff", "Groningen, Drenthe, Overijssel, Noord-Brabant & Limburg (119 HV/MS assessment records)."),
+        ("Stedin Netbeheer B.V.", "Regional network operator", "#d97706", "#fffbeb", "Zuid-Holland (Rotterdam/The Hague), Utrecht, Zeeland, Amstelland & Kennemerland pockets."),
+        ("Westland Infra N.V.", "Regional network operator", "#7c3aed", "#f5f3ff", "Westland and Midden-Delfland; site capacity and connection conditions require operator assessment."),
+        ("Coteq Netbeheer B.V.", "Twente service areas", "#dc2626", "#fef2f2", "Net-op-net enclave fed via Enexis Almelo Mosterdpot, Almelo Urenco, Goor & Oldenzaal."),
+        ("N.V. RENDO", "South Drenthe / North Overijssel", "#ea580c", "#fff7ed", "Hoogeveen (OS Riegmeer / Buitenvaart) & Steenwijk enclave coupled to Enexis/TenneT 110 kV."),
+        ("TenneT TSO + Private GDS", "Transmission and private networks", "#0f172a", "#f8fafc", "National transmission context and separately regulated private industrial networks."),
     ]
     for i, (title, badge, col, bg, desc) in enumerate(cards):
         cy = my + 78 + i * 74
@@ -501,16 +600,15 @@ def build_fig05_nl_dso_concession_map(provinces: Dict[str, Any]) -> str:
         parts.append(f'<rect x="{rx + 16}" y="{cy}" width="5" height="65" rx="2.5" fill="{col}"/>')
         parts.append(f'<text x="{rx + 30}" y="{cy + 20}" class="t-lbl" fill="{col}">{esc(title)}</text>')
         parts.append(f'<text x="{rx + rw - 28}" y="{cy + 20}" text-anchor="end" class="t-xs f-mono" fill="#334155">{esc(badge)}</text>')
-        parts.append(f'<text x="{rx + 30}" y="{cy + 40}" class="t-sm" fill="#334155">{esc(desc[:82])}</text>')
-        if len(desc) > 82:
-            parts.append(f'<text x="{rx + 30}" y="{cy + 54}" class="t-sm" fill="#475569">{esc(desc[82:])}</text>')
+        for li, line in enumerate(wrap_text(desc, 80)):
+            parts.append(f'<text x="{rx + 30}" y="{cy + 40 + li * 14}" class="t-sm" fill="{"#334155" if li == 0 else "#475569"}">{esc(line)}</text>')
 
     return svg_document(
         1160,
         760,
         "Figure 05 • Dutch Distribution Concessions & Enclaves",
         "Geography of the Six Dutch Regional DSOs (RNBs), Net-op-Net Enclaves & Industrial GDS",
-        "Official Kadaster/CBS provincial concessions paired with embedded municipal DSOs (Westland, Coteq, RENDO) and industrial GDS hubs",
+        "Provincial boundaries are not concession polygons; operator areas, enclave rings and industrial anchors are schematic",
         "Sources: ACM Energiemonitor, EDSN C-AR Register, Netbeheer Nederland, Kadaster/CBS 2024 WFS & Enexis Bijlage 10.2-10.4.",
         "\n    ".join(parts),
     )
@@ -614,28 +712,27 @@ def build_fig09_enexis_119_substations_atlas(
     parts.append(f'<text x="{rx + 16}" y="{sy + 42}" class="t-h2">Why Local Openness Does Not Equal Connectability</text>')
 
     findings = [
-        ("#dc2626", "36 Local Enexis Scarcity Stations (Fase 1 / 2 / 3)", "33 of these 36 stations are simultaneously blocked upstream by TenneT Fase 2 met CM (double lock); only Weiwerd, Best & Hapert* are pure DSO."),
-        ("#2563eb", "82 Locally Open (Fase 0) Stations Blocked by TenneT", "82 of 83 Enexis Fase 0 stations cannot issue firm Afname transport rights because upstream TenneT 110/150/380 kV pockets are locked."),
-        ("#f59e0b", "12 Stations with 'Tekort MS velden' (Bay Shortage)", "Amber diamonds mark physical 10/20 kV switchgear cell exhaustion (17 directional IDs): market redispatch yields 0 MWh until bays are built."),
+        ("#dc2626", "36 Records with Local Enexis Scarcity", "33 of these 36 records also have upstream TenneT Fase 2 met CM in the dated IP snapshot; this is not a universal access ruling."),
+        ("#2563eb", "82 Local Fase 0 Records with Upstream Scarcity", "82 of 83 local Fase 0 records also have TenneT Fase 2 met CM. Specific requests require assessment across network levels."),
+        ("#f59e0b", "12 Stations with 'Tekort MS velden' (Bay Shortage)", "Amber diamonds indicate bay-shortage references. Dispatch cannot itself add bays, but other remedies need site-specific assessment."),
         ("#0284c7", "Cyan Halos = 2026 Congestion Flex Need (596,385 MWh)", "72.9% of all flex energy sits in Noord-Brabant (Moerdijk 124.5 GWh, Geertruidenberg 67.0 GWh, Roosendaal 61.7 GWh)."),
-        ("#0f172a", "20 Industrial Clusters (+9,640 MW Electrification)", "Dark squares mark audited industrial estates (~2,408 MW existing load; +785 MW pure Enexis MS + +95 MW RENDO corridor)."),
+        ("#0f172a", "20 Authored Industrial Estimates (+9,640 MW)", "Dark squares are illustrative anchors; MW totals and domain allocations are author estimates pending row-level verification."),
     ]
     for i, (col, head, body) in enumerate(findings):
         fy = sy + 56 + i * 60
         parts.append(f'<rect x="{rx + 14}" y="{fy}" width="{rw - 28}" height="52" rx="6" fill="#ffffff" stroke="#e2e8f0"/>')
         parts.append(f'<circle cx="{rx + 28}" cy="{fy + 18}" r="5.5" fill="{col}"/>')
         parts.append(f'<text x="{rx + 40}" y="{fy + 21}" class="t-lbl" fill="#0f172a">{esc(head)}</text>')
-        parts.append(f'<text x="{rx + 40}" y="{fy + 36}" class="t-xs" fill="#475569">{esc(body[:78])}</text>')
-        if len(body) > 78:
-            parts.append(f'<text x="{rx + 40}" y="{fy + 47}" class="t-xs" fill="#64748b">{esc(body[78:])}</text>')
+        for li, line in enumerate(wrap_text(body, 80)):
+            parts.append(f'<text x="{rx + 40}" y="{fy + 36 + li * 11}" class="t-xs" fill="{"#475569" if li == 0 else "#64748b"}">{esc(line)}</text>')
 
     return svg_document(
         1160,
         780,
         "Figure 09 • Enexis Master Substation GIS Atlas",
-        "All 119 Verified OpenStreetMap HV/MS Switchyards, 20 Industrial Clusters & Flex Halos",
-        "True-aspect EPSG:4326 / EPSG:28992 parcel coordinates sized by MW deficit, with cyan MWh flex halos and amber bay-shortage diamonds",
-        "Sources: Enexis Definitief Investeringsplan 2026-2035 (Bijlage 10.2-10.6), OpenStreetMap HV/MS switchyard polygons (0.0 m parcel error) & Kadaster PDOK.",
+        "119 Mapped Station Records, Illustrative Industrial Anchors and Flex Halos",
+        "Mapped anchors sized by non-coincident planning deficits; halos show theoretical annual flex after planned investment, not event duration",
+        "Sources: Enexis IP2026, OSM and PDOK. Provincial containment uses up to 150 m tolerance; surveyed position and electrical adjacency are not verified.",
         "\n    ".join(parts),
     )
 
@@ -673,14 +770,12 @@ def build_fig10_regio_zuid_atlas(
     zuid_clusters = [c for c in clusters if c["province"] in {"Noord-Brabant", "Limburg"}]
     for c in zuid_clusters:
         cx, cy = proj(float(c["lat_wgs84"]), float(c["lon_wgs84"]))
-        add_mw = float(c["electrification_add_mw_2030_2035"])
         parts.append(f'<rect x="{cx - 4.5}" y="{cy - 4.5}" width="9" height="9" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>')
-        short_c = c["cluster_or_park_name"].split("(")[0].strip()[:22]
-        parts.append(f'<text x="{cx}" y="{cy - 8}" text-anchor="middle" class="t-xs halo" fill="#334155">▪ {esc(short_c)} (+{add_mw:.0f}MW)</text>')
 
-    # 61 Southern substations
+    # 61 Southern substations; labels are drawn after all markers so none are covered.
     zuid_stations = [s for s in stations if s["province"] in {"Noord-Brabant", "Limburg"}]
     highlight_codes = {"MRD", "GTB", "OST", "RSDB", "EHVW", "EHVN", "HPT", "HTBN", "BOZ", "MH", "BGN", "VRY", "eh", "WT", "GTH", "HMT", "TWS", "MBT"}
+    pending: List[Tuple[float, float, float, str, float]] = []
     for r in zuid_stations:
         x, y = proj(float(r["lat_wgs84"]), float(r["lon_wgs84"]))
         code = r["bottleneck_id_afname"].split("-")[0]
@@ -695,8 +790,17 @@ def build_fig10_regio_zuid_atlas(
             d = rad + 3.0
             parts.append(f'<polygon points="{x},{y - d:.1f} {x + d:.1f},{y} {x},{y + d:.1f} {x - d:.1f},{y}" fill="none" stroke="#f59e0b" stroke-width="1.6"/>')
         if mw_def >= 12.0 or code in highlight_codes:
-            parts.append(f'<text x="{x + rad + 3:.1f}" y="{y + 3:.1f}" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">{esc(code)} {mw_def:.1f}MW</text>')
+            pending.append((x, y, rad, f"{code} {mw_def:.1f}MW", mw_def))
 
+    frame = (mx + 4, my + 4, mx + mw - 4, my + mh - 4)
+    taken: List[Box] = []
+    labels = place_station_labels(pending, taken, frame)
+    for c in zuid_clusters:
+        cx, cy = proj(float(c["lat_wgs84"]), float(c["lon_wgs84"]))
+        lbl = cluster_map_label(c)
+        lx, ly, anchor = place_label(cx, cy, lbl, 5.2, taken, CLUSTER_LABEL_OFFSETS, frame)
+        labels.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" class="t-xs halo" fill="#334155">{esc(lbl)}</text>')
+    parts.extend(labels)
     parts.append("</g>")
 
     # Right-hand Top Southern Bottlenecks & Hubs Panel
@@ -716,7 +820,7 @@ def build_fig10_regio_zuid_atlas(
     for idx, st in enumerate(top_zuid):
         ry = my + 95 + idx * 26
         code = st["bottleneck_id_afname"].split("-")[0]
-        sname = st["station_name"][:21]
+        sname = clip_text(st["station_name"], 24)
         d1 = float(st["deficit_1st_yr_km_afname_mw"])
         d35 = float(st["deficit_2035_km_afname_mw"])
         flx = int(st["flex_need_2026_afname_mwh"]) + int(st["flex_need_2026_opwek_mwh"])
@@ -730,14 +834,14 @@ def build_fig10_regio_zuid_atlas(
     # Regional Insights Box
     iy = my + 390
     parts.append(f'<rect x="{rx + 12}" y="{iy}" width="{rw - 24}" height="136" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>')
-    parts.append(f'<text x="{rx + 22}" y="{iy + 19}" class="t-xs" fill="#1d4ed8">KEY SOUTHERN OPERATIONAL DYNAMICS (2024–2026)</text>')
+    parts.append(f'<text x="{rx + 22}" y="{iy + 19}" class="t-xs" fill="#1d4ed8">PLANNING STATISTICS AND QUALIFIED PROJECT CONTEXT</text>')
     bullets = [
         "• Buggenum* (BGN, LI): #1 Enexis MW deficit (119.2 -> 151.9 MW).",
         "• Moerdijk (MRD, NB): #1 Enexis flex volume (124,516 MWh/yr in 2026).",
         "• Smart Energy Hubs: Pannenweg II (Weert, 1st Enexis GTO) & Hapert (18 firms).",
-        "• Chemelot GDS: Fuenix bankrupt Jul '25 & 3 Fibrant plants closed Oct '25;",
-        "  long-term +1,000 MW coupled to new TenneT 380/150 kV Graetheide.",
-        "• Brainport Eindhoven: Project Beethoven + EHVW local upgrade completed.",
+        "• Chemelot industrial-cluster totals are author estimates requiring verification;",
+        "  +1,000 MW is an assumed pipeline value, not committed coincident grid demand.",
+        "• Brainport project status and local connection capacity need dated operator evidence.",
     ]
     for b_i, line in enumerate(bullets):
         parts.append(f'<text x="{rx + 22}" y="{iy + 37 + b_i * 16}" class="t-xs" fill="#1e293b">{esc(line)}</text>')
@@ -747,7 +851,7 @@ def build_fig10_regio_zuid_atlas(
         690,
         "Figure 10 • Regional GIS Zoom: Regio Zuid",
         "Noord-Brabant & Limburg Scarcity Epicenter: 61 Substations & Southern Industrial Corridors",
-        "Detailed Kadaster/OSM view of TenneT 150/380 kV southern pockets, Brainport, Moerdijk, Kempen GTO hubs, Buggenum* & Chemelot",
+        "Mapped anchors and schematic corridors; industrial MW are author estimates and station values are planning forecasts",
         "Sources: Enexis IP 2026-2035 (Bijlage 10.2-10.6), Kadaster/CBS 2024 WFS, OpenStreetMap Switchyards & Provincial pMIEK / CES 3.0.",
         "\n    ".join(parts),
     )
@@ -793,12 +897,11 @@ def build_fig11_regio_noord_atlas(
     noord_clusters = [c for c in clusters if c["province"] in {"Groningen", "Drenthe", "Overijssel"}]
     for c in noord_clusters:
         cx, cy = proj(float(c["lat_wgs84"]), float(c["lon_wgs84"]))
-        add_mw = float(c["electrification_add_mw_2030_2035"])
         parts.append(f'<rect x="{cx - 4.3}" y="{cy - 4.3}" width="8.6" height="8.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.1"/>')
-        short_c = c["cluster_or_park_name"].split("(")[0].strip()[:22]
-        parts.append(f'<text x="{cx}" y="{cy - 8}" text-anchor="middle" class="t-xs halo" fill="#334155">▪ {esc(short_c)} (+{add_mw:.0f}MW)</text>')
 
+    # Labels are drawn after all markers so none are covered.
     key_codes = {"VVL10", "STD", "WWD", "WSR", "MSKZ", "MEP", "VND", "HGV", "EMW", "BGM", "ZLH", "ZLF", "AMLU", "AMLM", "OMD", "ODZ", "GO", "SW"}
+    pending: List[Tuple[float, float, float, str, float]] = []
     for r in noord_stations:
         x, y = proj(float(r["lat_wgs84"]), float(r["lon_wgs84"]))
         code = r["bottleneck_id_afname"].split("-")[0]
@@ -813,14 +916,23 @@ def build_fig11_regio_noord_atlas(
             parts.append(f'<circle cx="{x}" cy="{y}" r="{rad + 3.6:.1f}" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3,2"/>')
         if mw_def >= 8.0 or code in key_codes:
             encl = " [Enclave]" if "Net-op-net enclave:" in r["planned_measure"] else ""
-            parts.append(f'<text x="{x + rad + 3:.1f}" y="{y + 3:.1f}" class="t-xs f-mono halo" fill="#0f172a" font-weight="700">{esc(code)} {mw_def:.1f}MW{encl}</text>')
+            pending.append((x, y, rad, f"{code} {mw_def:.1f}MW{encl}", mw_def))
 
+    frame = (mx + 4, my + 4, mx + mw - 4, my + mh - 4)
+    taken: List[Box] = []
+    labels = place_station_labels(pending, taken, frame)
+    for c in noord_clusters:
+        cx, cy = proj(float(c["lat_wgs84"]), float(c["lon_wgs84"]))
+        lbl = cluster_map_label(c)
+        lx, ly, anchor = place_label(cx, cy, lbl, 5.2, taken, CLUSTER_LABEL_OFFSETS, frame)
+        labels.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" class="t-xs halo" fill="#334155">{esc(lbl)}</text>')
+    parts.extend(labels)
     parts.append("</g>")
 
     # Right-hand Northern Table & Enclave/Solar/DistFlow Callouts
     rx, rw = 690.0, 446.0
     parts.append(f'<rect x="{rx}" y="{my}" width="{rw}" height="{mh}" rx="10" fill="#ffffff" stroke="#cbd5e1"/>')
-    parts.append(f'<text x="{rx + 16}" y="{my + 23}" class="t-kicker">REGIO NOORD (58 RECORDS • 304.9 MW AFNAME • 525.7 MW OPWEK \'35)</text>')
+    parts.append(f'<text x="{rx + 16}" y="{my + 23}" class="t-kicker" style="letter-spacing: 0.02em">REGIO NOORD (58 RECORDS • 304.9 MW AFNAME • 525.7 MW OPWEK \'35)</text>')
     parts.append(f'<text x="{rx + 16}" y="{my + 42}" class="t-h2">Groningen (15), Drenthe (12) &amp; Overijssel (31) Nodes</text>')
     parts.append(f'<text x="{rx + 16}" y="{my + 58}" class="t-sm">110/220/380 kV interface, solar export corridors &amp; Coteq/RENDO enclaves</text>')
 
@@ -834,7 +946,7 @@ def build_fig11_regio_noord_atlas(
     for idx, st in enumerate(top_noord):
         ry = my + 95 + idx * 26
         code = st["bottleneck_id_afname"].split("-")[0]
-        sname = st["station_name"][:21]
+        sname = clip_text(st["station_name"], 24)
         d1 = float(st["deficit_1st_yr_km_afname_mw"])
         o35 = float(st["deficit_2035_km_opwek_mw"])
         flx = int(st["flex_need_2026_afname_mwh"]) + int(st["flex_need_2026_opwek_mwh"])
@@ -851,12 +963,12 @@ def build_fig11_regio_noord_atlas(
     nbullets = [
         "• Vierverlaten (VVL10/20): Co-located 10 kV & customer-owned 20 kV busbars;",
         "  VVL10 flex surges from 22,257 MWh ('26) to 99,179 MWh in 2030.",
-        "• Musselkanaal (MSKZ): Feeds new 120th active station NB-MSK-i1.",
+        "• Musselkanaal project and commissioning status require dated operator evidence.",
         "• Net-op-Net Enclaves (purple rings): Coteq fed via AMLM, AMLU, GO & ODZ;",
         "  N.V. RENDO fed via Hoogeveen (HGV / OS Riegmeer) & Steenwijk (SW).",
         "• Drenthe Solar Belt: Opwek deficit climbs from 25.9 MW ('26) to 273.9 MW ('35).",
-        "• Zwolle Ring (ZLH <-> ZLF, green tie): Hessenpoort CEURZ hub (14.7 MW cap)",
-        "  + AC DistFlow reconfiguration benchmark (112.8% -> 67.5% loading).",
+        "• Green ZLH/ZLF tie is a synthetic benchmark overlay, not a verified cable route;",
+        "  112.8% -> 67.5% loading is modeled; a 14.7 MW CEURZ cap is unverified.",
     ]
     for b_i, line in enumerate(nbullets):
         parts.append(f'<text x="{rx + 22}" y="{iy + 38 + b_i * 17}" class="t-xs" fill="#1e293b">{esc(line)}</text>')
@@ -866,8 +978,8 @@ def build_fig11_regio_noord_atlas(
         740,
         "Figure 11 • Regional GIS Zoom: Regio Noord",
         "Groningen, Drenthe & Overijssel: 58 Station Records, Solar Belt & Net-op-Net Enclaves",
-        "Detailed Kadaster/OSM view of TenneT 110/220/380 kV northern pockets, Eemshaven/Chemport, Zwolle ZLH-ZLF ring & Coteq/RENDO boundaries",
-        "Sources: Enexis IP 2026-2035 (Bijlage 10.2-10.6), OpenStreetMap HV/MS switchyards, Coteq & N.V. RENDO concession boundaries, Kadaster PDOK.",
+        "Mapped anchors with schematic corridors/enclaves; ZLH/ZLF tie is synthetic and industrial MW are author estimates",
+        "Sources: Enexis IP2026, OSM and PDOK. Enclave markers are context, not surveyed boundaries or verified electrical topology.",
         "\n    ".join(parts),
     )
 

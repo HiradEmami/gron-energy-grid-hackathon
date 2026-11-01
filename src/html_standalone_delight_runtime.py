@@ -1387,7 +1387,9 @@ STANDALONE_DELIGHT_CORE_JS = r"""
     function openModal(modalId, explicitOpener = null) {
       const backdrop = document.getElementById(modalId);
       if (!backdrop) return;
-      const opener = explicitOpener || (typeof document !== 'undefined' ? document.activeElement : null);
+      let opener = explicitOpener || (typeof document !== 'undefined' ? document.activeElement : null);
+      const closedMenu = opener && opener.closest ? opener.closest('.workspace-menu:not([open])') : null;
+      if (closedMenu) opener = closedMenu.querySelector('summary');
       const existingIdx = openModalStack.findIndex(m => m.id === modalId);
       if (existingIdx >= 0) openModalStack.splice(existingIdx, 1);
       openModalStack.push({ id: modalId, opener });

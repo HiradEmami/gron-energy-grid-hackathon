@@ -16,6 +16,8 @@ inline event handlers.
 
 from __future__ import annotations
 
+from html_readability import readable_page
+
 import csv
 import json
 import math
@@ -105,14 +107,14 @@ OPERATORS_CATALOG = [
 MODULES_CATALOG = [
     {"id": "mod1", "num": "01", "cat": "GIS", "href": "../index.html?tab=tab-map", "badge": "119 stations • 20 clusters", "title": "Provincial GIS Atlas & Inspector"},
     {"id": "mod2", "num": "02", "cat": "GIS", "href": "../index.html?tab=tab-network", "badge": "6 switches • 10/20 kV", "title": "Network Hierarchy & AC DistFlow"},
-    {"id": "mod3", "num": "03", "cat": "GIS", "href": "../index.html?tab=tab-contributors", "badge": "+9,640 MW pipeline", "title": "Demand Attribution & 20 Clusters"},
+    {"id": "mod3", "num": "03", "cat": "GIS", "href": "../index.html?tab=tab-contributors", "badge": "+9,640 MW scenario", "title": "Demand Attribution & 20 Clusters"},
     {"id": "mod4", "num": "04", "cat": "DATA", "href": "../index.html?tab=tab-stations", "badge": "119 HS/MS records", "title": "119 HS/MS Substations Register"},
     {"id": "mod5", "num": "05", "cat": "DATA", "href": "../index.html?tab=tab-schema", "badge": "65 schema fields", "title": "65-Column Data Schema & Lineage"},
     {"id": "mod6", "num": "06", "cat": "DATA", "href": "../index.html?tab=tab-solutions", "badge": "33 interventions", "title": "Grid Solutions, Pilots & R&D"},
-    {"id": "mod7", "num": "07", "cat": "GOV", "href": "../index.html?tab=tab-audit", "badge": "48 primary sources", "title": "HTTP-200 Primary-Source Ledger"},
+    {"id": "mod7", "num": "07", "cat": "GOV", "href": "../index.html?tab=tab-audit", "badge": "48 primary sources", "title": "Sources and Evidence Status"},
     {"id": "mod8", "num": "08", "cat": "GOV", "href": "../index.html?tab=tab-glossary", "badge": "112 trilingual terms", "title": "Trilingual Grid Glossary"},
     {"id": "mod9", "num": "09", "cat": "GOV", "href": "energy_market_nl.html", "badge": "24 entities • EDSN", "title": "Dutch Energy Market & EDSN Guide"},
-    {"id": "mod10", "num": "10", "cat": "GOV", "href": "grid_congestion_nl.html", "badge": "€10–40B/yr • Top-5 Ranked", "title": "Network Congestion Economics & Top-5 Solutions"},
+    {"id": "mod10", "num": "10", "cat": "GOV", "href": "grid_congestion_nl.html", "badge": "Study estimates • Editorial Top-5", "title": "Network Congestion Economics & Top-5 Solutions"},
 ]
 
 START_SHORTCUT_CARDS_HTML = """
@@ -271,342 +273,375 @@ PROVINCE_TELEMETRY = {
     },
 }
 
-START_I18N = {
-    "en-nl": {
-        "navBrand": "NL & Enexis Grid Research",
-        "navSub": "• Starting Portal (v2.2)",
-        "navSec1": "National Crisis",
-        "navSec2": "Suite Modules",
-        "nav3d": "3D Congestion Twin",
-        "navSec3": "Monographs & Data",
-        "navMarketTop": "EDSN & Market",
-        "navCongestionTop": "Congestion & Top-5",
-        "navOpenAtlas": "Open Full Atlas →",
-        "searchPlaceholder": "Search provinces, operators, modules...",
-        "modFilterPlaceholder": "Filter 10 modules by keyword...",
-        "btnSurprise": "Random",
-        "btnExport": "Export",
-        "btnCopy": "Copy",
-        "inspectOff": "Inspect: Off",
-        "inspectContrast": "Inspect: Contrast",
-        "inspectGrid": "Inspect: Grid",
-        "liveBadge": "NL Grid Scarcity Census • Oct 2026 Verified • 140+ Primary Sources",
-        "superKicker": "All-Netherlands 7-Operator Evidence & Five-Province Enexis Engineering Reference",
-        "heroTitleLine1": "The Dutch Electricity Grid",
-        "heroTitleAccent": "At Physical Capacity.",
-        "heroLeadHtml": (
-            "Across the Netherlands, <strong>93.96%</strong> of all <strong>462,940 PC6 postcodes</strong> (434,989 PC6) are locked for "
-            "<em>Afname</em> (demand) and <strong>72.14%</strong> (333,960 PC6) for <em>Opwek</em> (feed-in) — with <strong>75.98 GW</strong> "
-            "of gross queued requests (<strong>~12&ndash;16 GW</strong> net physical backlog) across TenneT and six regional DSOs. "
-            "Enter our zero-hallucination interactive GIS atlas, 3D WebGL Digital Twin, exact AC DistFlow solver, 119 HS/MS substation register, "
-            "20 industrial clusters, Dutch energy market guide, and primary-source evidence."
-        ),
-        "ctaPrimary": "Enter Interactive GIS Atlas",
-        "cta3d": "Launch 3D Congestion Twin",
-        "ctaSolver": "Run AC DistFlow Simulator",
-        "ctaMarket": "NL Energy Market & EDSN",
-        "ctaCongestion": "Congestion Economics & Top-5",
-        "storyStripKicker": "Interactive 3D Story Chapters (Direct Launch):",
-        "proof1Lbl": "NL Demand Lock (PC6)",
-        "proof1Sub": "434,989 of 462,940 postcodes • 72.14% Opwek",
-        "proof2Lbl": "Enexis '26 Afname Deficit",
-        "proof2Sub": "119 HS/MS records • 2,852.8 MW by 2035",
-        "proof3Lbl": "2026 Flexibility Need",
-        "proof3Sub": "586.2 GWh Afname + 10.2 GWh Opwek (B10.6)",
-        "proof4Lbl": "AC DistFlow Peak Relief",
-        "proof4Sub": "112.8% → 67.5% loading via tie-switch shift",
-        "mapCardKicker": "Interactive 12-Province Scarcity Map • Click Any Province",
-        "mapCardBadge": "5 Enexis + 7 National",
-        "mapHudDefault": "Hover or select any Dutch province to inspect operator & congestion telemetry, or click to launch.",
-        "mapLegendEnexis": "Enexis (5 Prov.)",
-        "mapLegendOther": "Liander / Stedin (7 Prov.)",
-        "sortDefault": "Default",
-        "sortAfname": "Afname ↓",
-        "sortOpwek": "Opwek ↓",
-        "sortConn": "Connections ↓",
-        "sec1Kicker": "01 • All-Netherlands Structural Diagnosis",
-        "sec1Title": "Why 93.96% of Dutch Postcodes Hit Transport Scarcity",
-        "sec1Sub": "Synthesizing official Netbeheer Nederland PC6 telemetry (462,940 postcodes), TenneT/DSO investment plans, and our 5-member adversarial evidence audit.",
-        "quadKicker": "Multi-Tier Power-Flow Bottleneck & 4-Quadrant Lock",
-        "quadTitle": "47.30% Double-Locked (TSO + DSO Simultaneously)",
-        "quadLockLbl": "National PC6 Postcode Breakdown (NBNL Live Census)",
-        "quadLockRight": "72.14% Opwek Locked",
-        "quadQ1Html": "<i class=\"s-dot\" style=\"background:var(--red);\"></i><strong>47.30%</strong> Double (218,981)",
-        "quadQ2Html": "<i class=\"s-dot\" style=\"background:var(--blue);\"></i><strong>32.61%</strong> TenneT (150,974)",
-        "quadQ3Html": "<i class=\"s-dot\" style=\"background:var(--amber);\"></i><strong>14.05%</strong> DSO (65,034)",
-        "quadQ4Html": "<i class=\"s-dot\" style=\"background:var(--emerald);\"></i><strong>6.04%</strong> Open (27,951)",
-        "quadNoteHtml": (
-            "Solar PV, e-boilers, EV hubs, and heat pumps deploy in <strong>6&ndash;24 months</strong>, whereas HV/MV expansions "
-            "require <strong>~5 years</strong> and greenfield substations <strong>~10 years</strong> amid permitting, nitrogen, and "
-            "technician bottlenecks (<em>maakbaarheidsgat</em>)."
-        ),
-        "dsoKicker": "All 7 Dutch Electricity Network Operators",
-        "dsoTitle": "National Operator Scarcity Comparison (Afname A / Opwek O)",
-        "dsoFootHtml": (
-            "<strong>Westland Infra</strong> exhibits <strong>0.0% Afname</strong> congestion thanks to dense greenhouse gas-CHP "
-            "(<em>WKK</em>) co-generation, yet faces <strong>87.7% Opwek</strong> export scarcity."
-        ),
-        "sec2Kicker": "02 • Interactive Workbench Launchpad",
-        "sec2Title": "Jump Directly Into Any Module of the Suite",
-        "sec2Sub": "Every card opens the exact interactive workspace view with your active theme and language preserved.",
-        "mod1Title": "Provincial GIS Atlas & Inspector",
-        "mod1Desc": "Zoomable Kadaster/CBS vector map of all 119 HS/MS substation records, 20 industrial clusters, and TenneT 380 kV corridors.",
-        "mod2Title": "Network Hierarchy & AC DistFlow",
-        "mod2Desc": "5-tier voltage architecture plus an in-browser Farivar–Low radial AC power-flow solver on the Zwolle ZLH–ZLF 10/20 kV ring.",
-        "mod3Title": "Demand Attribution & 20 Clusters",
-        "mod3Desc": "Separates TSO/GDS vs. Enexis MS industrial load (+9,640 MW pipeline), 15.36 GW solar/wind, and winter heat-pump coincidence.",
-        "mod4Title": "119 HS/MS Substations Register",
-        "mod4Desc": "Verbatim searchable matrix from Enexis IP 2026–2035 Bijlage 10.2, 10.4 & 10.6 with RD coordinates, phases, and IBN years.",
-        "mod5Title": "65-Column Data Schema & Lineage",
-        "mod5Desc": "Formal column dictionary, units, nullability rules, and Gate 7 automated schema assertions across 4 primary datasets.",
-        "mod6Title": "Grid Solutions, Pilots & R&D",
-        "mod6Desc": "Audited interventions across FUN, Blokstroom TBTR, GTO energy hubs, Spitsstrook, HomeWizard, DTR, and signed-PTDF BESS.",
-        "mod7Title": "HTTP-200 Primary-Source Ledger",
-        "mod7Desc": "Zero-hallucination provenance register linking every quantitative claim, ACM code decision, and pilot to its live source.",
-        "mod8Title": "Trilingual Grid Glossary",
-        "mod8Desc": "Complete Dutch, pure English, and domain-preserved nomenclature reference with side-by-side 3-mode comparison.",
-        "mod9Title": "Dutch Energy Market & EDSN Guide",
-        "mod9Desc": "Standalone interactive guide to Energiewet 2026 unbundling, EDSN / Allocatie 2.0 (>16.4M EANs), and supplier/DSO market shares.",
-        "mod10Title": "Network Congestion Economics & Top-5 Solutions",
-        "mod10Desc": "€10–40B/yr macro damage, 12-province exposure, 6-country benchmarks, 12 NL trials scorecard, 5 frontier innovations & live MCDA Top-5 ranker.",
-        "sec3Kicker": "03 • Primary Monographs, Widget & Verbatim Datasets",
-        "sec3Title": "Offline-Ready Documentation & Machine-Readable Exports",
-        "doc1Title": "Enexis Grid Congestion Technical Monograph",
-        "doc1Desc": "Full 4-part engineering report covering network physics, scarcity attribution, industrial triangulation, and R&D.",
-        "doc2Title": "Data Schema, Lineage & Solutions Reference",
-        "doc2Desc": "Complete Markdown specification of all 65 dataset columns, congestion mitigation catalog, and primary-source URLs.",
-        "doc3Title": "Dutch Energy Industry & EDSN Monograph",
-        "doc3Desc": "Institutional breakdown of TenneT, GTS, 6 DSOs, ~58 suppliers, BRPs, and 15-minute Allocatie 2.0 settlement.",
-        "doc5Title": "Network Congestion Economics & Top-5 Monograph",
-        "doc5Desc": "Full comparative dossier: €10–40B/yr damage channels, UK/DE/US/AU/SE/BE benchmarks, NL scorecard, and Top-5 ranked roadmap.",
-        "doc4Title": "Embeddable GIS Widget & Raw CSV/JSON Data",
-        "doc4Desc": "Zero-:root standalone map widget plus 119-station & 20-cluster RFC-4180 CSV datasets.",
-        "footLeft": "Netherlands & Enexis Grid Congestion Research Suite (v2.2) • 100% Offline-Capable • Strict CSP • SHA-256 Verified",
-        "footRightHtml": "Shortcuts: <kbd>Enter</kbd> Open Atlas &bull; <kbd>L</kbd> Cycle Language &bull; <kbd>T</kbd> Cycle Theme &bull; <kbd>D</kbd> Contrast Check",
-    },
-    "nl": {
-        "navBrand": "NL & Enexis Netonderzoek",
-        "navSub": "• Startportaal (v2.2)",
-        "navSec1": "Landelijke Crisis",
-        "navSec2": "Modules",
-        "nav3d": "3D Netcongestie Twin",
-        "navSec3": "Rapporten & Data",
-        "navMarketTop": "EDSN & Markt",
-        "navCongestionTop": "Congestie & Top-5",
-        "navOpenAtlas": "Open Volledige Atlas →",
-        "searchPlaceholder": "Zoek provincies, netbeheerders, modules...",
-        "modFilterPlaceholder": "Filter 10 modules op trefwoord...",
-        "btnSurprise": "Verras",
-        "btnExport": "Exporteer",
-        "btnCopy": "Kopieer",
-        "inspectOff": "Inspecteer: Uit",
-        "inspectContrast": "Inspecteer: Contrast",
-        "inspectGrid": "Inspecteer: Raster",
-        "liveBadge": "NL Netcongestie-Census • Okt 2026 Geverifieerd • 140+ Primaire Bronnen",
-        "superKicker": "Landelijk Bewijs (7 Netbeheerders) & Enexis Vijf-Provincies Technisch Naslagwerk",
-        "heroTitleLine1": "Het Nederlandse Elektriciteitsnet",
-        "heroTitleAccent": "Op Fysieke Capaciteitsgrens.",
-        "heroLeadHtml": (
-            "In heel Nederland zit inmiddels <strong>93,96%</strong> van alle <strong>462.940 PC6-postcodes</strong> (434.989 PC6) op slot voor "
-            "<em>afname</em> en <strong>72,14%</strong> (333.960 PC6) voor <em>opwek</em> — met <strong>75,98 GW</strong> aan bruto wachtrijaanvragen "
-            "(<strong>~12&ndash;16 GW</strong> netto fysieke vraag) bij TenneT en zes regionale netbeheerders. Open onze brongetrouwe "
-            "GIS-atlas, interactieve 3D Digital Twin, exacte AC DistFlow-simulator, 119 HS/MS-stations, 20 industrieclusters en alle brondata."
-        ),
-        "ctaPrimary": "Open Interactieve GIS-Atlas",
-        "cta3d": "Open 3D Netcongestie Twin",
-        "ctaSolver": "Start AC DistFlow-Simulator",
-        "ctaMarket": "NL Energiemarkt & EDSN",
-        "ctaCongestion": "Congestie-Economie & Top-5",
-        "storyStripKicker": "Interactieve 3D-Verhaalhoofdstukken (Direct Openen):",
-        "proof1Lbl": "NL Afname-slot (PC6)",
-        "proof1Sub": "434.989 van 462.940 postcodes • 72,14% Opwek",
-        "proof2Lbl": "Enexis Afnametekort '26",
-        "proof2Sub": "119 HS/MS-records • 2.852,8 MW in 2035",
-        "proof3Lbl": "Flexbehoefte 2026",
-        "proof3Sub": "586,2 GWh Afname + 10,2 GWh Opwek (B10.6)",
-        "proof4Lbl": "AC DistFlow Piekreductie",
-        "proof4Sub": "112,8% → 67,5% belasting via netopening",
-        "mapCardKicker": "Interactieve 12-Provincies Congestiekaart • Klik op een Provincie",
-        "mapCardBadge": "5 Enexis + 7 Landelijk",
-        "mapHudDefault": "Beweeg over of klik op een Nederlandse provincie voor netbeheerder- en congestiedata.",
-        "mapLegendEnexis": "Enexis (5 prov.)",
-        "mapLegendOther": "Liander / Stedin (7 prov.)",
-        "sortDefault": "Standaard",
-        "sortAfname": "Afname ↓",
-        "sortOpwek": "Opwek ↓",
-        "sortConn": "Aansluitingen ↓",
-        "sec1Kicker": "01 • Landelijke Systeemdiagnose",
-        "sec1Title": "Waarom 93,96% van de Nederlandse Postcodes Op Slot Zit",
-        "sec1Sub": "Synthese van officiële Netbeheer Nederland PC6-data (462.940 postcodes), investeringsplannen van TenneT/RNB's en onze 5-koppige audit.",
-        "quadKicker": "Meerlaags Knelpuntschema & 4-Kwadrantenblokkade",
-        "quadTitle": "47,30% Dubbel Op Slot (TenneT én RNB Tegelijk)",
-        "quadLockLbl": "Landelijke PC6-Postcodeverdeling (NBNL Peiling)",
-        "quadLockRight": "72,14% Opwek op slot",
-        "quadQ1Html": "<i class=\"s-dot\" style=\"background:var(--red);\"></i><strong>47,30%</strong> Dubbel (218.981)",
-        "quadQ2Html": "<i class=\"s-dot\" style=\"background:var(--blue);\"></i><strong>32,61%</strong> TenneT (150.974)",
-        "quadQ3Html": "<i class=\"s-dot\" style=\"background:var(--amber);\"></i><strong>14,05%</strong> RNB (65.034)",
-        "quadQ4Html": "<i class=\"s-dot\" style=\"background:var(--emerald);\"></i><strong>6,04%</strong> Open (27.951)",
-        "quadNoteHtml": (
-            "Zonneparken, e-boilers, laadpleinen en warmtepompen zijn in <strong>6&ndash;24 maanden</strong> gereed, terwijl HS/MS-uitbreidingen "
-            "<strong>~5 jaar</strong> en nieuwe stations <strong>~10 jaar</strong> vergen door vergunningen, stikstof en het <em>maakbaarheidsgat</em>."
-        ),
-        "dsoKicker": "Alle 7 Nederlandse Elektriciteitsnetbeheerders",
-        "dsoTitle": "Landelijke Vergelijking Netbeheerders (Afname A / Opwek O)",
-        "dsoFootHtml": (
-            "<strong>Westland Infra</strong> kent <strong>0,0% afnamecongestie</strong> dankzij grootschalige glastuinbouw-<em>WKK</em>, "
-            "maar heeft <strong>87,7% invoedingsschaarste</strong> bij teruglevering."
-        ),
-        "sec2Kicker": "02 • Interactieve Onderzoeksmodules",
-        "sec2Title": "Spring Direct naar Elke Module van het Platform",
-        "sec2Sub": "Elke kaart opent direct het juiste onderdeel met behoud van uw gekozen thema en taalmodus.",
-        "mod1Title": "Provinciale GIS-Atlas & Inspecteur",
-        "mod1Desc": "Zoombare Kadaster/CBS-kaart met alle 119 HS/MS-stationsrecords, 20 industrieclusters en TenneT 380 kV-lijnen.",
-        "mod2Title": "Netopbouw & AC DistFlow-Solver",
-        "mod2Desc": "5-laags spanningsopbouw plus exacte Farivar–Low wisselstroomberekening op de Zwolse 10/20 kV MS-ring (ZLH–ZLF).",
-        "mod3Title": "Vraagattributie & 20 Clusters",
-        "mod3Desc": "Scheidt TSO/GDS- en Enexis MS-industrielast (+9.640 MW pijplijn), 15,36 GW zon/wind en wintergelijktijdigheid.",
-        "mod4Title": "Register 119 HS/MS-Onderstations",
-        "mod4Desc": "Brongetrouwe tabel uit Enexis IP 2026–2035 Bijlage 10.2, 10.4 & 10.6 met RD-coördinaten, fasering en IBN-jaren.",
-        "mod5Title": "65-Koloms Datamodel & Herkomst",
-        "mod5Desc": "Formeel kolommenwoordenboek, eenheden en automatische validatieregels (Gate 7) over 4 primaire datasets.",
-        "mod6Title": "Oplossingen, Pilots & R&D",
-        "mod6Desc": "Geverifieerde interventies: FUN, Blokstroom TBTR, GTO-energiehubs, Spitsstrook, HomeWizard, DTR en BESS.",
-        "mod7Title": "HTTP-200 Bronverificatieregister",
-        "mod7Desc": "Verificatieregister zonder hallucinaties dat elke claim, ACM-codebesluit en pilot koppelt aan de primaire bron.",
-        "mod8Title": "Drie-Register Begrippenlijst",
-        "mod8Desc": "Compleet overzicht van vakbegrippen en afkortingen in Nederlands, Engels en Engels+NL met 3-koloms vergelijking.",
-        "mod9Title": "NL Energiemarkt & EDSN-Gids",
-        "mod9Desc": "Zelfstandige gids over de Energiewet 2026, splitsing, EDSN / Allocatie 2.0 (>16,4 mln EAN's) en marktaandelen.",
-        "mod10Title": "Netcongestie-Economie & Top-5 Oplossingen",
-        "mod10Desc": "€10–40 mld/jr schade, 12 provincies, 6 internationale voorbeelden, 12 NL-maatregelen, 5 innovaties & live MCDA Top-5 ranglijst.",
-        "sec3Kicker": "03 • Primaire Monografieën, Widget & Datasets",
-        "sec3Title": "Offline Beschikbare Rapporten & Machineleesbare Data",
-        "doc1Title": "Technisch Hoofdrapport Enexis Netcongestie",
-        "doc1Desc": "Volledige 4-delige monografie over netfysica, schaarste-attributie, industriële triangulatie en R&D.",
-        "doc2Title": "Datamodel, Bronherkomst & Oplossingen",
-        "doc2Desc": "Volledige Markdown-specificatie van alle 65 datavelden, oplossingenportfolio en geverifieerde bronlinks.",
-        "doc3Title": "Monografie Nederlandse Energiesector & EDSN",
-        "doc3Desc": "Institutionele analyse van TenneT, GTS, 6 RNB's, ~58 leveranciers, PV's en kwartierverrekening (Allocatie 2.0).",
-        "doc5Title": "Monografie Netcongestie-Economie & Top-5",
-        "doc5Desc": "Volledig dossier: €10–40 mld/jr schade, VK/DE/VS/AU/SE/BE benchmarks, NL-scorekaart en Top-5 ranglijst.",
-        "doc4Title": "Insluitbare Kaartwidget & Ruwe CSV/JSON",
-        "doc4Desc": "Zelfstandige kaartwidget zonder :root plus RFC-4180 CSV-datasets voor 119 stations en 20 clusters.",
-        "footLeft": "Nederland & Enexis Netcongestie Onderzoekssuite (v2.2) • 100% Offline • Strikte CSP • SHA-256 Geverifieerd",
-        "footRightHtml": "Sneltoetsen: <kbd>Enter</kbd> Open Atlas &bull; <kbd>L</kbd> Taal &bull; <kbd>T</kbd> Thema &bull; <kbd>D</kbd> Contrast",
-    },
-    "en": {
-        "navBrand": "NL & Enexis Grid Research",
-        "navSub": "• Starting Portal (v2.2)",
-        "navSec1": "National Crisis",
-        "navSec2": "Suite Modules",
-        "nav3d": "3D Congestion Twin",
-        "navSec3": "Monographs & Data",
-        "navMarketTop": "EDSN & Market",
-        "navCongestionTop": "Congestion & Top-5",
-        "navOpenAtlas": "Open Full Atlas →",
-        "searchPlaceholder": "Search provinces, operators, modules...",
-        "modFilterPlaceholder": "Filter 10 modules by keyword...",
-        "btnSurprise": "Random",
-        "btnExport": "Export",
-        "btnCopy": "Copy",
-        "inspectOff": "Inspect: Off",
-        "inspectContrast": "Inspect: Contrast",
-        "inspectGrid": "Inspect: Grid",
-        "liveBadge": "NL Grid Scarcity Census • Oct 2026 Verified • 140+ Primary Sources",
-        "superKicker": "All-Netherlands 7-Operator Evidence & Five-Province Enexis Engineering Reference",
-        "heroTitleLine1": "The Dutch Electricity Grid",
-        "heroTitleAccent": "At Physical Capacity.",
-        "heroLeadHtml": (
-            "Across the Netherlands, <strong>93.96%</strong> of all <strong>462,940 six-character postcodes</strong> (434,989 PC6) face "
-            "demand restrictions and <strong>72.14%</strong> (333,960 PC6) face generation feed-in locks — with <strong>75.98 GW</strong> "
-            "of gross queued requests (<strong>~12&ndash;16 GW</strong> net physical backlog) across TenneT and six regional DSOs. "
-            "Enter our zero-hallucination interactive GIS atlas, 3D WebGL Digital Twin, exact AC DistFlow solver, 119 HV/MV substation register, "
-            "20 industrial clusters, Dutch energy market guide, and primary-source evidence."
-        ),
-        "ctaPrimary": "Enter Interactive GIS Atlas",
-        "cta3d": "Launch 3D Congestion Twin",
-        "ctaSolver": "Run AC DistFlow Simulator",
-        "ctaMarket": "NL Energy Market & EDSN",
-        "ctaCongestion": "Congestion Economics & Top-5",
-        "storyStripKicker": "Interactive 3D Story Chapters (Direct Launch):",
-        "proof1Lbl": "NL Demand Lock (PC6)",
-        "proof1Sub": "434,989 of 462,940 postcodes • 72.14% Feed-In",
-        "proof2Lbl": "Enexis '26 Demand Deficit",
-        "proof2Sub": "119 HV/MV records • 2,852.8 MW by 2035",
-        "proof3Lbl": "2026 Flexibility Need",
-        "proof3Sub": "586.2 GWh Demand + 10.2 GWh Feed-In (App. 10.6)",
-        "proof4Lbl": "AC DistFlow Peak Relief",
-        "proof4Sub": "112.8% → 67.5% loading via tie-switch shift",
-        "mapCardKicker": "Interactive 12-Province Scarcity Map • Click Any Province",
-        "mapCardBadge": "5 Enexis + 7 National",
-        "mapHudDefault": "Hover or select any Dutch province to inspect operator & congestion telemetry, or click to launch.",
-        "mapLegendEnexis": "Enexis (5 Prov.)",
-        "mapLegendOther": "Liander / Stedin (7 Prov.)",
-        "sortDefault": "Default",
-        "sortAfname": "Demand ↓",
-        "sortOpwek": "Feed-In ↓",
-        "sortConn": "Connections ↓",
-        "sec1Kicker": "01 • All-Netherlands Structural Diagnosis",
-        "sec1Title": "Why 93.96% of Dutch Postcodes Hit Transport Scarcity",
-        "sec1Sub": "Synthesizing official Netbeheer Nederland postcode telemetry (462,940 postcodes), TSO/DSO investment plans, and our 5-member adversarial audit.",
-        "quadKicker": "Multi-Tier Power-Flow Bottleneck & 4-Quadrant Lock",
-        "quadTitle": "47.30% Double-Locked (TSO + DSO Simultaneously)",
-        "quadLockLbl": "National Postcode Breakdown (NBNL Live Census)",
-        "quadLockRight": "72.14% Feed-In Locked",
-        "quadQ1Html": "<i class=\"s-dot\" style=\"background:var(--red);\"></i><strong>47.30%</strong> Double (218,981)",
-        "quadQ2Html": "<i class=\"s-dot\" style=\"background:var(--blue);\"></i><strong>32.61%</strong> TenneT (150,974)",
-        "quadQ3Html": "<i class=\"s-dot\" style=\"background:var(--amber);\"></i><strong>14.05%</strong> DSO (65,034)",
-        "quadQ4Html": "<i class=\"s-dot\" style=\"background:var(--emerald);\"></i><strong>6.04%</strong> Open (27,951)",
-        "quadNoteHtml": (
-            "Solar PV, e-boilers, EV hubs, and heat pumps deploy in <strong>6&ndash;24 months</strong>, whereas HV/MV expansions "
-            "require <strong>~5 years</strong> and greenfield substations <strong>~10 years</strong> amid permitting, nitrogen, and "
-            "skilled-labor bottlenecks."
-        ),
-        "dsoKicker": "All 7 Dutch Electricity Network Operators",
-        "dsoTitle": "National Operator Scarcity Comparison (Demand D / Feed-In G)",
-        "dsoFootHtml": (
-            "<strong>Westland Infra</strong> exhibits <strong>0.0% Demand</strong> congestion thanks to dense greenhouse gas-CHP "
-            "co-generation, yet faces <strong>87.7% Feed-In</strong> export scarcity."
-        ),
-        "sec2Kicker": "02 • Interactive Workbench Launchpad",
-        "sec2Title": "Jump Directly Into Any Module of the Suite",
-        "sec2Sub": "Every card opens the exact interactive workspace view with your active theme and language preserved.",
-        "mod1Title": "Provincial GIS Atlas & Inspector",
-        "mod1Desc": "Zoomable Cadastral/CBS vector map of all 119 HV/MV substation records, 20 industrial clusters, and TenneT 380 kV corridors.",
-        "mod2Title": "Network Hierarchy & AC DistFlow",
-        "mod2Desc": "5-tier voltage architecture plus an in-browser Farivar–Low radial AC power-flow solver on the Zwolle ZLH–ZLF 10/20 kV ring.",
-        "mod3Title": "Demand Attribution & 20 Clusters",
-        "mod3Desc": "Separates TSO/CDS vs. Enexis MV industrial load (+9,640 MW pipeline), 15.36 GW solar/wind, and winter heat-pump coincidence.",
-        "mod4Title": "119 HV/MV Substations Register",
-        "mod4Desc": "Verbatim searchable matrix from Enexis 2026–2035 Plan Appendix 10.2, 10.4 & 10.6 with metric coordinates, phases, and commissioning.",
-        "mod5Title": "65-Column Data Schema & Lineage",
-        "mod5Desc": "Formal column dictionary, units, nullability rules, and Gate 7 automated schema assertions across 4 primary datasets.",
-        "mod6Title": "Grid Solutions, Pilots & R&D",
-        "mod6Desc": "Audited interventions across dynamic reserve release, night-block tariffs, group agreements, peak-lane rules, DTR, and BESS.",
-        "mod7Title": "HTTP-200 Primary-Source Ledger",
-        "mod7Desc": "Zero-hallucination provenance register linking every quantitative claim, regulatory decision, and pilot to its live source.",
-        "mod8Title": "Trilingual Grid Glossary",
-        "mod8Desc": "Complete Dutch, pure international English, and domain-preserved nomenclature reference with 3-mode comparison.",
-        "mod9Title": "Dutch Energy Market & EDSN Guide",
-        "mod9Desc": "Standalone interactive guide to 2026 Energy Act unbundling, EDSN / Allocation 2.0 (>16.4M EANs), and supplier/DSO market shares.",
-        "mod10Title": "Network Congestion Economics & Top-5 Solutions",
-        "mod10Desc": "€10–40B/yr macro damage, 12-province exposure, 6-country benchmarks, 12 NL trials scorecard, 5 frontier innovations & live MCDA Top-5 ranker.",
-        "sec3Kicker": "03 • Primary Monographs, Widget & Verbatim Datasets",
-        "sec3Title": "Offline-Ready Documentation & Machine-Readable Exports",
-        "doc1Title": "Enexis Grid Congestion Technical Monograph",
-        "doc1Desc": "Full 4-part engineering report covering network physics, scarcity attribution, industrial triangulation, and R&D.",
-        "doc2Title": "Data Schema, Lineage & Solutions Reference",
-        "doc2Desc": "Complete Markdown specification of all 65 dataset columns, congestion mitigation catalog, and primary-source URLs.",
-        "doc3Title": "Dutch Energy Industry & EDSN Monograph",
-        "doc3Desc": "Institutional breakdown of TenneT, GTS, 6 DSOs, ~58 suppliers, BRPs, and 15-minute Allocation 2.0 settlement.",
-        "doc5Title": "Network Congestion Economics & Top-5 Monograph",
-        "doc5Desc": "Full comparative dossier: €10–40B/yr damage channels, UK/DE/US/AU/SE/BE benchmarks, NL scorecard, and Top-5 ranked roadmap.",
-        "doc4Title": "Embeddable GIS Widget & Raw CSV/JSON Data",
-        "doc4Desc": "Zero-:root standalone map widget plus 119-station & 20-cluster RFC-4180 CSV datasets.",
-        "footLeft": "Netherlands & Enexis Grid Congestion Research Suite (v2.2) • 100% Offline-Capable • Strict CSP • SHA-256 Verified",
-        "footRightHtml": "Shortcuts: <kbd>Enter</kbd> Open Atlas &bull; <kbd>L</kbd> Cycle Language &bull; <kbd>T</kbd> Cycle Theme &bull; <kbd>D</kbd> Contrast Check",
-    },
-}
+START_I18N = {'en-nl': {'navBrand': 'NL & Enexis Grid Research',
+           'navSub': '• Starting Portal (v2.2)',
+           'navSec1': 'National Crisis',
+           'navSec2': 'Suite Modules',
+           'nav3d': '3D Congestion Twin',
+           'navSec3': 'Monographs & Data',
+           'navMarketTop': 'EDSN & Market',
+           'navCongestionTop': 'Congestion & Top-5',
+           'navOpenAtlas': 'Open Full Atlas →',
+           'searchPlaceholder': 'Search provinces, operators, modules...',
+           'modFilterPlaceholder': 'Filter 10 modules by keyword...',
+           'btnSurprise': 'Random',
+           'btnExport': 'Export',
+           'btnCopy': 'Copy',
+           'inspectOff': 'Inspect: Off',
+           'inspectContrast': 'Inspect: Contrast',
+           'inspectGrid': 'Inspect: Grid',
+           'liveBadge': 'Source review • snapshot limits apply',
+           'superKicker': 'All-Netherlands 7-Operator Evidence & Five-Province Enexis Engineering Reference',
+           'heroTitleLine1': 'The Dutch Electricity Grid',
+           'heroTitleAccent': 'At Physical Capacity.',
+           'heroLeadHtml': 'Explore Dutch grid congestion through reconciled station data, attributed study '
+                           'estimates and illustrative models. Postcode percentages are an unreproduced '
+                           'snapshot; a net physical queue has not been established.',
+           'ctaPrimary': 'Enter Interactive GIS Atlas',
+           'cta3d': 'Launch 3D Congestion Twin',
+           'ctaSolver': 'Run AC DistFlow Simulator',
+           'ctaMarket': 'NL Energy Market & EDSN',
+           'ctaCongestion': 'Congestion Economics & Top-5',
+           'storyStripKicker': 'Interactive 3D Story Chapters (Direct Launch):',
+           'proof1Lbl': 'PC6 snapshot — unverified',
+           'proof1Sub': 'Counts not reproduced; not a household availability measure',
+           'proof2Lbl': "Enexis '26 Afname Deficit",
+           'proof2Sub': '119 HS/MS records • 2,852.8 MW by 2035',
+           'proof3Lbl': '2026 Flexibility Need',
+           'proof3Sub': '586.2 GWh Afname + 10.2 GWh Opwek (B10.6)',
+           'proof4Lbl': 'Synthetic DistFlow peak change',
+           'proof4Sub': '112.8% → 67.5% under authored inputs; not a field result',
+           'mapCardKicker': 'Interactive 12-Province Scarcity Map • Click Any Province',
+           'mapCardBadge': '5 Enexis + 7 National',
+           'mapHudDefault': 'Hover or select any Dutch province to inspect operator & congestion telemetry, '
+                            'or click to launch.',
+           'mapLegendEnexis': 'Enexis (5 Prov.)',
+           'mapLegendOther': 'Liander / Stedin (7 Prov.)',
+           'sortDefault': 'Default',
+           'sortAfname': 'Afname ↓',
+           'sortOpwek': 'Opwek ↓',
+           'sortConn': 'Connections ↓',
+           'sec1Kicker': '01 • All-Netherlands Structural Diagnosis',
+           'sec1Title': 'National transport scarcity: scope and uncertainty',
+           'sec1Sub': 'The stored PC6 snapshot has not been reproduced. NBNL maps indicate conditions for '
+                      'new or heavier connections above 3×80 A; red does not exclude every application.',
+           'quadKicker': 'Multi-Tier Power-Flow Bottleneck & 4-Quadrant Lock',
+           'quadTitle': 'Stored categories by network level — unverified',
+           'quadLockLbl': 'PC6 snapshot; not live telemetry',
+           'quadLockRight': '72.14% feed-in — unverified',
+           'quadQ1Html': '47.30% both levels — unverified',
+           'quadQ2Html': '32.61% TenneT — unverified',
+           'quadQ3Html': '14.05% regional — unverified',
+           'quadQ4Html': '6.04% other — unverified',
+           'quadNoteHtml': 'Solar PV, e-boilers, EV hubs, and heat pumps deploy in <strong>6&ndash;24 '
+                           'months</strong>, whereas HV/MV expansions require <strong>~5 years</strong> and '
+                           'greenfield substations <strong>~10 years</strong> amid permitting, nitrogen, and '
+                           'technician bottlenecks (<em>maakbaarheidsgat</em>).',
+           'dsoKicker': 'All 7 Dutch Electricity Network Operators',
+           'dsoTitle': 'National Operator Scarcity Comparison (Afname A / Opwek O)',
+           'dsoFootHtml': 'Indicative postcode snapshot; regional percentages and causal explanations have '
+                          'not been independently reproduced.',
+           'sec2Kicker': '02 • Interactive Workbench Launchpad',
+           'sec2Title': 'Jump Directly Into Any Module of the Suite',
+           'sec2Sub': 'Every card opens the exact interactive workspace view with your active theme and '
+                      'language preserved.',
+           'mod1Title': 'Provincial GIS Atlas & Inspector',
+           'mod1Desc': 'Zoomable Kadaster/CBS vector map of all 119 HS/MS substation records, 20 industrial '
+                       'clusters, and TenneT 380 kV corridors.',
+           'mod2Title': 'Network Hierarchy & AC DistFlow',
+           'mod2Desc': 'Illustrative radial AC model with assumed loads and cable lengths; not a calibrated '
+                       'Zwolle network.',
+           'mod3Title': 'Demand Attribution & 20 Clusters',
+           'mod3Desc': 'Twenty authored industrial scenarios, including the unvalidated +9,640 MW estimate, '
+                       'alongside separately reported station planning.',
+           'mod4Title': '119 HS/MS Substations Register',
+           'mod4Desc': 'Searchable station values from Enexis planning appendices, with separately assembled '
+                       'coordinates. Source parity is not location validation.',
+           'mod5Title': '65-Column Data Schema & Lineage',
+           'mod5Desc': 'Formal column dictionary, units, nullability rules, and Gate 7 automated schema '
+                       'assertions across 4 primary datasets.',
+           'mod6Title': 'Grid Solutions, Pilots & R&D',
+           'mod6Desc': 'Solutions, pilots and research with distinct evidence status: reported results, '
+                       'forecasts and proposals.',
+           'mod7Title': 'Sources and Evidence Status',
+           'mod7Desc': 'Source references and claim limitations. URL availability does not verify '
+                       'substantive content.',
+           'mod8Title': 'Trilingual Grid Glossary',
+           'mod8Desc': 'Complete Dutch, pure English, and domain-preserved nomenclature reference with '
+                       'side-by-side 3-mode comparison.',
+           'mod9Title': 'Dutch Energy Market & EDSN Guide',
+           'mod9Desc': 'Roles of network operators, suppliers and EDSN, with separate evidence status for '
+                       'market and scale figures.',
+           'mod10Title': 'Network Congestion Economics & Top-5 Solutions',
+           'mod10Desc': 'Study estimates of economic effects, international examples and an editorial '
+                        'ranking with adjustable scenario assumptions.',
+           'sec3Kicker': '03 • Primary Monographs, Widget & Verbatim Datasets',
+           'sec3Title': 'Offline-Ready Documentation & Machine-Readable Exports',
+           'doc1Title': 'Enexis Grid Congestion Technical Monograph',
+           'doc1Desc': 'Technical report on network physics, planning data, authored industrial scenarios '
+                       'and research.',
+           'doc2Title': 'Data Schema, Lineage & Solutions Reference',
+           'doc2Desc': 'Data fields, provenance, solution catalog and source references with claim-level '
+                       'limitations.',
+           'doc3Title': 'Dutch Energy Industry & EDSN Monograph',
+           'doc3Desc': 'Roles and data exchange in the energy market; check scope and reference date for '
+                       'each claim.',
+           'doc5Title': 'Network Congestion Economics & Top-5 Monograph',
+           'doc5Desc': 'Comparative dossier with economic study estimates, international examples and an '
+                       'editorial solutions overview.',
+           'doc4Title': 'Embeddable GIS Widget & Raw CSV/JSON Data',
+           'doc4Desc': 'Zero-:root standalone map widget plus 119-station & 20-cluster RFC-4180 CSV '
+                       'datasets.',
+           'footLeft': 'Netherlands & Enexis Grid Congestion Research Suite (v2.2) • 100% Offline-Capable • '
+                       'Strict CSP • SHA-256 Verified',
+           'footRightHtml': 'Shortcuts: <kbd>Enter</kbd> Open Atlas &bull; <kbd>L</kbd> Cycle Language '
+                            '&bull; <kbd>T</kbd> Cycle Theme &bull; <kbd>D</kbd> Contrast Check'},
+ 'nl': {'navBrand': 'NL & Enexis Netonderzoek',
+        'navSub': '• Startportaal (v2.2)',
+        'navSec1': 'Landelijke Crisis',
+        'navSec2': 'Modules',
+        'nav3d': '3D Netcongestie Twin',
+        'navSec3': 'Rapporten & Data',
+        'navMarketTop': 'EDSN & Markt',
+        'navCongestionTop': 'Congestie & Top-5',
+        'navOpenAtlas': 'Open Volledige Atlas →',
+        'searchPlaceholder': 'Zoek provincies, netbeheerders, modules...',
+        'modFilterPlaceholder': 'Filter 10 modules op trefwoord...',
+        'btnSurprise': 'Verras',
+        'btnExport': 'Exporteer',
+        'btnCopy': 'Kopieer',
+        'inspectOff': 'Inspecteer: Uit',
+        'inspectContrast': 'Inspecteer: Contrast',
+        'inspectGrid': 'Inspecteer: Raster',
+        'liveBadge': 'Bronbeoordeling • snapshotbeperkingen gelden',
+        'superKicker': 'Landelijk Bewijs (7 Netbeheerders) & Enexis Vijf-Provincies Technisch Naslagwerk',
+        'heroTitleLine1': 'Het Nederlandse Elektriciteitsnet',
+        'heroTitleAccent': 'Op Fysieke Capaciteitsgrens.',
+        'heroLeadHtml': 'Verken de Nederlandse netcongestie: geverifieerde stationsgegevens, brongebonden '
+                        'ramingen en illustratieve modellen. Postcodepercentages zijn een '
+                        'niet-gereproduceerde momentopname; een netto fysieke wachtrij is niet vastgesteld.',
+        'ctaPrimary': 'Open Interactieve GIS-Atlas',
+        'cta3d': 'Open 3D Netcongestie Twin',
+        'ctaSolver': 'Start AC DistFlow-Simulator',
+        'ctaMarket': 'NL Energiemarkt & EDSN',
+        'ctaCongestion': 'Congestie-Economie & Top-5',
+        'storyStripKicker': 'Interactieve 3D-Verhaalhoofdstukken (Direct Openen):',
+        'proof1Lbl': 'PC6-snapshot — ongeverifieerd',
+        'proof1Sub': 'Tellingen niet gereproduceerd; geen huishoudelijke beschikbaarheidsmaat',
+        'proof2Lbl': "Enexis Afnametekort '26",
+        'proof2Sub': '119 HS/MS-records • 2.852,8 MW in 2035',
+        'proof3Lbl': 'Flexbehoefte 2026',
+        'proof3Sub': '586,2 GWh Afname + 10,2 GWh Opwek (B10.6)',
+        'proof4Lbl': 'Synthetische DistFlow-piekverandering',
+        'proof4Sub': '112,8% → 67,5% bij auteursaannamen; geen praktijkresultaat',
+        'mapCardKicker': 'Interactieve 12-Provincies Congestiekaart • Klik op een Provincie',
+        'mapCardBadge': '5 Enexis + 7 Landelijk',
+        'mapHudDefault': 'Beweeg over of klik op een Nederlandse provincie voor netbeheerder- en '
+                         'congestiedata.',
+        'mapLegendEnexis': 'Enexis (5 prov.)',
+        'mapLegendOther': 'Liander / Stedin (7 prov.)',
+        'sortDefault': 'Standaard',
+        'sortAfname': 'Afname ↓',
+        'sortOpwek': 'Opwek ↓',
+        'sortConn': 'Aansluitingen ↓',
+        'sec1Kicker': '01 • Landelijke Systeemdiagnose',
+        'sec1Title': 'Landelijke transportschaarste: reikwijdte en onzekerheid',
+        'sec1Sub': 'De opgeslagen PC6-snapshot is niet gereproduceerd. NBNL-kaarten zijn indicatief voor '
+                   'nieuwe of zwaardere aansluitingen boven 3×80 A; rood sluit niet elke aanvraag uit.',
+        'quadKicker': 'Meerlaags Knelpuntschema & 4-Kwadrantenblokkade',
+        'quadTitle': 'Opgeslagen indeling naar netniveau — ongeverifieerd',
+        'quadLockLbl': 'PC6-snapshot; geen live meting',
+        'quadLockRight': '72,14% opwek — ongeverifieerd',
+        'quadQ1Html': '47,30% beide niveaus — ongeverifieerd',
+        'quadQ2Html': '32,61% TenneT — ongeverifieerd',
+        'quadQ3Html': '14,05% regionaal — ongeverifieerd',
+        'quadQ4Html': '6,04% overige — ongeverifieerd',
+        'quadNoteHtml': 'Zonneparken, e-boilers, laadpleinen en warmtepompen zijn in <strong>6&ndash;24 '
+                        'maanden</strong> gereed, terwijl HS/MS-uitbreidingen <strong>~5 jaar</strong> en '
+                        'nieuwe stations <strong>~10 jaar</strong> vergen door vergunningen, stikstof en het '
+                        '<em>maakbaarheidsgat</em>.',
+        'dsoKicker': 'Alle 7 Nederlandse Elektriciteitsnetbeheerders',
+        'dsoTitle': 'Landelijke Vergelijking Netbeheerders (Afname A / Opwek O)',
+        'dsoFootHtml': '<strong>Westland Infra</strong> kent <strong>0,0% afnamecongestie</strong> dankzij '
+                       'grootschalige glastuinbouw-<em>WKK</em>, maar heeft <strong>87,7% '
+                       'invoedingsschaarste</strong> bij teruglevering.',
+        'sec2Kicker': '02 • Interactieve Onderzoeksmodules',
+        'sec2Title': 'Spring Direct naar Elke Module van het Platform',
+        'sec2Sub': 'Elke kaart opent direct het juiste onderdeel met behoud van uw gekozen thema en '
+                   'taalmodus.',
+        'mod1Title': 'Provinciale GIS-Atlas & Inspecteur',
+        'mod1Desc': 'Zoombare Kadaster/CBS-kaart met alle 119 HS/MS-stationsrecords, 20 industrieclusters en '
+                    'TenneT 380 kV-lijnen.',
+        'mod2Title': 'Netopbouw & AC DistFlow-Solver',
+        'mod2Desc': 'Illustratief radiaal AC-model met aangenomen belastingen en kabellengten; geen '
+                    'gekalibreerd Zwols net.',
+        'mod3Title': 'Vraagattributie & 20 Clusters',
+        'mod3Desc': 'Twintig industriële auteurscenario’s, inclusief de ongevalideerde +9.640 MW-raming, '
+                    'naast afzonderlijk gerapporteerde stationsplanning.',
+        'mod4Title': 'Register 119 HS/MS-Onderstations',
+        'mod4Desc': 'Doorzoekbare stationswaarden uit Enexis-planningsbijlagen, met afzonderlijk '
+                    'samengestelde coördinaten. Bronpariteit is geen locatievalidatie.',
+        'mod5Title': '65-Koloms Datamodel & Herkomst',
+        'mod5Desc': 'Formeel kolommenwoordenboek, eenheden en automatische validatieregels (Gate 7) over 4 '
+                    'primaire datasets.',
+        'mod6Title': 'Oplossingen, Pilots & R&D',
+        'mod6Desc': 'Oplossingen, pilots en onderzoek met onderscheiden bewijsstatus: gerapporteerde '
+                    'resultaten, voorspellingen en voorstellen.',
+        'mod7Title': 'Bronnen en bewijsstatus',
+        'mod7Desc': 'Bronverwijzingen en claimbeperkingen. Bereikbaarheid van een URL bewijst de inhoud '
+                    'niet.',
+        'mod8Title': 'Drie-Register Begrippenlijst',
+        'mod8Desc': 'Compleet overzicht van vakbegrippen en afkortingen in Nederlands, Engels en Engels+NL '
+                    'met 3-koloms vergelijking.',
+        'mod9Title': 'NL Energiemarkt & EDSN-Gids',
+        'mod9Desc': 'Rollen van netbeheerders, leveranciers en EDSN, met afzonderlijke bewijsstatus voor '
+                    'markt- en schaalcijfers.',
+        'mod10Title': 'Netcongestie-Economie & Top-5 Oplossingen',
+        'mod10Desc': 'Studieramingen van economische gevolgen, internationale voorbeelden en een '
+                     'redactionele rangschikking met instelbare scenario-aannamen.',
+        'sec3Kicker': '03 • Primaire Monografieën, Widget & Datasets',
+        'sec3Title': 'Offline Beschikbare Rapporten & Machineleesbare Data',
+        'doc1Title': 'Technisch Hoofdrapport Enexis Netcongestie',
+        'doc1Desc': 'Technisch rapport over netfysica, planningsdata, industriële auteurscenario’s en '
+                    'onderzoek.',
+        'doc2Title': 'Datamodel, Bronherkomst & Oplossingen',
+        'doc2Desc': 'Datavelden, herkomst, oplossingscatalogus en bronverwijzingen met beperkingen per '
+                    'claim.',
+        'doc3Title': 'Monografie Nederlandse Energiesector & EDSN',
+        'doc3Desc': 'Rollen en gegevensuitwisseling in de energiemarkt; controleer reikwijdte en peildatum '
+                    'per claim.',
+        'doc5Title': 'Monografie Netcongestie-Economie & Top-5',
+        'doc5Desc': 'Vergelijkend dossier met economische studieramingen, internationale voorbeelden en een '
+                    'redactioneel oplossingenoverzicht.',
+        'doc4Title': 'Insluitbare Kaartwidget & Ruwe CSV/JSON',
+        'doc4Desc': 'Zelfstandige kaartwidget zonder :root plus RFC-4180 CSV-datasets voor 119 stations en '
+                    '20 clusters.',
+        'footLeft': 'Nederland & Enexis Netcongestie Onderzoekssuite (v2.2) • 100% Offline • Strikte CSP • '
+                    'SHA-256 Geverifieerd',
+        'footRightHtml': 'Sneltoetsen: <kbd>Enter</kbd> Open Atlas &bull; <kbd>L</kbd> Taal &bull; '
+                         '<kbd>T</kbd> Thema &bull; <kbd>D</kbd> Contrast'},
+ 'en': {'navBrand': 'NL & Enexis Grid Research',
+        'navSub': '• Starting Portal (v2.2)',
+        'navSec1': 'National Crisis',
+        'navSec2': 'Suite Modules',
+        'nav3d': '3D Congestion Twin',
+        'navSec3': 'Monographs & Data',
+        'navMarketTop': 'EDSN & Market',
+        'navCongestionTop': 'Congestion & Top-5',
+        'navOpenAtlas': 'Open Full Atlas →',
+        'searchPlaceholder': 'Search provinces, operators, modules...',
+        'modFilterPlaceholder': 'Filter 10 modules by keyword...',
+        'btnSurprise': 'Random',
+        'btnExport': 'Export',
+        'btnCopy': 'Copy',
+        'inspectOff': 'Inspect: Off',
+        'inspectContrast': 'Inspect: Contrast',
+        'inspectGrid': 'Inspect: Grid',
+        'liveBadge': 'Source review • snapshot limits apply',
+        'superKicker': 'All-Netherlands 7-Operator Evidence & Five-Province Enexis Engineering Reference',
+        'heroTitleLine1': 'The Dutch Electricity Grid',
+        'heroTitleAccent': 'At Physical Capacity.',
+        'heroLeadHtml': 'Explore Dutch grid congestion through reconciled station data, attributed study '
+                        'estimates and illustrative models. Postcode percentages are an unreproduced '
+                        'snapshot; a net physical queue has not been established.',
+        'ctaPrimary': 'Enter Interactive GIS Atlas',
+        'cta3d': 'Launch 3D Congestion Twin',
+        'ctaSolver': 'Run AC DistFlow Simulator',
+        'ctaMarket': 'NL Energy Market & EDSN',
+        'ctaCongestion': 'Congestion Economics & Top-5',
+        'storyStripKicker': 'Interactive 3D Story Chapters (Direct Launch):',
+        'proof1Lbl': 'PC6 snapshot — unverified',
+        'proof1Sub': 'Counts not reproduced; not a household availability measure',
+        'proof2Lbl': "Enexis '26 Demand Deficit",
+        'proof2Sub': '119 HV/MV records • 2,852.8 MW by 2035',
+        'proof3Lbl': '2026 Flexibility Need',
+        'proof3Sub': '586.2 GWh Demand + 10.2 GWh Feed-In (App. 10.6)',
+        'proof4Lbl': 'Synthetic DistFlow peak change',
+        'proof4Sub': '112.8% → 67.5% under authored inputs; not a field result',
+        'mapCardKicker': 'Interactive 12-Province Scarcity Map • Click Any Province',
+        'mapCardBadge': '5 Enexis + 7 National',
+        'mapHudDefault': 'Hover or select any Dutch province to inspect operator & congestion telemetry, or '
+                         'click to launch.',
+        'mapLegendEnexis': 'Enexis (5 Prov.)',
+        'mapLegendOther': 'Liander / Stedin (7 Prov.)',
+        'sortDefault': 'Default',
+        'sortAfname': 'Demand ↓',
+        'sortOpwek': 'Feed-In ↓',
+        'sortConn': 'Connections ↓',
+        'sec1Kicker': '01 • All-Netherlands Structural Diagnosis',
+        'sec1Title': 'National transport scarcity: scope and uncertainty',
+        'sec1Sub': 'The stored PC6 snapshot has not been reproduced. NBNL maps indicate conditions for new '
+                   'or heavier connections above 3×80 A; red does not exclude every application.',
+        'quadKicker': 'Multi-Tier Power-Flow Bottleneck & 4-Quadrant Lock',
+        'quadTitle': 'Stored categories by network level — unverified',
+        'quadLockLbl': 'PC6 snapshot; not live telemetry',
+        'quadLockRight': '72.14% feed-in — unverified',
+        'quadQ1Html': '47.30% both levels — unverified',
+        'quadQ2Html': '32.61% TenneT — unverified',
+        'quadQ3Html': '14.05% regional — unverified',
+        'quadQ4Html': '6.04% other — unverified',
+        'quadNoteHtml': 'Solar PV, e-boilers, EV hubs, and heat pumps deploy in <strong>6&ndash;24 '
+                        'months</strong>, whereas HV/MV expansions require <strong>~5 years</strong> and '
+                        'greenfield substations <strong>~10 years</strong> amid permitting, nitrogen, and '
+                        'skilled-labor bottlenecks.',
+        'dsoKicker': 'All 7 Dutch Electricity Network Operators',
+        'dsoTitle': 'National Operator Scarcity Comparison (Demand D / Feed-In G)',
+        'dsoFootHtml': 'Indicative postcode snapshot; regional percentages and causal explanations have not '
+                       'been independently reproduced.',
+        'sec2Kicker': '02 • Interactive Workbench Launchpad',
+        'sec2Title': 'Jump Directly Into Any Module of the Suite',
+        'sec2Sub': 'Every card opens the exact interactive workspace view with your active theme and '
+                   'language preserved.',
+        'mod1Title': 'Provincial GIS Atlas & Inspector',
+        'mod1Desc': 'Zoomable Cadastral/CBS vector map of all 119 HV/MV substation records, 20 industrial '
+                    'clusters, and TenneT 380 kV corridors.',
+        'mod2Title': 'Network Hierarchy & AC DistFlow',
+        'mod2Desc': 'Illustrative radial AC model with assumed loads and cable lengths; not a calibrated '
+                    'Zwolle network.',
+        'mod3Title': 'Demand Attribution & 20 Clusters',
+        'mod3Desc': 'Twenty authored industrial scenarios, including the unvalidated +9,640 MW estimate, '
+                    'alongside separately reported station planning.',
+        'mod4Title': '119 HV/MV Substations Register',
+        'mod4Desc': 'Searchable station values from Enexis planning appendices, with separately assembled '
+                    'coordinates. Source parity is not location validation.',
+        'mod5Title': '65-Column Data Schema & Lineage',
+        'mod5Desc': 'Formal column dictionary, units, nullability rules, and Gate 7 automated schema '
+                    'assertions across 4 primary datasets.',
+        'mod6Title': 'Grid Solutions, Pilots & R&D',
+        'mod6Desc': 'Solutions, pilots and research with distinct evidence status: reported results, '
+                    'forecasts and proposals.',
+        'mod7Title': 'Sources and Evidence Status',
+        'mod7Desc': 'Source references and claim limitations. URL availability does not verify substantive '
+                    'content.',
+        'mod8Title': 'Trilingual Grid Glossary',
+        'mod8Desc': 'Complete Dutch, pure international English, and domain-preserved nomenclature reference '
+                    'with 3-mode comparison.',
+        'mod9Title': 'Dutch Energy Market & EDSN Guide',
+        'mod9Desc': 'Roles of network operators, suppliers and EDSN, with separate evidence status for '
+                    'market and scale figures.',
+        'mod10Title': 'Network Congestion Economics & Top-5 Solutions',
+        'mod10Desc': 'Study estimates of economic effects, international examples and an editorial ranking '
+                     'with adjustable scenario assumptions.',
+        'sec3Kicker': '03 • Primary Monographs, Widget & Verbatim Datasets',
+        'sec3Title': 'Offline-Ready Documentation & Machine-Readable Exports',
+        'doc1Title': 'Enexis Grid Congestion Technical Monograph',
+        'doc1Desc': 'Technical report on network physics, planning data, authored industrial scenarios and '
+                    'research.',
+        'doc2Title': 'Data Schema, Lineage & Solutions Reference',
+        'doc2Desc': 'Data fields, provenance, solution catalog and source references with claim-level '
+                    'limitations.',
+        'doc3Title': 'Dutch Energy Industry & EDSN Monograph',
+        'doc3Desc': 'Roles and data exchange in the energy market; check scope and reference date for each '
+                    'claim.',
+        'doc5Title': 'Network Congestion Economics & Top-5 Monograph',
+        'doc5Desc': 'Comparative dossier with economic study estimates, international examples and an '
+                    'editorial solutions overview.',
+        'doc4Title': 'Embeddable GIS Widget & Raw CSV/JSON Data',
+        'doc4Desc': 'Zero-:root standalone map widget plus 119-station & 20-cluster RFC-4180 CSV datasets.',
+        'footLeft': 'Netherlands & Enexis Grid Congestion Research Suite (v2.2) • 100% Offline-Capable • '
+                    'Strict CSP • SHA-256 Verified',
+        'footRightHtml': 'Shortcuts: <kbd>Enter</kbd> Open Atlas &bull; <kbd>L</kbd> Cycle Language &bull; '
+                         '<kbd>T</kbd> Cycle Theme &bull; <kbd>D</kbd> Contrast Check'}}
 
 START_PAGE_CSS = """
 :root {
@@ -1836,8 +1871,8 @@ START_PAGE_RUNTIME_JS = (
         const mdLines = [
           '# Netherlands & Enexis Grid Congestion Starting Portal Export (' + scope.toUpperCase() + ')',
           '',
-          '- **National PC6 Demand Lock:** 93.96% (434,989 / 462,940 postcodes)',
-          '- **National PC6 Feed-In Lock:** 72.14% (333,960 PC6; 47.30% Double-Locked TSO + DSO)',
+          '- **Unverified PC6 Demand Snapshot:** 93.96% (434,989 / 462,940 postcodes)',
+          '- **Unverified PC6 Feed-In Snapshot:** 72.14% (333,960 PC6; 47.30% Double-Locked TSO + DSO)',
           '- **Enexis 2026 Afname Deficit:** 1,252.6 MW across 119 HS/MS records (596,385 MWh flex need)',
           '- **Selected Province:** ' + selectedProv + ' (' + PROV_TEL[selectedProv].dso + ')',
           '',
@@ -1863,6 +1898,7 @@ START_PAGE_RUNTIME_JS = (
           '  --studio-mode: "' + th.mode + '";',
           '  --studio-bg: ' + th.bg + ';',
           '  --studio-accent: ' + th.swatch + ';',
+          '  /* Unverified historical postcode snapshot; not availability telemetry. */',
           '  --nl-pc6-demand-lock: 93.96%;',
           '  --nl-pc6-feedin-lock: 72.14%;',
           '  --nl-pc6-double-lock: 47.30%;',
@@ -1897,7 +1933,7 @@ START_PAGE_RUNTIME_JS = (
           '<style>body{font-family:system-ui,sans-serif;max-width:920px;margin:32px auto;padding:0 20px;color:#0f172a;line-height:1.55}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;font-size:13px}th{background:#f1f5f9}</style>',
           '</head><body>',
           '<h1>Netherlands &amp; Enexis Grid Congestion Briefing (' + escapeHtml(scope.toUpperCase()) + ')</h1>',
-          '<p><strong>93.96%</strong> (434,989 PC6) Afname lock &bull; <strong>72.14%</strong> Opwek lock &bull; <strong>1,252.6 MW</strong> Enexis 2026 deficit.</p>',
+          '<p>Unverified postcode snapshot; counts not reproduced. <strong>93.96%</strong> (434,989 PC6) Afname lock &bull; <strong>72.14%</strong> Opwek lock &bull; <strong>1,252.6 MW</strong> Enexis 2026 deficit.</p>',
           '<table><thead><tr><th>Province</th><th>Regional DSO</th><th>Afname Lock</th><th>Opwek Lock</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>',
           '</body></html>'
         ].join('\n');
@@ -1914,6 +1950,8 @@ START_PAGE_RUNTIME_JS = (
         active_module_category: activeModCat,
         module_query: modQuery,
         national_census: {
+          evidence_status: 'unverified_snapshot',
+          evidence_note: 'Counts not reproduced. New or heavier connections above 3x80A; not household availability. Gross queue combines different directions and scopes; no physical net queue inferred.',
           pc6_total: 462940,
           pc6_afname_locked: 434989,
           pc6_opwek_locked: 333960,
@@ -2546,7 +2584,7 @@ def build_starting_page() -> Path:
         <div>
           <div class="live-census-pill">
             <span class="live-census-dot" aria-hidden="true"></span>
-            <span data-i18n="liveBadge">NL Grid Scarcity Census &bull; Oct 2026 Verified &bull; 140+ Primary Sources</span>
+            <span data-i18n="liveBadge">Source review • snapshot limits apply</span>
           </div>
 
           <div class="hero-kicker" data-i18n="superKicker">All-Netherlands 7-Operator Evidence &amp; Five-Province Enexis Engineering Reference</div>
@@ -2556,9 +2594,7 @@ def build_starting_page() -> Path:
             <span class="accent-line" data-i18n="heroTitleAccent">At Physical Capacity.</span>
           </h1>
 
-          <p class="hero-lead-prose" data-i18n-html="heroLeadHtml">
-            Across the Netherlands, <strong>93.96%</strong> of all <strong>462,940 PC6 postcodes</strong> (434,989 PC6) are locked for <em>Afname</em> (demand) and <strong>72.14%</strong> (333,960 PC6) for <em>Opwek</em> (feed-in) &mdash; with <strong>75.98 GW</strong> of gross queued requests (<strong>~12&ndash;16 GW</strong> net physical backlog) across TenneT and six regional DSOs. Enter our zero-hallucination interactive GIS atlas, 3D WebGL Digital Twin, exact AC DistFlow solver, 119 HS/MS substation register, 20 industrial clusters, Dutch energy market guide, and primary-source evidence.
-          </p>
+          <p class="hero-lead-prose"><span class="ui-en">Why is the grid full, and what can we do about it? Explore the Dutch electricity network, understand regional bottlenecks, and work through possible solutions.</span><span class="ui-nl">Waarom zit het stroomnet vol, en wat kunnen we eraan doen? Verken het Nederlandse elektriciteitsnet, bekijk regionale knelpunten en onderzoek mogelijke oplossingen.</span></p>
 
           <div class="hero-cta-bar">
             <a href="../index.html" id="start-cta-atlas" class="cta-primary-lg">
@@ -2580,6 +2616,10 @@ def build_starting_page() -> Path:
               <span data-i18n="cta3d">Launch 3D Congestion Twin</span>
             </a>
 
+</div>
+          <details class="reading-details hero-secondary-links">
+            <summary><span class="ui-en">More tools &amp; guided chapters</span><span class="ui-nl">Meer tools &amp; begeleide hoofdstukken</span></summary>
+            <div class="hero-cta-bar">
             <a href="../index.html?tab=tab-network" id="start-cta-solver" class="cta-secondary-lg">
               <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="M2.5 10h3.2l2.1-4.8 4.2 9.6 2.3-4.8h3.2" stroke-linecap="round" stroke-linejoin="round" />
@@ -2636,11 +2676,14 @@ def build_starting_page() -> Path:
             <a class="story-3d-pill" href="grid_congestion_3d.html?ch=ch5"><span class="mono font-bold">05</span> <span>Flex &amp; Relief</span></a>
           </div>
 
+          </details>
+
+          <details class="reading-details"><summary><span class="ui-en">National context &amp; data coverage</span><span class="ui-nl">Landelijke context &amp; databereik</span></summary>
           <div class="hero-proof-grid">
             <div class="hero-proof-cell">
-              <div class="proof-cell-lbl" data-i18n="proof1Lbl">NL Demand Lock (PC6)</div>
+              <div class="proof-cell-lbl" data-i18n="proof1Lbl">PC6 snapshot — unverified</div>
               <div class="proof-cell-num"><span id="proof-num-1" data-num-val="93.96">93.96%</span></div>
-              <div class="proof-cell-sub" data-i18n="proof1Sub">434,989 of 462,940 postcodes &bull; 72.14% Opwek</div>
+              <div class="proof-cell-sub" data-i18n="proof1Sub">Counts not reproduced; not a household availability measure</div>
             </div>
             <div class="hero-proof-cell">
               <div class="proof-cell-lbl" data-i18n="proof2Lbl">Enexis '26 Afname Deficit</div>
@@ -2653,11 +2696,14 @@ def build_starting_page() -> Path:
               <div class="proof-cell-sub" data-i18n="proof3Sub">586.2 GWh Afname + 10.2 GWh Opwek (B10.6)</div>
             </div>
             <div class="hero-proof-cell">
-              <div class="proof-cell-lbl" data-i18n="proof4Lbl">AC DistFlow Peak Relief</div>
+              <div class="proof-cell-lbl" data-i18n="proof4Lbl">Synthetic DistFlow peak change</div>
               <div class="proof-cell-num"><span id="proof-num-4" data-num-val="-45.3">&minus;45.3</span> <span style="font-size:14px; font-weight:500; color:var(--muted);">pp</span></div>
-              <div class="proof-cell-sub" data-i18n="proof4Sub">112.8% &rarr; 67.5% loading via tie-switch shift</div>
+              <div class="proof-cell-sub" data-i18n="proof4Sub">112.8% → 67.5% under authored inputs; not a field result</div>
             </div>
           </div>
+          <p class="hero-lead-prose" data-i18n-html="heroLeadHtml">
+            Explore reconciled Enexis planning data, source-linked studies and illustrative grid models. Historical postcode percentages are unverified snapshots. No net physical national queue has been established.
+          </p></details>
         </div>
 
         <!-- RIGHT COLUMN: INTERACTIVE 12-PROVINCE KADASTER/CBS HERO MAP -->
@@ -2712,15 +2758,15 @@ def build_starting_page() -> Path:
     <section id="national-pulse" class="section-block" data-scroll-reveal>
       <div class="section-head">
         <div class="section-kicker-lg" data-i18n="sec1Kicker">01 &bull; All-Netherlands Structural Diagnosis</div>
-        <h2 class="section-h2" data-i18n="sec1Title">Why 93.96% of Dutch Postcodes Hit Transport Scarcity</h2>
-        <p class="section-sub" data-i18n="sec1Sub">Synthesizing official Netbeheer Nederland PC6 telemetry (462,940 postcodes), TenneT/DSO investment plans, and our 5-member adversarial evidence audit.</p>
+        <h2 class="section-h2" data-i18n="sec1Title">National transport scarcity: scope and uncertainty</h2>
+        <p class="section-sub" data-i18n="sec1Sub">The stored PC6 snapshot has not been reproduced. NBNL maps indicate conditions for new or heavier connections above 3×80 A; red does not exclude every application.</p>
       </div>
 
       <div class="anatomy-grid">
         <!-- LEFT CARD: MULTI-TIER BOTTLENECK SCHEMATIC + 4-QUADRANT BAR -->
         <div class="s-card" data-spotlight>
           <div class="section-kicker-lg" data-i18n="quadKicker">Multi-Tier Power-Flow Bottleneck &amp; 4-Quadrant Lock</div>
-          <h3 style="margin:0 0 12px 0; font-size:16px;" data-i18n="quadTitle">47.30% Double-Locked (TSO + DSO Simultaneously)</h3>
+          <h3 style="margin:0 0 12px 0; font-size:16px;" data-i18n="quadTitle">Stored categories by network level — unverified</h3>
 
           <div style="background:var(--subcard); border:1px solid var(--border); border-radius:9px; padding:10px; margin-bottom:14px;">
             <svg viewBox="0 0 460 116" style="display:block; width:100%; height:auto;" role="img" aria-label="Multi-tier power flow schematic from TenneT EHV backbone through Enexis HS/MS transformers and MS rings to 39,150 LV neighborhoods">
@@ -2756,13 +2802,13 @@ def build_starting_page() -> Path:
               <text x="410" y="69" fill="var(--fg-soft)" font-size="8" font-weight="600" text-anchor="middle">15.36 GW Opwek</text>
 
               <rect x="6" y="90" width="448" height="20" rx="4" fill="var(--card)" stroke="var(--border)" stroke-width="1" />
-              <text x="230" y="103" fill="var(--fg-soft)" font-size="8.5" font-weight="600" text-anchor="middle">NL Queue: 75.98 GW Gross (&sim;12&ndash;16 GW Net Physical) &bull; NL Grid CapEx: &euro;195&ndash;206B to 2040</text>
+              <text x="230" y="103" fill="var(--fg-soft)" font-size="8.5" font-weight="600" text-anchor="middle">Indicative postcode snapshot &bull; Queue capacity is not simultaneous demand</text>
             </svg>
           </div>
 
           <div class="flex items-center justify-between" style="font-size:12px; margin-bottom:6px;">
-            <strong data-i18n="quadLockLbl">National PC6 Postcode Breakdown (NBNL Live Census)</strong>
-            <span class="mono" style="color:var(--muted);" data-i18n="quadLockRight">72.14% Opwek Locked</span>
+            <strong data-i18n="quadLockLbl">PC6 snapshot; not live telemetry</strong>
+            <span class="mono" style="color:var(--muted);" data-i18n="quadLockRight">72.14% feed-in — unverified</span>
           </div>
           <div class="s-lock-bar" role="img" aria-label="47.30% Double lock, 32.61% TenneT only, 14.05% DSO only, 6.04% Open">
             <span style="width:47.30%; background:var(--red);"></span>
@@ -2771,10 +2817,10 @@ def build_starting_page() -> Path:
             <span style="width:6.04%; background:var(--emerald);"></span>
           </div>
           <div class="s-lock-legend">
-            <span data-i18n-html="quadQ1Html"><i class="s-dot" style="background:var(--red);"></i><strong>47.30%</strong> Double (218,981)</span>
-            <span data-i18n-html="quadQ2Html"><i class="s-dot" style="background:var(--blue);"></i><strong>32.61%</strong> TenneT (150,974)</span>
-            <span data-i18n-html="quadQ3Html"><i class="s-dot" style="background:var(--amber);"></i><strong>14.05%</strong> DSO (65,034)</span>
-            <span data-i18n-html="quadQ4Html"><i class="s-dot" style="background:var(--emerald);"></i><strong>6.04%</strong> Open (27,951)</span>
+            <span data-i18n-html="quadQ1Html">47.30% both levels — unverified</span>
+            <span data-i18n-html="quadQ2Html">32.61% TenneT — unverified</span>
+            <span data-i18n-html="quadQ3Html">14.05% regional — unverified</span>
+            <span data-i18n-html="quadQ4Html">6.04% other — unverified</span>
           </div>
 
           <p style="margin:14px 0 0 0; font-size:12.5px; color:var(--muted);" data-i18n-html="quadNoteHtml">
@@ -2847,16 +2893,16 @@ def build_starting_page() -> Path:
           <div>
             <div class="flex justify-between items-center"><span class="module-num">02</span><span class="flex items-center gap-1"><span class="module-count">6 switches &bull; 10/20 kV</span><button type="button" class="copy-chip" data-copy-kind="module" data-copy-key="mod2" title="Click: Summary • Shift+Click: Markdown • Alt+Click: JSON">Copy</button></span></div>
             <h3 class="module-title" data-i18n="mod2Title">Network Hierarchy &amp; AC DistFlow</h3>
-            <p class="module-desc" data-i18n="mod2Desc">5-tier voltage architecture plus an in-browser Farivar&ndash;Low radial AC power-flow solver on the Zwolle ZLH&ndash;ZLF 10/20 kV ring.</p>
+            <p class="module-desc" data-i18n="mod2Desc">Illustrative radial AC model with assumed loads and cable lengths; not a calibrated Zwolle network.</p>
           </div>
           <span class="module-go">Open Module 02 &rarr;</span>
         </a>
 
         <a href="../index.html?tab=tab-contributors" id="card-mod3" class="module-launch-card" data-mod-id="mod3" data-mod-cat="GIS" data-spotlight data-tilt>
           <div>
-            <div class="flex justify-between items-center"><span class="module-num">03</span><span class="flex items-center gap-1"><span class="module-count">+9,640 MW pipeline</span><button type="button" class="copy-chip" data-copy-kind="module" data-copy-key="mod3" title="Click: Summary • Shift+Click: Markdown • Alt+Click: JSON">Copy</button></span></div>
+            <div class="flex justify-between items-center"><span class="module-num">03</span><span class="flex items-center gap-1"><span class="module-count">+9,640 MW scenario</span><button type="button" class="copy-chip" data-copy-kind="module" data-copy-key="mod3" title="Click: Summary • Shift+Click: Markdown • Alt+Click: JSON">Copy</button></span></div>
             <h3 class="module-title" data-i18n="mod3Title">Demand Attribution &amp; 20 Clusters</h3>
-            <p class="module-desc" data-i18n="mod3Desc">Separates TSO/GDS vs. Enexis MS industrial load (+9,640 MW pipeline), 15.36 GW solar/wind, and winter heat-pump coincidence.</p>
+            <p class="module-desc" data-i18n="mod3Desc">Twenty authored industrial scenarios, including the unvalidated +9,640 MW estimate, alongside separately reported station planning.</p>
           </div>
           <span class="module-go">Open Module 03 &rarr;</span>
         </a>
@@ -2865,7 +2911,7 @@ def build_starting_page() -> Path:
           <div>
             <div class="flex justify-between items-center"><span class="module-num">04</span><span class="flex items-center gap-1"><span class="module-count">119 HS/MS records</span><button type="button" class="copy-chip" data-copy-kind="module" data-copy-key="mod4" title="Click: Summary • Shift+Click: Markdown • Alt+Click: JSON">Copy</button></span></div>
             <h3 class="module-title" data-i18n="mod4Title">119 HS/MS Substations Register</h3>
-            <p class="module-desc" data-i18n="mod4Desc">Verbatim searchable matrix from Enexis IP 2026&ndash;2035 Bijlage 10.2, 10.4 &amp; 10.6 with RD coordinates, phases, and IBN years.</p>
+            <p class="module-desc" data-i18n="mod4Desc">Searchable station values from Enexis planning appendices, with separately assembled coordinates. Source parity is not location validation.</p>
           </div>
           <span class="module-go">Open Module 04 &rarr;</span>
         </a>
@@ -2883,7 +2929,7 @@ def build_starting_page() -> Path:
           <div>
             <div class="flex justify-between items-center"><span class="module-num">06</span><span class="flex items-center gap-1"><span class="module-count">33 interventions</span><button type="button" class="copy-chip" data-copy-kind="module" data-copy-key="mod6" title="Click: Summary • Shift+Click: Markdown • Alt+Click: JSON">Copy</button></span></div>
             <h3 class="module-title" data-i18n="mod6Title">Grid Solutions, Pilots &amp; R&amp;D</h3>
-            <p class="module-desc" data-i18n="mod6Desc">Audited interventions across FUN, Blokstroom TBTR, GTO energy hubs, Spitsstrook, HomeWizard, DTR, and signed-PTDF BESS.</p>
+            <p class="module-desc" data-i18n="mod6Desc">Solutions, pilots and research with distinct evidence status: reported results, forecasts and proposals.</p>
           </div>
           <span class="module-go">Open Module 06 &rarr;</span>
         </a>
@@ -2891,8 +2937,8 @@ def build_starting_page() -> Path:
         <a href="../index.html?tab=tab-audit" id="card-mod7" class="module-launch-card" data-mod-id="mod7" data-mod-cat="GOV" data-spotlight data-tilt>
           <div>
             <div class="flex justify-between items-center"><span class="module-num">07</span><span class="flex items-center gap-1"><span class="module-count">48 primary sources</span><button type="button" class="copy-chip" data-copy-kind="module" data-copy-key="mod7" title="Click: Summary • Shift+Click: Markdown • Alt+Click: JSON">Copy</button></span></div>
-            <h3 class="module-title" data-i18n="mod7Title">HTTP-200 Primary-Source Ledger</h3>
-            <p class="module-desc" data-i18n="mod7Desc">Zero-hallucination provenance register linking every quantitative claim, ACM code decision, and pilot to its live source.</p>
+            <h3 class="module-title" data-i18n="mod7Title">Sources and Evidence Status</h3>
+            <p class="module-desc" data-i18n="mod7Desc">Source references and claim limitations. URL availability does not verify substantive content.</p>
           </div>
           <span class="module-go">Open Module 07 &rarr;</span>
         </a>
@@ -2910,7 +2956,7 @@ def build_starting_page() -> Path:
           <div>
             <div class="flex justify-between items-center"><span class="module-num">09</span><span class="flex items-center gap-1"><span class="module-count">24 entities &bull; EDSN</span><button type="button" class="copy-chip" data-copy-kind="module" data-copy-key="mod9" title="Click: Summary • Shift+Click: Markdown • Alt+Click: JSON">Copy</button></span></div>
             <h3 class="module-title" data-i18n="mod9Title">Dutch Energy Market &amp; EDSN Guide</h3>
-            <p class="module-desc" data-i18n="mod9Desc">Standalone interactive guide to Energiewet 2026 unbundling, EDSN / Allocatie 2.0 (&gt;16.4M EANs), and supplier/DSO market shares.</p>
+            <p class="module-desc" data-i18n="mod9Desc">Roles of network operators, suppliers and EDSN, with separate evidence status for market and scale figures.</p>
           </div>
           <span class="module-go">Open Standalone Guide &rarr;</span>
         </a>
@@ -2919,7 +2965,7 @@ def build_starting_page() -> Path:
           <div>
             <div class="flex justify-between items-center"><span class="module-num">10</span><span class="flex items-center gap-1"><span class="module-count">&euro;10&ndash;40B/yr &bull; Top-5 Ranked</span><button type="button" class="copy-chip" data-copy-kind="module" data-copy-key="mod10" title="Click: Summary • Shift+Click: Markdown • Alt+Click: JSON">Copy</button></span></div>
             <h3 class="module-title" data-i18n="mod10Title">Network Congestion Economics &amp; Top-5 Solutions</h3>
-            <p class="module-desc" data-i18n="mod10Desc">&euro;10&ndash;40B/yr macro damage, 12-province exposure, 6-country benchmarks, 12 NL trials scorecard, 5 frontier innovations &amp; live MCDA Top-5 ranker.</p>
+            <p class="module-desc" data-i18n="mod10Desc">Study estimates of economic effects, international examples and an editorial ranking with adjustable scenario assumptions.</p>
           </div>
           <span class="module-go">Open Congestion &amp; Top-5 &rarr;</span>
         </a>
@@ -2943,7 +2989,7 @@ def build_starting_page() -> Path:
           <div>
             <span class="module-num">MD</span>
             <h3 class="module-title" data-i18n="doc1Title">Enexis Grid Congestion Technical Monograph</h3>
-            <p class="module-desc" data-i18n="doc1Desc">Full 4-part engineering report covering network physics, scarcity attribution, industrial triangulation, and R&amp;D.</p>
+            <p class="module-desc" data-i18n="doc1Desc">Technical report on network physics, planning data, authored industrial scenarios and research.</p>
           </div>
           <a href="../docs/Enexis_Grid_Congestion_Technical_Report.md" class="module-go">Read Monograph &nearr;</a>
         </div>
@@ -2952,7 +2998,7 @@ def build_starting_page() -> Path:
           <div>
             <span class="module-num">SCHEMA</span>
             <h3 class="module-title" data-i18n="doc2Title">Data Schema, Lineage &amp; Solutions Reference</h3>
-            <p class="module-desc" data-i18n="doc2Desc">Complete Markdown specification of all 65 dataset columns, congestion mitigation catalog, and primary-source URLs.</p>
+            <p class="module-desc" data-i18n="doc2Desc">Data fields, provenance, solution catalog and source references with claim-level limitations.</p>
           </div>
           <a href="../docs/Data_Schema_Lineage_and_Solutions_Leads.md" class="module-go">Open Lineage Spec &nearr;</a>
         </div>
@@ -2961,7 +3007,7 @@ def build_starting_page() -> Path:
           <div>
             <span class="module-num">MARKET</span>
             <h3 class="module-title" data-i18n="doc3Title">Dutch Energy Industry &amp; EDSN Monograph</h3>
-            <p class="module-desc" data-i18n="doc3Desc">Institutional breakdown of TenneT, GTS, 6 DSOs, ~58 suppliers, BRPs, and 15-minute Allocatie 2.0 settlement.</p>
+            <p class="module-desc" data-i18n="doc3Desc">Roles and data exchange in the energy market; check scope and reference date for each claim.</p>
           </div>
           <a href="../docs/Dutch_Energy_Industry_and_Market_Structure.md" class="module-go">Read Market Guide &nearr;</a>
         </div>
@@ -2970,7 +3016,7 @@ def build_starting_page() -> Path:
           <div>
             <span class="module-num">TOP-5 / ECON</span>
             <h3 class="module-title" data-i18n="doc5Title">Network Congestion Economics &amp; Top-5 Monograph</h3>
-            <p class="module-desc" data-i18n="doc5Desc">Full comparative dossier: &euro;10&ndash;40B/yr damage channels, UK/DE/US/AU/SE/BE benchmarks, NL scorecard, and Top-5 ranked roadmap.</p>
+            <p class="module-desc" data-i18n="doc5Desc">Comparative dossier with economic study estimates, international examples and an editorial solutions overview.</p>
           </div>
           <div class="flex flex-wrap gap-2" style="font-size:12px; font-weight:600;">
             <a href="../docs/Dutch_Grid_Congestion_Economics_and_Top5_Solutions.md">Read Monograph &nearr;</a>
@@ -3000,7 +3046,7 @@ def build_starting_page() -> Path:
           </div>
           <span class="badge badge-blue mono">77 A4 Pages &bull; 28 Vector Plates</span>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:10px; font-size:12.5px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap:16px; font-size:14px;">
           <div style="padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--subcard);">
             <div class="mono font-bold" style="color:var(--blue-text); font-size:11px;">VOLUME 01 &bull; PROBLEM &amp; €25B/YR ECONOMICS</div>
             <div style="font-weight:700; margin:2px 0 6px 0;">Scarcity Anatomy, €10B&ndash;€40B Cost &amp; 75.98 GW Queue</div>
@@ -3023,7 +3069,7 @@ def build_starting_page() -> Path:
           </div>
           <div style="padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--subcard);">
             <div class="mono font-bold" style="color:var(--blue-text); font-size:11px;">VOLUME 05 &bull; TOPOLOGY &amp; AC DISTFLOW</div>
-            <div style="font-weight:700; margin:2px 0 6px 0;">Zwolle ZLH&ndash;ZLF Solver, 10&rarr;20 kV, SiC SOP &amp; RDT</div>
+            <div style="font-weight:700; margin:2px 0 6px 0;">Synthetic radial solver and illustrative reinforcement concepts</div>
             <div class="flex gap-2" style="font-weight:600;"><a href="../docs/reading_series/05_Network_Topology_AC_DistFlow_and_Power_Electronics.pdf">PDF Edition &nearr;</a> &bull; <a href="../docs/reading_series/05_Network_Topology_AC_DistFlow_and_Power_Electronics.md">Markdown &nearr;</a></div>
           </div>
           <div style="padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--subcard);">
@@ -3033,7 +3079,7 @@ def build_starting_page() -> Path:
           </div>
           <div style="padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--subcard);">
             <div class="mono font-bold" style="color:var(--blue-text); font-size:11px;">VOLUME 07 &bull; 7 SCHEMAS, 76 CLAIMS &amp; GLOSSARY</div>
-            <div style="font-weight:700; margin:2px 0 6px 0;">65 Core Columns, 76 Audited Claims &amp; 112 Terms</div>
+            <div style="font-weight:700; margin:2px 0 6px 0;">65 Core Columns, 76 Source-Linked Claims &amp; 112 Terms</div>
             <div class="flex gap-2" style="font-weight:600;"><a href="../docs/reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.pdf">PDF Edition &nearr;</a> &bull; <a href="../docs/reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.md">Markdown &nearr;</a></div>
           </div>
         </div>
@@ -3065,7 +3111,7 @@ def build_starting_page() -> Path:
 
     out_path = base_dir / "pages" / "start.html"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(html_out, encoding="utf-8", newline="\n")
+    out_path.write_text(readable_page(html_out), encoding="utf-8", newline="\n")
     print(f"Successfully generated {out_path} ({out_path.stat().st_size:,} bytes)")
     return out_path
 

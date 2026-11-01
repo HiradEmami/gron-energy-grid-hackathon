@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="shared/icon.svg" type="image/svg+xml">
+<title data-i18n="landing.title">Solution drafts · PowerUp Drenthe 2026</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  .ideas { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-top: 20px; }
+  .idea { display: flex; flex-direction: column; }
+  .idea h2 { margin: 6px 0 6px; font-size: 24px; }
+  .idea p { flex: 1; }
+  .idea .actions { margin-top: 8px; }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topbar"><span class="eyebrow" data-i18n="landing.eyebrow">PowerUp Drenthe 2026 · Solution drafts</span><span data-lang-switch></span></div>
+  <h1 data-i18n="landing.h1">Three ideas, built and ready to present</h1>
+  <p class="lead" data-i18n="landing.lead">Each idea has a working demo, an HTML presentation that computes its numbers from the same model, and tests. Everything runs offline: open any file directly in a browser.</p>
+  <div class="warn-box" data-i18n-html="landing.status"><strong>Draft status.</strong> These were prepared before the event. Confirm with the organizers whether work prepared in advance may be submitted; until then, treat them as rehearsal and reference material.</div>
+
+  <div class="ideas">
+    <article class="card idea">
+      <span class="eyebrow" data-i18n="common.track3">Track 3 · Growth within limits</span>
+      <h2>BuurtSynergie</h2>
+      <p data-i18n="landing.bs">Companies on one business park share an assumed grid limit. Move a flexible load, see the rebound, and split the group's kW-max charge two ways. Uses measured Drenthe large-consumer profiles as context.</p>
+      <div class="actions"><a class="button" href="buurtsynergie/index.html" data-i18n="landing.openDemo">Open the demo</a><a class="button ghost" href="buurtsynergie/presentation.html" data-i18n="common.presentation">Presentation</a></div>
+    </article>
+    <article class="card idea">
+      <span class="eyebrow" data-i18n="common.track5">Track 5 · Choosing priorities</span>
+      <h2>DON-Kompas</h2>
+      <p data-i18n="landing.dk">Choose which work packages to investigate first within a crew-hours budget. Every combination is checked, prerequisites and open conditions are respected, and the exact weight that changes the answer is shown.</p>
+      <div class="actions"><a class="button" href="don-kompas/index.html" data-i18n="landing.openDemo">Open the demo</a><a class="button ghost" href="don-kompas/presentation.html" data-i18n="common.presentation">Presentation</a></div>
+    </article>
+    <article class="card idea">
+      <span class="eyebrow" data-i18n="common.track2">Track 2 · The right regional choice</span>
+      <h2>MaatregelPaspoort</h2>
+      <p data-i18n="landing.mp">A source-linked evidence card for each of the 119 Enexis stations, warnings before interpretation, a chronology counterexample, and an exportable investigation brief.</p>
+      <div class="actions"><a class="button" href="maatregelpaspoort/index.html" data-i18n="landing.openDemo">Open the demo</a><a class="button ghost" href="maatregelpaspoort/presentation.html" data-i18n="common.presentation">Presentation</a></div>
+    </article>
+  </div>
+
+  <section class="card">
+    <h2 data-i18n="landing.how">How to use them</h2>
+    <ul class="plain">
+      <li data-i18n="landing.how.demos">Demos: change the inputs, read the checks, and export JSON, CSV or Markdown.</li>
+      <li data-i18n-html="landing.how.decks">Presentations: arrow keys or the buttons to move, <strong>N</strong> for speaker notes, <strong>F</strong> for full screen. Print to PDF for a handout.</li>
+      <li data-i18n="landing.how.language">Language: pick English, Nederlands, فارسی or Español (México) on any page (in the presentations, in the bottom bar); links between the pages keep your choice.</li>
+      <li data-i18n="landing.how.claims">Every number comes from public data or an input labelled as authored. No tariff, capacity, contract or saving is claimed.</li>
+    </ul>
+  </section>
+  <footer class="sources" data-i18n-html="landing.sources">Measured municipal profiles: Energiegebiedsprofielen Grootverbruik, “<bdi lang="nl">gezamenlijke netbeheerders, 2026 — de gezamenlijke regionale netbeheerders behouden hun intellectuele eigendomsrechten (zoals het databankenrecht)</bdi>”. Station records: Enexis Netbeheer, final investment plan 2026–2035, as reconciled in this repository.</footer>
+</main>
+<script src="shared/i18n.js"></script>
+<script src="strings.js"></script>
+</body>
+</html>

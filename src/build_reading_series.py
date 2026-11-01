@@ -214,7 +214,10 @@ td {
   padding: 4.5px 6px;
   border: 1px solid #e2e8f0;
   vertical-align: top;
+  overflow-wrap: anywhere;
 }
+td code { white-space: normal; overflow-wrap: anywhere; }
+td code.short-token { white-space: nowrap; overflow-wrap: normal; }
 tbody tr:nth-child(even) td { background: #f8fafc; }
 .math-display {
   margin: 10px 0;
@@ -243,49 +246,145 @@ tbody tr:nth-child(even) td { background: #f8fafc; }
 
 
 def _latex_to_html(expr: str) -> str:
-    """Converts our structured LaTeX math expressions into clean typographic HTML."""
+    """Converts strict KaTeX / LaTeX math expressions into clean typographic HTML for A4 PDF print."""
     s = expr.strip()
-    replacements = [
+    # Normalize thousands-separator {,} and en-dash \text{--} first
+    s = s.replace("{,}", ",")
+    s = s.replace(r"\text{--}", "&ndash;")
+    s = s.replace(r"\%", "%").replace(r"\{", "{").replace(r"\}", "}").replace(r"\&", "&amp;")
+
+    # Strip delimiter sizing modifiers before delimiter conversion
+    s = re.sub(r"\\(?:left|right|bigl|bigr|Bigl|Bigr|big|Big)(?![a-zA-Z])", "", s)
+
+    # Punctuation / spacing / non-alpha macros
+    non_alpha_replacements = [
         (r"\qquad", "&emsp;&emsp;"),
+        (r"\quad", "&emsp;"),
+        (r"\;", "&#8197;"),
+        (r"\:", "&#8197;"),
         (r"\,", "&#8201;"),
-        (r"\cdot", "&middot;"),
-        (r"\times", "&times;"),
-        (r"\pm", "&plusmn;"),
-        (r"\in", "&isin;"),
-        (r"\ge", "&ge;"),
-        (r"\le", "&le;"),
-        (r"\to", "&rarr;"),
-        (r"\approx", "&approx;"),
-        (r"\max", "<span style='font-style:normal;'>max</span>"),
-        (r"\min", "<span style='font-style:normal;'>min</span>"),
-        (r"\Delta", "&Delta;"),
-        (r"\Omega", "&Omega;"),
-        (r"\delta", "&delta;"),
-        (r"\alpha", "&alpha;"),
-        (r"\beta", "&beta;"),
-        (r"\gamma", "&gamma;"),
-        (r"\phi", "&phi;"),
-        (r"\circ", "&deg;"),
-        (r"\psi", "&psi;"),
-        (r"\eta", "&eta;"),
-        (r"\nu", "&nu;"),
-        (r"\tau", "&tau;"),
-        (r"\theta", "&theta;"),
-        (r"\ell", "&#8467;"),
-        (r"\sum", "&sum;"),
+        (r"\!", ""),
+        (r"\|", "&#8214;"),
+        ("''", "&prime;&prime;"),
     ]
-    for src, dst in replacements:
+    for src, dst in non_alpha_replacements:
         s = s.replace(src, dst)
+
+    # The degree glyph is already raised. Consume its LaTeX superscript before
+    # macro substitution so neither a literal caret nor a double-raised sign remains.
+    s = re.sub(r"\^\s*(?:\\circ(?![a-zA-Z])|\{\s*\\circ\s*\})", "&deg;", s)
+
+    # Alpha macros matched strictly with (?![a-zA-Z]) so \in never clobbers \int/\infty and \le never clobbers \leq
+    alpha_macros = [
+        ("Longleftrightarrow", "&hArr;"),
+        ("iff", "&hArr;"),
+        ("Longrightarrow", "&rArr;"),
+        ("implies", "&rArr;"),
+        ("Rightarrow", "&rArr;"),
+        ("leftrightarrow", "&harr;"),
+        ("rightarrow", "&rarr;"),
+        ("leftarrow", "&larr;"),
+        ("to", "&rarr;"),
+        ("lvert", "|"),
+        ("rvert", "|"),
+        ("lVert", "&#8214;"),
+        ("rVert", "&#8214;"),
+        ("mid", "&#8739;"),
+        ("cdot", "&middot;"),
+        ("times", "&times;"),
+        ("pm", "&plusmn;"),
+        ("mp", "&#8723;"),
+        ("leq", "&le;"),
+        ("le", "&le;"),
+        ("geq", "&ge;"),
+        ("ge", "&ge;"),
+        ("neq", "&ne;"),
+        ("ne", "&ne;"),
+        ("approx", "&approx;"),
+        ("equiv", "&equiv;"),
+        ("sim", "&sim;"),
+        ("propto", "&prop;"),
+        ("infty", "&infin;"),
+        ("partial", "&part;"),
+        ("nabla", "&nabla;"),
+        ("forall", "&forall;"),
+        ("exists", "&exist;"),
+        ("notin", "&notin;"),
+        ("subseteq", "&sube;"),
+        ("subset", "&sub;"),
+        ("cup", "&cup;"),
+        ("cap", "&cap;"),
+        ("in", "&isin;"),
+        ("sum", "&sum;"),
+        ("prod", "&prod;"),
+        ("int", "&int;"),
+        ("max", "<span style='font-style:normal;'>max</span>"),
+        ("min", "<span style='font-style:normal;'>min</span>"),
+        ("sup", "<span style='font-style:normal;'>sup</span>"),
+        ("inf", "<span style='font-style:normal;'>inf</span>"),
+        ("exp", "<span style='font-style:normal;'>exp</span>"),
+        ("ln", "<span style='font-style:normal;'>ln</span>"),
+        ("log", "<span style='font-style:normal;'>log</span>"),
+        ("cos", "<span style='font-style:normal;'>cos</span>&#8201;"),
+        ("sin", "<span style='font-style:normal;'>sin</span>&#8201;"),
+        ("tan", "<span style='font-style:normal;'>tan</span>&#8201;"),
+        ("Gamma", "&Gamma;"),
+        ("Delta", "&Delta;"),
+        ("Theta", "&Theta;"),
+        ("Lambda", "&Lambda;"),
+        ("Pi", "&Pi;"),
+        ("Sigma", "&Sigma;"),
+        ("Phi", "&Phi;"),
+        ("Psi", "&Psi;"),
+        ("Omega", "&Omega;"),
+        ("alpha", "&alpha;"),
+        ("beta", "&beta;"),
+        ("gamma", "&gamma;"),
+        ("delta", "&delta;"),
+        ("varepsilon", "&epsilon;"),
+        ("epsilon", "&epsilon;"),
+        ("zeta", "&zeta;"),
+        ("eta", "&eta;"),
+        ("vartheta", "&theta;"),
+        ("theta", "&theta;"),
+        ("kappa", "&kappa;"),
+        ("lambda", "&lambda;"),
+        ("mu", "&mu;"),
+        ("nu", "&nu;"),
+        ("xi", "&xi;"),
+        ("pi", "&pi;"),
+        ("rho", "&rho;"),
+        ("sigma", "&sigma;"),
+        ("tau", "&tau;"),
+        ("varphi", "&phi;"),
+        ("phi", "&phi;"),
+        ("chi", "&chi;"),
+        ("psi", "&psi;"),
+        ("omega", "&omega;"),
+        ("circ", "&deg;"),
+        ("ell", "&#8467;"),
+    ]
+    for name, dst in alpha_macros:
+        s = re.sub(rf"\\{name}(?![a-zA-Z])", lambda _, d=dst: d, s)
+
     s = re.sub(r"\\hat\{([^{}]+)\}", r"\1&#770;", s)
-    s = re.sub(r"\\mathcal\{([^{}]+)\}", r"<b>\1</b>", s)
-    for _ in range(3):
-        s = re.sub(r"\\text\{([^{}]+)\}", r"<span style='font-style:normal;'>\1</span>", s)
-    for _ in range(3):
+    s = re.sub(r"\\bar\{([^{}]+)\}", r"\1&#772;", s)
+    s = re.sub(r"\\tilde\{([^{}]+)\}", r"\1&#771;", s)
+    s = re.sub(r"\\(?:mathcal|mathbf|boldsymbol)\{([^{}]+)\}", r"<b>\1</b>", s)
+    for _ in range(4):
+        s = re.sub(r"\\(?:text|mathrm|operatorname)\{([^{}]+)\}", r"<span style='font-style:normal;'>\1</span>", s)
+    for _ in range(4):
         s = re.sub(r"_\{([^{}]+)\}", r"<sub>\1</sub>", s)
         s = re.sub(r"\^\{([^{}]+)\}", r"<sup>\1</sup>", s)
     s = re.sub(r"_([A-Za-z0-9])", r"<sub>\1</sub>", s)
     s = re.sub(r"\^([A-Za-z0-9])", r"<sup>\1</sup>", s)
     for _ in range(2):
+        s = re.sub(
+            r"\\sqrt\{([^{}]+)\}",
+            r"&radic;<span style='text-decoration:overline;'>\1</span>",
+            s,
+        )
+    for _ in range(3):
         s = re.sub(
             r"\\frac\{([^{}]+)\}\{([^{}]+)\}",
             r"<span class='frac'><span class='num'>\1</span><span>\2</span></span>",
@@ -304,7 +403,12 @@ def _format_inline(text: str) -> str:
         return f"\x00TOK{idx}\x00"
 
     # 1. Inline code
-    text = re.sub(r"`([^`]+)`", lambda m: put(f"<code>{html.escape(m.group(1))}</code>"), text)
+    def inline_code(match: re.Match) -> str:
+        value = match.group(1)
+        cls = " class='short-token'" if len(value) <= 10 and not re.search(r"\s", value) else ""
+        return put(f"<code{cls}>{html.escape(value)}</code>")
+
+    text = re.sub(r"`([^`]+)`", inline_code, text)
     # 2. Inline math $...$
     text = re.sub(r"\$([^$]+)\$", lambda m: put(f"<span class='math-inline'>{_latex_to_html(m.group(1))}</span>"), text)
     # 3. Escape remaining HTML entities
@@ -386,7 +490,25 @@ def markdown_to_print_html(vol_spec: Dict[str, Any]) -> str:
             i += 1
             continue
 
-        # Display math $$...$$
+        # Display math $$...$$ (supports both multi-line $$\n...\n$$ and single-line $$...$$)
+        if stripped == "$$":
+            i += 1
+            math_lines: List[str] = []
+            while i < n and lines[i].strip() != "$$":
+                m_ln = lines[i].strip()
+                if m_ln and m_ln not in (r"\begin{aligned}", r"\end{aligned}"):
+                    math_lines.append(m_ln)
+                i += 1
+            if i < n and lines[i].strip() == "$$":
+                i += 1
+            rendered_lines: List[str] = []
+            for m_ln in math_lines:
+                clean_ln = re.sub(r"\\\\\s*$", "", m_ln)
+                clean_ln = re.sub(r"&\s*(=|\\le|\\ge|\\approx|\\equiv|\\to)", r"\1", clean_ln)
+                rendered_lines.append(_latex_to_html(clean_ln))
+            out.append(f"<div class='math-display'>{'<br/>'.join(rendered_lines)}</div>")
+            continue
+
         if stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4:
             out.append(f"<div class='math-display'>{_latex_to_html(stripped[2:-2])}</div>")
             i += 1

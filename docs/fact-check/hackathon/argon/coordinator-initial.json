@@ -1,0 +1,211 @@
+{
+  "reviewer": "coordinator",
+  "panel": "argon",
+  "model": "argon",
+  "effort": "high",
+  "model_configuration": "Antigravity Argon (EFFORT LEVEL: 1.00 / High reasoning)",
+  "review_date": "2026-10-30",
+  "ballot_stage": "independent_initial_frozen",
+  "assumptions": [
+    "Assumed 3–4 experts combining energy/grid and web/data skills.",
+    "30-hour hackathon.",
+    "Public or explicitly synthetic data.",
+    "Possible hackathon-specific data is a bonus, not a prerequisite.",
+    "No privileged telemetry, hardware deployment or guaranteed pilot.",
+    "Existing-work eligibility and detailed submission requirements remain unverified."
+  ],
+  "top_pick": "WIN-03",
+  "runner_up": "WIN-01",
+  "ballots": [
+    {
+      "id": "WIN-01",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 2,
+      "reason": "Directly answers the confirmed public Track 5 prioritization question using reconciled Enexis IP2026 Drenthe/DON station records as context while making technician-hour budgets, upstream TenneT dependencies, and weight-flip thresholds inspectable.",
+      "blocker": "Actual DSO technician-hours per work package, cross-operator feeder topology, and project-level benefit denominators are not public, so rankings rely on authored package parameters and must stay strictly separate from statutory connection priority.",
+      "vote_change_test": "Confirm at kickoff whether DSO mentors can supply realistic anonymized work-package crew-hour ranges or whether existing repository station views conflict with pre-existing-work rules.",
+      "assessments": {
+        "problem_fit": 5,
+        "technical_clarity": 4,
+        "demo_value": 4,
+        "distinctiveness": 4,
+        "design_value": 4,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-02",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 4,
+      "rank": 3,
+      "reason": "Strong public geospatial evidence base in Drenthe (PDOK Natura 2000, NNN, water, road and parcel layers) enables a credible 30-hour Track 4 corridor-overlap screener paired with an honest missing-permits and site-survey checklist.",
+      "blocker": "Open map layers omit KLIC subsurface utility conflicts, private land-rights willingness, soil thermal resistivity, and formal AERIUS machinery/transport inventories, limiting output to pre-feasibility scoping.",
+      "vote_change_test": "Verify that 2–3 real Drenthe substation corridor cases can be intersected cleanly in-browser from cached PDOK GeoJSON layers without implying permit approval or zero nitrogen deposition.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 4,
+        "distinctiveness": 4,
+        "design_value": 4,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-03",
+      "vote": "support",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 5,
+      "rank": 1,
+      "reason": "Best match for a 3–4 person energy/grid and web/data team: a 15-minute multi-firm coincidence, bounded load-shifting, and auditable GTO cost-allocation simulator delivers rigorous mathematical and economic insight for Track 3 business parks within 30 hours.",
+      "blocker": "Real enterprise 15-minute EAN load curves and shared-feeder eligibility on a specific Drenthe business park are non-public, requiring synthetic or standard-profile inputs and explicit caveats on physical protection and legal GTO readiness.",
+      "vote_change_test": "Test whether anonymized business-park load profiles are provided at kickoff or whether coalition cost-allocation flips remain non-trivial across realistic industrial/logistics profile families.",
+      "assessments": {
+        "problem_fit": 5,
+        "technical_clarity": 5,
+        "demo_value": 4,
+        "distinctiveness": 4,
+        "design_value": 4,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-04",
+      "vote": "conditional",
+      "confidence": 4,
+      "evidence_readiness": 4,
+      "build_feasibility": 5,
+      "rank": 6,
+      "reason": "Rests on the strongest reconciled primary dataset in the repository (Enexis IP2026 station tables), but once uncomputable PTDFs and chronological battery sizing are removed, descriptive station cards plus follow-up questions under-utilize an expert modeling team.",
+      "blocker": "Annual planning MW and MWh totals lack hourly chronology and electrical network impedances, preventing the bounded card deck from ranking regional interventions for Track 2 without external time-series inputs.",
+      "vote_change_test": "Upgrade to support if organizers release hourly station loading profiles at kickoff that allow genuine chronological measure screening beyond static IP2026 metadata.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 3,
+        "distinctiveness": 2,
+        "design_value": 3,
+        "student_fit": 5
+      }
+    },
+    {
+      "id": "WIN-05",
+      "vote": "oppose",
+      "confidence": 4,
+      "evidence_readiness": 2,
+      "build_feasibility": 4,
+      "rank": 8,
+      "reason": "Stripped of unsupported MVDC cable-conversion, sub-2 ms fault-clearing, and blackout-stability claims, a two- or three-cell steady-state power-sharing toy omits the exact protection and transient phenomena that govern real cellular distribution feasibility.",
+      "blocker": "Steady-state algebraic flow balance and an offline browser toggle cannot evaluate fault current, protection coordination, converter saturation dynamics, or Drenthe network applicability.",
+      "vote_change_test": "Reconsider only if Track 1 explicitly requests a conceptual long-horizon control-architecture educator rather than a practical Drenthe congestion intervention.",
+      "assessments": {
+        "problem_fit": 2,
+        "technical_clarity": 3,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-06",
+      "vote": "conditional",
+      "confidence": 4,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 7,
+      "reason": "Clearly explains the engineering distinction between three-phase voltage drop, neutral-shift phase unbalance, and thermal overload, but public-data privacy barriers leave it unable to triage any actual Drenthe neighborhood.",
+      "blocker": "Per-phase LV smart-meter voltages, phase-wiring assignments, and street cable parameters are unavailable publicly, confining the tool to synthetic street archetypes and weaker Track 5 leverage than WIN-01.",
+      "vote_change_test": "Upgrade to support if Enexis provides anonymized MS/LS transformer and per-phase feeder measurement fixtures during the hackathon.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 4,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-07",
+      "vote": "conditional",
+      "confidence": 3,
+      "evidence_readiness": 3,
+      "build_feasibility": 4,
+      "rank": 5,
+      "reason": "Chronological 8,760-hour industrial heat-storage and backup-fuel dispatch cleanly demonstrates why 85% transport-hour availability does not equal 85% electric steam when multi-day curtailment blocks hit finite storage.",
+      "blocker": "Conclusions depend heavily on unverified interruption chronology, regional Enexis contract terms (since 85% TDTR is a TenneT HV product rather than an automatic MS right), and site-specific steam temperature and backup-fuel assumptions.",
+      "vote_change_test": "Upgrade to support if grounded in a documented Enexis MS time-block (Blokstroom) plus multi-day congestion stress test with published MIDDEN agro-food process-heat parameters.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 4,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 3
+      }
+    },
+    {
+      "id": "WIN-08",
+      "vote": "oppose",
+      "confidence": 4,
+      "evidence_readiness": 2,
+      "build_feasibility": 5,
+      "rank": 9,
+      "reason": "Although straightforward to code as an administrative CRUD and fuzzy-matching workflow, evaluating duplicate flags on self-authored synthetic dossiers is circular and leaves the team's grid-physics expertise largely unused.",
+      "blocker": "Customer queue dossiers are strictly confidential, legitimate phased projects resemble duplicates, and administrative request flags do not translate into verified physical MW headroom.",
+      "vote_change_test": "Reconsider only if DSO organizers supply a de-identified intake schema and explicitly frame Track 2 around administrative queue-readiness screening.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 3,
+        "demo_value": 2,
+        "distinctiveness": 2,
+        "design_value": 3,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-09",
+      "vote": "oppose",
+      "confidence": 4,
+      "evidence_readiness": 2,
+      "build_feasibility": 3,
+      "rank": 10,
+      "reason": "Removing invalid ray-traced 100 Hz acoustics, unverified safety clearances, and appeal-reduction claims leaves an illustrative visual siting survey with high 30-hour UI build cost and low engineering validity compared with WIN-02.",
+      "blocker": "Without site-specific acoustic diffraction, transformer cooling airflow, and NEN 3840 safety envelopes, visual berm/setback variants risk inviting resident preferences over physically non-compliant layouts.",
+      "vote_change_test": "Reconsider only if an operator provides pre-vetted standard modular substation footprint envelopes and permissible landscaping zones at kickoff.",
+      "assessments": {
+        "problem_fit": 3,
+        "technical_clarity": 2,
+        "demo_value": 3,
+        "distinctiveness": 3,
+        "design_value": 4,
+        "student_fit": 4
+      }
+    },
+    {
+      "id": "WIN-10",
+      "vote": "support",
+      "confidence": 3,
+      "evidence_readiness": 4,
+      "build_feasibility": 4,
+      "rank": 4,
+      "reason": "Combines open hourly KNMI Drenthe cold-spell weather series with bounded local context from the Dalen hybrid heat-pump pilot to quantify electric peak, comfort, and backup-fuel tradeoffs relevant to co-organizers Enexis and RENDO in Track 1.",
+      "blocker": "Single-archetype thermal RC and COP curves do not establish multi-home LV feeder diversity, transformer hot-spot safety, or sustainable gas/hydrogen availability across Drenthe neighborhoods.",
+      "vote_change_test": "Verify whether adding stochastic multi-home coincidence across real KNMI Eelde/Hoogeveen frost weeks differentiates the demo clearly from generic heat-pump calculators.",
+      "assessments": {
+        "problem_fit": 4,
+        "technical_clarity": 4,
+        "demo_value": 4,
+        "distinctiveness": 3,
+        "design_value": 3,
+        "student_fit": 4
+      }
+    }
+  ]
+}

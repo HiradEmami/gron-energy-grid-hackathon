@@ -351,7 +351,8 @@ class TestAdversarialQualityGates(unittest.TestCase):
 
         # Enforce clean root organization: only index.html on root; standalone pages under pages/
         root_htmls = sorted(p.name for p in ROOT_DIR.glob("*.html"))
-        self.assertEqual(root_htmls, ["index.html"])
+        # Explicit user-requested standalone preparation entry; no other root pages.
+        self.assertEqual(root_htmls, ["hackathon-idea-prep.html", "index.html"])
         for moved_name in (
             "start.html",
             "grid_congestion_3d.html",

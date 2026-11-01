@@ -55,3 +55,12 @@ nl_congestion_evidence_audit_w02/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# GitHub Pages site assembled by scripts/build_pages_site.mjs
+_site/
+
+# Local copies of the Enexis investment plan used by the fact check; not redistributed
+# (docs/fact-check/evidence/README.md says how to recreate them).
+docs/fact-check/evidence/ip2026.pdf
+docs/fact-check/evidence/ip2026.txt
+docs/fact-check/evidence/ip2026-p127.png
