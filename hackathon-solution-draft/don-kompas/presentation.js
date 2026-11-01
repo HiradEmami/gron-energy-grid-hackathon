@@ -33,21 +33,33 @@
   // The bars and their 0 h … budget scale are flex rows, so both mirror together in right-to-left pages.
   const PKG = { A: 'var(--c1)', B: 'var(--c3)', C: 'var(--c2)', D: 'var(--c4)', E: 'var(--c5)' };
   const byId = Object.fromEntries(r.packages.map(p => [p.id, p]));
-  const budgetBar = set => set.ids.map(id => `<div class="seg" style="width:${100 * byId[id].hours / r.budget}%;background:${PKG[id] || 'var(--c7)'}"><b>${id}</b> ${hours(plain(byId[id].hours))}</div>`).join('');
+  // --i staggers the pop-in: the chosen set's segments one by one, the runner-up's after them (delight.css).
+  const budgetBar = (set, from = 0) => set.ids.map((id, n) => `<div class="seg" style="--i:${from + n};width:${100 * byId[id].hours / r.budget}%;background:${PKG[id] || 'var(--c7)'}"><b>${id}</b> ${hours(plain(byId[id].hours))}</div>`).join('');
   $('s4-budget').textContent = I.t('dk.deck.s4.budget', { h: plain(r.budget) });
+  // What is left of the budget, from the model's own hours.
+  const rest = +(r.budget - r.best.hours).toFixed(2);
+  $('s4-spare').textContent = rest > 0 ? I.t('dk.delight.spare', { rest: plain(rest) }) : I.t('dk.delight.spareNone');
   $('s4-best').innerHTML = budgetBar(r.best);
   $('s4-best-total').textContent = I.t('dk.deck.s4.total', { hours: plain(r.best.hours), score: num(r.best.score) });
   const ru = r.runnerUp;
   if (ru) {
-    $('s4-runner-bar').innerHTML = budgetBar(ru);
+    $('s4-runner-bar').innerHTML = budgetBar(ru, r.best.ids.length + 1);
     $('s4-runner-total').textContent = I.t('dk.deck.s4.total', { hours: plain(ru.hours), score: num(ru.score) });
     $('s4-runner').textContent = I.t('dk.deck.s4.runner', { ids: label(ru.ids), hours: plain(ru.hours), diff: num(r.best.score - ru.score) });
+    // Exactly what differs between the two sets, as signed IDs (the sign carries the meaning, not the colour).
+    const gone = r.best.ids.filter(id => !ru.ids.includes(id)).map(id => `<span class="chip del">−${id}</span>`);
+    const added = ru.ids.filter(id => !r.best.ids.includes(id)).map(id => `<span class="chip add">+${id}</span>`);
+    $('s4-diff').innerHTML = I.t('dk.demo.differsBy', { list: gone.length + added.length ? `<bdi dir="ltr">${[...gone, ...added].join('')}</bdi>` : I.t('dk.model.nothing') });
   } else {
     const bar = $('s4-runner-bar');
-    [bar.previousElementSibling, bar, $('s4-runner-total')].forEach(el => { el.style.display = 'none'; });
+    [bar.previousElementSibling, bar, $('s4-runner-total'), $('s4-diff')].forEach(el => { el.style.display = 'none'; });
   }
 
   $('s5-timeline').innerHTML = r.segments.map((s, i) => `<div style="width:${s.to - s.from}%;background:${COLORS[i % COLORS.length]}">${label(s.ids)}</div>`).join('');
+  // The flip points sit on the bar itself, and the weight the previous slide used is marked below it.
+  const flipText = v => num(v, Number.isInteger(+v.toFixed(6)) ? 0 : 1);
+  $('s5-marks').innerHTML = r.segments.slice(0, -1).map(s => `<div class="mark flip" style="inset-inline-start:${+s.to.toFixed(4)}%"><span>${D.esc(I.t('dk.delight.flipAt', { at: flipText(s.to) }))}</span></div>`).join('') +
+    `<div class="mark used" style="inset-inline-start:${r.weight}%"><span>${D.esc(I.t('dk.delight.weightUsed', { weight: I.pct(r.weight / 100, 0) }))}</span></div>`;
   const wins = r.segments.map(s => I.t('dk.deck.s5.seg', { ids: label(s.ids), from: num(s.from, 0), to: num(s.to, 0) }));
   $('s5-text').textContent = I.t('dk.deck.s5.text', { segments: wins.join(I.t('dk.model.sep.clause')) });
 
@@ -58,7 +70,12 @@
     [!r.best.ids.includes('E'), I.t('dk.deck.s7.open')],
     [r.all.every(s => s.feasible === (s.reasons.length === 0)), I.t('dk.deck.s7.reasons')],
   ];
-  $('s7-checks').innerHTML = checks.map(([ok, text]) => `<li class="${ok ? 'pass' : 'fail'}">${text}</li>`).join('');
+  $('s7-checks').innerHTML = checks.map(([ok, text], n) => `<li class="${ok ? 'pass' : 'fail'}" style="--i:${n}">${text}</li>`).join('');
+  // The sum-up counts the checks above, so it is only upbeat when every one of them holds.
+  const held = checks.filter(([ok]) => ok).length;
+  $('s7-summary').textContent = held === checks.length ? I.t('dk.delight.checksAll', { n: num(held, 0) }) : I.t('dk.delight.checksSome', { pass: num(held, 0), n: num(checks.length, 0) });
+  $('s7-summary').classList.toggle('fail', held !== checks.length);
+  $('s7-summary').style.setProperty('--i', String(checks.length));
 
   // Source titles stay as published; <bdi> keeps them intact inside right-to-left sentences.
   const src = DATA.source;

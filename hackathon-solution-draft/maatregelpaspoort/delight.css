@@ -1,0 +1,142 @@
+/* MaatregelPaspoort small delights: styles for the demo and the presentation, after shared/base.css (and shared/deck.css).
+   Logical properties throughout, so Farsi (right to left) mirrors; colours come from the shared tokens, so both themes hold. */
+:root {
+  --dx-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='5.6' y='5.6' width='8' height='8' rx='1.6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Cpath d='M10.4 3.4v-.2A1.7 1.7 0 0 0 8.7 1.5H3.2a1.7 1.7 0 0 0-1.7 1.7v5.5a1.7 1.7 0 0 0 1.7 1.7h.2' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --dx-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.6l3.2 3.2L13 4.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --dx-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.6' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3Cpath d='M8 7.2v4' stroke='%23000' stroke-width='1.7' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='4.9' r='1.05' fill='%23000'/%3E%3C/svg%3E");
+  --dx-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.5L10.5 8 6 12.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+body:not(.deck) [hidden] { display: none !important; }
+.print-only { display: none; }
+@keyframes dx-fade { from { opacity: 0; } }
+@keyframes dx-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes dx-grow { from { transform: scaleX(0); } }
+
+/* Status chips carry a shape as well as a colour: tick, ring, slashed ring, dashed ring. */
+.status { display: inline-flex; align-items: center; }
+.si { width: 1em; height: 1em; margin-inline-end: .35em; flex: none; overflow: visible; }
+/* One shape per chip: if another stylesheet adds a generic marker to .status, the chip's own icon replaces it. */
+.status:has(> .si)::before { content: none !important; }
+.si-tick { fill: none; stroke: var(--surface); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.deck .status.missing { background: var(--warn-soft); color: var(--warn); }
+.deck .status { display: inline-flex; }
+
+/* Station search: ranked results under the field, a hint when nothing matches, recently viewed stations. */
+.combo { position: relative; }
+kbd.key { display: inline-block; min-width: 1.6em; margin-inline-start: 6px; padding: 0 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--surface); color: var(--muted); font: 600 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: center; }
+.results { position: absolute; inset-inline-start: 0; top: 100%; z-index: 20; min-width: 100%; width: max-content; max-width: min(92vw, 420px); max-height: 19rem; overflow-y: auto; margin: 4px 0 0; padding: 4px; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 28px rgba(0, 0, 0, .22); }
+.results [role=option] { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-height: 32px; padding: 6px 10px; border-radius: 7px; cursor: pointer; }
+.results [role=option]:hover, .results [aria-selected=true] { background: var(--accent-soft); }
+.results [aria-selected=true] { box-shadow: inset 0 0 0 2px var(--accent); }
+.o-id { font-size: 12px; font-weight: 700; color: var(--accent); }
+.o-prov { margin-inline-start: auto; font-size: 12px; color: var(--muted); }
+#search-count { min-height: 1.5em; margin: 8px 0 0; }
+.nomatch { margin: 8px 0; padding: 10px 14px; background: var(--accent-soft); border-inline-start: 3px solid var(--accent); border-radius: 6px; }
+.nomatch p { margin: 0 0 6px; }
+.chip, button.small { min-height: 32px; padding: 4px 12px; border-radius: 999px; font-size: 13px; }
+.chip { margin-block: 2px; margin-inline: 0 6px; }
+.recent { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 8px 0 0; }
+.recent > span:first-child { margin-inline-end: 8px; }
+#recent-list { display: contents; }
+#view-note:empty { margin: 0; }
+/* Keyboard focus scrolls clear of the slim station bar. */
+html { scroll-padding-top: 56px; }
+
+/* Published values copy on click; field labels have a tooltip button with the definition and the source locator. */
+.f-label { margin-inline-end: 2px; }
+.vcopy { display: inline; margin: -5px 0; padding: 5px 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; white-space: normal; cursor: copy; text-decoration: underline dotted var(--muted); text-underline-offset: 4px; }
+.vcopy::after { content: ""; display: inline-block; width: .85em; height: .85em; margin-inline-start: .4em; vertical-align: -.08em; background: currentColor; opacity: 0; -webkit-mask: var(--dx-copy) center / contain no-repeat; mask: var(--dx-copy) center / contain no-repeat; }
+tr:hover .vcopy::after, .vcopy:focus-visible::after { opacity: .55; }
+.vcopy.copied::after { opacity: 1; background: var(--ok); -webkit-mask-image: var(--dx-check); mask-image: var(--dx-check); }
+@media (hover: none) { .vcopy::after { opacity: .5; } }
+.tip-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-block: -7px; margin-inline: 2px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); vertical-align: middle; cursor: help; }
+.tip-btn::before { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--dx-info) center / contain no-repeat; mask: var(--dx-info) center / contain no-repeat; }
+.tip-btn:hover, .tip-btn[aria-expanded=true] { color: var(--accent); }
+.dx-tip { position: fixed; z-index: 60; max-width: min(340px, calc(100vw - 16px)); padding: 9px 12px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 13px; line-height: 1.45; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
+.dx-tip p { margin: 0; }
+.dx-tip p + p { margin-top: 6px; }
+.dx-tip bdi { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* Warnings: each one folds open on its own; the first is open and carries the "read me first" cue. */
+.wprogress { margin: 6px 0 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wprogress.done { padding: 8px 12px; background: var(--accent-soft); border-inline-start: 3px solid var(--accent); border-radius: 6px; color: var(--ink); animation: dx-fade .6s ease-out both; }
+.wprogress.done::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-inline-end: .5em; vertical-align: -.15em; background: var(--accent); -webkit-mask: var(--dx-check) center / contain no-repeat; mask: var(--dx-check) center / contain no-repeat; }
+#warnings { margin-top: 8px; padding: 0; list-style: none; }
+#warnings li { margin: 6px 0; }
+#warnings details { border: 1px solid var(--line); border-inline-start: 4px solid var(--warn); border-radius: 8px; background: var(--surface); }
+#warnings details[open] { background: var(--warn-soft); }
+#warnings summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 40px; padding: 6px 12px; font-weight: 600; cursor: pointer; list-style: none; }
+#warnings summary::-webkit-details-marker { display: none; }
+#warnings summary::before { content: ""; flex: none; width: 14px; height: 14px; background: var(--warn); -webkit-mask: var(--dx-chevron) center / contain no-repeat; mask: var(--dx-chevron) center / contain no-repeat; transition: transform .15s; }
+html[dir=rtl] #warnings summary::before { transform: scaleX(-1); }
+#warnings details[open] > summary::before, html[dir=rtl] #warnings details[open] > summary::before { transform: rotate(90deg); }
+#warnings details p { margin: 0; padding-block: 0 10px; padding-inline: 38px 12px; }
+.cue { padding: 1px 9px; border: 1px solid var(--warn); border-radius: 999px; color: var(--warn); font-size: 12px; font-weight: 700; animation: dx-fade .8s ease-out both; }
+
+/* Checklist: a segmented bar (solid = in hand, hatched = requested, dotted = not needed) that fills gently, plus plain counts. */
+.progress-wrap { margin: 8px 0 12px; }
+.pbar { display: flex; gap: 2px; height: 14px; overflow: hidden; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.pbar .seg { display: block; width: 0; height: 100%; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+.seg.hand, .k.hand i { background: var(--accent); }
+.seg.req, .k.req i { background: repeating-linear-gradient(135deg, var(--accent) 0 2px, transparent 2px 6px); }
+.seg.none, .k.none i { background: radial-gradient(circle, var(--muted) 1.1px, transparent 1.6px) 0 0 / 5px 5px; }
+.pkeys { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.k { display: inline-flex; align-items: center; gap: 6px; }
+.k i { display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--accent); border-radius: 3px; }
+.k.none i { border-color: var(--muted); }
+.calm { margin: 8px 0 0; padding: 8px 12px; background: var(--accent-soft); border-inline-start: 3px solid var(--accent); border-radius: 6px; animation: dx-fade .6s ease-out both; }
+.calm:empty { margin: 0; padding: 0; border: 0; background: none; animation: none; }
+#cl-status { min-height: 1.6em; margin: 8px 0 0; font-size: 14px; }
+#cl-status button { margin-inline-start: 8px; }
+#checklist td.empty { padding: 16px 9px; color: var(--muted); text-align: start; }
+
+/* Counterexample: where the numbers come from, why a button is off, and a friendlier error. */
+.src-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 10px 0 0; }
+.src-line > span { flex: 1 1 24ch; }
+.note.is-error { padding: 9px 12px; background: var(--warn-soft); border-inline-start: 3px solid var(--warn); border-radius: 6px; color: var(--ink); }
+
+/* A slim bar with the station name once the picker has scrolled away; a short message for copy and link confirmations. */
+.sticky-bar { position: fixed; inset-inline: 0; top: 0; z-index: 30; padding: 6px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(-110%); pointer-events: none; transition: transform .2s ease, opacity .2s ease, visibility 0s linear .2s; }
+.sticky-bar.on { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+.sticky-bar .in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; max-width: 1088px; margin: 0 auto; }
+.sticky-bar bdi { font-weight: 700; }
+.toast { position: fixed; inset-inline: 0; bottom: 18px; z-index: 50; width: max-content; max-width: min(92vw, 520px); margin: 0 auto; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; text-align: center; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.toast.on { opacity: 1; transform: none; }
+
+/* Presentation: the equation builds step by step, the year sweeps in, the chart names its numbers. Each animation restarts when its slide is shown. */
+.deck .eq-step { animation: dx-fade .45s ease-out both; animation-delay: calc(var(--k, 0) * .6s); }
+.deck #s5-text, .deck #s5-text + p { animation: dx-fade .5s ease-out 1.8s both; }
+.deck #s6-chart .mo { animation: dx-rise .5s ease-out both; animation-delay: calc(var(--m, 0) * 70ms); }
+.deck #s6-chart .long { transform-box: fill-box; transform-origin: left center; animation: dx-grow .9s cubic-bezier(.2, .7, .2, 1) .35s both; }
+.deck #s6-chart .dx-label { animation: dx-fade .5s ease-out 1.2s both; }
+.deck .chart-box text.dx-label { font-size: 17px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+
+@media (forced-colors: active) { .pbar .seg { forced-color-adjust: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+
+/* Print: the evidence card, warnings, counterexample and brief on clean pages, always with the light palette. */
+@media print {
+  :root { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #1c2421; --muted: #5a6560; --line: #dfddd4; --accent: #1f5e4f; --accent-ink: #fff; --accent-soft: #e2eee8; --warn: #a8372a; --warn-soft: #f8e2dd; --ok: #2e6b39; --c1: #2563eb; --c4: #d35f24; --authored-bg: #fff3d1; --authored-ink: #6f5300; --measured-bg: #dff0e8; --measured-ink: #1f5e4f; --official-bg: #e4eaff; --official-ink: #2a3f99; --shadow: none; }
+  body { font-size: 11pt; }
+  .print-only { display: block; }
+  span.print-only { display: inline; }
+  .sticky-bar, .toast, .dx-tip, .tip-btn, #cl-status { display: none !important; }
+  .card { break-inside: auto; box-shadow: none; }
+  section.card { margin-top: 10px; }
+  h2, h3 { break-after: avoid; }
+  tr, #warnings li { break-inside: avoid; }
+  .table-scroll { overflow: visible; }
+  th, td { padding: 4px 6px; }
+  label:has(> #show-desc) { display: none; }
+  .vcopy { text-decoration: none; cursor: auto; }
+  .vcopy::after { display: none; }
+  #warnings summary::before { display: none; }
+  #warnings details { background: #fff; border-color: #999; }
+  #checklist select, #checklist input, #checklist th:last-child, #checklist td:last-child, #notes { display: none !important; }
+  #notes-print { white-space: pre-wrap; margin: 4px 0 0; }
+  .pbar, .pbar .seg, .k i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .status, .cue, .si { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  * { animation: none !important; transition: none !important; }
+}

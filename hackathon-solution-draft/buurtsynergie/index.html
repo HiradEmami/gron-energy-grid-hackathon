@@ -6,15 +6,20 @@
 <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
 <title data-i18n="bs.demo.pageTitle">BuurtSynergie · solution draft</title>
 <link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="delight.css">
+<link rel="stylesheet" href="sim-delight.css">
+<link rel="stylesheet" href="sim-delight-2.css">
 </head>
 <body>
+<a class="skip-link" href="#metrics" data-i18n="bs.dx.skip">Skip to the results</a>
 <main class="page">
   <div class="topbar">
     <span class="eyebrow" data-i18n="bs.demo.eyebrow">PowerUp Drenthe 2026 · Track 3 · Solution draft</span>
-    <span><span data-lang-switch></span> <a href="presentation.html" data-i18n="common.presentation">Presentation</a> · <a href="../index.html" data-i18n="common.allDrafts">All three drafts</a></span>
+    <span><span data-lang-switch></span> <a href="presentation.html" data-i18n="common.presentation">Presentation</a> · <a href="../index.html" data-i18n="common.allDrafts">All three drafts</a> <button type="button" id="help-open" class="ghost kbd-hint" data-i18n-attr="aria-label:bs.dx.help.open; title:bs.dx.help.open"><kbd>?</kbd> <span data-i18n="bs.dx.help.hint">Shortcuts</span></button></span>
   </div>
   <h1>BuurtSynergie</h1>
   <p class="lead" data-i18n="bs.demo.lead">Companies on one business park share an assumed grid limit. See when their combined demand fits, what moving one flexible load does, and who pays the group's kW-max charge under two allocation rules.</p>
+  <p id="print-head" class="print-only note"></p>
   <p class="legend"><span><span class="badge authored" data-i18n="common.badge.authored">Authored</span> <span data-i18n="common.legend.authored">example input</span></span><span><span class="badge measured" data-i18n="common.badge.measured">Measured</span> <span data-i18n="common.legend.measured">public data</span></span><span><span class="badge official" data-i18n="common.badge.official">Official</span> <span data-i18n="common.legend.official">a value you enter from an official source</span></span></p>
 
   <section class="card" aria-labelledby="h-group">
@@ -26,12 +31,12 @@
           <option value="synchronized" data-i18n="bs.demo.opt.synchronized">Counterexample: everyone peaks at noon</option>
           <option value="uploaded" disabled data-i18n="bs.demo.opt.uploaded">Your uploaded profiles</option>
         </select></div>
-      <div><label for="csv" data-i18n="bs.demo.label.csv">Upload your own profiles (CSV, 96 quarter-hours)</label><input id="csv" type="file" accept=".csv,text/csv"></div>
+      <div class="dropzone" id="dropzone"><label for="csv" data-i18n="bs.demo.label.csv">Upload your own profiles (CSV, 96 quarter-hours)</label><input id="csv" type="file" accept=".csv,text/csv" aria-describedby="drop-hint"><p id="drop-hint" class="note dz-hint" data-i18n="bs.dx.drop.hint">You can also drop a CSV file anywhere on this page. It is read in your browser and never uploaded.</p></div>
       <div><label for="cap"><span data-i18n="bs.demo.label.cap">Assumed group limit:</span> <output id="cap-out"></output></label><input id="cap" type="range" min="40" max="300" step="5" value="160"></div>
-      <div><label for="rate"><span data-i18n="bs.demo.label.rate">kW-max rate, € per kW per month</span> <span class="badge official" data-i18n="common.badge.official">Official</span></label><input id="rate" type="number" min="0" step="0.01" placeholder="from the 2026 tariff sheet" data-i18n-attr="placeholder:bs.demo.placeholder.rate"></div>
+      <div><label for="rate"><span data-i18n="bs.demo.label.rate">kW-max rate, € per kW per month</span> <span class="badge official" data-i18n="common.badge.official">Official</span></label><input id="rate" type="number" min="0" step="0.01" placeholder="from the 2026 tariff sheet" data-i18n-attr="placeholder:bs.demo.placeholder.rate" aria-describedby="rate-help"><p id="rate-help" class="note field-help"></p></div>
     </div>
     <p id="csv-status" class="note" aria-live="polite"></p>
-    <div class="actions"><button class="ghost" id="template" type="button" data-i18n="bs.demo.template">Download these profiles as a CSV template</button></div>
+    <div class="actions"><button class="ghost" id="template" type="button" data-i18n="bs.demo.template">Download these profiles as a CSV template</button><button class="ghost" id="reset" type="button" data-i18n="bs.dx.reset" data-i18n-attr="title:bs.dx.reset.title">Start over</button></div>
     <div class="table-scroll"><table id="companies"></table></div>
   </section>
 
@@ -39,21 +44,24 @@
     <h2 id="h-flex" data-i18n="bs.demo.h.flex">2. Move one flexible load</h2>
     <div class="grid controls">
       <div><label for="flex-company" data-i18n="bs.demo.label.flexCompany">Company</label><select id="flex-company"></select></div>
-      <div><label for="flex-from" data-i18n="bs.demo.label.flexFrom">Now runs from (hour)</label><input id="flex-from" type="number" min="0" max="23.75" step="0.25" value="10"></div>
-      <div><label for="flex-to" data-i18n="bs.demo.label.flexTo">until (hour)</label><input id="flex-to" type="number" min="0.25" max="24" step="0.25" value="14"></div>
-      <div><label for="flex-target" data-i18n="bs.demo.label.flexTarget">Could start at (hour)</label><input id="flex-target" type="number" min="0" max="23.75" step="0.25" value="0"></div>
+      <div><label for="flex-from" data-i18n="bs.demo.label.flexFrom">Now runs from (hour)</label><input id="flex-from" type="number" min="0" max="23.75" step="0.25" value="10" aria-describedby="flex-status"></div>
+      <div><label for="flex-to" data-i18n="bs.demo.label.flexTo">until (hour)</label><input id="flex-to" type="number" min="0.25" max="24" step="0.25" value="14" aria-describedby="flex-status"></div>
+      <div><label for="flex-target" data-i18n="bs.demo.label.flexTarget">Could start at (hour)</label><input id="flex-target" type="number" min="0" max="23.75" step="0.25" value="0" aria-describedby="flex-status"></div>
       <div><label for="flex-kw" data-i18n="bs.demo.label.flexKw">Flexible power, kW</label><input id="flex-kw" type="number" min="0" step="1" value="92"></div>
       <div><label for="fraction"><span data-i18n="bs.demo.label.fraction">Share actually moved:</span> <output id="fraction-out"></output></label><input id="fraction" type="range" min="0" max="100" step="5" value="50"></div>
     </div>
-    <p id="flex-status" class="note" aria-live="polite"></p>
+    <p id="flex-status" class="note"></p>
+    <button type="button" class="ghost" id="flex-fix" hidden data-i18n="bs.dx.flex.fix">Reset the time window</button>
   </section>
 
-  <div id="metrics" class="metrics" aria-live="polite"></div>
+  <p id="sr-summary" class="visually-hidden" role="status" aria-live="polite"></p>
+  <div id="metrics" class="metrics" tabindex="-1"></div>
   <section class="card chart" aria-labelledby="h-day">
     <h2 id="h-day" data-i18n="bs.demo.h.day">The shared day</h2>
     <div id="legend" class="legend"></div>
-    <svg id="day-chart"></svg>
+    <div class="chart-wrap" id="day-wrap"><svg id="day-chart"></svg></div>
     <p id="limit-note" class="note"></p>
+    <p class="note chart-hint"><span data-i18n="bs.dx.cross.hint">Hover or tap the chart, or focus it and use the left and right arrow keys, to read any quarter hour.</span> <span data-i18n="bs.dx.sky.note">The sun and moon above the time axis mark the clock hours 06:00–18:00 and 18:00–06:00, for orientation only.</span></p>
   </section>
 
   <section class="card" aria-labelledby="h-split">
@@ -61,6 +69,7 @@
     <p id="cost-note"></p>
     <div class="table-scroll"><table id="split"></table></div>
     <p id="separate-note" class="note"></p>
+    <details class="why-block"><summary data-i18n="bs.dx.why.splitTitle">Why do the two rules differ?</summary><p class="note" data-i18n="bs.dx.why.split">Both rules split the same total. Only the weights differ: a company’s daily energy, or its kW at the group’s peak quarter hour.</p></details>
   </section>
 
   <section class="card chart" aria-labelledby="h-context">
@@ -75,7 +84,7 @@
           <option value="summer_weekend" data-i18n="bs.demo.opt.summerWeekend">Summer weekend (Jun–Aug)</option>
         </select></div>
     </div>
-    <svg id="context-chart"></svg>
+    <div class="chart-wrap" id="ctx-wrap"><svg id="context-chart"></svg></div>
     <p id="context-note" class="note"></p>
   </section>
 
@@ -97,16 +106,38 @@
   <div class="actions">
     <button id="export-json" type="button" data-i18n="bs.demo.exportJson">Export inputs and results (JSON)</button>
     <button id="export-csv" class="ghost" type="button" data-i18n="bs.demo.exportCsv">Export the day (CSV)</button>
+    <button id="share" class="ghost" type="button" data-i18n="bs.dx.share" data-i18n-attr="title:bs.dx.share.title">Copy link</button>
+    <button id="print" class="ghost" type="button" data-i18n="bs.dx.print">Print this result</button>
     <a class="button ghost" href="presentation.html" data-i18n="common.openPresentation">Open the presentation</a>
   </div>
 
   <footer class="sources" id="sources"></footer>
+  <p class="note sign-off" data-i18n="bs.dx.footer.sums">Made so you can check the sums: every number here is recalculated in your browser, and nothing you enter is sent anywhere.</p>
 </main>
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title" data-i18n="bs.dx.help.open">Keyboard shortcuts</h2>
+  <dl>
+    <dt><kbd>?</kbd></dt><dd data-i18n="bs.dx.help.k.help">Show or hide this list</dd>
+    <dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd data-i18n="bs.dx.help.k.jump">Jump to step 1 to 4</dd>
+    <dt><kbd>S</kbd></dt><dd data-i18n="bs.dx.help.k.switch">Switch between the example and the counterexample</dd>
+    <dt><kbd>L</kbd></dt><dd data-i18n="bs.dx.help.k.link">Copy a link to exactly this scenario</dd>
+    <dt><kbd>P</kbd></dt><dd data-i18n="bs.dx.help.k.print">Print this result</dd>
+    <dt><kbd>R</kbd></dt><dd data-i18n="bs.dx.help.k.reset">Start over with the example</dd>
+    <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd data-i18n="bs.dx.help.k.chart">Read the focused day chart one quarter hour at a time (Page Up and Page Down: one hour; Home and End: start and end of the day)</dd>
+    <dt><kbd>Esc</kbd></dt><dd data-i18n="bs.dx.help.k.esc">Close this list or a message</dd>
+  </dl>
+  <p class="note" data-i18n="bs.dx.help.note">Letter keys follow the physical key, so they work on any keyboard layout.</p>
+  <div class="actions"><button type="button" id="help-close" data-i18n="bs.dx.help.close">Close</button></div>
+</dialog>
+<div class="dx-drop" aria-hidden="true"><span data-i18n="bs.dx.drop.overlay">Drop your CSV to load the profiles</span></div>
 <script src="../shared/i18n.js"></script>
 <script src="../shared/chart.js"></script>
 <script src="strings.js"></script>
 <script src="data.js"></script>
 <script src="model.js"></script>
+<script src="delight.js"></script>
 <script src="app.js"></script>
+<script src="sim-delight.js"></script>
+<script src="sim-delight-2.js"></script>
 </body>
 </html>

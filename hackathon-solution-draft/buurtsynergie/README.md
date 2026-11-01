@@ -7,6 +7,8 @@ Track 3 · Growth within limits. Companies on one business park share an assumed
 - **Model:** [`model.js`](model.js), pure functions shared by demo, slides and tests.
 - **Tests:** `node --test hackathon-solution-draft/buurtsynergie/tests/model.test.mjs`. They cover energy conservation, the rebound peak, zero diversity for synchronized peaks, no clipping, cent-exact splits, no euros without a rate, flexible-window validation and CSV import.
 
+- **Small touches:** [`delight.js`](delight.js) and [`delight.css`](delight.css) (crosshair, shareable link, shortcuts, print layout, slide dots). Optional: `app.js` and the deck work without them. The inputs live in the address bar as `#cap=160&rate=4.25&share=50…`; uploaded profiles are never put in a link. Tests: `node --test hackathon-solution-draft/buurtsynergie/tests/delight.test.mjs`.
+
 ## Model
 
 - 96 quarter-hour average kW values per company. Energy is the sum of kW × 0.25 h; moving load preserves each company's energy, and the moved power is capped at the lowest load in the source window.

@@ -13,6 +13,16 @@ Track 2 · The right regional choice. An evidence passport for each Enexis HS/MS
   - the counterexample arithmetic is right;
   - the brief separates evidence and carries the source hash.
 
+## Small touches
+
+Details that make the pages kinder to use; none changes a published value, a model result or an export. Code in [`delight.js`](delight.js) (pure helpers, tested in `tests/delight.test.mjs`) and [`delight.css`](delight.css); phrases under `mp.dx.` in [`strings.js`](strings.js).
+
+- **Finding a station:** search forgives case, accents, IDs, provinces, partial words and word order, with arrow-key results (`/` jumps to the field), a "maybe one of these" hint for typos, recently viewed stations and the last station remembered in this browser only.
+- **Reading the card:** status chips with four shapes (not only colour), click a value to copy it exactly as published, a tooltip per field with its definition and source locator, a slim station bar when the picker has scrolled away.
+- **Warnings:** each opens from a short headline, the first says "read me first", and an acknowledgement appears only once every warning has been opened.
+- **The brief:** a progress bar that counts your marks (never data), Enter to add an item, Undo for a removed one, copy the Markdown, a share link with the station and marks (never notes), a clean print view.
+- **Counterexample:** says where its numbers came from and why "use this station's numbers" is unavailable, with a way back to the examples. The presentation builds the equation step by step, sweeps the year in and prints the energy per event on the chart; all motion stops under `prefers-reduced-motion`.
+
 ## Statuses
 
 | Status | Meaning |

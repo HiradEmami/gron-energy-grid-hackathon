@@ -110,6 +110,7 @@ body.deck.pitch .notes[data-budget]::before { content: attr(data-budget) " · ";
 .deck-timer.late { color: #f2c14e; }
 .deck-timer.over { color: #ff8e7c; }
 .deck-progress { position: fixed; inset-inline-start: 0; bottom: 44px; height: 3px; background: var(--c4); transition: width .2s; z-index: 6; }
+@media (prefers-reduced-motion: reduce) { .deck-progress { transition: none; } }
 @media print {
   @page { size: 1280px 720px; margin: 0; }
   /* Paper is white, so a handout always uses the light palette, whatever the screen's colour scheme. */

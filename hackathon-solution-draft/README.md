@@ -17,6 +17,7 @@ Start at [`index.html`](index.html).
 - Open any `index.html` or `presentation.html` directly in a browser. There are no dependencies, no build step and no network requests; the scripts are classic scripts, so `file://` works.
 - Presentations: arrow keys, Page Up/Down or the buttons to move; **N** shows speaker notes; **F** toggles full screen; **P** switches to the 5-minute cut with a timer that **T** resets; the URL keeps the slide number. Print to PDF for one slide per page.
 - Every number on a slide is computed from the same model and data as the demo, so slides and demo cannot disagree.
+- Small touches (`delight.js`, `delight.css`), a simulation layer (`sim-delight.js`, `sim-delight.css`) and a second set of details (`sim-delight-2.js`, `sim-delight-2.css`) add readouts, share links, remembered inputs, keyboard shortcuts, print views and gentle animation. They only present what the model computes, respect reduced motion, and keep every page working without them.
 
 ## Languages
 
@@ -35,7 +36,9 @@ hackathon-solution-draft/
 ├── build_data.py         # regenerates each demo's data.js from repository sources, with SHA-256 hashes
 ├── shared/               # base.css, chart.js (SVG step charts), deck.css and deck.js (slide engine), i18n.js (languages), icon.svg
 ├── tests/                # servers.test.mjs (both local servers serve the drafts, withhold their code); i18n.test.mjs (phrases)
-├── buurtsynergie/        # model.js, app.js, index.html, presentation.html/.js, strings.js, data.js, tests/
+├── buurtsynergie/        # model.js, app.js, index.html, presentation.html/.js, strings.js, data.js, tests/,
+│                         # delight.js/.css (small touches), sim-delight.js/.css (simulation layer)
+│                         # and sim-delight-2.js/.css (a second set of small details)
 ├── don-kompas/           # same structure
 └── maatregelpaspoort/    # same structure
 ```
@@ -43,7 +46,7 @@ hackathon-solution-draft/
 ## Tests and data
 
 ```sh
-node --test hackathon-solution-draft/*/tests/model.test.mjs hackathon-solution-draft/tests/servers.test.mjs hackathon-solution-draft/tests/i18n.test.mjs
+node --test hackathon-solution-draft/*/tests/*.test.mjs hackathon-solution-draft/tests/servers.test.mjs hackathon-solution-draft/tests/i18n.test.mjs
 python -B hackathon-solution-draft/build_data.py
 ```
 

@@ -21,6 +21,8 @@
   }
 }
 * { box-sizing: border-box; }
+/* Component display rules (button { display: inline-block }) would otherwise override the hidden attribute. */
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); }
 .page { max-width: 1120px; margin: 0 auto; padding: 20px 16px 56px; }
 a { color: var(--accent); }
@@ -93,7 +95,14 @@ html[lang="fa"] * { letter-spacing: normal !important; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 560px) { .kv { grid-template-columns: 1fr; } .metric b { font-size: 19px; } }
 @media print {
-  :root { --bg: #fff; --surface: #fff; --shadow: none; }
+  /* Paper is white, so print always uses the light palette, whatever the screen's colour scheme. */
+  :root {
+    color-scheme: light;
+    --bg: #fff; --surface: #fff; --ink: #1c2421; --muted: #5a6560; --line: #dfddd4; --shadow: none;
+    --accent: #1f5e4f; --accent-ink: #ffffff; --accent-soft: #e2eee8; --warn: #a8372a; --warn-soft: #f8e2dd; --ok: #2e6b39;
+    --c1: #2563eb; --c2: #0f8b84; --c3: #7c3aed; --c4: #d35f24; --c5: #b8860b; --c6: #be185d; --c7: #4b5563; --c8: #0369a1;
+    --authored-bg: #fff3d1; --authored-ink: #6f5300; --measured-bg: #dff0e8; --measured-ink: #1f5e4f; --official-bg: #e4eaff; --official-ink: #2a3f99;
+  }
   .no-print, .actions, input[type=file] { display: none !important; }
   .card { break-inside: avoid; }
 }

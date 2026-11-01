@@ -6,6 +6,8 @@
 <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
 <title data-i18n="mp.solutionDraft">MaatregelPaspoort · solution draft</title>
 <link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="sim-delight.css">
+<link rel="stylesheet" href="sim-delight-2.css">
 <style>
   .status { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
   .status.value { background: var(--official-bg); color: var(--official-ink); }
@@ -18,24 +20,30 @@
   .picks button { margin-inline-end: 6px; }
   #checklist input[type=text] { min-width: 180px; }
 </style>
+<link rel="stylesheet" href="delight.css">
 </head>
 <body>
 <main class="page">
   <div class="topbar">
     <span class="eyebrow" data-i18n="mp.demo.eyebrow">PowerUp Drenthe 2026 · Track 2 · Solution draft</span>
-    <span><span data-lang-switch></span> <a href="presentation.html" data-i18n="common.presentation">Presentation</a> · <a href="../index.html" data-i18n="common.allDrafts">All three drafts</a></span>
+    <span class="no-print"><span data-lang-switch></span> <a href="presentation.html" data-i18n="common.presentation">Presentation</a> · <a href="../index.html" data-i18n="common.allDrafts">All three drafts</a></span>
   </div>
   <h1>MaatregelPaspoort</h1>
   <p class="lead" data-i18n="mp.demo.lead">An evidence passport for each Enexis HS/MS station: what the public investment plan says, what it cannot tell you, and the specific information to request before anyone recommends a measure.</p>
+  <p class="print-only note" id="print-line"></p>
 
-  <section class="card" aria-labelledby="h-pick">
+  <section class="card no-print" aria-labelledby="h-pick">
     <h2 id="h-pick" data-i18n="mp.demo.pick">1. Choose a station</h2>
     <div class="grid controls">
       <div><label for="province" data-i18n="mp.demo.province">Province</label><select id="province"><option value="" data-i18n="mp.demo.allProvinces">All five provinces</option></select></div>
-      <div><label for="search" data-i18n="mp.demo.search">Search name or ID</label><input id="search" type="search" placeholder="for example Emmen or HGV" data-i18n-attr="placeholder:mp.demo.searchPlaceholder"></div>
+      <div class="combo"><label for="search"><span data-i18n="mp.demo.search">Search name or ID</span><kbd class="key" aria-hidden="true">/</kbd></label><input id="search" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="results" aria-describedby="search-help" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" placeholder="for example Emmen or HGV" data-i18n-attr="placeholder:mp.demo.searchPlaceholder"><ul id="results" class="results" role="listbox" aria-label="Matching stations" data-i18n-attr="aria-label:mp.dx.search.listLabel" hidden></ul><span id="search-help" class="visually-hidden" data-i18n="mp.dx.search.help">Type to search by name, ID or province. Use the up and down arrow keys to browse the results, Enter to open one and Escape to close the list.</span></div>
       <div><label for="station" data-i18n="mp.demo.station">Station</label><select id="station"></select></div>
     </div>
+    <p id="search-count" class="note" role="status"></p>
+    <div id="nomatch" class="nomatch" hidden></div>
     <p class="picks note"><span data-i18n="mp.demo.examples">Examples from the prep guide:</span> <button class="ghost" type="button" data-pick="HGV">Hoogeveen (HGV)</button><button class="ghost" type="button" data-pick="ZLH">Zwolle Hessenweg (ZLH)</button><button class="ghost" type="button" data-pick="MSKZ">MSKZ</button></p>
+    <p id="recent" class="recent note" hidden><span data-i18n="mp.dx.recent.label">Recently viewed:</span><span id="recent-list"></span><button id="recent-clear" class="ghost small" type="button" title="Forget the recently viewed stations (they are kept only in this browser)" data-i18n="mp.dx.recent.clear" data-i18n-attr="title:mp.dx.recent.clearTitle">Clear list</button></p>
+    <p id="view-note" class="note" role="status"></p>
   </section>
 
   <section class="card" aria-labelledby="h-card">
@@ -46,34 +54,44 @@
 
   <section class="card" aria-labelledby="h-warn">
     <h2 id="h-warn" data-i18n="mp.demo.warnHeading">3. Read before you interpret</h2>
+    <p id="warn-intro" class="note"></p>
+    <p id="warn-progress" class="wprogress" role="status"></p>
     <ul id="warnings" class="plain"></ul>
   </section>
 
   <section class="card chart" aria-labelledby="h-counter">
     <h2 id="h-counter" data-i18n="mp.demo.counterHeading">4. The tempting inference: one annual total, two very different years</h2>
     <p class="note" data-i18n="mp.demo.counterNote">The same annual energy and the same power can come from many short events or one long one. Storage that covers one pattern can be far too small for the other. Event spacing below is illustrative.</p>
-    <div class="grid controls">
+    <div class="grid controls no-print">
       <div><label for="mwh" data-i18n="mp.demo.mwh">Annual energy, MWh</label><input id="mwh" type="number" min="1" step="1" value="1000"></div>
       <div><label for="mw" data-i18n="mp.demo.mw">Power, MW</label><input id="mw" type="number" min="0.1" step="0.1" value="1"></div>
       <div><label for="short" data-i18n="mp.demo.short">Length of each short event, hours</label><input id="short" type="number" min="0.25" step="0.25" value="4"></div>
       <div><button class="ghost" id="use-station" type="button" data-i18n="mp.demo.useStation">Use this station's numbers</button></div>
     </div>
+    <p id="use-station-why" class="note no-print" hidden data-i18n="mp.dx.useStation.why">Not available for this station: it needs a published 2026 demand flexibility volume and a first-year demand deficit, both above 0, where the volume fits within one year at that power.</p>
+    <p class="src-line note"><span id="counter-src-text" role="status"></span><button id="counter-reset" class="ghost small no-print" type="button" hidden data-i18n="mp.dx.src.reset">Back to the example numbers</button></p>
     <svg id="counter-chart"></svg>
     <div class="table-scroll"><table id="counter-table"></table></div>
-    <p id="counter-note" class="note"></p>
+    <p id="counter-note" class="note" aria-live="polite"></p>
   </section>
 
   <section class="card" aria-labelledby="h-brief">
     <h2 id="h-brief" data-i18n="mp.demo.briefHeading">5. Investigation brief</h2>
     <p class="note" data-i18n="mp.demo.briefNote">Mark each item as requested, already in hand or not needed. Ticking an item records its status; it does not mean the data exists or has been obtained.</p>
+    <div class="progress-wrap">
+      <div class="pbar" aria-hidden="true"><span id="pb-hand" class="seg hand"></span><span id="pb-req" class="seg req"></span><span id="pb-none" class="seg none"></span></div>
+      <p id="cl-keys" class="pkeys" role="status" aria-atomic="true"><span class="k hand"><i aria-hidden="true"></i><span id="k-hand"></span></span><span class="k req"><i aria-hidden="true"></i><span id="k-req"></span></span><span class="k none"><i aria-hidden="true"></i><span id="k-none"></span></span></p>
+      <p id="cl-done" class="calm" role="status"></p>
+    </div>
     <div class="table-scroll"><table id="checklist"></table></div>
-    <div class="grid controls" style="margin-top:10px">
+    <p id="cl-status" role="status"></p>
+    <div class="grid controls no-print" style="margin-top:10px">
       <div><label for="new-item" data-i18n="mp.demo.addItem">Add an item</label><input id="new-item" type="text" placeholder="Information to request" data-i18n-attr="placeholder:mp.demo.addItemPlaceholder"></div>
       <div><label for="new-owner" data-i18n="mp.demo.owner">Who holds it</label><input id="new-owner" type="text" placeholder="for example Network operator" data-i18n-attr="placeholder:mp.demo.ownerPlaceholder"></div>
       <div><button class="ghost" id="add-item" type="button" data-i18n="mp.demo.add">Add</button></div>
     </div>
-    <label for="notes" style="margin-top:12px" data-i18n="mp.demo.notes">Notes for the brief</label><textarea id="notes" rows="3" placeholder="Context, questions for the operator, decisions waiting on this evidence" data-i18n-attr="placeholder:mp.demo.notesPlaceholder"></textarea>
-    <div class="actions"><button id="export-md" type="button" data-i18n="mp.demo.exportMd">Export the brief (Markdown)</button><button id="export-json" class="ghost" type="button" data-i18n="mp.demo.exportJson">Export the brief (JSON)</button><a class="button ghost" href="presentation.html" data-i18n="common.openPresentation">Open the presentation</a></div>
+    <div id="notes-block"><label for="notes" style="margin-top:12px" data-i18n="mp.demo.notes">Notes for the brief</label><textarea id="notes" rows="3" placeholder="Context, questions for the operator, decisions waiting on this evidence" data-i18n-attr="placeholder:mp.demo.notesPlaceholder"></textarea><p id="notes-print" class="print-only"></p></div>
+    <div class="actions"><button id="export-md" type="button" data-i18n="mp.demo.exportMd">Export the brief (Markdown)</button><button id="export-json" class="ghost" type="button" data-i18n="mp.demo.exportJson">Export the brief (JSON)</button><button id="copy-brief" class="ghost" type="button" data-i18n="mp.dx.copyBrief">Copy the brief (Markdown)</button><button id="copy-link" class="ghost" type="button" data-i18n="mp.dx.copyLink">Copy a link to this view</button><button id="print" class="ghost" type="button" data-i18n="mp.dx.print">Print the card and brief</button><a class="button ghost" href="presentation.html" data-i18n="common.openPresentation">Open the presentation</a></div>
   </section>
 
   <section class="grid two">
@@ -89,11 +107,17 @@
   </section>
   <footer class="sources" id="sources"></footer>
 </main>
+<div id="sticky" class="sticky-bar no-print" role="group" aria-label="Current station" data-i18n-attr="aria-label:mp.dx.sticky.label"><div class="in"><bdi id="sticky-title"></bdi><button id="sticky-change" class="ghost small" type="button" data-i18n="mp.dx.sticky.change">Change station</button></div></div>
+<div id="tip" class="dx-tip" role="tooltip" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="../shared/i18n.js"></script>
 <script src="../shared/chart.js"></script>
 <script src="strings.js"></script>
 <script src="data.js"></script>
 <script src="model.js"></script>
+<script src="delight.js"></script>
 <script src="app.js"></script>
+<script src="sim-delight.js"></script>
+<script src="sim-delight-2.js"></script>
 </body>
 </html>

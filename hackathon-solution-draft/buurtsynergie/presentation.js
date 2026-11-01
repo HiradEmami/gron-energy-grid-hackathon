@@ -47,6 +47,9 @@
   draw($('s5-after'), all, 360);
   $('s5-before-note').textContent = I.t('bs.deck.s5.before', { kw: I.num(none.peak, 0), time: I.digits(none.peakTime), kwh: I.num(none.excessKwh, 0) });
   $('s5-after-note').textContent = I.t('bs.deck.s5.after', { kw: I.num(all.peak, 0), time: I.digits(all.peakTime) });
+  // The size of the drop, from the same two model runs; the sentence after it still says the peak only moves to midnight.
+  const drop = none.peak - all.peak;
+  if (drop >= 0.5) $('s5-after-note').insertAdjacentHTML('afterbegin', `<span class="dx-chip">${D.esc(I.t('bs.dx.deck.lower', { kw: I.num(drop, 0) }))}</span>`);
   const legend = r => names(r).map((n, i) => `<span><span class="swatch" style="background:${COLORS[i]}"></span>${D.esc(n)}</span>`).join('') +
     `<span><span class="swatch total"></span>${I.t('bs.deck.legend.total')}</span><span><span class="swatch excess"></span>${I.t('bs.deck.legend.excess')}</span>`;
   $('s4-legend').innerHTML = legend(half);
@@ -55,7 +58,7 @@
   // Slide 6: both rules, after moving all charging.
   const E = all.allocation.energy, P = all.allocation.peak;
   $('s6-table').innerHTML = `<thead><tr><th>${I.t('bs.demo.th.company')}</th><th>${I.t('bs.demo.th.energy')}</th><th>${I.t('bs.deck.s6.atPeak', { time: I.digits(all.peakTime) })}</th><th>${I.t('bs.demo.th.shareEnergy')}</th><th>${I.t('bs.demo.th.sharePeak')}</th></tr></thead><tbody>` +
-    names(all).map((n, i) => `<tr><td>${D.esc(n)}</td><td>${I.num(all.energyAfter[i], 0)} kWh</td><td>${I.num(all.current[i][all.peakStep], 0)} kW</td><td>${I.pct(E.shares[i])}</td><td><strong>${I.pct(P.shares[i])}</strong></td></tr>`).join('') + '</tbody>';
+    names(all).map((n, i) => `<tr><td>${D.esc(n)}</td><td>${I.num(all.energyAfter[i], 0)} kWh</td><td>${I.num(all.current[i][all.peakStep], 0)} kW</td><td class="share" style="--w:${E.shares[i].toFixed(4)}">${I.pct(E.shares[i])}</td><td class="share" style="--w:${P.shares[i].toFixed(4)}"><strong>${I.pct(P.shares[i])}</strong></td></tr>`).join('') + '</tbody>';
   $('s6-note').textContent = I.t('bs.deck.s6.note', { kw: I.num(all.peak, 0) });
 
   // Slide 8: live checks.
@@ -80,4 +83,38 @@
     D.esc(I.t('bs.deck.src.authored')),
     D.esc(I.t('deck.status')),
   ].map(text => `<li>${text}</li>`).join('');
+
+  // Delight: a slide overview whose dot width follows each slide's budget in the 5-minute cut, charts that are
+  // revealed along the time axis on entry, and checks that tick in one after another. Motion is off for reduced-motion
+  // and print (delight.css); nothing here changes a slide's content or the deck's order or budgets.
+  const slides = [...document.querySelectorAll('.slide')];
+  const nav = document.querySelector('.deck-nav');
+  const dots = document.createElement('span');
+  dots.className = 'dx-dots';
+  dots.setAttribute('role', 'group');
+  dots.setAttribute('aria-label', I.t('bs.dx.deck.dots'));
+  const longest = Math.max(1, ...slides.map(s => Number(s.dataset.pitch) || 0));
+  slides.forEach((slide, i) => {
+    const seconds = Number(slide.dataset.pitch) || 0;
+    const base = I.t('bs.dx.deck.dot', { n: I.digits(i + 1), title: slide.dataset.title || '' });
+    const tip = `${base}. ${seconds ? I.t('deck.budget', { s: I.digits(seconds) }) : I.t('bs.dx.deck.notCut')}`;
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = `dx-dot${seconds ? '' : ' out'}`;
+    dot.setAttribute('aria-label', tip);
+    dot.title = tip;
+    dot.innerHTML = '<i></i>';
+    dot.firstChild.style.setProperty('--w', `${6 + Math.round(18 * seconds / longest)}px`);
+    dot.addEventListener('click', () => { location.hash = `#${i + 1}`; });
+    dots.appendChild(dot);
+  });
+  nav.insertBefore(dots, nav.querySelector('[data-go="notes"]'));
+  const restart = (el, name) => { el.classList.remove(name); void el.getBoundingClientRect(); el.classList.add(name); };
+  slides.forEach(slide => slide.querySelectorAll('#s8-checks li').forEach((li, k) => li.style.setProperty('--i', String(k))));
+  document.addEventListener('slideshown', event => {
+    const slide = event.target;
+    dots.querySelectorAll('.dx-dot').forEach((dot, i) => { if (slides[i] === slide) dot.setAttribute('aria-current', 'step'); else dot.removeAttribute('aria-current'); });
+    slide.querySelectorAll('.chart-box svg').forEach(svg => restart(svg, 'reveal'));
+    if (slide.querySelector('#s8-checks')) restart(slide, 'dx-enter');
+  });
 })();

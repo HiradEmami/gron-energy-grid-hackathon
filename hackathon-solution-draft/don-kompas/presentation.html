@@ -14,6 +14,7 @@
   .deck .q-translation { display: block; margin-top: 12px; font-size: 22px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
   .deck .q-translation:empty { display: none; }
 </style>
+<link rel="stylesheet" href="delight.css">
 </head>
 <body class="deck" data-deck="DON-Kompas">
 <main class="stage">
@@ -22,6 +23,7 @@
     <h1>DON-Kompas</h1>
     <p class="lead" data-i18n="dk.deck.s1.lead">Explain the choice, not just the ranking.</p>
     <p class="note" data-i18n="dk.deck.s1.note">Solution draft · numbers on these slides are computed live by the same model as the demo</p>
+    <p class="start-hint" data-i18n="dk.delight.startHint">Press → or Space to begin</p>
     <figure class="title-art"><svg class="motif" viewBox="0 0 320 190" role="img" aria-label="Illustration: five work packages; B needs A, D needs C, and E waits on an unresolved condition" data-i18n-attr="aria-label:dk.deck.s1.art"><defs><marker id="don-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-arrowhead" d="M0 1L9 5 0 9z"/></marker></defs><line class="m-edge" x1="86" y1="56" x2="145" y2="56" marker-end="url(#don-arrow)"/><line class="m-edge" x1="86" y1="136" x2="145" y2="136" marker-end="url(#don-arrow)"/><circle class="m-node" cx="60" cy="56" r="24"/><text class="m-text" x="60" y="56">A</text><circle class="m-node" cx="172" cy="56" r="24"/><text class="m-text" x="172" y="56">B</text><circle class="m-node" cx="60" cy="136" r="24"/><text class="m-text" x="60" y="136">C</text><circle class="m-node" cx="172" cy="136" r="24"/><text class="m-text" x="172" y="136">D</text><rect class="m-gate" x="234" y="60" width="72" height="72" rx="16"/><circle class="m-node m-open" cx="270" cy="96" r="24"/><text class="m-text" x="270" y="96">E</text><text class="m-label" x="270" y="152" text-anchor="middle" data-i18n="dk.deck.s1.gate">unresolved gate</text><text class="m-label" x="116" y="180" text-anchor="middle" data-i18n="dk.deck.s1.needs">B needs A · D needs C</text></svg><figcaption data-i18n="deck.illustration">Illustration, not data</figcaption></figure>
     <aside class="notes" data-i18n="dk.deck.s1.notes">Track 5 asks which measures deserve attention first. We do not hand planners a magic ranking. We show what follows from their budget, their dependencies and their own preferences, and what would change the answer.</aside>
   </section>
@@ -53,10 +55,10 @@
     <div class="budget">
       <span class="budget-label best" data-i18n="dk.deck.s4.chosen">Chosen</span><div class="budget-bar" id="s4-best"></div><span class="budget-total" id="s4-best-total"></span>
       <span class="budget-label" data-i18n="dk.deck.s4.runnerUp">Runner-up</span><div class="budget-bar" id="s4-runner-bar"></div><span class="budget-total" id="s4-runner-total"></span>
-      <div class="budget-scale"><span data-i18n="dk.deck.s4.zero">0 h</span><span id="s4-budget"></span></div>
+      <div class="budget-scale"><span data-i18n="dk.deck.s4.zero">0 h</span><span class="spare" id="s4-spare"></span><span id="s4-budget"></span></div>
     </div>
     <div class="cols">
-      <div><p id="s4-selected"></p><p class="small" id="s4-runner"></p></div>
+      <div><p id="s4-selected"></p><p class="small" id="s4-runner"></p><p class="small" id="s4-diff"></p></div>
       <div><p class="small" data-i18n="dk.deck.s4.eOut">Package E stays out: its open condition is not resolved. Ticking “assume resolved” brings it into play, and the export records that assumption.</p></div>
     </div>
     <aside class="notes" data-i18n="dk.deck.s4.notes">Point out why the runner-up lost, in plain words. That is the explanation a planning team can defend.</aside>
@@ -65,7 +67,7 @@
   <section class="slide" data-title="What changes the choice" data-i18n-attr="data-title:dk.deck.s5.title" data-pitch="45">
     <span class="eyebrow" data-i18n="dk.deck.s5.eyebrow">Sensitivity</span>
     <h2 data-i18n="dk.deck.s5.h">The answer flips at exactly one weight</h2>
-    <div id="s5-timeline" class="timeline"></div>
+    <div class="tl-wrap"><div id="s5-timeline" class="timeline"></div><div id="s5-marks" class="tl-marks"></div></div>
     <div class="scale"><span data-i18n="dk.deck.s5.scale0">0% societal value</span><span data-i18n="dk.deck.s5.scale50">50%</span><span data-i18n="dk.deck.s5.scale100">100% societal value</span></div>
     <p id="s5-text"></p>
     <aside class="notes" data-i18n="dk.deck.s5.notes">This is the key slide. Instead of arguing about the ranking, the group can discuss one number: below the boundary the readiness-heavy set wins, above it the societal-value set wins.</aside>
@@ -82,6 +84,7 @@
     <span class="eyebrow" data-i18n="dk.deck.s7.eyebrow">What the demo checks, every time it recalculates</span>
     <h2 data-i18n="dk.deck.s7.h">Exact for its model, and honest about it</h2>
     <ul id="s7-checks" class="checks"></ul>
+    <p id="s7-summary" class="pass-line"></p>
     <aside class="notes" data-i18n="dk.deck.s7.notes">Exhaustive search makes the result exact for this model. It does not make the model complete; we say so.</aside>
   </section>
 

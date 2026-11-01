@@ -1,0 +1,281 @@
+/* BuurtSynergie simulation delight layer, second batch: styles for sim-delight-2.js. Every class starts with bs2-.
+   Colours come from the base.css variables, so light and dark both work. Motion is short and calm, and switches off
+   completely under prefers-reduced-motion. Logical properties keep Farsi right to left; the 24-hour time axes are the
+   one exception and always run left to right, like the charts. */
+:root {
+  --bs2-ease: cubic-bezier(.22, .8, .3, 1);
+  --bs2-night: var(--line);
+  --bs2-day: var(--line);
+}
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --bs2-night: color-mix(in srgb, var(--c1) 20%, var(--surface));
+    --bs2-day: color-mix(in srgb, var(--c5) 18%, var(--surface));
+  }
+}
+@keyframes bs2-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bs2-draw { to { stroke-dashoffset: 0; } }
+@keyframes bs2-rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes bs2-wipe { from { clip-path: inset(-4px 100% -4px 0); } to { clip-path: inset(-4px -4px -4px 0); } }
+
+/* ---- Step 2: the 24-hour strip. Dashed hollow = where the load runs now; filled = where it would run. ---- */
+.bs2-strip { position: relative; direction: ltr; margin: 16px 0 6px; }
+.bs2-lane { position: relative; z-index: 1; }
+.bs2-cap { display: block; margin: 0 0 4px; font-size: 12px; line-height: 1.35; color: var(--muted); }
+html[dir="rtl"] .bs2-cap { direction: rtl; text-align: right; }
+.bs2-track, .bs2-mini { position: relative; display: block; height: 12px; border-radius: 6px; background: linear-gradient(to right, var(--bs2-night) 0 25%, var(--bs2-day) 25% 75%, var(--bs2-night) 75% 100%); }
+.bs2-track { margin-bottom: 8px; }
+.bs2-blk { position: absolute; top: -2px; bottom: -2px; left: var(--s, 0%); box-sizing: border-box; width: var(--w, 0%); min-width: 6px; border: 2px solid var(--co, var(--accent)); border-radius: 5px; }
+.bs2-blk.v { border-style: dashed; background: transparent; }
+.bs2-blk.l { background: var(--co, var(--accent)); }
+@supports (color: color-mix(in srgb, red, blue)) {
+  .bs2-blk.v { background: color-mix(in srgb, var(--co, var(--accent)) 10%, transparent); }
+  .bs2-blk.l { background: color-mix(in srgb, var(--co, var(--accent)) 45%, transparent); }
+}
+.bs2-anim .bs2-blk { transition: left .55s var(--bs2-ease), width .55s var(--bs2-ease); }
+.bs2-blk.l.bs2-land { animation: bs2-land .65s var(--bs2-ease); }
+@keyframes bs2-land { 0% { transform: scaleY(1.9); } 55% { transform: scaleY(.85); } 100% { transform: none; } }
+.bs2-idle .bs2-blk.l { border-style: dashed; background: transparent; }
+.bs2-idle .bs2-blk { opacity: .75; }
+/* An input the model refuses: the blocks turn to warning hatching, and a column marks where two windows overlap. */
+.bs2-bad .bs2-blk { border-color: var(--warn); background: repeating-linear-gradient(135deg, var(--warn) 0 1.5px, transparent 1.5px 5px); }
+.bs2-ovl { position: absolute; z-index: 0; top: 0; bottom: 14px; left: var(--s, 0%); width: var(--w, 0%); min-width: 4px; border-radius: 4px; background: var(--warn-soft); outline: 1.5px dashed var(--warn); outline-offset: -1px; }
+.bs2-axis { position: relative; height: 14px; }
+.bs2-axis span { position: absolute; top: 0; left: var(--at); transform: translateX(-50%); font-size: 11px; line-height: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bs2-axis span:first-child { transform: none; }
+.bs2-axis span:last-child { transform: translateX(-100%); }
+
+/* ---- Little clocks beside the hour fields, and the euro sign and check in the rate field ---- */
+.bs2-fld { position: relative; display: block; }
+.bs2-clk { position: absolute; inset-block: 0; inset-inline-end: 30px; display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); pointer-events: none; transition: opacity .2s; }
+.bs2-clk.bs2-off { opacity: 0; }
+.bs2-clk svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.bs2-clk .face { stroke-opacity: .6; }
+.bs2-clk line { transform-origin: 10px 10px; transition: transform .55s var(--bs2-ease); }
+.bs2-clk .mm { stroke: var(--accent); }
+.bs2-clk b { direction: ltr; unicode-bidi: isolate; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bs2-money input { padding-inline-start: 26px; }
+.bs2-eur { position: absolute; inset-block: 0; inset-inline-start: 10px; display: flex; align-items: center; color: var(--muted); pointer-events: none; }
+.bs2-valid-mark { position: absolute; top: 50%; inset-inline-end: 30px; width: 17px; height: 17px; margin-top: -8.5px; fill: none; stroke: var(--ok); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; opacity: 0; pointer-events: none; }
+.bs2-money.bs2-valid .bs2-valid-mark { opacity: 1; }
+.bs2-money.bs2-valid .bs2-valid-mark circle, .bs2-money.bs2-valid .bs2-valid-mark path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: bs2-draw .5s var(--bs2-ease) forwards; }
+.bs2-money.bs2-valid .bs2-valid-mark path { animation-delay: .3s; }
+.bs2-shake input { animation: bs2-shake .45s; }
+@keyframes bs2-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-2.5px); } 80% { transform: translateX(2px); } }
+.bs2-ping input { animation: bs2-glow 1.6s ease-out; }
+@keyframes bs2-glow { 0% { box-shadow: 0 0 0 0 var(--accent); } 60% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+/* ---- A small picture in each figure card ---- */
+#metrics .metric { display: flex; flex-direction: column; }
+.bs2-thumb { margin-top: auto; margin-inline-end: -30px; padding-top: 10px; }
+.bs2-thumb svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bs2-th-peak .ln { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.bs2-th-peak .lim { stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 3; }
+.bs2-th-peak svg.fit .lim { stroke: var(--ok); }
+.bs2-th-peak .ov polygon { fill: var(--warn); fill-opacity: .38; }
+.bs2-th-peak .pk { fill: var(--ink); stroke: var(--surface); stroke-width: 1.4; }
+.bs2-ex { position: relative; display: block; direction: ltr; height: 12px; overflow: hidden; border-radius: 6px; background: var(--line); }
+.bs2-ex u { position: absolute; top: 0; bottom: 0; left: var(--at); width: 1px; background: var(--surface); opacity: .8; }
+.bs2-ex i { position: absolute; top: 0; bottom: 0; left: var(--s); width: var(--w); min-width: 3px; background: var(--warn); }
+.bs2-ex.ok { background: var(--accent-soft); }
+.bs2-ex.ok::after { content: ""; position: absolute; top: 1px; bottom: 1px; left: 50%; width: 10px; margin-left: -5px; background: var(--ok); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.6 3.6 7.4-8.2' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.6 3.6 7.4-8.2' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.bs2-dv { display: block; }
+.bs2-dv-cap { display: block; margin: 0 0 2px; font-size: 11px; line-height: 1.3; color: var(--muted); }
+.bs2-dv-bar { display: flex; height: 7px; margin-bottom: 5px; overflow: hidden; border-radius: 4px; }
+.bs2-dv-bar:last-child { margin-bottom: 0; }
+.bs2-dv-bar i { display: block; flex: none; height: 100%; border-inline-end: 1.5px solid var(--surface); }
+.bs2-dv-bar i.g { background: var(--ink); }
+.bs2-dv-bar i.gap { border: 0; background: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 4px); opacity: .6; }
+.bs2-mini { margin-top: 2px; }
+.bs2-thumb.bs2-in svg, .bs2-thumb.bs2-in .bs2-ex, .bs2-thumb.bs2-in .bs2-mini { animation: bs2-wipe .8s var(--bs2-ease) both; }
+.bs2-thumb.bs2-in .bs2-dv { animation: bs2-rise .6s var(--bs2-ease) both; }
+
+/* ---- Company pictograms and day shapes ---- */
+.bs2-ico { float: left; width: 20px; height: 20px; margin: 1px 7px 0 0; }
+html[dir="rtl"] .bs2-ico { float: right; margin: 1px 0 0 7px; }
+.bs2-ico svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.bs2-ico + .swatch { display: none; }
+.bs2-ico .puff { fill: currentColor; stroke: none; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.bs2-ico .bolt { fill: currentColor; stroke: none; transform-box: fill-box; transform-origin: center; }
+.bs2-ico .win { stroke-width: 2.2; }
+.bs2-ico .spin { transform-box: fill-box; transform-origin: center; }
+tr:hover .bs2-ico .spin, tr.bs-hot .bs2-ico .spin { animation: bs2-turn .9s var(--bs2-ease); }
+tr:hover .bs2-ico .puff, tr.bs-hot .bs2-ico .puff { animation: bs2-puff 1.2s ease-out; }
+tr:hover .bs2-ico .win, tr.bs-hot .bs2-ico .win { animation: bs2-flick .9s steps(1, end); }
+tr:hover .bs2-ico .bolt, tr.bs-hot .bs2-ico .bolt { animation: bs2-zap .8s; }
+@keyframes bs2-turn { to { transform: rotate(60deg); } }
+@keyframes bs2-puff { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 25% { opacity: .9; } 100% { opacity: 0; transform: translate(1.5px, -5px) scale(1.9); } }
+@keyframes bs2-flick { 0%, 100% { stroke-opacity: 1; } 20%, 60% { stroke-opacity: .2; } 40%, 80% { stroke-opacity: 1; } }
+@keyframes bs2-zap { 0%, 100% { opacity: 1; transform: scale(1); } 30% { opacity: .25; } 55% { opacity: 1; transform: scale(1.3); } }
+.bs2-spark { display: block; clear: both; width: 108px; height: 22px; margin: 3px 0 0; margin-inline-start: 27px; }
+.bs2-spark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bs2-spark .ln { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; transition: stroke-width .2s; }
+.bs2-spark .fl { fill: currentColor; fill-opacity: .12; stroke: none; }
+.bs2-spark .pkl { stroke: var(--muted); stroke-width: .8; stroke-dasharray: 2 2; opacity: .7; }
+.bs2-spark circle { fill: currentColor; stroke: var(--surface); stroke-width: 1; }
+tr.bs-hot .bs2-spark .ln { stroke-width: 2; }
+
+/* ---- Section headings: small illustrations that play once as the section arrives, and again on hover ---- */
+.bs2-hico { display: inline-block; width: 1.05em; height: 1.05em; margin-inline-end: .42em; vertical-align: -.14em; color: var(--accent); }
+.bs2-hico svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.bs2-hico .lim { stroke-width: 1.3; stroke-dasharray: 2.4 2.4; opacity: .75; }
+.bs2-hico .l, .bs2-hico .hl, .bs2-hico .hr { fill: currentColor; fill-opacity: .25; }
+.bs2-hico .v { stroke-width: 1.4; stroke-dasharray: 2.2 2; }
+html[dir="rtl"] .bs2-hico.flip svg { transform: scaleX(-1); }
+.bs2-hico .b, .bs2-hico .pin, .bs2-hico .hl, .bs2-hico .hr { transform-box: fill-box; }
+.bs2-hico .b { transform-origin: 50% 100%; }
+.bs2-hico.play .b { animation: bs2-grow .6s var(--bs2-ease) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes bs2-grow { from { transform: scaleY(0); } }
+.bs2-hico.play .arc, .bs2-hico.play .ln { stroke-dasharray: 1; stroke-dashoffset: 1; animation: bs2-draw .8s .1s var(--bs2-ease) forwards; }
+.bs2-hico.play .hd { animation: bs2-fade .3s .8s both; }
+.bs2-hico.play .l { transform-box: fill-box; transform-origin: center; animation: bs2-land-ico .5s .8s var(--bs2-ease) both; }
+@keyframes bs2-land-ico { from { transform: scale(0); } to { transform: none; } }
+.bs2-hico.play .hl { animation: bs2-apart-l 1s var(--bs2-ease); }
+.bs2-hico.play .hr { animation: bs2-apart-r 1s var(--bs2-ease); }
+@keyframes bs2-apart-l { 40% { transform: translateX(-2.6px); } }
+@keyframes bs2-apart-r { 40% { transform: translateX(2.6px); } }
+.bs2-hico.play .pin { animation: bs2-drop .7s var(--bs2-ease); }
+@keyframes bs2-drop { 0% { transform: translateY(-7px); opacity: 0; } 55% { transform: translateY(1.5px); opacity: 1; } 100% { transform: none; } }
+
+/* ---- Reading aids: the card you are working in, the column under the pointer, scroll shadows on wide tables ---- */
+main.page section.card:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow); }
+@supports (color: color-mix(in srgb, red, blue)) {
+  .bs2-col { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+}
+thead th.bs2-col { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+.table-scroll {
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent) left center / 36px 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 30%, transparent) right center / 36px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(20, 30, 25, .24), transparent) left center / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(20, 30, 25, .24), transparent) right center / 12px 100% no-repeat scroll;
+}
+@media (prefers-color-scheme: dark) {
+  .table-scroll {
+    background:
+      linear-gradient(to right, var(--surface) 30%, transparent) left center / 36px 100% no-repeat local,
+      linear-gradient(to left, var(--surface) 30%, transparent) right center / 36px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .6), transparent) left center / 12px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .6), transparent) right center / 12px 100% no-repeat scroll;
+  }
+}
+
+/* ---- Edge states: no rate yet, nothing moving ---- */
+.bs2-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 12px 0 0; padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: 10px; }
+.bs2-empty > svg { flex: none; width: 72px; height: 48px; overflow: visible; }
+.bs2-empty .g { fill: var(--line); }
+.bs2-empty .coin { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
+.bs2-empty:hover .coin { animation: bs2-wobble .8s var(--bs2-ease); }
+@keyframes bs2-wobble { 0%, 100% { transform: none; } 30% { transform: rotate(-14deg) scale(1.08); } 65% { transform: rotate(9deg); } }
+.bs2-empty-text { flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.bs2-empty-text strong { font-size: 14px; color: var(--ink); }
+.bs2-empty button { min-width: 44px; min-height: 44px; }
+.bs2-pop { animation: bs2-rise .6s var(--bs2-ease); }
+.bs2-idle-note { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 0; }
+.bs2-idle-note svg { flex: none; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.bs2-idle-note.bs2-slide { animation: bs2-rise .5s var(--bs2-ease); }
+.bs2-idle-note.bs2-slide path { animation: bs2-fade .4s both; }
+.bs2-idle-note.bs2-slide .z2 { animation-delay: .15s; }
+.bs2-idle-note.bs2-slide .z3 { animation-delay: .3s; }
+
+/* ---- The limit slider clicks into place at the group peak ---- */
+.bs2-detent { position: absolute; z-index: 3; top: 11px; inset-inline-start: calc(var(--bs2-p, 0) * (100% - 18px) + 9px); width: 14px; height: 14px; margin-top: -7px; margin-inline-start: -7px; border: 2px solid var(--ok); border-radius: 50%; opacity: 0; pointer-events: none; }
+.bs2-detent.bs2-on { animation: bs2-ring .8s var(--bs2-ease); }
+@keyframes bs2-ring { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
+
+/* ---- The upload area ---- */
+.bs2-dz { position: relative; padding-inline-end: 52px; }
+.bs2-sheet { position: absolute; top: 9px; inset-inline-end: 10px; width: 28px; height: 35px; pointer-events: none; transition: transform .35s var(--bs2-ease); }
+.bs2-sheet svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bs2-sheet .rw { opacity: .7; }
+.bs2-sheet .ok, .bs2-sheet .no { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.4); transition: opacity .25s, transform .45s var(--bs2-ease); }
+.bs2-sheet .ok { stroke: var(--ok); }
+.bs2-sheet .no { stroke: var(--warn); }
+.bs2-sheet .ok circle, .bs2-sheet .no circle { fill: var(--surface); }
+.bs2-loaded .bs2-sheet .ok, .bs2-failed .bs2-sheet .no { opacity: 1; transform: none; }
+.bs2-loaded .bs2-sheet .ok path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: bs2-draw .45s .2s var(--bs2-ease) forwards; }
+.bs2-dz:hover .bs2-sheet, .bs2-dz:focus-within .bs2-sheet { transform: translateY(-2px) rotate(-3deg); }
+body.dx-dragging .bs2-sheet { transform: translateY(-6px) rotate(-8deg) scale(1.12); }
+body.dx-dragging .bs2-sheet svg { stroke: var(--accent); animation: bs2-bob .7s ease-in-out 2; }
+@keyframes bs2-bob { 50% { transform: translateY(-3px); } }
+
+/* ---- Which profiles the chart shows, and the season next to the day-type menu ---- */
+.bs2-prov { margin: -4px 0 8px; }
+.bs2-pill { display: inline-block; max-width: 100%; padding: 2px 11px; border-radius: 999px; background: var(--authored-bg); color: var(--authored-ink); font-size: 12px; font-weight: 600; line-height: 1.4; }
+.bs2-pill.up { background: var(--accent-soft); color: var(--accent); }
+.bs2-pill.bs2-flip { animation: bs2-flip .5s var(--bs2-ease); }
+@keyframes bs2-flip { from { transform: rotateX(90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.bs2-season { display: inline-flex; align-items: center; gap: 7px; margin-inline-start: 10px; vertical-align: middle; color: var(--accent); }
+.bs2-season .se { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.bs2-season .su, .bs2-season .sn { display: none; }
+.bs2-season[data-season="winter"] .sn, .bs2-season[data-season="summer"] .su { display: inline; }
+.bs2-season .wk { width: 27px; height: 10px; fill: currentColor; fill-opacity: .22; }
+.bs2-season[data-day="weekday"] .wk rect:nth-child(-n+5), .bs2-season[data-day="weekend"] .wk rect:nth-child(n+6) { fill-opacity: 1; }
+.bs2-season.bs2-flip .se { animation: bs2-spin .7s var(--bs2-ease); }
+@keyframes bs2-spin { from { transform: rotate(-120deg) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---- You are here: a hairline of progress, and on wide screens a rail of the five sections ---- */
+.bs2-prog { position: fixed; z-index: 49; top: 0; inset-inline: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; transition: transform .12s linear; }
+html[dir="rtl"] .bs2-prog { transform-origin: 100% 50%; }
+.bs2-rail { display: none; position: fixed; z-index: 40; top: 50%; inset-inline-end: 8px; flex-direction: column; transform: translateY(-50%); }
+@media (min-width: 1240px) and (min-height: 560px) { .bs2-rail { display: flex; } }
+.bs2-rail::before, .bs2-rail::after { content: ""; position: absolute; z-index: 0; top: 22px; left: 50%; width: 2px; margin-left: -1px; border-radius: 1px; }
+.bs2-rail::before { bottom: 22px; background: var(--line); }
+.bs2-rail::after { height: var(--bs2-fill, 0px); background: var(--accent); transition: height .2s linear; }
+.bs2-stop { position: relative; z-index: 1; display: block; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); }
+.bs2-dot { position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; box-sizing: border-box; border: 2px solid var(--muted); border-radius: 50%; background: var(--surface); transition: transform .25s var(--bs2-ease), background-color .25s, border-color .25s; }
+.bs2-stop.bs2-seen .bs2-dot { border-color: var(--accent); }
+.bs2-stop[aria-current="location"] .bs2-dot { border-color: var(--accent); background: var(--accent); transform: scale(1.4); }
+.bs2-rl { position: absolute; top: 50%; inset-inline-end: 100%; margin-inline-end: 4px; padding: 4px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 12.5px; line-height: 1.3; white-space: nowrap; opacity: 0; pointer-events: none; transform: translate(6px, -50%); transition: opacity .15s, transform .2s var(--bs2-ease); }
+html[dir="rtl"] .bs2-rl { transform: translate(-6px, -50%); }
+.bs2-stop:hover .bs2-rl, .bs2-stop:focus-visible .bs2-rl { opacity: 1; transform: translate(0, -50%); }
+
+/* ---- The checks add up to a ring ---- */
+.bs2-ring { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: 10px; vertical-align: middle; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.bs2-ring svg { width: 18px; height: 18px; fill: none; stroke-width: 2.6; transform: rotate(-90deg); }
+.bs2-ring .trk { stroke: var(--line); }
+.bs2-ring .arc { stroke: var(--warn); stroke-linecap: round; stroke-dasharray: var(--p, 0) 100; transition: stroke-dasharray .6s var(--bs2-ease), stroke .3s; }
+.bs2-ring.good { color: var(--ok); }
+.bs2-ring.good .arc { stroke: var(--ok); }
+
+/* ---- The neighbourhood at the foot of the page ---- */
+.bs2-sky { margin: 30px auto 0; text-align: center; }
+.bs2-sky svg { display: block; width: min(100%, 400px); height: auto; margin: 0 auto; overflow: visible; }
+.bs2-sky .gr { stroke: var(--line); stroke-width: 1.5; }
+/* The first company stands at the start of the line, so in Farsi the whole street is mirrored. */
+html[dir="rtl"] .bs2-sky svg { transform: scaleX(-1); }
+.bs2-sky .body { fill: var(--co); fill-opacity: .16; stroke: var(--co); stroke-width: 1.4; }
+.bs2-sky .win { fill: var(--muted); fill-opacity: .35; transition: fill .3s, fill-opacity .3s; }
+.bs2-night .win, .bs2-sky .bld.bs-hot .win { fill: var(--c5); fill-opacity: 1; }
+.bs2-sky .bld { cursor: pointer; transform-box: fill-box; transform-origin: 50% 100%; transition: opacity .2s, transform .25s var(--bs2-ease); }
+.bs2-sky .bld.bs-hot { transform: translateY(-2px); }
+.bs2-sky .sk { fill: none; stroke: var(--c5); stroke-width: 1.3; stroke-linecap: round; }
+.bs2-sky path.sk { fill: var(--c5); }
+.bs2-sky .sk circle { fill: var(--c5); }
+.bs2-sky-line { margin: 8px 0 0; }
+.bs2-go .bld { animation: bs2-build .6s var(--bs2-ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.bs2-go .win { animation: bs2-fade .4s both; animation-delay: calc(var(--w, 0) * 60ms + 500ms); }
+@keyframes bs2-build { from { transform: scaleY(.15); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (max-width: 560px) {
+  .bs2-ico, html[dir="rtl"] .bs2-ico { float: none; display: block; width: 16px; height: 16px; margin: 0 0 3px; }
+  .bs2-spark { width: 64px; height: 16px; margin-inline-start: 0; }
+}
+@media (max-width: 420px) {
+  .bs2-sheet { width: 24px; height: 30px; }
+  .bs2-dz { padding-inline-end: 44px; }
+}
+@media print {
+  .bs2-strip, .bs2-thumb, .bs2-hico, .bs2-sky, .bs2-prog, .bs2-rail, .bs2-sheet, .bs2-empty, .bs2-idle-note, .bs2-season, .bs2-detent, .bs2-ring svg, .bs2-spark { display: none !important; }
+  .bs2-ico { display: none; }
+  .bs2-ico + .swatch { display: inline-block; }
+  #metrics .metric { display: block; }
+  .table-scroll { background: none; }
+  .bs2-col { background: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bs2-strip *, .bs2-thumb *, .bs2-hico *, .bs2-ico *, .bs2-sky *, .bs2-sheet *, .bs2-ring *, .bs2-rail *, .bs2-clk *, .bs2-valid-mark *, .bs2-detent, .bs2-empty *, .bs2-idle-note *, .bs2-pill, .bs2-season * { animation: none !important; transition: none !important; }
+  .bs2-prog, .bs2-sheet { transition: none; }
+  .bs2-hico.play .arc, .bs2-hico.play .ln, .bs2-money.bs2-valid .bs2-valid-mark circle, .bs2-money.bs2-valid .bs2-valid-mark path, .bs2-loaded .bs2-sheet .ok path { stroke-dasharray: none; stroke-dashoffset: 0; }
+  .bs2-shake input, .bs2-ping input, .bs2-pop { animation: none; }
+}

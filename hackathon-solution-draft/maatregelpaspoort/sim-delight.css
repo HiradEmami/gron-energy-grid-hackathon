@@ -1,0 +1,261 @@
+/* MaatregelPaspoort simulation delight layer.
+   Presentation only: nothing here changes a published value, a check, an export or a model result.
+   Motion is declared only inside prefers-reduced-motion: no-preference; everything else is a static state.
+   Uses base.css variables, so light and dark follow the page. Logical properties keep Farsi (right to left) correct. */
+
+:root {
+  --sim-ease: cubic-bezier(.22, .8, .26, 1);
+  --sim-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --sim-rot: -8deg;
+}
+html[dir="rtl"] { --sim-rot: 8deg; }
+@property --sim-tilt { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+/* ---- 20. Finishing touches: branded selection, glowing focus, quiet scrollbar, tactile buttons ---- */
+::selection { background: var(--accent); color: var(--accent-ink); }
+html, .table-scroll, textarea { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent) 50%, var(--surface)) transparent; }
+.sim-on :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.sim-on button, .sim-on .button { transition: background-color .2s, color .2s, box-shadow .2s, border-color .2s; }
+.sim-on button.ghost:not(:disabled):hover, .sim-on .button.ghost:hover { background: var(--accent-soft); }
+.sim-on button:not(:disabled):hover, .sim-on a.button:hover { box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 22%, transparent); }
+.sim-on input, .sim-on select, .sim-on textarea { transition: border-color .2s, box-shadow .2s; }
+
+/* Long file names in the source note may break, so a 320 px screen never scrolls sideways. */
+footer.sources code { overflow-wrap: anywhere; }
+
+/* ---- 1. Time-of-day greeting ---- */
+.sim-greeting { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 14px; color: var(--muted); }
+.sim-greet-icon { flex: none; width: 22px; height: 22px; color: var(--c5); }
+.sim-greet-icon[data-part="evening"] { color: var(--c4); }
+.sim-greet-icon[data-part="night"] { color: var(--c8); }
+.sim-greet-icon svg { display: block; width: 100%; height: 100%; }
+
+/* ---- 2. Passport header: holographic seal, passport number, scalloped security edge ---- */
+.sim-passhead { display: flex; align-items: center; gap: 12px; margin: 2px 0 12px; }
+.sim-seal {
+  position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; --sim-tilt: 0;
+  background: conic-gradient(from calc(var(--sim-tilt) * 1deg), var(--c2), var(--c1), var(--c3), var(--c6), var(--c5), var(--c2));
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.sim-seal::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--surface); }
+.sim-seal::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .85) 50%, transparent 70%); background-size: 260% 100%; background-position: 130% 0; }
+.sim-seal svg { position: relative; z-index: 1; width: 22px; height: 22px; color: var(--accent); }
+.sim-passno { display: inline-flex; align-items: baseline; gap: 10px; padding: 6px 12px; border: 1px dashed color-mix(in srgb, var(--accent) 55%, var(--line)); border-radius: 8px; background: var(--accent-soft); color: var(--muted); font-size: 12px; }
+.sim-passno-v { display: inline-block; font: 700 15px/1 ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace; letter-spacing: .12em; color: var(--accent); }
+.sim-scallop { flex: 1; min-width: 20px; height: 9px; opacity: .9;
+  background: radial-gradient(circle at 50% 0, transparent 5px, var(--line) 5.5px 6.5px, transparent 7px) 0 0 / 14px 9px repeat-x; }
+.sim-seal-s { width: 26px; height: 26px; box-shadow: none; }
+.sim-seal-s::before { inset: 3px; }
+.sim-seal-s svg { width: 13px; height: 13px; }
+#card-title { display: inline-block; }
+
+/* ---- 3. Evidence card unfolds (set up by sim-delight.js; the card itself is untouched) ---- */
+/* ---- 4. Reading ruler ---- */
+/* the row under the pointer or the keyboard lights up with an accent bar */
+.sim-on #card tbody td:first-child { transition: box-shadow .18s; }
+.sim-on #card tbody tr { transition: background-color .18s; }
+.sim-on #card tbody tr:focus-within, .sim-on #card tbody tr[data-sim-match="yes"] { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.sim-on #card tbody tr:focus-within td:first-child, .sim-on #card tbody tr[data-sim-match="yes"] td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+html.sim-on[dir="rtl"] #card tbody tr:focus-within td:first-child, html.sim-on[dir="rtl"] #card tbody tr[data-sim-match="yes"] td:first-child { box-shadow: inset -3px 0 0 var(--accent); }
+@media (hover: hover) {
+  .sim-on #card tbody tr:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .sim-on #card tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  html.sim-on[dir="rtl"] #card tbody tr:hover td:first-child { box-shadow: inset -3px 0 0 var(--accent); }
+}
+
+/* ---- 5. Status spotlight chips ---- */
+.sim-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 8px 0 12px; }
+.sim-legend-l { margin-inline-end: 2px; font-size: 12px; color: var(--muted); }
+.sim-on .sim-chip { display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font-size: 12.5px; line-height: 1.5; }
+.sim-on .sim-chip b { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+.sim-on .sim-chip:disabled { opacity: .5; }
+.sim-on .sim-chip:not(:disabled):hover { background: var(--accent-soft); }
+.sim-on .sim-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.sim-on .sim-chip[aria-pressed="true"] b { color: var(--ink); }
+.sim-chip-i { display: inline-flex; align-items: center; font-size: 13px; }
+.sim-chip-i .si { margin: 0; width: 1em; height: 1em; }
+.sim-chip[data-kind="value"] .sim-chip-i { color: var(--official-ink); }
+.sim-chip[data-kind="zero"] .sim-chip-i { color: var(--authored-ink); }
+.sim-chip[data-kind="none"] .sim-chip-i { color: var(--accent); }
+.sim-chip[data-kind="missing"] .sim-chip-i { color: var(--warn); }
+.sim-chip-i .si-tick { stroke: var(--surface); }
+.sim-legend-msg { margin-inline-start: 4px; }
+/* spotlight: the other rows step back (muted ink and grey pills keep their contrast) while matches get a tint and an accent bar */
+.sim-on #card[data-sim-spot] tbody tr[data-sim-match="no"] td { color: var(--muted); }
+.sim-on #card[data-sim-spot] tbody tr[data-sim-match="no"] .status { filter: grayscale(1); }
+.sim-on #card tbody td { transition: color .25s; }
+.sim-on #card .status { transition: filter .25s; }
+
+/* ---- 6. Example chip shows which station is open ---- */
+.sim-on .picks button.sim-current { background: var(--accent); color: var(--accent-ink); }
+.sim-on .picks button.sim-current::before { content: ""; display: inline-block; box-sizing: border-box; width: 9px; height: 5px; margin-inline-end: 7px; vertical-align: .14em; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+
+/* ---- 7. Warnings fold open smoothly (the folds themselves belong to the page) ---- */
+@supports selector(::details-content) {
+  #warnings details { interpolate-size: allow-keywords; }
+  #warnings details::details-content { height: 0; overflow: clip; }
+  #warnings details[open]::details-content { height: auto; }
+}
+
+/* ---- 8-10. Counterexample: chart draws on, bar morphs, the table tells its story ---- */
+#counter-chart rect { transform-box: fill-box; }
+.sim-on input[aria-invalid="true"] { border-color: var(--warn); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 22%, transparent); }
+
+#counter-chart[data-sim-lane="short"] rect[fill="var(--c4)"], #counter-chart[data-sim-lane="long"] rect[fill="var(--c1)"] { opacity: .2; }
+.sim-on #counter-table tbody tr { transition: background-color .18s; }
+.sim-on #counter-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+
+/* ---- 13-14. Checklist rows take a state, with an ink stamp ---- */
+.sim-on #checklist tbody tr { transition: background-color .25s; }
+.sim-on #checklist tr[data-sim-state="in-hand"] td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.sim-on #checklist tr[data-sim-state="not-needed"] td:nth-child(-n+2) { color: var(--muted); }
+.sim-on #checklist td[data-sim-stamp]::before { content: attr(data-sim-stamp); display: inline-block; margin-inline-end: 8px; padding: 0 7px; border: 1.5px solid currentColor; border-radius: 5px; color: var(--accent); font-size: 10.5px; font-weight: 800; line-height: 1.55; letter-spacing: .07em; text-transform: uppercase; vertical-align: .08em; transform: rotate(calc(var(--sim-rot) / 2)); }
+.sim-on #checklist tr[data-sim-state="not-needed"] td[data-sim-stamp]::before { color: var(--muted); border-style: dashed; }
+
+/* ---- 15-16. Checks: ticks and the passport stamp ---- */
+.sim-on .sim-checkcard { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-content: start; }
+.sim-on .sim-checkcard > h2 { grid-column: 1 / -1; }
+.sim-on .sim-checkcard > .checks { grid-column: 1; grid-row: 2; }
+.sim-stamp { grid-column: 2; grid-row: 2; align-self: start; justify-self: center; position: relative; width: 112px; height: 112px; color: var(--accent); transform: rotate(var(--sim-rot)); user-select: none; }
+.sim-stamp[data-state="partial"] { color: var(--warn); }
+.sim-stamp-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sim-stamp-svg circle, .sim-stamp-svg path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.sim-stamp-svg .ring-o { stroke-width: 3.2; }
+.sim-stamp-svg .ring-i { stroke-width: 1.1; }
+.sim-stamp[data-state="partial"] .ring-o { stroke-dasharray: 7 5; }
+.sim-stamp-svg .tick { stroke-width: 6; }
+.sim-stamp[data-state="partial"] .tick { display: none; }
+.sim-stamp-t, .sim-stamp-s { position: absolute; inset-inline: 20px; text-align: center; }
+.sim-stamp-t { top: 52px; font: 800 10px/1.1 system-ui, -apple-system, "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: .05em; }
+.sim-stamp-s { top: 80px; font: 700 8.5px/1 ui-monospace, "SF Mono", Consolas, monospace; letter-spacing: .06em; opacity: .9; }
+.sim-stamp[data-state="partial"] .sim-stamp-t { top: 34px; font-size: 9.5px; }
+.sim-stamp[data-state="partial"] .sim-stamp-s { top: 80px; }
+html[lang="es-MX"] .sim-stamp-t { font-size: 8.6px; letter-spacing: .02em; }
+html[lang="fa"] .sim-stamp-t { font-size: 11.5px; line-height: 1.25; }
+html.sim-on[lang="fa"] #checklist td[data-sim-stamp]::before { font-size: 12px; }
+@media (max-width: 560px) {
+  .sim-on .sim-checkcard > .sim-stamp { grid-column: 1; grid-row: 3; margin-top: 10px; }
+}
+
+/* ---- 17. Export: drawn check on the button, a quiet toast ---- */
+.sim-btn-tick { width: 0; height: 14px; margin-inline-end: 0; vertical-align: -2px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sim-btn-tick path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.sim-done .sim-btn-tick { width: 14px; margin-inline-end: 7px; }
+.sim-done .sim-btn-tick path { stroke-dashoffset: 0; }
+.sim-toast-wrap { position: fixed; inset-inline: 0; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 56px); z-index: 70; display: flex; justify-content: center; padding-inline: 16px; pointer-events: none; }
+.sim-toast { display: flex; align-items: flex-start; gap: 12px; max-width: min(480px, 100%); padding: 12px 18px 12px 14px; border-radius: 12px; background: var(--ink); color: var(--bg); box-shadow: 0 12px 32px rgba(0, 0, 0, .28); font-size: 13.5px; line-height: 1.4; opacity: 0; visibility: hidden; pointer-events: auto; }
+.sim-toast.sim-show { opacity: 1; visibility: visible; }
+.sim-toast b { display: block; font-size: 14px; }
+.sim-toast span { display: block; opacity: .85; }
+.sim-toast-tick { flex: none; width: 24px; height: 24px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sim-toast-tick circle { opacity: .4; }
+
+/* ---- 18. Field definitions: a tactile switch, and the definitions slide open ---- */
+.sim-on #show-desc { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 36px; height: 20px; margin: 0 8px; vertical-align: -5px; border: 1.5px solid var(--muted); border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, var(--surface)); cursor: pointer; transition: background-color .2s, border-color .2s; }
+.sim-on #show-desc::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--muted); }
+.sim-on #show-desc:checked { border-color: var(--accent); background: var(--accent); }
+.sim-on #show-desc:checked::after { inset-inline-start: 18px; background: var(--accent-ink); }
+@media (forced-colors: active) { .sim-on #show-desc { -webkit-appearance: auto; appearance: auto; } }
+
+/* ---- 19. Sections rise into view ---- */
+
+/* ============ Motion: only for people who have not asked for less ============ */
+@media (prefers-reduced-motion: no-preference) {
+  .sim-on button, .sim-on .button { transition: transform .14s var(--sim-ease), background-color .2s, color .2s, box-shadow .2s, border-color .2s; }
+  .sim-on button:not(:disabled):hover, .sim-on a.button:hover { transform: translateY(-1px); }
+  .sim-on button:not(:disabled):active, .sim-on a.button:active { transform: translateY(1px) scale(.975); box-shadow: none; }
+
+  .sim-greeting { animation: sim-rise .7s var(--sim-ease) .3s both; }
+  .sim-greet-icon .rays { transform-origin: 50% 50%; animation: sim-spin 48s linear infinite; }
+  .sim-greet-icon[data-part="night"] svg { animation: sim-bob 5s ease-in-out infinite; }
+
+  .sim-seal { transition: --sim-tilt .5s var(--sim-ease); }
+  .sim-seal.sim-shine::after { animation: sim-sheen .95s ease; }
+  .sim-passno-v.sim-flip { animation: sim-flip .5s var(--sim-ease); }
+  #card-title.sim-swap { animation: sim-swap .5s var(--sim-ease); }
+
+  #card.sim-unfold > h3 { animation: sim-rise .45s var(--sim-ease) both; animation-delay: calc(var(--sim-g, 0) * 90ms); }
+  #card.sim-unfold > .table-scroll { overflow-y: hidden; transform-origin: 50% 0; animation: sim-fold .6s var(--sim-ease) both; animation-delay: calc(var(--sim-g, 0) * 90ms + 60ms); }
+  #card.sim-unfold tbody tr { animation: sim-row .4s var(--sim-ease) both; animation-delay: calc(var(--sim-g, 0) * 90ms + 170ms + var(--sim-r, 0) * 30ms); }
+
+  .sim-on .picks button.sim-current.sim-pop::before { animation: sim-pop .45s var(--sim-spring) both; }
+  .sim-chip[aria-pressed="true"] .sim-chip-i { animation: sim-pop .35s var(--sim-spring) both; }
+
+  #warnings details[open] > p { animation: sim-rise .35s var(--sim-ease) both; }
+  #warnings details::details-content { transition: height .32s var(--sim-ease), content-visibility .32s allow-discrete; }
+  .show-desc .field-desc { animation: sim-fade .35s ease both; }
+  .sim-on #show-desc::after { transition: inset-inline-start .24s var(--sim-spring), background-color .2s; }
+
+  #counter-chart.sim-draw { animation: sim-wipe 1s var(--sim-ease) both; }
+  #counter-table.sim-story tbody td:nth-child(5) { animation: sim-glow-accent 1.2s ease .1s both; }
+  #counter-table.sim-story tbody tr:nth-child(1) td:nth-child(6) { animation: sim-glow-c1 1.4s ease 1.3s both; }
+  #counter-table.sim-story tbody tr:nth-child(2) td:nth-child(6) { animation: sim-glow-c4 1.4s ease 1.3s both; }
+  input.sim-filled { animation: sim-ring 1.1s ease-out; }
+  input.sim-shake { animation: sim-shake .5s ease; }
+  #counter-chart rect { transition: opacity .2s; }
+  #counter-note.sim-fixed { animation: sim-fixed 1s ease; }
+
+  #checklist tr.sim-row-new td { animation: sim-new 1.3s var(--sim-ease) both; }
+  #checklist tr.sim-stamped td[data-sim-stamp]::before { animation: sim-ink .55s var(--sim-spring) both; }
+
+  #checks.sim-tick > li { animation: sim-rise .45s var(--sim-ease) both; animation-delay: calc(var(--sim-i, 0) * 120ms); }
+  #checks.sim-tick > li::before { animation: sim-pop .5s var(--sim-spring) both; animation-delay: calc(var(--sim-i, 0) * 120ms + 100ms); }
+  .sim-checkcard.sim-thud { animation: sim-thud .32s ease .3s; }
+  .sim-stamp.sim-await { opacity: 0; }
+  .sim-stamp::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid currentColor; opacity: 0; pointer-events: none; }
+  .sim-stamp.sim-landing { animation: sim-land .62s cubic-bezier(.2, .9, .3, 1) both; }
+  .sim-stamp.sim-landing::after { animation: sim-impact .6s ease-out .3s both; }
+  .sim-stamp.sim-landing .tick { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sim-draw .4s ease .5s forwards; }
+  .sim-stamp.sim-landing .sim-stamp-t, .sim-stamp.sim-landing .sim-stamp-s { animation: sim-rise .4s ease .55s both; }
+  .sim-stamp.sim-repress { animation: sim-repress .45s var(--sim-ease); }
+  .sim-stamp.sim-repress::after { animation: sim-impact .5s ease-out .1s both; }
+  .sim-stamp.sim-appear { animation: sim-rise .5s var(--sim-ease) both; }
+
+  .sim-done .sim-btn-tick path { animation: sim-draw .45s ease both; }
+  .sim-btn-tick { transition: width .25s var(--sim-ease), margin .25s var(--sim-ease); }
+  .sim-toast { transform: translateY(26px) scale(.97); transition: opacity .3s, transform .45s var(--sim-spring), visibility .45s; }
+  .sim-toast.sim-show { transform: none; }
+  .sim-toast.sim-show .sim-toast-tick path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sim-draw .5s ease .2s forwards; }
+  .sim-hold { opacity: 0; transform: translateY(18px); }
+  .sim-rise { animation: sim-rise .65s var(--sim-ease) both; }
+
+  @keyframes sim-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sim-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes sim-fold { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: perspective(900px) rotateX(-9deg) translateY(-8px); } to { opacity: 1; clip-path: inset(0); transform: none; } }
+  @keyframes sim-row { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes sim-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes sim-spin { to { transform: rotate(360deg); } }
+  @keyframes sim-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.5px) rotate(-6deg); } }
+  @keyframes sim-sheen { 0% { opacity: .95; background-position: 130% 0; } 100% { opacity: 0; background-position: -30% 0; } }
+  @keyframes sim-flip { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
+  @keyframes sim-swap { from { opacity: 0; transform: translateY(.35em); } to { opacity: 1; transform: none; } }
+  @keyframes sim-pop { 0% { opacity: 0; transform: scale(.2); } 60% { opacity: 1; transform: scale(1.3); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes sim-sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes sim-glow-accent { 0%, 100% { background-color: transparent; } 35%, 65% { background-color: color-mix(in srgb, var(--accent) 26%, transparent); } }
+  @keyframes sim-glow-c1 { 0%, 100% { background-color: transparent; } 35%, 65% { background-color: color-mix(in srgb, var(--c1) 24%, transparent); } }
+  @keyframes sim-glow-c4 { 0%, 100% { background-color: transparent; } 35%, 65% { background-color: color-mix(in srgb, var(--c4) 28%, transparent); } }
+  @keyframes sim-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); background-color: var(--accent-soft); } 100% { box-shadow: 0 0 0 10px transparent; } }
+  @keyframes sim-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+  @keyframes sim-fixed { 0% { background-color: color-mix(in srgb, var(--ok) 30%, transparent); } 100% { background-color: transparent; } }
+  @keyframes sim-new { 0% { opacity: 0; transform: translateY(-8px); background-color: color-mix(in srgb, var(--accent) 30%, transparent); } 35% { opacity: 1; transform: none; } 100% { background-color: transparent; } }
+  @keyframes sim-ink { 0% { opacity: 0; transform: rotate(var(--sim-rot)) scale(1.9); } 60% { opacity: 1; transform: rotate(calc(var(--sim-rot) / 2)) scale(.92); } 100% { opacity: 1; transform: rotate(calc(var(--sim-rot) / 2)) scale(1); } }
+  @keyframes sim-thud { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(2px); } }
+  @keyframes sim-land {
+    0% { opacity: 0; transform: rotate(calc(var(--sim-rot) * 3)) scale(2.3); }
+    55% { opacity: 1; transform: rotate(calc(var(--sim-rot) * 1.1)) scale(.92); }
+    78% { transform: rotate(var(--sim-rot)) scale(1.04); }
+    100% { opacity: 1; transform: rotate(var(--sim-rot)) scale(1); }
+  }
+  @keyframes sim-repress { 0%, 100% { transform: rotate(var(--sim-rot)) scale(1); } 35% { transform: rotate(var(--sim-rot)) scale(1.1); } }
+  @keyframes sim-impact { 0% { opacity: .55; transform: scale(.96); } 100% { opacity: 0; transform: scale(1.5); } }
+  @keyframes sim-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}
+
+@media print {
+  .sim-hold, .sim-stamp.sim-await { opacity: 1 !important; transform: none !important; }
+  .sim-toast-wrap, .sim-legend { display: none !important; }
+}

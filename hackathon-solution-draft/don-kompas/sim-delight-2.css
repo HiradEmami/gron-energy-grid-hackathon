@@ -1,0 +1,160 @@
+/* DON-Kompas simulation delight layer, batch two: styles. Colours come from base.css (light and dark); societal value is
+   --c3 and readiness --c2 as elsewhere. Direction is logical (inline-start/end) so right-to-left pages mirror; the few
+   physical offsets belong to glyphs drawn here (a tick, a pointer) or to positions measured in script. Motion respects
+   prefers-reduced-motion: the finished state is shown at once. Everything decorative is hidden in print. */
+:root {
+  --dk2-ease: cubic-bezier(.2, .8, .2, 1);
+  --dk2-spring: cubic-bezier(.34, 1.45, .5, 1);
+  --dk2-ring-strong: rgba(31, 94, 79, .5);
+  --dk2-ring-none: rgba(31, 94, 79, 0);
+  --dk2-tilt: -3deg;
+  --dk2-swing: -70deg;
+}
+html[dir="rtl"] { --dk2-tilt: 3deg; --dk2-swing: 70deg; }
+@media (prefers-color-scheme: dark) {
+  :root { --dk2-ring-strong: rgba(108, 196, 168, .6); --dk2-ring-none: rgba(108, 196, 168, 0); }
+}
+
+/* Small drawings share one line style; the compass in them is the same one as in the title. */
+.dk2-art { flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.dk2-art .dk2-solid { fill: currentColor; stroke: none; }
+.dk2-ring { fill: var(--surface); stroke: var(--accent); stroke-width: 2.6; }
+.dk2-tk { stroke: var(--muted); stroke-width: 1.6; }
+.dk2-nd { transform-box: fill-box; transform-origin: 50% 50%; }
+.dk2-tip { fill: var(--accent); stroke: none; }
+.dk2-tail { fill: var(--muted); stroke: none; opacity: .55; }
+.dk2-pin { fill: var(--surface); stroke: var(--ink); stroke-width: 1.3; }
+.dk2-frame { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 5 4; }
+html[dir="rtl"] .dk2-flip { transform-box: fill-box; transform-origin: center; transform: scaleX(-1); }
+
+/* ---- 1 + 2. Every combination as a dot, and the lit-up link between dots, ladder, table and bands ---- */
+.dk2-dots { margin: 12px 0 4px; }
+.dk2-dots[hidden] { display: none; }
+.dk2-dots-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dk2-pt { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; transform-box: fill-box; transform-origin: center; transition: transform .35s var(--dk2-spring), fill .3s, stroke .3s; }
+.dk2-pt.dk2-out { fill: transparent; stroke: var(--muted); stroke-width: 1.3; transform: scale(.55); }
+.dk2-pt.dk2-run { fill: var(--surface); stroke-width: 2.4; transform: scale(1.22); }
+.dk2-pt.dk2-pick { fill: var(--accent); transform: scale(1.5); }
+.dk2-pt.dk2-lit { stroke-width: 2.4; transform: scale(1.9); }
+.dk2-pt.dk2-out.dk2-lit { transform: scale(1.3); }
+.dk2-halo { fill: none; stroke: var(--accent); stroke-width: 1.6; opacity: .55; pointer-events: none; transition: transform .55s var(--dk2-ease); }
+.dk2-dots-svg.dk2-in .dk2-pt { animation: dk2-dot-in .5s var(--dk2-spring) backwards; animation-delay: calc(min(var(--i, 0), 90) * 7ms); }
+@keyframes dk2-dot-in { from { opacity: 0; transform: scale(0); } }
+.dk2-dots-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+.dk2-sw { display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; border: 1.6px solid var(--accent); border-radius: 50%; background: var(--accent-soft); vertical-align: -1px; }
+.dk2-sw-pick { background: var(--accent); }
+.dk2-sw-run { border-width: 2.4px; background: var(--surface); }
+.dk2-sw-out { border-color: var(--muted); border-width: 1.3px; background: transparent; }
+.dk2-dots-read { min-height: 1.6em; margin: 4px 0 0; }
+/* The same set, lit in the other lists. */
+.dk-lrow.dk2-lit { background: var(--accent-soft); border-radius: 8px; box-shadow: -8px 0 0 var(--accent-soft), 8px 0 0 var(--accent-soft); }
+#all tbody tr.dk2-lit td { background: var(--accent-soft); }
+#timeline .seg.dk2-lit { box-shadow: inset 0 0 0 3px #fff; }
+
+/* ---- 3. A preview of the click on the weight bar ---- */
+.dk2-ghost { position: absolute; top: -6px; bottom: -2px; z-index: 4; width: 0; pointer-events: none; }
+.dk2-ghost[hidden] { display: none; }
+.dk2-ghost::before { content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: -1px; border-inline-start: 2px dashed var(--ink); opacity: .6; }
+.dk2-ghost span { position: absolute; bottom: 100%; left: 0; margin-bottom: 3px; padding: 2px 10px 3px; border-radius: 8px; background: var(--ink); color: var(--surface); font-size: 12px; line-height: 1.35; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); }
+
+/* ---- 4. The budget slider shows what the selected plan needs ---- */
+.dk2-need { position: relative; height: 44px; margin-top: 2px; }
+.dk2-need[hidden] { display: none; }
+.dk2-need-track { position: absolute; inset-inline: 8px; top: 3px; height: 4px; border-radius: 99px; background: repeating-linear-gradient(135deg, var(--line) 0 4px, transparent 4px 8px); }
+.dk2-need-track i { display: block; width: calc(var(--p, 0) * 1%); height: 100%; border-radius: 99px; background: var(--accent); transition: width .4s var(--dk2-ease); }
+.dk2-need-mark { position: absolute; top: 0; inset-inline-start: calc(8px + (100% - 16px) * var(--p, 0) / 100); width: 0; }
+.dk2-need-mark::before { content: ""; position: absolute; top: -1px; inset-inline-start: -1px; width: 2px; height: 12px; border-radius: 2px; background: var(--accent); }
+.dk2-need-mark em { position: absolute; top: 14px; font-size: 12px; font-style: normal; line-height: 1.3; white-space: nowrap; color: var(--muted); translate: calc(var(--dir, -1) * 50%) 0; }
+.dk2-need[data-edge="start"] .dk2-need-mark em { translate: 0 0; inset-inline-start: -6px; }
+.dk2-need[data-edge="end"] .dk2-need-mark em { translate: calc(var(--dir, -1) * 100%) 0; }
+
+/* ---- 5. Package colours ---- */
+.dk2-swatch { display: inline-block; width: 8px; height: 8px; margin-inline-end: 6px; border-radius: 50%; background: var(--pc, var(--c7)); vertical-align: 1px; transition: transform .25s var(--dk2-spring); }
+#packages tbody tr:hover .dk2-swatch, #packages tbody tr:focus-within .dk2-swatch { transform: scale(1.5); }
+
+/* ---- 6. A number you change floats its difference ---- */
+.dk2-nudge { position: fixed; z-index: 45; padding: 1px 9px 2px; border-radius: 99px; background: var(--ink); color: var(--surface); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); }
+
+/* ---- 7. Nothing fits; 9. an input needs a second look ---- */
+.dk2-empty, .dk2-calm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); }
+.dk2-empty[hidden], .dk2-calm[hidden] { display: none; }
+.dk2-empty p, .dk2-calm p { flex: 1 1 200px; margin: 0; color: var(--ink); font-size: 14px; }
+.dk2-empty-bar { width: 108px; height: auto; }
+.dk2-calm { margin-top: 16px; }
+.dk2-calm-art { width: 48px; height: 48px; }
+
+/* ---- 8. No station matches: a magnifying glass above the words ---- */
+.dk2-lens { display: block; width: 52px; height: 52px; margin: 0 auto 8px; color: var(--accent); }
+.dk2-lens circle:first-child { fill: var(--accent-soft); }
+
+/* ---- 10. The checks stamp ---- */
+.dk2-stamp { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin: 14px 0 2px; padding: 6px 14px 6px 10px; border: 2px solid var(--accent); border-radius: 10px; color: var(--accent); font-size: 13px; font-weight: 700; line-height: 1.3; box-shadow: inset 0 0 0 2px var(--surface), inset 0 0 0 3px var(--accent); transform: rotate(var(--dk2-tilt)); }
+.dk2-stamp[hidden] { display: none; }
+.dk2-stamp-tick { width: 20px; height: 20px; stroke-width: 2; }
+.dk2-stamp.dk2-stamped { animation: dk2-stamp .7s var(--dk2-spring) backwards; }
+.dk2-stamp.dk2-stamped .dk2-stamp-tick circle, .dk2-stamp.dk2-stamped .dk2-stamp-tick path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: dk2-draw .6s .25s ease-out backwards; }
+@keyframes dk2-stamp { from { opacity: 0; transform: scale(1.9) rotate(calc(var(--dk2-tilt) * 5)); } 60% { opacity: 1; transform: scale(.94) rotate(var(--dk2-tilt)); } }
+@keyframes dk2-draw { from { stroke-dashoffset: 1; } }
+
+/* ---- 11. Dead heat ---- */
+.dk2-dead { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 9px 12px; border-inline-start: 3px solid var(--accent); border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.dk2-dead[hidden] { display: none; }
+.dk2-dead p { margin: 0; color: var(--ink); font-size: 13px; }
+.dk2-flag-art { width: 26px; height: 26px; margin-top: 1px; }
+html[dir="rtl"] .dk2-flag-art { transform: scaleX(-1); }
+.dk2-flag { transform-box: fill-box; transform-origin: 0 50%; }
+.dk2-dead.dk2-unfurl .dk2-flag { animation: dk2-unfurl .55s var(--dk2-spring) backwards; }
+@keyframes dk2-unfurl { from { transform: scaleX(0); } }
+
+/* ---- 12. The compass in the title answers a click ---- */
+.dk-hero.dk2-egg { position: relative; user-select: none; -webkit-tap-highlight-color: transparent; }
+.dk2-egg svg { transition: transform .3s var(--dk2-spring); }
+.dk2-egg:hover svg { transform: scale(1.08) rotate(-6deg); }
+.dk2-quip { position: absolute; top: calc(100% + 8px); inset-inline-start: 0; z-index: 30; width: max-content; max-width: min(260px, calc(100vw - 32px)); padding: 6px 12px 7px; border-radius: 10px; background: var(--ink); color: var(--surface); font-size: 13px; font-weight: 400; line-height: 1.4; letter-spacing: 0; text-align: start; white-space: normal; pointer-events: none; box-shadow: 0 8px 20px rgba(0, 0, 0, .25); animation: dk2-fade .25s ease-out; }
+.dk2-quip[hidden] { display: none; }
+@keyframes dk2-fade { from { opacity: 0; transform: translateY(-4px); } }
+
+/* ---- 14. Weight bands you have visited ---- */
+#timeline .seg { position: relative; }
+/* The tick is a drawn glyph, so its two borders are physical on purpose. */
+#timeline .seg.dk2-seen::after { content: ""; position: absolute; bottom: 9px; right: 7px; width: 9px; height: 5px; border-left: 2px solid rgba(255, 255, 255, .95); border-bottom: 2px solid rgba(255, 255, 255, .95); transform: rotate(-45deg); }
+html[dir="rtl"] #timeline .seg.dk2-seen::after { right: auto; left: 7px; }
+.dk2-explore { margin: 4px 0 8px; }
+.dk2-explore[hidden] { display: none; }
+.dk2-explore.dk2-done { color: var(--ok); font-weight: 600; }
+.dk2-explore.dk2-pop { animation: dk2-pop .5s var(--dk2-spring); }
+@keyframes dk2-pop { 40% { transform: scale(1.04); } }
+
+/* ---- 17. Package button icons ---- */
+.dk2-withico { display: inline-flex; align-items: center; gap: 7px; }
+.dk2-bi { width: 15px; height: 15px; stroke-width: 1.8; transition: transform .3s var(--dk2-spring); }
+.dk2-withico:not(:disabled):hover .dk2-bi-add, .dk2-withico:not(:disabled):focus-visible .dk2-bi-add { transform: rotate(90deg); }
+.dk2-withico:not(:disabled):hover .dk2-bi-reset, .dk2-withico:not(:disabled):focus-visible .dk2-bi-reset { transform: rotate(-35deg); }
+html[dir="rtl"] .dk2-withico:not(:disabled):hover .dk2-bi-reset, html[dir="rtl"] .dk2-withico:not(:disabled):focus-visible .dk2-bi-reset { transform: rotate(35deg); }
+.dk2-withico:not(:disabled):hover .dk2-bi-undo, .dk2-withico:not(:disabled):focus-visible .dk2-bi-undo { transform: translateX(-2px); }
+html[dir="rtl"] .dk2-withico:not(:disabled):hover .dk2-bi-undo, html[dir="rtl"] .dk2-withico:not(:disabled):focus-visible .dk2-bi-undo { transform: translateX(2px); }
+
+/* ---- 19. A quiet greeting ---- */
+.dk2-hello { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; color: var(--muted); font-size: 14px; animation: dk2-fade-in .8s ease-out; }
+.dk2-hello-ico { width: 16px; height: 16px; color: var(--accent); }
+@keyframes dk2-fade-in { from { opacity: 0; } }
+
+/* ---- 20. The sign-off ---- */
+.dk2-end { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 36px 0 8px; color: var(--muted); text-align: center; }
+.dk2-end p { margin: 0; font-size: 14px; }
+.dk2-end-art { width: 44px; height: 44px; }
+.dk2-end.dk2-in .dk2-nd { animation: dk2-swing 1.5s var(--dk2-spring) backwards; }
+@keyframes dk2-swing { from { transform: rotate(var(--dk2-swing)); } }
+.dk2-top { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 8px 18px; }
+.dk2-up { width: 15px; height: 15px; stroke-width: 1.8; transition: transform .3s var(--dk2-spring); }
+.dk2-top:not(:disabled):hover .dk2-up { transform: translateY(-3px); }
+h1[tabindex="-1"]:focus { outline: none; }
+
+@media print {
+  .dk2-dots, .dk2-ghost, .dk2-need, .dk2-nudge, .dk2-empty, .dk2-calm, .dk2-stamp, .dk2-dead, .dk2-quip, .dk2-explore, .dk2-hello, .dk2-end, .dk2-swatch, .dk2-lens { display: none !important; }
+  #timeline .seg.dk2-seen::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="dk2-"], [class*="dk2-"]::before, [class*="dk2-"]::after, .dk2-need-track i, .dk2-egg svg, .dk2-dots-svg.dk2-in .dk2-pt, .dk2-end.dk2-in .dk2-nd, .dk2-stamp.dk2-stamped .dk2-stamp-tick circle, .dk2-stamp.dk2-stamped .dk2-stamp-tick path, .dk2-dead.dk2-unfurl .dk2-flag { animation: none !important; transition: none !important; }
+  #timeline .seg.dk2-seen::after { animation: none !important; }
+}

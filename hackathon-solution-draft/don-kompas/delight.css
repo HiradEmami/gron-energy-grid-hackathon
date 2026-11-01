@@ -1,0 +1,174 @@
+/* DON-Kompas small touches, for the demo and the deck. Loaded after the shared CSS.
+   Logical properties throughout, so Farsi (right to left) mirrors with the page. All motion sits inside
+   prefers-reduced-motion: no-preference, so a reader who asks for less motion gets the finished state at once. */
+:root { --dir: -1; }
+html[dir="rtl"] { --dir: 1; }
+
+/* Icons that tell a prerequisite from an open condition by shape ------------------------------------------------ */
+.ico { flex: none; vertical-align: -2px; margin-inline-end: 2px; }
+html[dir="rtl"] .ico-needs { transform: scaleX(-1); }
+th .ico { color: var(--accent); }
+.why { display: inline-block; }
+.why .ico { color: var(--accent); }
+
+/* Buttons and fields -------------------------------------------------------------------------------------------- */
+button.link { background: none; border: 0; padding: 4px 6px; min-height: 32px; color: var(--accent); text-decoration: underline; cursor: pointer; font-size: inherit; }
+.why-btn { margin-inline-start: 6px; min-height: 32px; padding: 3px 10px; font-size: 13px; }
+.info-box button { margin-top: 6px; min-height: 32px; }
+input[aria-invalid="true"] { border-color: var(--warn); box-shadow: 0 0 0 2px var(--warn-soft), inset 0 0 0 1px var(--warn); }
+mark { background: var(--authored-bg); color: var(--authored-ink); border-radius: 3px; padding: 0 2px; }
+td.empty { text-align: center; padding: 22px 12px; color: var(--muted); }
+td.empty p { margin: 0 0 10px; }
+#packages tbody tr.is-hot td { background: var(--accent-soft); }
+#packages tbody tr.is-hot td:first-child { font-weight: 700; }
+#packages tbody tr.is-rel td { box-shadow: inset 0 -2px 0 var(--accent); }
+#all tbody tr.has-hot td:first-child { border-inline-start: 4px solid var(--accent); }
+.timeline .seg.has-hot { box-shadow: inset 0 0 0 3px #fff; text-decoration: underline; }
+
+/* Weight slider: a tick at every flip point ------------------------------------------------------------------- */
+.range-wrap { position: relative; }
+.range-wrap > input[type="range"] { display: block; height: 20px; margin: 0 0 26px; }
+.ticks { position: absolute; inset-inline: 0; top: 20px; height: 24px; pointer-events: none; }
+.tick { position: absolute; top: 0; width: 0; inset-inline-start: calc(8px + (100% - 16px) * var(--p) / 100); }
+.tick i { position: absolute; top: 0; inset-inline-start: -1px; width: 2px; height: 9px; background: var(--ink); }
+.tick em { position: absolute; top: 10px; font-style: normal; font-size: 12px; line-height: 1.2; white-space: nowrap; color: var(--muted); translate: calc(var(--dir) * 50%) 0; pointer-events: auto; }
+.tick.at-start em { translate: 0 0; inset-inline-start: -6px; }
+.tick.at-end em { translate: 0 0; inset-inline-end: -6px; }
+.tick.no-label em { display: none; }
+.tick.on em { color: var(--accent); font-weight: 700; }
+.tick.on i { width: 4px; inset-inline-start: -2px; background: var(--accent); }
+
+/* "Right now" chip, and the gentle flash when the chosen set changes ------------------------------------------ */
+.live-answer[hidden], .live-answer .changed[hidden] { display: none; }
+.live-answer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 16px 0 0; padding: 8px 12px; background: var(--accent-soft); border-inline-start: 3px solid var(--accent); border-radius: 6px; }
+.live-label { font-size: 13px; color: var(--muted); }
+.live-answer strong { font-size: 18px; }
+.live-answer .changed { font-size: 13px; font-weight: 600; color: var(--accent); }
+@keyframes dk-flash { from { box-shadow: 0 0 0 3px var(--accent); background: var(--accent-soft); } to { box-shadow: 0 0 0 0 transparent; background: var(--surface); } }
+
+/* Weight bar as a slider ------------------------------------------------------------------------------------------ */
+.timeline { cursor: pointer; }
+.timeline:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 8px; }
+
+/* Budget bar in the "Investigate first" card ------------------------------------------------------------------- */
+.budget-viz { display: flex; height: 34px; margin: 12px 0 2px; border-radius: 8px; overflow: hidden; outline: 1px solid var(--line); background: repeating-linear-gradient(135deg, var(--line) 0 6px, transparent 6px 12px); }
+.bseg { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 13px; color: var(--ink); background: var(--accent-soft); border-inline-start: 6px solid var(--pc, var(--accent)); border-inline-end: 2px solid var(--surface); }
+.bscale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.spare { margin: 6px 0 12px; color: var(--ok); font-weight: 600; }
+
+/* Prerequisite map ------------------------------------------------------------------------------------------- */
+.depmap-box { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+.depmap-scroll { overflow-x: auto; padding: 4px 0; }
+.depmap { display: block; flex: none; height: auto; overflow: visible; margin: 4px 0; }
+.dm-edge { fill: none; stroke: var(--muted); stroke-width: 1.8; }
+.dm-edge.is-hot { stroke: var(--accent); stroke-width: 3.2; }
+.dm-head { fill: var(--muted); }
+.dm-head.is-hot { fill: var(--accent); }
+.dm-node { cursor: default; outline: none; }
+.dm-node circle { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.dm-node.is-open circle { stroke-dasharray: 4 3; }
+.dm-node.is-chosen circle { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
+.dm-node.is-rel circle { stroke: var(--accent); stroke-width: 3.5; }
+.dm-node.is-hot circle { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4.5; stroke-dasharray: none; }
+.dm-node circle.dm-ring { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: none; opacity: 0; }
+.dm-node:focus-visible circle.dm-ring { opacity: 1; }
+.dm-node text { fill: var(--ink); font-size: 13px; font-weight: 700; dominant-baseline: central; }
+.dm-node .dm-badge { fill: var(--ok); stroke: var(--surface); stroke-width: 1.5; }
+.dm-node .dm-tick { fill: none; stroke: var(--surface); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dm-node .dm-badge-open { fill: var(--authored-bg); stroke: var(--c5); stroke-width: 1.5; stroke-dasharray: none; }
+.dm-node text.dm-q { fill: var(--authored-ink); font-size: 10px; text-anchor: middle; }
+.depmap-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 4px 0 6px; padding: 0; font-size: 13px; color: var(--muted); }
+.depmap-legend .ico { color: var(--accent); }
+
+/* "Why not this one?" ---------------------------------------------------------------------------------------- */
+.peek-body { margin-top: 8px; padding: 8px 10px; border-inline-start: 3px solid var(--accent); border-radius: 6px; background: var(--accent-soft); color: var(--ink); font-weight: 400; text-align: start; }
+.peek-body ul { list-style: none; margin: 6px 0; padding: 0; }
+.peek-body li { margin: 3px 0; }
+.peek-body .ico { color: var(--accent); }
+.peek-body p { margin: 6px 0 0; }
+
+/* Checks summary ----------------------------------------------------------------------------------------------- */
+.pass-line { margin: 0 0 8px; font-weight: 700; color: var(--ok); }
+.pass-line::before { content: "✔ "; }
+.pass-line.fail { color: var(--warn); }
+.pass-line.fail::before { content: "✖ "; }
+.pass-line:empty { display: none; }
+
+/* Toasts ------------------------------------------------------------------------------------------------------- */
+.toasts { position: fixed; inset-inline-start: 16px; bottom: 16px; width: fit-content; max-width: min(92vw, 420px); display: flex; flex-direction: column; gap: 8px; z-index: 20; pointer-events: none; }
+@media (max-width: 720px) { .toasts { bottom: 76px; } }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, .3); }
+.toast button.ghost { min-height: 32px; padding: 4px 12px; color: inherit; background: transparent; border: 1px solid currentColor; white-space: nowrap; }
+.toast :focus-visible { outline-color: var(--bg); }
+
+/* Print: the page becomes the decision brief --------------------------------------------------------------------- */
+.print-brief { display: none; }
+
+/* Deck touches (presentation.html) ----------------------------------------------------------------------------- */
+.deck .start-hint { margin-top: 24px; font-size: 18px; color: var(--muted); }
+.deck .tl-wrap { position: relative; padding: 46px 0 58px; }
+.deck .tl-wrap .timeline { margin: 0; }
+.deck .tl-marks { position: absolute; inset-inline: 0; top: 46px; height: 64px; pointer-events: none; }
+.deck .tl-marks .mark { position: absolute; top: 0; bottom: 0; width: 0; }
+.deck .tl-marks .mark::before { content: ""; position: absolute; top: -10px; bottom: -10px; inset-inline-start: -2px; width: 4px; background: #fff; box-shadow: 0 0 0 2px var(--ink); }
+.deck .tl-marks .mark span { position: absolute; font-size: 20px; font-weight: 700; white-space: nowrap; color: var(--ink); translate: calc(var(--dir) * 50%) 0; }
+.deck .tl-marks .flip span { bottom: calc(100% + 16px); }
+.deck .tl-marks .used::before { top: auto; height: 22px; bottom: -22px; width: 3px; inset-inline-start: -1.5px; background: var(--muted); box-shadow: none; }
+.deck .tl-marks .used span { top: calc(100% + 26px); font-size: 18px; font-weight: 600; color: var(--muted); }
+.deck .budget-scale .spare { margin: 0; color: var(--ok); font-weight: 600; }
+.deck .chip { display: inline-block; padding: 0 12px; margin-inline-end: 8px; border: 2px solid var(--line); border-radius: 8px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.deck .chip.del { color: var(--warn); border-color: var(--warn); }
+.deck .chip.add { color: var(--ok); border-color: var(--ok); }
+.deck .slide .pass-line { margin: 18px 0 0; font-size: 28px; }
+
+/* Motion, for readers who have not asked for less ------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .card.flash { animation: dk-flash 1.4s ease-out; }
+  .bseg { transition: width .45s cubic-bezier(.2, .8, .2, 1); }
+  .tick em, .tick i { transition: color .2s, background-color .2s; }
+  .toast { animation: dk-rise .25s ease-out; }
+  @keyframes dk-rise { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+
+  @keyframes dk-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+  @keyframes dk-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes dk-grow { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: none; } }
+  @keyframes dk-sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes dk-sweep-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes dk-slide { from { opacity: 0; translate: calc(var(--dir) * -18px) 0; } to { opacity: 1; translate: 0 0; } }
+
+  /* Slide 1: what comes first appears first. */
+  .deck .title-art .m-node, .deck .title-art .m-text { transform-box: fill-box; transform-origin: center; animation: dk-pop .45s ease-out both; }
+  .deck .title-art .m-node:nth-of-type(1), .deck .title-art .m-text:nth-of-type(1), .deck .title-art .m-node:nth-of-type(3), .deck .title-art .m-text:nth-of-type(3) { animation-delay: .1s; }
+  .deck .title-art .m-edge { animation: dk-fade .4s ease-out both; animation-delay: .55s; }
+  .deck .title-art .m-node:nth-of-type(2), .deck .title-art .m-text:nth-of-type(2), .deck .title-art .m-node:nth-of-type(4), .deck .title-art .m-text:nth-of-type(4) { animation-delay: .9s; }
+  .deck .title-art .m-node:nth-of-type(5), .deck .title-art .m-text:nth-of-type(5) { animation-delay: 1.25s; }
+  .deck .title-art .m-gate, .deck .title-art .m-label { animation: dk-fade .4s ease-out both; animation-delay: 1.4s; }
+  .deck .start-hint { animation: dk-fade .6s ease-out both; animation-delay: 1.9s; }
+
+  /* Slide 4: the chosen set's budget segments pop in one by one, then the runner-up's. */
+  .deck .budget-bar .seg { transform-origin: 0 50%; animation: dk-grow .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * .22s + .2s); }
+  html[dir="rtl"] .deck .budget-bar .seg { transform-origin: 100% 50%; }
+
+  /* Slide 5: the bands sweep in from the 0% end, then the flip point is marked. */
+  .deck .tl-wrap .timeline { animation: dk-sweep .9s ease-out both; }
+  html[dir="rtl"] .deck .tl-wrap .timeline { animation-name: dk-sweep-rtl; }
+  .deck .tl-marks .mark { animation: dk-fade .4s ease-out both; animation-delay: .9s; }
+
+  /* Slide 7: the checks tick in one by one; the sum-up follows. */
+  .deck #s7-checks li { animation: dk-slide .4s ease-out both; animation-delay: calc(var(--i, 0) * .28s + .15s); }
+  .deck .slide .pass-line { animation: dk-fade .5s ease-out both; animation-delay: calc(var(--i, 5) * .28s + .3s); }
+}
+
+@media print {
+  .toasts, #dk-announce, .deck .start-hint { display: none !important; }
+  .deck *, .deck *::before { animation: none !important; }
+  body.print-brief-on .page > *:not(.print-brief) { display: none !important; }
+  body.print-brief-on .print-brief { display: block; }
+  .print-brief h1 { font-size: 22px; margin: 0 0 4px; }
+  .print-brief h2 { font-size: 15px; margin: 16px 0 6px; break-after: avoid; }
+  .print-brief p, .print-brief li { font-size: 12px; line-height: 1.45; }
+  .print-brief ul { margin: 0; padding-inline-start: 20px; }
+  .print-brief li { break-inside: avoid; }
+  .print-brief table { font-size: 11.5px; break-inside: avoid; }
+  .print-brief th, .print-brief td { border: 1px solid #bbb; padding: 4px 6px; }
+}

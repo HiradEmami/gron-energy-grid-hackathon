@@ -1,0 +1,228 @@
+/* DON-Kompas simulation delight layer: styles. One idea runs through it: the compass settles.
+   Colours come from base.css (light and dark); societal value is always --c3 and readiness --c2, as in the score bars.
+   Direction is logical (inline-start/end) so right-to-left pages mirror; motion respects prefers-reduced-motion.
+   Keyframes are named sim-* because delight.css already owns the dk-* names. */
+:root {
+  --dk-ease: cubic-bezier(.2, .8, .2, 1);
+  --dk-spring: cubic-bezier(.34, 1.45, .5, 1);
+  --dk-ring: rgba(31, 94, 79, .28);
+  --dk-ring-strong: rgba(31, 94, 79, .5);
+  --dk-hover: rgba(31, 94, 79, .06);
+  --dk-select: rgba(31, 94, 79, .22);
+  --dk-thumb: rgba(90, 101, 96, .45);
+  --dk-chip-neutral: rgba(90, 101, 96, .16);
+  --dk-toast-tick: #86e3ad;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dk-ring: rgba(108, 196, 168, .35);
+    --dk-ring-strong: rgba(108, 196, 168, .6);
+    --dk-hover: rgba(108, 196, 168, .07);
+    --dk-select: rgba(108, 196, 168, .32);
+    --dk-thumb: rgba(155, 167, 161, .4);
+    --dk-chip-neutral: rgba(155, 167, 161, .18);
+    --dk-toast-tick: #1d6b3a;
+  }
+}
+
+/* The file path in the sources line has no break points; let it wrap so a 320 px screen never scrolls sideways. */
+.sources code { overflow-wrap: anywhere; }
+
+/* ---- 20. Tactile finish: selection colour, slim scrollbars, press-depth buttons, glowing focus, row tint ---- */
+::selection { background: var(--dk-select); }
+html { scrollbar-width: thin; scrollbar-color: var(--dk-thumb) transparent; }
+button:not(.dk-sticky), .button { transition: transform .14s var(--dk-ease), box-shadow .2s, background-color .2s, color .2s; }
+button:not(.dk-sticky):not(:disabled):hover, .button:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(20, 30, 25, .16); }
+button:not(.dk-sticky):not(:disabled):active, .button:active { transform: translateY(1px) scale(.97); box-shadow: none; }
+button.ghost:not(:disabled):hover, .button.ghost:hover { background: var(--accent-soft); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 5px var(--dk-ring); transition: box-shadow .2s; }
+input[type=number], input[type=text], input[type=search], select { transition: border-color .2s, box-shadow .2s; }
+input[type=number]:hover, input[type=text]:hover, input[type=search]:hover, select:hover { border-color: var(--accent); }
+input[type=range] { cursor: grab; }
+input[type=range]:focus-visible { border-radius: 99px; box-shadow: 0 0 0 4px var(--dk-ring); }
+input[type=range]:active { cursor: grabbing; }
+#packages tbody tr, #all tbody tr, #selected tbody tr { transition: background-color .2s, opacity .2s; }
+/* Package rows have their own hover highlight (delight.css); only the result tables get a reading tint. */
+#all tbody tr:hover td, #selected tbody tr:hover td { background: var(--dk-hover); }
+
+/* A gliding row is transformed, which would otherwise add a scrollbar to its scroll box for a moment. */
+.table-scroll { overflow-y: hidden; }
+
+/* ---- 1. The compass in the title ---- */
+.dk-compass { display: inline-block; width: 1.02em; height: 1.02em; vertical-align: -.12em; margin-inline-end: .3em; }
+.dk-compass svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.dk-c-ring { fill: var(--surface); stroke: var(--accent); stroke-width: 2.6; }
+.dk-c-tick { stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; }
+.dk-c-pole { stroke: var(--surface); stroke-width: 1; }
+.dk-c-r { fill: var(--c2); }
+.dk-c-s { fill: var(--c3); }
+.dk-needle { transform-box: view-box; transform-origin: 24px 24px; transform: rotate(var(--dk-angle, 0deg)); transition: transform .9s var(--dk-spring); }
+.dk-c-tip { fill: var(--accent); }
+.dk-c-tail { fill: var(--muted); opacity: .55; }
+.dk-c-pin { fill: var(--surface); stroke: var(--ink); stroke-width: 1.3; }
+.dk-spin .dk-needle { animation: sim-spin 1.5s cubic-bezier(.2, .9, .25, 1.08) both; }
+html[dir="rtl"] .dk-spin .dk-needle { animation-name: sim-spin-rtl; }
+@keyframes sim-spin { from { transform: rotate(-310deg); } }
+@keyframes sim-spin-rtl { from { transform: rotate(310deg); } }
+.dk-hero:hover .dk-needle { transition-duration: .5s; }
+
+/* ---- 2. Sticky decision bar ---- */
+.dk-sticky { position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 40; display: block; width: 100%; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--ink); font: inherit; text-align: start; cursor: pointer; box-shadow: 0 8px 22px rgba(20, 30, 25, .12); transform: translateY(-106%); visibility: hidden; transition: transform .4s var(--dk-ease), visibility 0s .4s; }
+.dk-sticky[hidden] { display: none; }
+.dk-sticky.dk-on { transform: none; visibility: visible; transition: transform .4s var(--dk-ease), visibility 0s; }
+@supports (background: color-mix(in srgb, red, blue)) {
+  .dk-sticky { background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+}
+.dk-sticky:focus-visible { outline-offset: -3px; }
+.dk-sticky-in { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; max-width: 1120px; margin: 0 auto; padding: 7px 16px; }
+.dk-sticky .dk-compass { flex: none; width: 28px; height: 28px; margin: 0; }
+.dk-sticky-set { font-size: 16px; font-weight: 700; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.dk-sticky-hours { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dk-sticky-meter { width: 64px; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.dk-sticky-meter i { display: block; height: 100%; border-radius: 99px; background: var(--accent); transition: width .45s var(--dk-ease); }
+.dk-sticky-weight { margin-inline-start: auto; padding: 2px 11px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 480px) { .dk-sticky-meter { display: none; } .dk-sticky-in { gap: 2px 10px; } }
+
+/* ---- 3 + 4. Timeline: needle marker and the lifted band ---- */
+#timeline .seg { transition: filter .3s; }
+#timeline.dk-has-on .seg:not(.dk-on) { filter: brightness(.8); }
+#timeline .seg.dk-on { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7); }
+#timeline .now { z-index: 3; border-radius: 3px; }
+#timeline .now::before { content: ""; position: absolute; top: -6px; inset-inline-start: 50%; width: 13px; height: 13px; margin-inline-start: -6.5px; border-radius: 50%; background: var(--ink); border: 2px solid var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+#timeline .now.dk-arrive::after { content: ""; position: absolute; top: -6px; inset-inline-start: 50%; width: 13px; height: 13px; margin-inline-start: -6.5px; border-radius: 50%; border: 2px solid var(--ink); pointer-events: none; animation: sim-ripple .95s ease-out both; }
+@keyframes sim-ripple { from { transform: scale(1); opacity: .65; } to { transform: scale(3.4); opacity: 0; } }
+#timeline .now span { margin-top: 4px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-variant-numeric: tabular-nums; box-shadow: var(--shadow); }
+#timeline .now[data-edge="start"] span { left: auto; inset-inline-start: -4px; transform: none; }
+#timeline .now[data-edge="end"] span { left: auto; inset-inline-start: auto; inset-inline-end: -4px; transform: none; }
+
+/* ---- 5. Weight split bar ---- */
+.dk-split { margin: 2px 0 6px; }
+.dk-split-bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--c2); }
+.dk-split-s { flex: none; background: var(--c3); border-radius: 99px; transition: width .4s var(--dk-ease); }
+.dk-split-key { display: flex; justify-content: space-between; gap: 10px; margin-top: 5px; color: var(--ink); font-size: 12px; white-space: nowrap; }
+.dk-split-key span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 6px; border-radius: 50%; }
+.dk-k-s::before { background: var(--c3); }
+.dk-k-r::before { background: var(--c2); }
+
+/* ---- 6. Value bubbles ---- */
+.dk-host { position: relative; }
+.dk-bubble { position: absolute; z-index: 6; padding: 4px 11px 5px; border-radius: 10px; background: var(--ink); color: var(--surface); font-size: 12px; line-height: 1.3; text-align: center; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, calc(-100% - 9px)) scale(.88); transform-origin: 50% 100%; box-shadow: 0 8px 20px rgba(0, 0, 0, .25); transition: opacity .16s, transform .24s var(--dk-spring), visibility 0s .24s; }
+.dk-bubble.dk-show { opacity: 1; visibility: visible; transform: translate(-50%, calc(-100% - 9px)) scale(1); transition-delay: 0s; }
+.dk-bubble b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
+.dk-bubble span { display: block; opacity: .85; }
+.dk-bubble::after { content: ""; position: absolute; top: 100%; left: calc(50% + var(--dk-nudge, 0px)); margin-left: -5px; border: 5px solid transparent; border-top-color: var(--ink); }
+
+/* ---- 7 + 8. The ranking: live rank numbers, gliding rows, "why it moved" chips ---- */
+#all tbody { counter-reset: dk-rank; }
+#all tbody tr[data-ids]:not(.infeasible) td:first-child::before { counter-increment: dk-rank; content: counter(dk-rank); display: inline-block; min-width: 1.9em; margin-inline-end: .6em; padding: 0 .4em; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; text-align: center; }
+html[lang="fa"] #all tbody tr[data-ids]:not(.infeasible) td:first-child::before { content: counter(dk-rank, persian); }
+.dk-gliding { background: var(--surface); }
+#all td.dk-moved::after { content: attr(data-dk-move); margin-inline-start: .65em; padding: 1px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; white-space: nowrap; animation: sim-chip-in .5s var(--dk-spring) both; }
+#all td.dk-up::after { background: var(--accent-soft); color: var(--accent); }
+#all td.dk-down::after { background: var(--dk-chip-neutral); color: var(--muted); }
+#all td.dk-new::after { background: var(--official-bg); color: var(--official-ink); }
+@keyframes sim-chip-in { from { opacity: 0; transform: scale(.4); } }
+tr.dk-flash td { animation: sim-glow 2.6s ease-out; }
+@keyframes sim-glow { from { background-color: var(--accent-soft); } to { background-color: transparent; } }
+
+/* ---- 9. The ladder: leading combinations, reordering live ---- */
+.dk-ladder { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.dk-ladder[hidden] { display: none; }
+.dk-ladder-title { margin: 0 0 8px; font-size: 14px; }
+.dk-ladder-list { position: relative; margin: 0; padding: 0; list-style: none; }
+.dk-lrow { position: relative; display: flex; align-items: center; gap: 10px; height: 32px; font-variant-numeric: tabular-nums; }
+.dk-lrow.dk-lenter { animation: sim-lenter .5s var(--dk-ease) both; }
+@keyframes sim-lenter { from { opacity: 0; transform: translateX(-10px); } }
+html[dir="rtl"] .dk-lrow.dk-lenter { animation-name: sim-lenter-rtl; }
+@keyframes sim-lenter-rtl { from { opacity: 0; transform: translateX(10px); } }
+.dk-lr { display: grid; flex: none; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--dk-chip-neutral); color: var(--muted); font-size: 11px; font-weight: 700; }
+.dk-lead .dk-lr { background: var(--accent); color: var(--accent-ink); }
+.dk-second .dk-lr { background: var(--accent-soft); color: var(--accent); }
+.dk-ll { display: block; flex: none; width: 8.4em; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.dk-lead .dk-ll { font-weight: 700; }
+.dk-lb { flex: 1 1 0; min-width: 36px; height: 10px; overflow: hidden; border-radius: 99px; background: var(--line); }
+.dk-lb i { display: block; height: 100%; border-radius: 99px; background: var(--muted); opacity: .55; }
+.dk-lead .dk-lb i { background: var(--accent); opacity: 1; }
+.dk-second .dk-lb i { background: var(--accent); opacity: .6; }
+.dk-ls { flex: none; width: 3.2em; font-size: 13px; font-weight: 600; text-align: end; }
+.dk-lx { position: relative; flex: none; width: 3.9em; text-align: end; }
+.dk-lg { color: var(--muted); font-size: 12px; }
+.dk-lm { position: absolute; inset-inline-end: 0; top: 50%; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-style: normal; font-weight: 700; white-space: nowrap; transform: translateY(-50%); animation: sim-chip-in .5s var(--dk-spring) both; }
+.dk-lm.dk-up { background: var(--accent-soft); color: var(--accent); }
+.dk-lm.dk-down { background: linear-gradient(var(--dk-chip-neutral), var(--dk-chip-neutral)), var(--surface); color: var(--muted); }
+.dk-lm.dk-new { background: var(--official-bg); color: var(--official-ink); }
+.dk-ladder-note { margin: 8px 0 0; }
+@media (max-width: 420px) { .dk-ll { width: 6.6em; } .dk-lx { width: 3.4em; } }
+
+/* ---- 10. "Why it changed" ---- */
+.dk-why { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0 0; padding: 7px 12px; border: 1px dashed var(--line); border-radius: 6px; font-size: 14px; transition: opacity .5s, transform .5s var(--dk-ease); }
+.dk-why[hidden] { display: none; }
+.dk-why.dk-fade { opacity: 0; transform: translateY(-4px); }
+.dk-why.dk-enter { animation: sim-drop .5s var(--dk-ease); }
+.dk-why-k { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.dk-why-chip { padding: 1px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: 12px; font-weight: 600; }
+.dk-why-chip.dk-in { color: var(--ok); }
+.dk-why-chip.dk-out { color: var(--muted); }
+@keyframes sim-drop { from { opacity: 0; transform: translateY(-10px); } }
+
+/* ---- 11 + 12. The leading set changes: new rows settle in, headings slide, bars glide ---- */
+#selected tr.dk-enter-row { animation: sim-row-in .6s var(--dk-ease) both; animation-delay: calc(var(--dk-i, 0) * 70ms); }
+#selected tr.dk-enter-row td { animation: sim-glow 2.8s ease-out; }
+@keyframes sim-row-in { from { opacity: 0; transform: translateY(10px); } }
+.dk-swap { display: inline-block; animation: sim-swap .55s var(--dk-ease); }
+html[dir="rtl"] .dk-swap { animation-name: sim-swap-rtl; }
+@keyframes sim-swap { from { opacity: 0; transform: translateX(-12px); } }
+@keyframes sim-swap-rtl { from { opacity: 0; transform: translateX(12px); } }
+
+/* ---- 13 + 19. The plan-fits moment on the budget bar, and toasts with a drawing check ---- */
+.budget-viz.dk-full { outline: 2px solid var(--accent); }
+.budget-viz.dk-pop { animation: sim-pop-ring 1.1s ease-out; }
+@keyframes sim-pop-ring { from { box-shadow: 0 0 0 0 var(--dk-ring-strong); } to { box-shadow: 0 0 0 10px transparent; } }
+.dk-tick { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dk-tick circle, .dk-tick path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sim-draw .6s ease-out forwards; }
+.dk-tick path { animation-delay: .28s; }
+.toast .dk-tick { color: var(--dk-toast-tick); }
+@keyframes sim-draw { to { stroke-dashoffset: 0; } }
+
+/* ---- 14 + 15. Package rows: plan membership, new rows ---- */
+#packages td:first-child { position: relative; padding-inline-start: 12px; }
+#packages tr.dk-inplan td:first-child::before, #packages tr.dk-held td:first-child::before { content: ""; position: absolute; inset-block: 6px; inset-inline-start: 0; width: 3px; border-radius: 3px; }
+#packages tr.dk-inplan td:first-child::before { background: var(--accent); }
+#packages tr.dk-held td:first-child::before { background: repeating-linear-gradient(180deg, var(--muted) 0 3px, transparent 3px 6px); }
+#packages td[data-dk-chip]::after { content: attr(data-dk-chip); display: block; margin-top: 2px; color: var(--accent); font-size: 10.5px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+#packages tr.dk-held td[data-dk-chip]::after { color: var(--muted); }
+#packages tr.dk-new-row { animation: sim-row-in .5s var(--dk-ease) both; }
+#packages tr.dk-new-row td { animation: sim-glow 1.9s ease-out; }
+
+/* ---- 16. Smooth disclosure ---- */
+details.more summary { display: flex; align-items: center; gap: 10px; list-style: none; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: ""; flex: none; width: 8px; height: 8px; margin-inline-start: 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .3s var(--dk-ease); }
+html[dir="rtl"] details.more summary::before { transform: rotate(135deg); }
+details.more[open] summary::before, html[dir="rtl"] details.more[open] summary::before { transform: rotate(45deg); }
+
+/* ---- 17 + 18. Cards rise in; checks tick in ---- */
+.dk-pre { opacity: 0; transform: translateY(16px); }
+.dk-rise { animation: sim-rise .75s var(--dk-ease) both; animation-delay: var(--dk-delay, 0ms); }
+@keyframes sim-rise { from { opacity: 0; transform: translateY(16px); } }
+.checks li::before { transform-origin: 50% 55%; }
+.checks.dk-play li::before, .checks li.dk-flip::before { animation: sim-pop .55s var(--dk-spring) both; }
+.checks.dk-play li:nth-child(2)::before { animation-delay: .1s; }
+.checks.dk-play li:nth-child(3)::before { animation-delay: .2s; }
+.checks.dk-play li:nth-child(4)::before { animation-delay: .3s; }
+.checks.dk-play li:nth-child(5)::before { animation-delay: .4s; }
+.checks.dk-play li:nth-child(6)::before { animation-delay: .5s; }
+@keyframes sim-pop { 0% { transform: scale(0) rotate(-25deg); } 60% { transform: scale(1.4) rotate(6deg); } 100% { transform: none; } }
+
+@media print {
+  .dk-sticky, .dk-bubble, .dk-why, .dk-ladder { display: none !important; }
+  .dk-pre { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="dk-"], [class*="dk-"]::before, [class*="dk-"]::after, tr.dk-flash td, tr.dk-enter-row td, tr.dk-new-row td, #packages td::after, #timeline .now::before { animation: none !important; transition: none !important; }
+  .dk-pre { opacity: 1; transform: none; }
+  .dk-sticky-meter i, .dk-lb i { transition: none !important; }
+  .dk-tick circle, .dk-tick path { stroke-dashoffset: 0; }
+  html { scroll-behavior: auto; }
+  button, .button, input, select, #packages tbody tr, #all tbody tr, #selected tbody tr { transition: none !important; }
+}

@@ -27,9 +27,16 @@ const SERVED = [
     [`/${idea}/presentation.js`, 'javascript'],
     [`/${idea}/data.js`, 'javascript'],
     [`/${idea}/strings.js`, 'javascript'],
+    [`/${idea}/delight.js`, 'javascript'],
+    [`/${idea}/delight.css`, 'text/css'],
+    [`/${idea}/sim-delight.js`, 'javascript'],
+    [`/${idea}/sim-delight.css`, 'text/css'],
+    [`/${idea}/sim-delight-2.js`, 'javascript'],
+    [`/${idea}/sim-delight-2.css`, 'text/css'],
   ]),
+  ['/don-kompas/share.js', 'javascript'],
 ];
-const WITHHELD = ['/build_data.py', '/tests/i18n.test.mjs', ...IDEAS.map(idea => `/${idea}/tests/model.test.mjs`)];
+const WITHHELD = ['/build_data.py', '/tests/i18n.test.mjs', ...IDEAS.map(idea => `/${idea}/tests/model.test.mjs`), '/buurtsynergie/tests/delight.test.mjs'];
 
 async function verify(port, label) {
   const base = `http://127.0.0.1:${port}${BASE}`;

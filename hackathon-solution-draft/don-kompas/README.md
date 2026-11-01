@@ -11,7 +11,8 @@ Track 5 · Choosing priorities. Which small set of work packages should a planni
   Published context: 43 Drenthe and Overijssel station records. Export a Markdown decision brief or JSON.
 - **Presentation:** [`presentation.html`](presentation.html), 10 slides with speaker notes.
 - **Model:** [`model.js`](model.js).
-- **Tests:** `node --test hackathon-solution-draft/don-kompas/tests/model.test.mjs`. They cover parity with the prep guide, exhaustive optimality, budget, prerequisites and open conditions, the exact 50% flip, tie rules, input validation including circular prerequisites, and exclusion reasons.
+- **Small details:** [`delight.js`](delight.js), [`delight.css`](delight.css) and [`share.js`](share.js) add the touches around the model without changing what it decides: flip-point ticks on the weight slider, a keyboard-operable weight bar, a prerequisite map that lights up what a package needs and which combinations contain it, a "Why not?" peek on every excluded combination, an undo for package edits, a share link that keeps the inputs in the URL hash, remembered inputs (never in the deck's embedded demo), a printable decision brief, and on the slides a staggered budget bar, a sweeping weight timeline and checks that tick in. Every sentence is in `strings.js` (`dk.delight.*`) in all four languages, and all motion is switched off for `prefers-reduced-motion: reduce`.
+- **Tests:** `node --test hackathon-solution-draft/don-kompas/tests/model.test.mjs hackathon-solution-draft/don-kompas/tests/share.test.mjs`. `share.test.mjs` covers the share-link format: round trips, and that anything the page did not write is rejected. They cover parity with the prep guide, exhaustive optimality, budget, prerequisites and open conditions, the exact 50% flip, tie rules, input validation including circular prerequisites, and exclusion reasons.
 
 ## Model
 

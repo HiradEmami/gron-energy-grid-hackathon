@@ -6,17 +6,21 @@
 <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
 <title data-i18n="dk.demo.title">DON-Kompas · solution draft</title>
 <link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="sim-delight.css">
+<link rel="stylesheet" href="sim-delight-2.css">
 <style>
   #packages input[type=text] { min-width: 150px; }
   #packages input[type=number] { width: 80px; }
-  .timeline { position: relative; display: flex; height: 38px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); margin: 10px 0 26px; }
+  .timeline { position: relative; margin: 30px 0 32px; }
+  .timeline .bands { display: flex; height: 38px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
   .timeline .seg { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 13px; min-width: 2px; white-space: nowrap; overflow: hidden; }
-  .timeline .now { position: absolute; top: -6px; bottom: -6px; width: 3px; background: var(--ink); }
+  .timeline .now { position: absolute; top: -6px; bottom: -6px; width: 3px; background: var(--ink); pointer-events: none; }
   .timeline .now span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: 12px; white-space: nowrap; color: var(--ink); }
   .bar { display: inline-block; height: 10px; border-radius: 3px; vertical-align: middle; }
   .bar.s { background: var(--c3); } .bar.r { background: var(--c2); }
   tr.chosen td { font-weight: 700; } tr.infeasible td { color: var(--muted); }
 </style>
+<link rel="stylesheet" href="delight.css">
 </head>
 <body>
 <main class="page">
@@ -32,17 +36,24 @@
     <h2 id="h-packages"><span data-i18n="dk.demo.h.packages">1. Work packages</span> <span class="badge authored" data-i18n="common.badge.authored">Authored</span></h2>
     <p class="note" data-i18n="dk.demo.packagesNote">Crew hours are planning effort, not hackathon time. Scores are 0–10 preferences, not euros, MW or legal priority. “Requires” lists packages that must be in the same set; an open condition keeps a package out unless you assume it resolved.</p>
     <div class="table-scroll"><table id="packages"></table></div>
-    <div class="actions"><button class="ghost" id="add" type="button" data-i18n="dk.demo.add">Add a package</button><button class="ghost" id="reset" type="button" data-i18n="dk.demo.reset">Reset to the example</button></div>
+    <div class="actions"><button class="ghost" id="add" type="button" data-i18n="dk.demo.add">Add a package</button><button class="ghost" id="reset" type="button" data-i18n="dk.demo.reset">Reset to the example</button><button class="ghost" id="undo" type="button" disabled data-i18n="dk.delight.undo">Undo last change</button></div>
     <div id="errors" class="warn-box" hidden></div>
+    <div class="depmap-box">
+      <p class="label" data-i18n="dk.delight.mapTitle">Prerequisites at a glance</p>
+      <div class="depmap-scroll"><svg id="depmap" class="depmap" role="group" aria-label="Prerequisites at a glance" data-i18n-attr="aria-label:dk.delight.mapTitle"></svg></div>
+      <ul id="depmap-legend" class="depmap-legend"></ul>
+      <p id="hot-note" class="note" data-i18n="dk.delight.hotHint">Hover over a package, or move focus to it, to see what it needs and which combinations contain it.</p>
+    </div>
   </section>
 
   <section class="card" aria-labelledby="h-lens">
     <h2 id="h-lens" data-i18n="dk.demo.h.lens">2. Planning lens</h2>
     <div class="grid controls">
       <div><label for="budget"><span data-i18n="dk.demo.budgetLabel">Crew-hours budget:</span> <output id="budget-out"></output></label><input id="budget" type="range" min="0" max="200" step="1" value="60"></div>
-      <div><label for="weight"><span data-i18n="dk.demo.weightLabel">Weight on societal value:</span> <output id="weight-out"></output></label><input id="weight" type="range" min="0" max="100" step="1" value="65"><span class="note" data-i18n="dk.demo.weightNote">The rest of the weight goes to readiness.</span></div>
+      <div><label for="weight"><span data-i18n="dk.demo.weightLabel">Weight on societal value:</span> <output id="weight-out"></output></label><div class="range-wrap"><input id="weight" type="range" min="0" max="100" step="1" value="65"><div id="weight-ticks" class="ticks" aria-hidden="true"></div></div><span class="note" data-i18n="dk.demo.weightNote">The rest of the weight goes to readiness.</span></div>
       <div><label><input id="open" type="checkbox"> <span data-i18n="dk.demo.openLabel">Assume open conditions are resolved</span></label><span class="note" data-i18n="dk.demo.openNote">Recorded in the export when ticked.</span></div>
     </div>
+    <p id="live-answer" class="live-answer" hidden><span class="live-label" data-i18n="dk.delight.live">Right now:</span> <strong id="live-set"></strong> <span class="note" id="live-meta"></span> <span class="changed" id="live-change" hidden></span></p>
   </section>
 
   <div id="results">
@@ -54,7 +65,8 @@
     <section class="card" aria-labelledby="h-change">
       <h2 id="h-change" data-i18n="dk.demo.h.change">3. What would change the choice</h2>
       <p class="note" data-i18n="dk.demo.changeNote">With this budget and these packages, the best set depends only on the weight. Each band shows which set wins across the full range; the line marks your current weight.</p>
-      <div id="timeline" class="timeline" role="img"></div>
+      <div id="timeline" class="timeline" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-label="Weight on societal value, shown against the sets that win" aria-describedby="timeline-hint segments" data-i18n-attr="aria-label:dk.delight.timelineLabel"></div>
+      <p id="timeline-hint" class="note" data-i18n="dk.delight.timelineHint">Click the bar or use the arrow keys to move the weight. Shift + arrow jumps to the next flip point.</p>
       <p id="segments"></p>
     </section>
 
@@ -76,7 +88,7 @@
   </section>
 
   <section class="grid two">
-    <div class="card"><h2 data-i18n="common.checks">Checks</h2><ul id="checks" class="checks"></ul></div>
+    <div class="card"><h2 data-i18n="common.checks">Checks</h2><p id="checks-summary" class="pass-line"></p><ul id="checks" class="checks"></ul></div>
     <div class="card"><h2 data-i18n="common.assumptions">Assumptions and limits</h2>
       <ul class="plain">
         <li data-i18n="dk.demo.assume.1">Packages, crew hours, scores and prerequisites are authored examples, confirmed only inside this demo. Replace them with operator-owned estimates.</li>
@@ -91,15 +103,25 @@
   <div class="actions">
     <button id="export-md" type="button" data-i18n="dk.demo.exportMd">Export the decision brief (Markdown)</button>
     <button id="export-json" class="ghost" type="button" data-i18n="dk.demo.exportJson">Export inputs and results (JSON)</button>
+    <button id="copy-link" class="ghost" type="button" data-i18n="dk.delight.copyLink">Copy link</button>
+    <button id="copy-brief" class="ghost" type="button" data-i18n="dk.delight.copyBrief">Copy the brief</button>
+    <button id="print-brief-btn" class="ghost" type="button" data-i18n="dk.delight.print">Print the brief</button>
     <a class="button ghost" href="presentation.html" data-i18n="common.openPresentation">Open the presentation</a>
   </div>
   <footer class="sources" id="sources"></footer>
+  <section id="print-brief" class="print-brief"></section>
 </main>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<div id="dk-announce" class="visually-hidden" role="status" aria-live="polite"></div>
 <script src="../shared/i18n.js"></script>
 <script src="../shared/chart.js"></script>
 <script src="strings.js"></script>
 <script src="data.js"></script>
 <script src="model.js"></script>
+<script src="share.js"></script>
 <script src="app.js"></script>
+<script src="delight.js"></script>
+<script src="sim-delight.js"></script>
+<script src="sim-delight-2.js"></script>
 </body>
 </html>
