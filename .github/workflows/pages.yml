@@ -1,7 +1,9 @@
 # Publishes the research suite as this repository's project site, https://<owner>.github.io/<repo>/
 # (here https://hirademami.github.io/gron-energy-grid-hackathon/). It deploys only this repository's
 # Pages environment and never touches the owner's user site (<owner>.github.io).
-# One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions". Until Pages is on (it needs a
+# public repository on the free plan), every run still passes the gate and assembles the site, then skips deployment
+# with a notice instead of failing.
 name: Publish to GitHub Pages
 
 on:
@@ -20,6 +22,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages-enabled: ${{ steps.pages.outputs.enabled }}
     steps:
       - uses: actions/checkout@v4
 
@@ -43,14 +50,30 @@ jobs:
       - name: Assemble the site
         run: node scripts/build_pages_site.mjs _site
 
-      - uses: actions/configure-pages@v5
+      # The Pages API answers 404 while Pages is off; then the run ends green with a notice and nothing is deployed.
+      - name: Check that GitHub Pages is on
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${GITHUB_REPOSITORY}/pages" > /dev/null 2>&1; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=GitHub Pages is off::The gate passed and the site was assembled, but nothing was deployed. Turn Pages on under Settings → Pages → Source: GitHub Actions, then re-run this workflow."
+          fi
 
-      - uses: actions/upload-pages-artifact@v3
+      - if: steps.pages.outputs.enabled == 'true'
+        uses: actions/configure-pages@v5
+
+      - if: steps.pages.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
     needs: build
+    if: needs.build.outputs.pages-enabled == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
