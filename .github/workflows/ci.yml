@@ -1,10 +1,14 @@
 name: Quality Gate & Reproducible Build
 
+# TEMPORARILY OFF on the owner's instruction (2026-11-02): nothing runs on push or pull request, and only the owner's
+# explicit word turns this back on. Verify locally with `npm run quality:gate`. To restore, replace `on:` below with:
+#   on:
+#     push:
+#       branches: [main, master]
+#     pull_request:
+#       branches: [main, master]
 on:
-  push:
-    branches: [main, master]
-  pull_request:
-    branches: [main, master]
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -26,3 +26,6 @@ Follow these workspace rules whenever modifying or auditing this repository:
      npm run quality:gate
      ```
    - All 12 quality gates (`QG-01` .. `QG-12`) must exit `0`.
+
+5. **GitHub Actions Are Temporarily Off:**
+   - On the owner's instruction (2026-11-02), [`ci.yml`](./.github/workflows/ci.yml) and [`pages.yml`](./.github/workflows/pages.yml) have no automatic triggers, so nothing runs on GitHub and nothing is published. Do not restore the triggers, run these workflows or add new ones until the owner explicitly says so. The local gate above stays mandatory.

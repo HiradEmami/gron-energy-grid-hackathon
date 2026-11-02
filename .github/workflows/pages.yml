@@ -6,9 +6,13 @@
 # with a notice instead of failing.
 name: Publish to GitHub Pages
 
+# TEMPORARILY OFF on the owner's instruction (2026-11-02): nothing runs or publishes on push, and only the owner's
+# explicit word turns this back on. To restore, replace `on:` below with:
+#   on:
+#     push:
+#       branches: [main]
+#     workflow_dispatch:
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
