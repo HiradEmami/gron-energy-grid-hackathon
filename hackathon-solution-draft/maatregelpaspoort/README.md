@@ -1,6 +1,6 @@
 # MaatregelPaspoort
 
-Track 2 · The right regional choice. An evidence passport for each Enexis HS/MS station: what the public investment plan says, what it cannot tell you, and the information to request before recommending a measure.
+Concept demo, first prepared for PowerUp Drenthe 2026 (Track 2 · The right regional choice). An evidence passport for each Enexis HS/MS station: what the public investment plan says, what it cannot tell you, and the information to request before recommending a measure.
 
 - **Demo:** [`index.html`](index.html). Choose any of the 119 stations and read its evidence card. Every value is shown as published, with its unit, status and source locator, and field definitions can be switched on. Read the generated warnings, then run the chronology counterexample, optionally with the station's own numbers. Build an investigation brief that keeps requested, in-hand and not-needed evidence apart, and export it as Markdown or JSON.
 - **Presentation:** [`presentation.html`](presentation.html), 12 slides with speaker notes.

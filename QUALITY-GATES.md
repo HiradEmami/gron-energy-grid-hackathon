@@ -34,7 +34,7 @@ npm run quality:gate
 # Run individual layers
 npm run validate        # Repository hygiene, JSON Schemas, links & SHA-256 provenance
 npm run test:python     # Python topology, DistFlow, CLI, 8-gate adversarial suite, fact-check evidence, review aggregation & PDF math
-npm run test:node       # Node.js headless DOM/VM suite, prep-guide model tests + live Node/Python HTTP server E2E
+npm run test:node       # Node.js headless DOM/VM suite, idea-guide model tests + live Node/Python HTTP server E2E
 
 # Optional online check: verify HTTP 200 status across all 105 external primary-source URLs
 npm run test:live-urls
@@ -46,5 +46,5 @@ The layout and interaction scripts [`tests/ui_*.js`](./tests) and [`hackathon-id
 
 1. Start the local server with `npm start`; the `tests/ui_*.js` scripts load pages from `http://127.0.0.1:8765`.
 2. From `tests/`, run `playwright-cli run-code --filename=<script>.js`.
-3. For the preparation guide, open it in a Playwright CLI session first, then run `playwright-cli -s=prep run-code --filename=browser-check.js` from `hackathon-idea-prep/tests/`. It saves screenshots to `hackathon-idea-prep/qa/`.
+3. For the idea guide, open it in a Playwright CLI session first, then run `playwright-cli -s=prep run-code --filename=browser-check.js` from `hackathon-idea-prep/tests/`. It saves screenshots to `hackathon-idea-prep/qa/`.
 4. If the CLI writes snapshot files into the repository, run `npm run build` afterwards to normalize their line endings.

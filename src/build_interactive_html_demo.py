@@ -1208,8 +1208,8 @@ def build_html() -> None:
     <a href="pages/grid_congestion_nl.html">Network Congestion &amp; Top-5 Solutions</a> &bull;
     <a href="pages/energy_market_nl.html">NL Energy Market &amp; EDSN</a> &bull;
     <a href="pages/grid_congestion_3d.html">3D Substation Twin</a> &bull;
-    <a href="hackathon-idea-prep.html">Hackathon Prep</a> &bull;
-    <a href="hackathon-solution-draft/index.html">Solution Drafts</a> &bull;
+    <a href="hackathon-idea-prep.html">Idea guide</a> &bull;
+    <a href="hackathon-solution-draft/index.html">Concept demos</a> &bull;
     <a href="docs/Enexis_Grid_Congestion_Technical_Report.md">Technical Monograph</a>
   </footer>
 

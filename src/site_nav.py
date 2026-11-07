@@ -2,9 +2,9 @@
 
 This is the single source of truth for what the site contains and in which order a reader meets it.
 `src/site_nav_ui.py` renders the header, the "All pages" menu and the "Next in the story" card from it;
-the research builders, the prep guide build and the static solution drafts all use the same data, so a
+the research builders, the idea guide build and the static solution drafts all use the same data, so a
 page is named the same way everywhere. Labels exist in English, Dutch, Farsi and Mexican Spanish:
-research pages use en / nl / en-nl, the prep guide is English only, and the solution drafts use all four.
+research pages use en / nl / en-nl, the idea guide is English only, and the solution drafts use all four.
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ BRAND = {"en": "Grid Congestion NL", "nl": "Netcongestie NL", "fa": "تراکم 
 # Three numbered chapters tell the story; the Library sits beside them and is where readers check sources.
 CHAPTERS = (
     {"id": "research", "order": 1, "label": {"en": "Research", "nl": "Onderzoek", "fa": "پژوهش", "es-MX": "Investigación"}},
-    {"id": "prep", "order": 2, "label": {"en": "Prep", "nl": "Voorbereiding", "fa": "آمادگی", "es-MX": "Preparación"}},
+    {"id": "prep", "order": 2, "label": {"en": "Ideas", "nl": "Ideeën", "fa": "ایده‌ها", "es-MX": "Ideas"}},
     {"id": "solutions", "order": 3, "label": {"en": "Solutions", "nl": "Oplossingen", "fa": "راه‌حل‌ها", "es-MX": "Soluciones"}},
     {"id": "library", "order": 4, "label": {"en": "Library", "nl": "Bibliotheek", "fa": "کتابخانه", "es-MX": "Biblioteca"}},
 )
@@ -63,10 +63,10 @@ PAGES = (
                 "es-MX": "Qué se puede hacer: cuánto cuesta la congestión y cinco líneas que la alivian."}},
     {"id": "prep.powerup", "chapter": "prep", "href": "pages/powerup_drenthe.html", "next": "prep.ideas",
      "label": {"en": "PowerUp Drenthe 2026", "nl": "PowerUp Drenthe 2026", "fa": "PowerUp Drenthe 2026", "es-MX": "PowerUp Drenthe 2026"},
-     "teaser": {"en": "The challenge: the PowerUp Drenthe hackathon, its five tracks and the regional context.",
-                "nl": "De uitdaging: de PowerUp Drenthe-hackathon, de vijf tracks en de regionale context.",
-                "fa": "چالش: هکاتون PowerUp Drenthe، پنج مسیر آن و زمینهٔ منطقه‌ای.",
-                "es-MX": "El reto: el hackatón PowerUp Drenthe, sus cinco tracks y el contexto regional."}},
+     "teaser": {"en": "Where the questions came from: the PowerUp Drenthe 2026 hackathon's five tracks and the regional context.",
+                "nl": "Waar de vragen vandaan komen: de vijf tracks van de PowerUp Drenthe 2026-hackathon en de regionale context.",
+                "fa": "سرچشمهٔ پرسش‌ها: پنج مسیر هکاتون PowerUp Drenthe 2026 و زمینهٔ منطقه‌ای.",
+                "es-MX": "De dónde salieron las preguntas: los cinco tracks del hackatón PowerUp Drenthe 2026 y el contexto regional."}},
     {"id": "prep.ideas", "chapter": "prep", "href": "pages/hackathon_winning_ideas.html", "next": "prep.guide",
      "label": {"en": "Ideas compared", "nl": "Ideeën vergeleken", "fa": "مقایسهٔ ایده‌ها", "es-MX": "Ideas comparadas"},
      "teaser": {"en": "Ten ideas, weighed by three separate review panels whose votes are never pooled.",
@@ -74,7 +74,7 @@ PAGES = (
                 "fa": "ده ایده، سنجیده‌شده توسط سه هیئت بررسی جداگانه که آرایشان هرگز با هم جمع نمی‌شود.",
                 "es-MX": "Diez ideas, evaluadas por tres paneles de revisión independientes cuyos votos nunca se suman."}},
     {"id": "prep.guide", "chapter": "prep", "href": "hackathon-idea-prep.html", "next": "solutions.overview",
-     "label": {"en": "Prep guide", "nl": "Voorbereidingsgids", "fa": "راهنمای آمادگی", "es-MX": "Guía de preparación"},
+     "label": {"en": "Idea guide", "nl": "Ideeëngids", "fa": "راهنمای ایده‌ها", "es-MX": "Guía de ideas"},
      "langs": ("en",),
      "teaser": {"en": "The shortlisted three in depth: data, demo plan, pitch and open questions.",
                 "nl": "De drie ideeën van de shortlist in detail: data, demoplan, pitch en open vragen.",

@@ -272,7 +272,7 @@
   $('export-json').addEventListener('click', () => {
     const r = result;
     D.download('buurtsynergie-result.json', JSON.stringify({
-      draft: 'BuurtSynergie solution draft', exported: new Date().toISOString(), inputs,
+      draft: 'BuurtSynergie concept demo', exported: new Date().toISOString(), inputs,
       assumptions: ['Authored or uploaded profiles; not validated measurements.', 'Assumed limit; no capacity or contract.', 'This day is assumed to set the month\'s kW max.', 'No tariff supplied; rate entered by the user.', 'Allocation rules are conventions.'],
       results: { names: r.names, peak_kw: r.peak, peak_time: r.peakTime, original_peak_kw: r.originalPeak, excess_kwh: r.excessKwh, exceedance_hours: r.exceedanceHours, diversity_before_kw: r.diversityOriginal, moved_kwh: r.movedKwh, flex: r.flex, rate_eur_per_kw_month: r.rate, total_cents: r.totalCents, separate_cents: r.separateCents, allocation: r.allocation, energy_kwh: r.energyAfter },
       profiles_kw: { before: r.base, after: r.current },

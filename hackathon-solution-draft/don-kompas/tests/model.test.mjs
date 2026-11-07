@@ -5,7 +5,7 @@ import '../model.js';
 const M = globalThis.DonModel;
 const ids = r => r.best.ids.join('+');
 
-test('matches the prep guide: at 60 crew hours, 25% selects A+C+D and 65% selects A+B+C', () => {
+test('matches the idea guide: at 60 crew hours, 25% selects A+C+D and 65% selects A+B+C', () => {
   assert.equal(ids(M.evaluate({ weight: 25 })), 'A+C+D');
   assert.equal(ids(M.evaluate({ weight: 65 })), 'A+B+C');
   assert.equal(M.evaluate().considered, 32);

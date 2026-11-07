@@ -29,7 +29,7 @@ flowchart LR
     end
 
     subgraph DeliveryLayer["4. Self-Contained Artifacts & Interfaces"]
-        UI["index.html + 7 pages/*.html + prep guide + widget<br/>Zero-CDN Strict-CSP Interactive Suite"]
+        UI["index.html + 7 pages/*.html + idea guide + widget<br/>Zero-CDN Strict-CSP Interactive Suite"]
         DOCS["docs/*.md + reading_series/01..07 (.md & .pdf)<br/>28 Vector SVG Plates (77 A4 Pages)"]
         CLI["scripts/cli.py<br/>Terminal Query & Simulation CLI"]
         SRV["scripts/dev_server.mjs & server.py<br/>127.0.0.1 Hardened HTTP + JSON API"]

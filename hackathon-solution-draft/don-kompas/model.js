@@ -7,8 +7,8 @@
   const IDS = 'ABCDEFGH'.split('');
   const sum = xs => xs.reduce((a, b) => a + b, 0);
 
-  // Authored examples, identical to the prep guide's worked example. Hours are planning crew effort, not
-  // hackathon time; scores are 0-10 preferences, not euros, MW or legal priority.
+  // Authored examples, identical to the idea guide's worked example. Hours are planning crew effort;
+  // scores are 0-10 preferences, not euros, MW or legal priority.
   const EXAMPLE = Object.freeze([
     { id: 'A', name: 'Evidence review', hours: 12, social: 3, ready: 9, requires: [], open: false },
     { id: 'B', name: 'Depot flexibility study', hours: 28, social: 9, ready: 5, requires: ['A'], open: false },

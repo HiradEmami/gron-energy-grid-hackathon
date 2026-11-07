@@ -1,6 +1,6 @@
 # Enexis Netbeheer Distribution Grid Congestion Research & Interactive GIS Suite (`v2.2.0`)
 
-An educational research and interactive GIS suite for Dutch grid congestion, with 119 station records, 20 illustrative industrial clusters, engineering models, eight offline pages, a hackathon preparation guide and seven reading volumes.
+**Dutch grid congestion: research and three solution concepts.** An educational research and interactive GIS suite for Dutch grid congestion, with 119 station records, 20 illustrative industrial clusters, engineering models, eight offline pages, an idea guide with three solution concepts (each with a concept demo) and seven reading volumes. The ideas were first prepared for the PowerUp Drenthe 2026 hackathon (12–13 November 2026).
 
 **Fact check completed 30 October 2026:** read the [findings, corrections and remaining evidence limits](./docs/fact-check/FINAL_REPORT.md). The review covers 76 compound ledger entries and reconciles 1,900 planning-table fields. Industrial estimates, historical postcode snapshots, market shares and simulated outcomes have different evidence limits; source links and passing software tests do not establish factual accuracy by themselves.
 
@@ -11,7 +11,7 @@ An educational research and interactive GIS suite for Dutch grid congestion, wit
 ```text
 gron-energy-grid-hackathon/
 ├── index.html                        # Root 10-tab interactive GIS, AC DistFlow, Market & Congestion suite
-├── hackathon-idea-prep.html          # Generated hackathon preparation guide; the only other root HTML file
+├── hackathon-idea-prep.html          # Generated idea guide; the only other root HTML file
 ├── pages/                            # Organized standalone interactive pages, Bento Dashboard & 3D Twin
 │   ├── start.html                    # Standalone flagship Hero starting page & 12-province portal (/start)
 │   ├── congestion_scale_dashboard.html # Standalone Congestion Cost & Scale Bento Dashboard (/dashboard)
@@ -28,7 +28,7 @@ gron-energy-grid-hackathon/
 │   ├── data/                         # Copied panel votes, three-station extract & source hashes
 │   ├── tests/                        # models.test.mjs (in the gate) & browser-check.js (Playwright CLI)
 │   └── qa/                           # Browser review notes & screenshots
-├── hackathon-solution-draft/         # Three runnable solution drafts with HTML presentations, in EN/NL/FA/ES-MX (see its README)
+├── hackathon-solution-draft/         # Three runnable concept demos with HTML presentations, in EN/NL/FA/ES-MX (see its README)
 │   ├── buurtsynergie/                # Track 3: shared limit, flexible load & kW-max charge split
 │   ├── don-kompas/                   # Track 5: work-package selection & exact break-even weights
 │   └── maatregelpaspoort/            # Track 2: station evidence cards & investigation brief
@@ -175,7 +175,7 @@ node scripts/build_pages_site.mjs
 
 **Temporarily off (owner's instruction, 2 November 2026):** both GitHub workflows have no automatic triggers, so nothing runs on GitHub and nothing is published until the owner says otherwise. Run `npm run quality:gate` locally. The rest of this section describes the set-up when they are on.
 
-[`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes the suite as this repository's project site, `https://<owner>.github.io/<repo>/`, on every push to `main`. It runs `npm run quality:gate` first and publishes nothing if the gate fails. The site holds what the local servers serve (`index.html`, `hackathon-idea-prep.html`, `pages/`, `assets/`, `data/`, `docs/`, `schemas/`, `hackathon-idea-prep/`, `hackathon-solution-draft/`), without code or tests. Every page shares one navigation in story order: **1 Research** (Start here, 3D grid model, Cost & scale, Grid atlas, Energy market, Costs & top-5 solutions), **2 Prep** (PowerUp Drenthe 2026, Ideas compared, Prep guide), **3 Solutions** (the three demos with their pitch decks) and the **Library** ([`pages/library.html`](./pages/library.html)), which lists every document, dataset and figure and links rendered web versions of the Markdown documents (`pages/read/`), because GitHub Pages serves Markdown as raw text. Each page ends with a "Next in the story" card; the structure and labels live in [`src/site_nav.py`](./src/site_nav.py). The site publishes Energiegebiedsprofielen data, whose terms do not allow links to grid operators or the data portal without permission, so every page names those sources instead of linking them; the single host list is [`src/link_policy.py`](./src/link_policy.py), and `tests/test_link_policy.py` fails the gate if such a link returns. One-time setup: **Settings → Pages → Source: GitHub Actions**. A private repository needs a paid plan for Pages, and the published site is public either way.
+[`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes the suite as this repository's project site, `https://<owner>.github.io/<repo>/`, on every push to `main`. It runs `npm run quality:gate` first and publishes nothing if the gate fails. The site holds what the local servers serve (`index.html`, `hackathon-idea-prep.html`, `pages/`, `assets/`, `data/`, `docs/`, `schemas/`, `hackathon-idea-prep/`, `hackathon-solution-draft/`), without code or tests. Every page shares one navigation in story order: **1 Research** (Start here, 3D grid model, Cost & scale, Grid atlas, Energy market, Costs & top-5 solutions), **2 Ideas** (PowerUp Drenthe 2026, Ideas compared, Idea guide), **3 Solutions** (the three demos with their pitch decks) and the **Library** ([`pages/library.html`](./pages/library.html)), which lists every document, dataset and figure and links rendered web versions of the Markdown documents (`pages/read/`), because GitHub Pages serves Markdown as raw text. Each page ends with a "Next in the story" card; the structure and labels live in [`src/site_nav.py`](./src/site_nav.py). The site publishes Energiegebiedsprofielen data, whose terms do not allow links to grid operators or the data portal without permission, so every page names those sources instead of linking them; the single host list is [`src/link_policy.py`](./src/link_policy.py), and `tests/test_link_policy.py` fails the gate if such a link returns. One-time setup: **Settings → Pages → Source: GitHub Actions**. A private repository needs a paid plan for Pages, and the published site is public either way.
 
 ---
 
@@ -205,8 +205,8 @@ node scripts/build_pages_site.mjs
    - **Volume 06 — Solutions Compendium: Benchmarks, MCDA Top-5 & 33 Interventions:** [`Markdown`](./docs/reading_series/06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.md) · [`Matching PDF`](./docs/reading_series/06_Solutions_Compendium_Contracts_Energy_Hubs_and_GOPACS.pdf) *(6-country peer benchmarks, MCDA Top-5 portfolio & $\le 52\%$ non-copper ceiling, 12 NL verdicts, TDTR/Blokstroom/Spitsstrook, GTO hubs, GOPACS IDCONS & all 33 interventions)*
    - **Volume 07 — Data Governance, Schemas, Evidence Review & Trilingual Glossary:** [`Markdown`](./docs/reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.md) · [`Matching PDF`](./docs/reading_series/07_Data_Governance_65_Column_Schema_Audit_and_Glossary.pdf) *(data lineage, disclosure limits, 12 software quality gates, 8 JSON schemas, 76 compound claim dispositions and glossary)*
 
-5. **[Hackathon Preparation Guide (`hackathon-idea-prep.html`)](./hackathon-idea-prep.html)** & **[Hackathon Idea Review](./docs/fact-check/hackathon/FINAL_REPORT.md)**
-   - Offline four-tab guide for the PowerUp Drenthe hackathon (12–13 November 2026): BuurtSynergie (`WIN-03`), DON-Kompas (`WIN-01`), MaatregelPaspoort (`WIN-04`) and references, with worked examples and their stated limits. Rebuild only the guide with `python -B hackathon-idea-prep/build.py`; see [`hackathon-idea-prep/README.md`](./hackathon-idea-prep/README.md).
+5. **[Idea Guide (`hackathon-idea-prep.html`)](./hackathon-idea-prep.html)** & **[Hackathon Idea Review](./docs/fact-check/hackathon/FINAL_REPORT.md)**
+   - Offline four-tab guide to three ideas first prepared for the PowerUp Drenthe hackathon (12–13 November 2026): BuurtSynergie (`WIN-03`), DON-Kompas (`WIN-01`), MaatregelPaspoort (`WIN-04`) and references, with worked examples and their stated limits. Rebuild only the guide with `python -B hackathon-idea-prep/build.py`; see [`hackathon-idea-prep/README.md`](./hackathon-idea-prep/README.md).
    - Three reviewer panels stay separate and are never pooled: Astra (3 reviewers), [Argon](./docs/fact-check/hackathon/argon/FINAL_REPORT.md) (4) and [Fable](./docs/fact-check/hackathon/fable/PANEL_REPORT.md) (1). All three rank BuurtSynergie first. Confidence is ordinal certainty in a recommendation, not a winning probability.
 
 ---

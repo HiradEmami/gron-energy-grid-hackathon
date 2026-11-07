@@ -2508,7 +2508,7 @@ def build_starting_page() -> Path:
         <a href="energy_market_nl.html" data-i18n="navMarketTop">EDSN &amp; Market</a>
         <a href="grid_congestion_nl.html" data-i18n="navCongestionTop">Congestion &amp; Top-5</a>
         <a href="powerup_drenthe.html">PowerUp Drenthe &apos;26</a>
-        <a href="hackathon_winning_ideas.html">Winning Ideas (10)</a>
+        <a href="hackathon_winning_ideas.html">Ideas (10)</a>
       </div>
 
       <div class="omnibox-wrap" style="max-width:250px;">
@@ -2656,14 +2656,14 @@ def build_starting_page() -> Path:
               <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="M11 2.5L4.5 11h5l-1 6.5L15.5 9h-5l.5-6.5z" stroke-linejoin="round" />
               </svg>
-              <span>PowerUp Drenthe &apos;26 (5 Tracks)</span>
+              <span>PowerUp Drenthe challenge (5 tracks)</span>
             </a>
 
             <a href="hackathon_winning_ideas.html" id="start-cta-winning-ideas" class="cta-secondary-lg">
               <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <polygon points="10,2 12.4,7.2 18,7.9 13.8,11.8 14.9,17.4 10,14.6 5.1,17.4 6.2,11.8 2,7.9 7.6,7.2" stroke-linejoin="round" />
               </svg>
-              <span>10 Winning Hackathon Ideas</span>
+              <span>10 ideas compared</span>
             </a>
           </div>
 

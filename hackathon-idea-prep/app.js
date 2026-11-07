@@ -20,7 +20,7 @@
       $(`#panel-${tab.dataset.tab}`).hidden = !selected;
       if (selected && focus) tab.focus({ preventScroll: true });
     }
-    document.title = `${$(`#tab-${slug} > span:last-child`).firstChild.textContent} · Hackathon Idea Prep`;
+    document.title = `${$(`#tab-${slug} > span:last-child`).firstChild.textContent} · Idea guide`;
     if (slug === 'buurtsynergie' && hub) $('#hub-chart').innerHTML = chart(hub);
   }
   function route({ focus = false } = {}) {
@@ -152,7 +152,7 @@
   $('#station-select').addEventListener('change', updateStation);
 
   function makeExport(slug) {
-    const common = { guide: 'Hackathon Idea Prep', idea: slug, evidence_date: data.review.review_date, source_provenance: 'hackathon-idea-prep/data/provenance.json', limitation: 'Preparation example; no operational approval, guaranteed savings or winning probability.' };
+    const common = { guide: 'Idea guide', idea: slug, evidence_date: data.review.review_date, source_provenance: 'hackathon-idea-prep/data/provenance.json', limitation: 'Worked example; no operational approval, guaranteed savings or winning probability.' };
     if (slug === 'buurtsynergie') return { ...common, scenario: $('#hub-scenario').value, shift_percent: Number($('#hub-shift').disabled ? 0 : $('#hub-shift').value), step_hours: 0.25, rate_eur_per_kw_month: hub.rate, result: hub };
     if (slug === 'don-kompas') return { ...common, result: plan };
     return { ...common, station: selectedStation(), source: 'S03 / IP2026; data/stations.json', requested_evidence: $$('input[name="investigation"]:checked').map(input => ({ key: input.value, request: input.parentElement.textContent.trim(), status: 'requested; not obtained' })), next_step: 'Obtain and validate the requested evidence before recommending a technology.', chronology_counterexample: { synthetic: true, case_a: { events: 250, hours_each: 4, mw: 1, mwh: 1000 }, case_b: { events: 1, hours_each: 1000, mw: 1, mwh: 1000 } } };

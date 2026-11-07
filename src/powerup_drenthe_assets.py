@@ -93,9 +93,9 @@ EVENT_METADATA: dict[str, Any] = {'event_name': 'PowerUp Drenthe — Netcongesti
                    'team and public YouTube viewing. Clock times, owner mapping, formal rubric, submission format '
                    'and pre-existing-work/AI eligibility are not established by inspected sources. Source review: '
                    'docs/fact-check/hackathon/requirements.md.',
- 'format': '30-hour online hackathon, 12-13 November 2026; detailed broadcast timetable requires confirmation',
+ 'format': '30-hour online hackathon, 12-13 November 2026; detailed broadcast timetable not confirmed on 30 October 2026',
  'ip_policy': 'The official FAQ says teams retain their solution IP. Eligibility of pre-existing code and AI use '
-              'remains unverified.',
+              'was not verified in the sources checked on 30 October 2026.',
  'total_cash_prizes_eur': 3250,
  'weighted_repo_coverage_pct': None,
  'prizes': [{'id': 'PRZ-01', 'eur': 1000, 'label_nl': 'Overall Winnaar', 'label_en': 'Overall Winner'},
@@ -171,11 +171,11 @@ CHALLENGE_TRACKS: list[dict[str, Any]] = [{'id': 'TRK-01',
   'covered_evidence_ennl': 'The repository provides educational network and heat scenarios, not an operational '
                            'future-grid design.',
   'gap_delta_nl': 'Voorgestelde toepassing, geen officiële detailopdracht. Kies één klein prototype, toon '
-                  'ontbrekende gegevens en bevestig de briefing bij de organisator.',
+                  'ontbrekende gegevens.',
   'gap_delta_en': 'Suggested application, not an official detailed brief. Choose one small prototype, expose '
-                  'missing inputs and confirm the challenge briefing with the organizer.',
+                  'missing inputs.',
   'gap_delta_ennl': 'Suggested application, not an official detailed brief. Choose one small prototype, expose '
-                    'missing inputs and confirm the challenge briefing with the organizer.',
+                    'missing inputs.',
   'criteria_scores': {'bottleneck': None, 'architecture': None, 'impact': None},
   'repo_links': [{'label': 'Tab 02: AC DistFlow Solver', 'href': '../index.html?tab=tab-network'},
                  {'label': 'NL Energy Market & EDSN', 'href': 'energy_market_nl.html'},
@@ -202,11 +202,11 @@ CHALLENGE_TRACKS: list[dict[str, Any]] = [{'id': 'TRK-01',
   'covered_evidence_ennl': 'Published planning fields for 119 station records are available. The map is not a '
                            'complete electrical network model.',
   'gap_delta_nl': 'Voorgestelde toepassing, geen officiële detailopdracht. Kies één klein prototype, toon '
-                  'ontbrekende gegevens en bevestig de briefing bij de organisator.',
+                  'ontbrekende gegevens.',
   'gap_delta_en': 'Suggested application, not an official detailed brief. Choose one small prototype, expose '
-                  'missing inputs and confirm the challenge briefing with the organizer.',
+                  'missing inputs.',
   'gap_delta_ennl': 'Suggested application, not an official detailed brief. Choose one small prototype, expose '
-                    'missing inputs and confirm the challenge briefing with the organizer.',
+                    'missing inputs.',
   'criteria_scores': {'bottleneck': None, 'architecture': None, 'impact': None},
   'repo_links': [{'label': 'Tab 01: 119-Station GIS Atlas', 'href': '../index.html?tab=tab-map'},
                  {'label': 'Congestion & Top-5 Simulators', 'href': 'grid_congestion_nl.html'},
@@ -232,11 +232,11 @@ CHALLENGE_TRACKS: list[dict[str, Any]] = [{'id': 'TRK-01',
   'covered_evidence_ennl': 'Company loads are authored estimates. A demonstration can use synthetic hourly '
                            'profiles; a real GTO requires separate agreements.',
   'gap_delta_nl': 'Voorgestelde toepassing, geen officiële detailopdracht. Kies één klein prototype, toon '
-                  'ontbrekende gegevens en bevestig de briefing bij de organisator.',
+                  'ontbrekende gegevens.',
   'gap_delta_en': 'Suggested application, not an official detailed brief. Choose one small prototype, expose '
-                  'missing inputs and confirm the challenge briefing with the organizer.',
+                  'missing inputs.',
   'gap_delta_ennl': 'Suggested application, not an official detailed brief. Choose one small prototype, expose '
-                    'missing inputs and confirm the challenge briefing with the organizer.',
+                    'missing inputs.',
   'criteria_scores': {'bottleneck': None, 'architecture': None, 'impact': None},
   'repo_links': [{'label': '3D Substation & Hub Twin', 'href': 'grid_congestion_3d.html'},
                  {'label': 'Tab 03: 20 Industrial Clusters', 'href': '../index.html?tab=tab-contributors'},
@@ -262,11 +262,11 @@ CHALLENGE_TRACKS: list[dict[str, Any]] = [{'id': 'TRK-01',
   'covered_evidence_ennl': 'Public map layers can help compare alternatives. Permitting, acoustics, ecology and '
                            'nitrogen require their own data and assessments.',
   'gap_delta_nl': 'Voorgestelde toepassing, geen officiële detailopdracht. Kies één klein prototype, toon '
-                  'ontbrekende gegevens en bevestig de briefing bij de organisator.',
+                  'ontbrekende gegevens.',
   'gap_delta_en': 'Suggested application, not an official detailed brief. Choose one small prototype, expose '
-                  'missing inputs and confirm the challenge briefing with the organizer.',
+                  'missing inputs.',
   'gap_delta_ennl': 'Suggested application, not an official detailed brief. Choose one small prototype, expose '
-                    'missing inputs and confirm the challenge briefing with the organizer.',
+                    'missing inputs.',
   'criteria_scores': {'bottleneck': None, 'architecture': None, 'impact': None},
   'repo_links': [{'label': 'Starting Portal: 12-Prov Map', 'href': 'start.html'},
                  {'label': 'Vol 01 PDF: Permitting & Cliff',
@@ -290,11 +290,11 @@ CHALLENGE_TRACKS: list[dict[str, Any]] = [{'id': 'TRK-01',
   'covered_evidence_ennl': '43 Drenthe and Overijssel stations provide context; 21 records form an authored DON '
                            'selection. Work packages and weights are illustrative.',
   'gap_delta_nl': 'Voorgestelde toepassing, geen officiële detailopdracht. Kies één klein prototype, toon '
-                  'ontbrekende gegevens en bevestig de briefing bij de organisator.',
+                  'ontbrekende gegevens.',
   'gap_delta_en': 'Suggested application, not an official detailed brief. Choose one small prototype, expose '
-                  'missing inputs and confirm the challenge briefing with the organizer.',
+                  'missing inputs.',
   'gap_delta_ennl': 'Suggested application, not an official detailed brief. Choose one small prototype, expose '
-                    'missing inputs and confirm the challenge briefing with the organizer.',
+                    'missing inputs.',
   'criteria_scores': {'bottleneck': None, 'architecture': None, 'impact': None},
   'repo_links': [{'label': 'Jump to Live DON Beslismodel ↓', 'href': '#pu-sec-don'},
                  {'label': 'Tab 04: 119 Stations Register', 'href': '../index.html?tab=tab-stations'},
@@ -521,15 +521,15 @@ DON_WORK_PACKAGES: list[dict[str, Any]] = [{'id': 'DON-01',
 TIMETABLE_SLOTS: list[dict[str, Any]] = [{'id': 'TT-01',
   'day': 'THU',
   'date_label': '12 November 2026',
-  'time': 'Confirm time / Tijd bevestigen',
+  'time': 'Time not confirmed / Tijd niet bevestigd',
   'tag': 'PUBLIC PHASE',
   'mandatory': False,
   'title_nl': 'Kick-off en challenge-uitleg',
   'title_en': 'Kick-off and challenge briefing',
-  'detail_nl': 'De openbare site noemt een kick-off. Details volgen bij de start; bevestig tijd en verplichte '
-               'momenten.',
-  'detail_en': 'The public site describes a kick-off. Details arrive at the start; confirm the time and required '
-               'attendance.',
+  'detail_nl': 'De openbare site noemt een kick-off. Details zouden bij de start volgen; tijd en verplichte '
+               'momenten waren op 30 oktober 2026 niet bevestigd.',
+  'detail_en': 'The public site describes a kick-off. Details were to follow at the start; the time and required '
+               'attendance were not confirmed on 30 October 2026.',
   'evidence_status': 'phase_supported; clock_unverified'},
  {'id': 'TT-02',
   'day': 'BOTH',
@@ -545,15 +545,15 @@ TIMETABLE_SLOTS: list[dict[str, Any]] = [{'id': 'TT-01',
  {'id': 'TT-03',
   'day': 'FRI',
   'date_label': '13 November 2026',
-  'time': 'Confirm time / Tijd bevestigen',
+  'time': 'Time not confirmed / Tijd niet bevestigd',
   'tag': 'PUBLIC PHASE',
   'mandatory': False,
   'title_nl': 'Presentaties en jury',
   'title_en': 'Presentations and jury',
   'detail_nl': 'De openbare site noemt pitches en beoordeling. Uploadtijd, videoduur, bestandsformaat en '
-               'finaleregels zijn nog niet geverifieerd.',
+               'finaleregels waren op 30 oktober 2026 niet geverifieerd.',
   'detail_en': 'The public site describes pitches and evaluation. Upload deadline, video duration, file format '
-               'and finalist rules remain unverified.',
+               'and finalist rules were not verified on 30 October 2026.',
   'evidence_status': 'phase_supported; submission_details_unverified'}]
 
 # Preserve per-phase evidence status; detailed times and rules remain separately unverified.
@@ -1070,17 +1070,18 @@ POWERUP_UI_STRINGS: dict[str, dict[str, str]] = {'en-nl': {'puBrand': "PowerUp D
            'puJump3': '3. Live DON-Regio Beslismodel',
            'puJump4': '4. Public program overview',
            'puJump5': '5. Evidence & practice quiz',
-           'puKicker': 'Independent event preparation • 12–13 November 2026',
+           'puKicker': 'Where the questions came from • PowerUp Drenthe, 12–13 November 2026',
            'puHeroTitle': 'PowerUp Drenthe: public tracks, evidence and illustrative planning',
            'puHeroLead': 'The public event has five broad tracks and a 30-hour online format. Detailed rules, '
-                         'track owners and eligibility of pre-existing work remain unverified. Repository models '
+                         'track owners and eligibility of pre-existing work were not confirmed in the public sources checked on 30 '
+                         'October 2026. Repository models '
                          'and suggested applications are authored demonstrations.',
            'puSec2Kicker': '02 • Public track paraphrases and suggested applications',
            'puSec2Title': 'Five tracks: available inputs and remaining questions',
            'puSec3Kicker': '03 • Authored planning demonstration',
            'puSec3Title': 'Station context and illustrative work-package comparison',
-           'puSec4Kicker': '04 • Verified public phases; exact times unconfirmed',
-           'puSec4Title': 'Program overview and details to confirm',
+           'puSec4Kicker': '04 • Public phases; exact times not confirmed on 30 October 2026',
+           'puSec4Title': 'Program overview and unconfirmed details',
            'puSec5Kicker': '05 • Evidence comparison and optional practice',
            'puSec5Title': 'Source notes and grid-knowledge practice quiz'},
  'nl': {'puBrand': "PowerUp Drenthe '26",
@@ -1095,17 +1096,17 @@ POWERUP_UI_STRINGS: dict[str, dict[str, str]] = {'en-nl': {'puBrand': "PowerUp D
         'puJump3': '3. Live DON-Regio Beslismodel',
         'puJump4': '4. Publiek programma',
         'puJump5': '5. Bronnen en oefenquiz',
-        'puKicker': 'Onafhankelijke voorbereiding • 12–13 november 2026',
+        'puKicker': 'Waar de vragen vandaan komen • PowerUp Drenthe, 12–13 november 2026',
         'puHeroTitle': 'PowerUp Drenthe: publieke tracks, bronnen en illustratieve planning',
         'puHeroLead': 'Het openbare evenement heeft vijf brede tracks en een online programma van 30 uur. '
-                      'Detailregels, trackeigenaren en toelating van bestaand werk zijn nog niet geverifieerd. '
+                      'Detailregels, trackeigenaren en toelating van bestaand werk waren op 30 oktober 2026 niet bevestigd in de openbare bronnen. '
                       'Modellen en toepassingen zijn eigen demonstraties.',
         'puSec2Kicker': '02 • Publieke tracks in eigen woorden',
         'puSec2Title': 'Vijf tracks: beschikbare invoer en open vragen',
         'puSec3Kicker': '03 • Eigen planningsdemonstratie',
         'puSec3Title': 'Stationscontext en illustratieve werkpakketten',
-        'puSec4Kicker': '04 • Publieke fasen; exacte tijden onbevestigd',
-        'puSec4Title': 'Programmaoverzicht en te bevestigen details',
+        'puSec4Kicker': '04 • Publieke fasen; exacte tijden niet bevestigd op 30 oktober 2026',
+        'puSec4Title': 'Programmaoverzicht en onbevestigde details',
         'puSec5Kicker': '05 • Bronvergelijking en optionele oefening',
         'puSec5Title': 'Bronnotities en netkennisquiz'},
  'en': {'puBrand': "PowerUp Drenthe '26",
@@ -1120,17 +1121,18 @@ POWERUP_UI_STRINGS: dict[str, dict[str, str]] = {'en-nl': {'puBrand': "PowerUp D
         'puJump3': '3. Illustrative DON comparison',
         'puJump4': '4. Public program overview',
         'puJump5': '5. Evidence & practice quiz',
-        'puKicker': 'Independent event preparation • 12–13 November 2026',
+        'puKicker': 'Where the questions came from • PowerUp Drenthe, 12–13 November 2026',
         'puHeroTitle': 'PowerUp Drenthe: public tracks, evidence and illustrative planning',
         'puHeroLead': 'The public event has five broad tracks and a 30-hour online format. Detailed rules, track '
-                      'owners and eligibility of pre-existing work remain unverified. Repository models and '
+                      'owners and eligibility of pre-existing work were not confirmed in the public sources checked on 30 October '
+                      '2026. Repository models and '
                       'suggested applications are authored demonstrations.',
         'puSec2Kicker': '02 • Public track paraphrases and suggested applications',
         'puSec2Title': 'Five tracks: available inputs and remaining questions',
         'puSec3Kicker': '03 • Authored planning demonstration',
         'puSec3Title': 'Station context and illustrative work-package comparison',
-        'puSec4Kicker': '04 • Verified public phases; exact times unconfirmed',
-        'puSec4Title': 'Program overview and details to confirm',
+        'puSec4Kicker': '04 • Public phases; exact times not confirmed on 30 October 2026',
+        'puSec4Title': 'Program overview and unconfirmed details',
         'puSec5Kicker': '05 • Evidence comparison and optional practice',
         'puSec5Title': 'Source notes and grid-knowledge practice quiz'}}
 

@@ -102,7 +102,7 @@
   // The Markdown brief's own wording. Its JSON keeps English keys, codes and the published values.
   const BRIEF_TEXT = Object.freeze({
     title: 'Investigation brief: {name} ({id})',
-    exported: 'Province: {province}. Exported {date} from the MaatregelPaspoort solution draft.',
+    exported: 'Province: {province}. Exported {date} from the MaatregelPaspoort concept demo.',
     source: 'Source: {source}. Reference date: {date}. Local table `{file}`, SHA-256 {sha256}.',
     fields: 'Published fields',
     colField: 'Field', colValue: 'Value as published', colUnit: 'Unit', colStatus: 'Status', colLocator: 'Source locator',

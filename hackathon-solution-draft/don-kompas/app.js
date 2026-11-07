@@ -346,7 +346,7 @@
   ['province', 'search'].forEach(id => $(id).addEventListener('input', renderStations));
   $('export-md').addEventListener('click', () => D.download('don-kompas-brief.md', brief(result), 'text/markdown'));
   $('export-json').addEventListener('click', () => D.download('don-kompas-result.json', JSON.stringify({
-    draft: 'DON-Kompas solution draft', exported: new Date().toISOString(),
+    draft: 'DON-Kompas concept demo', exported: new Date().toISOString(),
     inputs: { packages: result.packages, budget: result.budget, weight: result.weight, open_conditions_assumed_resolved: result.allowOpen },
     results: { selected: result.best, runner_up: result.runnerUp, contributions: result.contributions, segments: result.segments, considered: result.considered, feasible: result.feasible.length, reason_counts: result.reasonCounts },
   }, null, 2), 'application/json'));

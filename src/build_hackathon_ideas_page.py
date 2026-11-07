@@ -1131,7 +1131,7 @@ def build_hackathon_ideas_page() -> Path:
 
     modals_html = build_standalone_modals_html(
         IDEAS_SHORTCUT_CARDS_HTML,
-        scope_active_label="Scope: Selected Winning Idea Blueprint (30h demo plan, practice pitch & questions)",
+        scope_active_label="Scope: Selected Idea Blueprint (30h demo plan, practice pitch & questions)",
         scope_all_label="Scope: All 10 Ranked Hackathon Concepts Across Tracks 1–5",
     )
 
@@ -1173,7 +1173,7 @@ def build_hackathon_ideas_page() -> Path:
         <circle cx="8.5" cy="8.5" r="5.5"></circle>
         <line x1="13" y1="13" x2="17.5" y2="17.5"></line>
       </svg>
-      <label for="global-quick-search" class="sr-only">Search across all 10 winning hackathon ideas, stations &amp; tracks</label>
+      <label for="global-quick-search" class="sr-only">Search across all 10 hackathon ideas, stations &amp; tracks</label>
       <input id="global-quick-search" type="text" class="omnibox-input" autocomplete="off"
              placeholder="Search WIN-01..10, planning, profiles, nature, heat..." />
       <span class="omnibox-kbd"><kbd>/</kbd></span>
@@ -1211,7 +1211,7 @@ def build_hackathon_ideas_page() -> Path:
       <button type="button" class="hero-doc-pill" data-roving-item tabindex="0" data-action="scroll-ideas-sec" data-target="ideas-sec-hero">1. Group Review</button>
       <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-ideas-sec" data-target="ideas-sec-sim">2. Concept Comparison &amp; Top-10</button>
       <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-ideas-sec" data-target="ideas-sec-blueprint">3. 30h demo plan &amp; practice pitch</button>
-      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-ideas-sec" data-target="ideas-sec-checklist">4. Preparation checklist</button>
+      <button type="button" class="hero-doc-pill" data-roving-item tabindex="-1" data-action="scroll-ideas-sec" data-target="ideas-sec-checklist">4. Checklist for the event</button>
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <span id="ideas-hover-telemetry" class="coord-telemetry-pill">WIN-02 &bull; TRK-04 &bull; Bounded proposal</span>
@@ -1221,7 +1221,7 @@ def build_hackathon_ideas_page() -> Path:
   </div>
 
   <!-- =====================================================================
-       HERO: MATHEMATICAL HACKATHON WINNING STRATEGY
+       HERO: GROUP REVIEW
        ===================================================================== -->
   <header id="ideas-sec-hero" class="ideas-hero" data-spotlight>
     <div class="ideas-hero-grid">
@@ -1233,7 +1233,7 @@ def build_hackathon_ideas_page() -> Path:
         </div>
         <h1 data-i18n="hero_title">10 Reviewed Hackathon Ideas &amp; Bounded Demo Plans</h1>
         <p class="ideas-hero-sub" data-i18n="hero_sub">
-          Three Astra ultra reviewers and, in a separate panel, one solo Claude Fable 5.1 evaluator assessed ten bounded demonstrations for an expert team using public data. Compare their votes, inspect the evidence limits, then explore your own preferences. Confirm existing-work eligibility and submission rules with the organizer.
+          Three Astra ultra reviewers and, in a separate panel, one solo Claude Fable 5.1 evaluator assessed ten bounded demonstrations for an expert team using public data. Compare their votes, inspect the evidence limits, then explore your own preferences. Not confirmed in the public sources checked on 30 October 2026: existing-work eligibility and submission rules.
         </p>
         <div class="ideas-cta-strip">
           <a href="#ideas-sec-blueprint" class="btn-chip active" data-action="scroll-ideas-sec" data-target="ideas-sec-blueprint">Inspect Selected 30h Blueprint &darr;</a>
@@ -1242,7 +1242,7 @@ def build_hackathon_ideas_page() -> Path:
         </div>
       </div>
 
-      <div class="ideas-kpi-grid" aria-label="Group recommendation and preparation">
+      <div class="ideas-kpi-grid" aria-label="Group recommendation and checklist progress">
         <div class="ideas-kpi-card">
           <span class="ideas-kpi-val" id="ideas-kpi-top-pick">WIN-01 (TRK-05)</span>
           <span class="ideas-kpi-lbl">Astra panel (3 reviewers) recommendation · fixed across preference changes</span>
@@ -1257,7 +1257,7 @@ def build_hackathon_ideas_page() -> Path:
         </div>
         <div class="ideas-kpi-card">
           <span class="ideas-kpi-val" id="ideas-kpi-ready-pct">0% (0/8)</span>
-          <span class="ideas-kpi-lbl">Your preparation checklist</span>
+          <span class="ideas-kpi-lbl">Your checklist progress</span>
         </div>
       </div>
     </div>
@@ -1376,13 +1376,13 @@ def build_hackathon_ideas_page() -> Path:
   </section>
 
   <!-- =====================================================================
-       SECTION 03: OPTIONAL PREPARATION CHECKLIST
+       SECTION 03: CHECKLIST PREPARED FOR THE EVENT
        ===================================================================== -->
-  <section id="ideas-sec-checklist" class="ideas-section" data-scroll-reveal aria-label="Optional preparation checklist">
+  <section id="ideas-sec-checklist" class="ideas-section" data-scroll-reveal aria-label="Checklist prepared for the event">
     <div class="ideas-sec-head">
       <div>
-        <h2 data-i18n="sec_check_title">3. Optional preparation checklist</h2>
-        <p data-i18n="sec_check_sub">Eight suggested preparation steps. Confirm eligibility, schedule and required submission format with the organizer.</p>
+        <h2 data-i18n="sec_check_title">3. Checklist prepared for the event</h2>
+        <p data-i18n="sec_check_sub">An editorial aid prepared for the event. It does not state the official submission requirements.</p>
       </div>
       <span id="ideas-checklist-badge" class="ideas-pill emerald">0 / 8 self-checked</span>
     </div>

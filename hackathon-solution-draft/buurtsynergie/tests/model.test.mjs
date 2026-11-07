@@ -6,7 +6,7 @@ const M = globalThis.BuurtModel;
 const near = (a, b, tol = 1e-8) => assert.ok(Math.abs(a - b) < tol, `${a} != ${b}`);
 const RATE = 7.5;   // test value only; the demo supplies no tariff
 
-test('the default day matches the prep guide: 188 kW at 10:00, 112 kWh over a 160 kW limit', () => {
+test('the default day matches the idea guide: 188 kW at 10:00, 112 kWh over a 160 kW limit', () => {
   const r = M.analyse();
   near(r.peak, 188);
   assert.equal(r.peakTime, '10:00');

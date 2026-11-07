@@ -64,8 +64,8 @@
       "category": "dataset",
       "license": "MIT / CC-BY 4.0",
       "source": "Generated deterministically from src/build_powerup_drenthe_page.py (Public PowerUp Drenthe event pages, Enexis IP2026 and explicitly authored DON scenarios)",
-      "sha256": "d189d0bb015321b3dae873b140cabdc9cd7f0c155c02fe6a42c7da1404509870",
-      "bytes": 97427
+      "sha256": "511feec4c681f8948549ac77397485b907a7030f398b9e5d6a46250a7132ba87",
+      "bytes": 96854
     },
     {
       "path": "data/powerup_winning_ideas.json",
@@ -80,64 +80,64 @@
       "category": "compiled-ui",
       "license": "MIT",
       "source": "Compiled deterministically by src/build_interactive_html_demo.py (zero external CDN dependencies)",
-      "sha256": "543492bb3640dc19f6f07812335f12d69305f0ad718bbac2950cb9e3ddb75287",
-      "bytes": 1515588
+      "sha256": "f0f35f724aa0414f6685b321f6e3ab588aa7258708bd4af89d8221f791ef6886",
+      "bytes": 1515608
     },
     {
       "path": "pages/start.html",
       "category": "compiled-ui",
       "license": "MIT",
       "source": "Standalone project starting page & interactive 12-province Hero portal (src/build_starting_page.py)",
-      "sha256": "3c47ec77adbedefc50c5f94cfee44d9b3da02ced0c43b9af0da62c9152283c8b",
-      "bytes": 400617
+      "sha256": "91f0894d8c6df72c5e7c553cc6f83c236d3d663b86ff2a6867d18438bb35f52e",
+      "bytes": 400629
     },
     {
       "path": "pages/grid_congestion_3d.html",
       "category": "compiled-ui",
       "license": "MIT",
       "source": "Standalone WebGL 3D Dutch Grid Congestion Digital Twin & stakeholder simulator (src/build_3d_congestion_page.py)",
-      "sha256": "391dcad64f1340f5bee87338a080ff3f1b4be33dee9b3c6e34a858ebca193e5f",
-      "bytes": 773768
+      "sha256": "ec3ba7189a9d0d634376d413e8ab1453f35bb6b3f587f0d2c3b90c69000f7bb2",
+      "bytes": 773800
     },
     {
       "path": "pages/energy_market_nl.html",
       "category": "compiled-ui",
       "license": "MIT",
       "source": "Standalone 1-page interactive Dutch Energy Industry, EDSN & Market-Share guide (src/build_energy_market_page.py)",
-      "sha256": "d8c64b9dbb7ae54e645a5ee0a9fe951128006a549899bd66e190b9f7a9d2d115",
-      "bytes": 495425
+      "sha256": "fee8ee45f12a6161d18e2f273533a12efd8f52a5df853ff8953dcfdcc2afc76f",
+      "bytes": 495445
     },
     {
       "path": "pages/grid_congestion_nl.html",
       "category": "compiled-ui",
       "license": "MIT",
       "source": "Standalone 1-page Dutch Network Congestion Economics, International Benchmarks & Top-5 Solutions portal (src/build_congestion_page.py)",
-      "sha256": "267c883542fcc2cb83d34e8885723900a83c028699ebf0eaf555aef7833c0090",
-      "bytes": 532494
+      "sha256": "558f6f37573595050602edb3a0173db9f770b2cc3ee2ef970aeaa339a32b9251",
+      "bytes": 532538
     },
     {
       "path": "pages/congestion_scale_dashboard.html",
       "category": "compiled-ui",
       "license": "MIT",
       "source": "Standalone Dutch Network Congestion Cost & Scale Bento Dashboard (€10B–€40B/yr & 75.98 GW, src/build_scale_dashboard_page.py)",
-      "sha256": "ad0e33407a108cf6384cfe456c68b88efa4c8b8fb79924a76c0f73ae65ff1b45",
-      "bytes": 503927
+      "sha256": "80f0ce18cfe383e73b732dcc29e8d707dbcbab313a21b79a800e3234391bb807",
+      "bytes": 503947
     },
     {
       "path": "pages/powerup_drenthe.html",
       "category": "compiled-ui",
       "license": "MIT",
       "source": "Standalone PowerUp Drenthe 2026 Netcongestie Hackathon 5-Track Coverage Matrix & DON-Regio Beslismodel (src/build_powerup_drenthe_page.py)",
-      "sha256": "049509e023ac1a42d9d2c2744d488d89f1221646c911a58d6066fa9d91d54661",
-      "bytes": 488719
+      "sha256": "21a3401744d3f9e7d3619a503498602995a4d545c37b3f22ea21eec964029082",
+      "bytes": 488603
     },
     {
       "path": "pages/hackathon_winning_ideas.html",
       "category": "compiled-ui",
       "license": "MIT",
       "source": "Standalone PowerUp Drenthe 2026 Hackathon Ideas Review, Preference Comparison & 30h Demo Plans (src/build_hackathon_ideas_page.py)",
-      "sha256": "e8f420ded19fe60b42316d045ceb0aab13d4a5d35491749f192f9d64991d939f",
-      "bytes": 641090
+      "sha256": "eb6214a2b8e64b8c97fbfb152eaa2f59a272a8f872c13223c206136a714cf0bd",
+      "bytes": 641271
     },
     {
       "path": "assets/enexis_congestion_map_inline_widget.html",
@@ -256,16 +256,16 @@
       "category": "documentation",
       "license": "MIT / CC-BY 4.0",
       "source": "Volume 03 of 07 (Markdown) — Regional GIS Atlas, PowerUp Drenthe DON-Regio & 119 Substations",
-      "sha256": "f0f794bc08cd8948a0c419e8722599eea4719d6a9074b456f612f302ee093024",
-      "bytes": 37892
+      "sha256": "20e9778c0cbc86ab61c050c13cc290c8b6d38e64fe70b0911277f3474676db28",
+      "bytes": 37658
     },
     {
       "path": "docs/reading_series/03_Regional_GIS_Congestion_Atlas_5_Provinces_119_Stations.pdf",
       "category": "documentation",
       "license": "MIT / CC-BY 4.0",
       "source": "Volume 03 of 07 (Matching Vector PDF) — Regional GIS Atlas, PowerUp Drenthe DON-Regio & 119 Substations",
-      "sha256": "1c80da24af23b6754fd05f0d5993aa78cd9fce7193197515f8c2929aa3948e8f",
-      "bytes": 2550956
+      "sha256": "42400b0cec1f9c5e25f8c29ab0b43401a279d9b28481f1f8098a97b6a19c7e11",
+      "bytes": 2550878
     },
     {
       "path": "docs/reading_series/04_Root_Causes_Industrial_Electrification_and_Dunkelflaute.md",
@@ -360,8 +360,8 @@
       "category": "source-code",
       "license": "MIT",
       "source": "Deterministic compiler for pages/start.html standalone project starting page & Hero portal",
-      "sha256": "f5ce44d93f50054f46ceb952c0bdf6cc31d0d912d866160d01a772ae71dc60ba",
-      "bytes": 159200
+      "sha256": "cb19cf3cc8ec5199c015d5b98c98094ce03f13f0d72da7e372b87ba234bd1e66",
+      "bytes": 159184
     },
     {
       "path": "src/build_3d_congestion_page.py",
@@ -400,8 +400,8 @@
       "category": "source-code",
       "license": "MIT",
       "source": "Deterministic compiler for pages/grid_congestion_nl.html, congestion JSON dataset & Top-5 Solutions monograph",
-      "sha256": "ae9ae9a17aee95b57243ffc6c83ace0e14631c34e5d6492899d85d52dae13614",
-      "bytes": 20886
+      "sha256": "c477e199f2ca2170bbfe50beef5b4c5606f6df8589a879a77e478af1d88eaa42",
+      "bytes": 20878
     },
     {
       "path": "src/scale_dashboard_assets.py",
@@ -416,40 +416,40 @@
       "category": "source-code",
       "license": "MIT",
       "source": "Deterministic compiler for pages/congestion_scale_dashboard.html interactive Cost & Scale Bento Dashboard",
-      "sha256": "36622b97463cdb27a15b16e9e721cdaad9e170b3b6f380c465b7d27294b188b6",
-      "bytes": 118780
+      "sha256": "d229ffb013a20717d51c742fd3c384f9e4b2072ee11ff207f29bf929624ccf43",
+      "bytes": 118772
     },
     {
       "path": "src/powerup_drenthe_assets.py",
       "category": "source-code",
       "license": "MIT",
       "source": "PowerUp Drenthe 2026 public track summaries, 43-station provincial context with 21-record authored DON selection, illustrative work packages & 3-mode localization assets",
-      "sha256": "3598526f9e8d9f9e62306b50cf9d809faf9db5c6d61c6d9d3cc7c1da9f03761c",
-      "bytes": 68796
+      "sha256": "5faef5adcbfbe11adc8bc69050c9e87bb4ccf53a9f5fadaa4c6dc08d99b77131",
+      "bytes": 68510
     },
     {
       "path": "src/build_powerup_drenthe_page.py",
       "category": "source-code",
       "license": "MIT",
       "source": "Deterministic compiler for pages/powerup_drenthe.html & data/powerup_drenthe_hackathon_tracks.json",
-      "sha256": "638a808ff7af6fba3d0227cc6244bc6c203eddb8a56744be56bca27c0edd1d9a",
-      "bytes": 87970
+      "sha256": "0d3ce8210c22ebb6e4d73db285e624f5be58f3c4af185f24134095f3cb93dcba",
+      "bytes": 88172
     },
     {
       "path": "src/hackathon_ideas_assets.py",
       "category": "source-code",
       "license": "MIT",
       "source": "10 bounded PowerUp Drenthe 2026 concepts and preserved Astra reviewer assessments (WIN-01..WIN-10), 30h sprint plans & 3-mode localization assets",
-      "sha256": "908f6e5b3b47ec3240b330ca5fba34a57e41cbf71baf69a75733f6971cf49838",
-      "bytes": 45518
+      "sha256": "cbf9ca4f19e196dcf8662bc3e96a36f7958420bccc6e09659b2a30e70483999b",
+      "bytes": 45680
     },
     {
       "path": "src/build_hackathon_ideas_page.py",
       "category": "source-code",
       "license": "MIT",
       "source": "Deterministic compiler for pages/hackathon_winning_ideas.html & data/powerup_winning_ideas.json",
-      "sha256": "c5755863010fa236acb4c0c39879d80333fa682970e2bd0477b624a6c6ab170f",
-      "bytes": 82283
+      "sha256": "c5f94cc5674dadf2b1a5fc8fc71b83702a7fe1b68409feb481be00d52ff8f1dc",
+      "bytes": 82270
     },
     {
       "path": "data/hackathon_review_votes.json",
@@ -623,39 +623,39 @@
       "path": "hackathon-idea-prep/build.py",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
-      "sha256": "5ddc5df02c53744a8aa1bea955da83b50819f5a76c5cbcbd6afcbc479b23a7af",
-      "bytes": 34676
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
+      "sha256": "8ab313e8b1f8388a4ce0608ac6c6ae371d420b95a9354e2773cf8f4f9699e6ae",
+      "bytes": 34667
     },
     {
       "path": "hackathon-idea-prep/content.json",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
-      "sha256": "5c074eeea9e35f0a25d7c1e25e957b468beddba60932f0e82e204de6f69b6dfe",
-      "bytes": 31919
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
+      "sha256": "af9d60eece92c0e65f65e8820724dc34a8fbb99fb4acf345b1011c928459de1c",
+      "bytes": 31930
     },
     {
       "path": "hackathon-idea-prep/template.html",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
-      "sha256": "65d31eca1b774dfe655f622b8e08d8b6772edc6c13e68b9e56e7f80d5d60d8c7",
-      "bytes": 3638
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
+      "sha256": "1dd12a11abc0ca83867b5cd26ba056c0b7e489c54754de5fe2686aff53b3f567",
+      "bytes": 3795
     },
     {
       "path": "hackathon-idea-prep/styles.css",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
-      "sha256": "9530c1fb7e39cc7f45193e80a5dfbec3d62e8afcc92d9e6f6c63df8bb8112307",
-      "bytes": 41895
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
+      "sha256": "2059427185138a4a8f0d182e3f9e1fcbdd30a7ac57477e7c8f43d87c3978851c",
+      "bytes": 41886
     },
     {
       "path": "hackathon-idea-prep/models.js",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
       "sha256": "f610f865a5fe5ad53c210f73a7621d62f758eaf7044130fa43d9362982f93f9a",
       "bytes": 5327
     },
@@ -663,15 +663,15 @@
       "path": "hackathon-idea-prep/app.js",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
-      "sha256": "7de1fda9250fe0a683078eb3469bdd58c5938b1d602257445baa6d6b08b44075",
-      "bytes": 15700
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
+      "sha256": "1049f012fd6322c84b9b5791108db30edd5a67dccc7f33c51baee11d70e0e1b1",
+      "bytes": 15677
     },
     {
       "path": "hackathon-idea-prep/data.js",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
       "sha256": "b37194e9e56f7ee358228eb2c37b5d8f6fc1ec134e09341aa84d61197110ebfa",
       "bytes": 8015
     },
@@ -679,7 +679,7 @@
       "path": "hackathon-idea-prep/mark.svg",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
       "sha256": "f1331e721421dc033d768d63b1047482b0302d28c375ae5c366145d22cfb1af2",
       "bytes": 313
     },
@@ -687,15 +687,15 @@
       "path": "hackathon-idea-prep/README.md",
       "category": "documentation",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
-      "sha256": "eebb770548716703fa316778905e3ffe723a934b02f505d0f6658f81572f9859",
-      "bytes": 5752
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
+      "sha256": "4c64a5520d0edcf387cc7e24a752b67a0587fbcc4df35aec7e2280ed90de5a9d",
+      "bytes": 5743
     },
     {
       "path": "hackathon-idea-prep/data/stations.json",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
       "sha256": "417e154de73f31f284f3cfae7fd6a43341526cce3b8f639741701d8a37af5150",
       "bytes": 3885
     },
@@ -703,7 +703,7 @@
       "path": "hackathon-idea-prep/data/review-snapshot.json",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
       "sha256": "1f9ad693fae88ea78801704bbdd930390fa75a25294b5af40129232a6b96b10b",
       "bytes": 9210
     },
@@ -711,7 +711,7 @@
       "path": "hackathon-idea-prep/data/provenance.json",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
       "sha256": "afea0475807ecf374e7354a2fe746e01d9f5349acfe30deac36276457577adae",
       "bytes": 1035
     },
@@ -719,7 +719,7 @@
       "path": "hackathon-idea-prep/data/astra-votes.json",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
       "sha256": "d28db5367735ab5ac0a3caeab445e1c42d65da3bb1eb85db35aebdb813eac95c",
       "bytes": 114457
     },
@@ -727,7 +727,7 @@
       "path": "hackathon-idea-prep/data/argon-votes.json",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
       "sha256": "e47634a4062f3e8b60ebd585fe650de0de6fbe887c6092afc17403f097f9fe52",
       "bytes": 189341
     },
@@ -735,7 +735,7 @@
       "path": "hackathon-idea-prep/data/fable-votes.json",
       "category": "source-code",
       "license": "MIT",
-      "source": "Standalone preparation guide; authored examples and preserved source snapshots",
+      "source": "Standalone idea guide; authored examples and preserved source snapshots",
       "sha256": "c4a1692da2a913b2f022c8255da438a8e3ff3281f639bebd76a18a3cf6c2cdaa",
       "bytes": 61316
     },
@@ -744,8 +744,8 @@
       "category": "compiled-ui",
       "license": "MIT",
       "source": "Generated from hackathon-idea-prep/build.py; explicitly requested root entry point",
-      "sha256": "f7044796ad82f0a3bb80374886783b160ff6307f8c572e876927696d46218810",
-      "bytes": 113757
+      "sha256": "58436d4943d4ed1b369619b1bc4f83a7b4e94ace62ae24172eca8bc93e52bbea",
+      "bytes": 113927
     }
   ]
 }

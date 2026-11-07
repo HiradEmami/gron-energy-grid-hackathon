@@ -1,4 +1,4 @@
-# Hackathon Idea Prep
+# Idea guide
 
 Open [the root guide](../hackathon-idea-prep.html) directly, or use either existing development server. Each idea's runnable demo and pitch deck (in [`hackathon-solution-draft/`](../hackathon-solution-draft/README.md)) are linked under the shortlist and at the end of its deep dive; the site header's "All pages" menu reaches every other page. All preparation-specific files are here; the root HTML is generated. Runtime has no remote libraries, fonts, fetches or tracking. External references need an internet connection when followed.
 

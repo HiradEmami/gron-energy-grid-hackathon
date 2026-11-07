@@ -4,7 +4,7 @@ Bounded Hackathon Concepts, Editorial Comparison, 30-Hour Demo Plans &
 and `data/powerup_winning_ideas.json`.
 
 Ten proposed software demonstrations for a public-data web team.
-Track ownership, existing-work eligibility and submission details require organizer confirmation.
+Track ownership, existing-work eligibility and submission details were not confirmed in the public sources checked on 30 October 2026.
 Comparison weights are editorial preferences, not official criteria or winning probabilities.
 """
 
@@ -543,13 +543,13 @@ def _localized(field: str, pair: tuple[str, str]) -> dict[str, str]:
 _UI_COPY = {
     "hero_kicker": ("Conceptenlab • PowerUp Drenthe (12–13 nov 2026)", "Concept Lab • PowerUp Drenthe (12–13 Nov 2026)"),
     "hero_title": ("10 afgebakende hackathon-demo's voor 30 uur", "10 Bounded Hackathon Demonstrations for 30 Hours"),
-    "hero_sub": ("Voorstellen voor een expertteam van 3–4 personen met energie/net- en web/datavaardigheden met openbare gegevens. Bevestig deelnamevoorwaarden en hergebruik van bestaand werk bij de organisator.", "Proposals for a 3–4 person expert energy/grid and web/data team using public data. Confirm participation rules and eligibility of existing work with the organizer."),
+    "hero_sub": ("Voorstellen voor een expertteam van 3–4 personen met energie/net- en web/datavaardigheden met openbare gegevens. Niet bevestigd in de openbare bronnen die op 30 oktober 2026 zijn gecontroleerd: deelnamevoorwaarden en hergebruik van bestaand werk.", "Proposals for a 3–4 person expert energy/grid and web/data team using public data. Not confirmed in the public sources checked on 30 October 2026: participation rules and eligibility of existing work."),
     "sec_sim_title": ("1. Conceptvergelijking en teamvaardigheden", "1. Concept Comparison and Team Skills"),
     "sec_sim_sub": ("Verken hoe eigen voorkeuren de volgorde veranderen. Redactionele gewichten zijn geen officiële criteria of winkansen.", "Explore how your preferences change the ordering. Editorial weights are not official criteria or winning probabilities."),
     "sec_blueprint_title": ("2. Afbakening, bouwplan en demonstratie", "2. Scope, Build Plan and Demonstration"),
     "sec_blueprint_sub": ("Bekijk invoer, aannamen, uitvoer en grenzen van elk voorstel.", "Inspect each proposal's inputs, assumptions, outputs and limits."),
-    "sec_check_title": ("3. Optionele voorbereidingsstappen", "3. Optional Preparation Steps"),
-    "sec_check_sub": ("Een eigen hulpmiddel. Het bevestigde deelnemerspakket bepaalt de echte inzendvoorwaarden.", "An editorial aid. The confirmed participant pack determines actual submission requirements."),
+    "sec_check_title": ("3. Checklist voorbereid voor het evenement", "3. Checklist prepared for the event"),
+    "sec_check_sub": ("Een eigen hulpmiddel, voorbereid voor het evenement. Het geeft niet de officiële inzendvoorwaarden weer.", "An editorial aid prepared for the event. It does not state the official submission requirements."),
     "tab_arch": ("Probleem en aanpak", "Problem and Approach"),
     "tab_sprint": ("Voorstel voor 30 uur", "Proposed 30-Hour Plan"),
     "tab_video": ("Demonstratieverhaal", "Demo Storyboard"),

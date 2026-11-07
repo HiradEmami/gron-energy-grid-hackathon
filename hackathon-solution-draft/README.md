@@ -1,8 +1,8 @@
-# Solution drafts for PowerUp Drenthe 2026
+# Concept demos: three solution concepts
 
-The three shortlisted ideas, each built as a working demo with its own HTML presentation:
+The three shortlisted ideas, first prepared for the PowerUp Drenthe 2026 hackathon, each built as a working demo with its own HTML presentation:
 
-| Idea | Track | Demo | Presentation |
+| Idea | PowerUp Drenthe track | Demo | Presentation |
 |---|---|---|---|
 | BuurtSynergie | 3 · Growth within limits | [`buurtsynergie/index.html`](buurtsynergie/index.html) | [`buurtsynergie/presentation.html`](buurtsynergie/presentation.html) |
 | DON-Kompas | 5 · Choosing priorities | [`don-kompas/index.html`](don-kompas/index.html) | [`don-kompas/presentation.html`](don-kompas/presentation.html) |
@@ -10,7 +10,7 @@ The three shortlisted ideas, each built as a working demo with its own HTML pres
 
 Start at [`index.html`](index.html).
 
-**Draft status.** Prepared before the event. Whether work prepared in advance may be submitted has not been confirmed by the organizers. Until it is, treat these as rehearsal and reference material.
+**Concept status.** These concept demos run on public and illustrative data and show how each idea would work. They are not validated planning tools.
 
 ## Open and present
 
@@ -36,7 +36,7 @@ hackathon-solution-draft/
 ├── index.html            # landing page; strings.js holds its phrases
 ├── build_data.py         # regenerates each demo's data.js from repository sources, with SHA-256 hashes
 ├── shared/               # base.css, chart.js (SVG step charts), deck.css and deck.js (slide engine), i18n.js (languages), icon.svg
-├── tests/                # servers.test.mjs (both local servers serve the drafts, withhold their code); i18n.test.mjs (phrases)
+├── tests/                # servers.test.mjs (both local servers serve the demos, withhold their code); i18n.test.mjs (phrases)
 ├── buurtsynergie/        # model.js, app.js, index.html, presentation.html/.js, strings.js, data.js, tests/,
 │                         # delight.js/.css (small touches), sim-delight.js/.css (simulation layer)
 │                         # and sim-delight-2.js/.css (a second set of small details)
@@ -61,6 +61,6 @@ The tests are also part of `npm test` and `npm run quality:gate`. `tests/servers
 
 Attribution for the municipal profiles, as the data portal's terms require: “gezamenlijke netbeheerders, 2026 — de gezamenlijke regionale netbeheerders behouden hun intellectuele eigendomsrechten (zoals het databankenrecht)”. The same terms forbid linking to the portal or to grid operators' websites without permission, so external sources are named, not linked.
 
-## What none of the drafts claims
+## What none of the demos claims
 
 No grid capacity, transport right, contract, tariff, saving, legal priority, technology choice, grant or delivery gain. Each demo lists its own assumptions and limits on the page and runs its checks every time it recalculates.

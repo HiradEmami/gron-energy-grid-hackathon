@@ -52,7 +52,7 @@ POWERUP_SHORTCUT_CARDS_HTML = r"""
 POWERUP_RUNTIME_JS = r"""
     const PU_DATA = deepFreezeDataset(__RAW_POWERUP_DATA__);
     const PU_I18N = deepFreezeDataset(__RAW_I18N_BUNDLE__);
-    const PU_EVENT_NOTE = 'Published event: 12–13 November 2026, 30 hours online. Exact times, submission rules, track owners and eligibility of pre-existing work remain unverified.';
+    const PU_EVENT_NOTE = 'Published event: 12–13 November 2026, 30 hours online. Not confirmed in the public sources checked on 30 October 2026: exact times, submission rules, track owners and eligibility of pre-existing work.';
     const PU_SCENARIO_NOTE = 'Authored synthetic planning illustration. Package benefits, costs, technician effort, weights and phase allocations are assumptions, not measured outcomes, an operator plan or legal connection priority.';
 
     const puState = {
@@ -218,8 +218,8 @@ POWERUP_RUNTIME_JS = r"""
       });
       const pEl = document.getElementById('pu-cd-phase');
       if (pEl) pEl.textContent = currentLangMode === 'nl'
-        ? '12–13 november 2026 • exacte tijden en inzenddeadline onbevestigd'
-        : '12–13 November 2026 • exact times and submission deadline unconfirmed';
+        ? '12–13 november 2026 • exacte tijden en inzenddeadline niet bevestigd op 30 oktober 2026'
+        : '12–13 November 2026 • exact times and submission deadline not confirmed on 30 October 2026';
     }
 
     function renderJuryCriteria() {
@@ -288,7 +288,7 @@ POWERUP_RUNTIME_JS = r"""
       }).join('');
 
       const sel = PU_DATA.challenge_tracks.find(t => t.id === puState.selectedTrackId) || PU_DATA.challenge_tracks[0];
-      const lblPrompt = currentLangMode === 'nl' ? 'Publieke track in eigen woorden; details volgen bij de kick-off' : 'Public track paraphrase; details arrive at kickoff';
+      const lblPrompt = currentLangMode === 'nl' ? 'Publieke track in eigen woorden' : 'Public track paraphrase';
       const lblHave = currentLangMode === 'nl' ? 'Beschikbare invoer en beperkingen' : 'Available inputs and limitations';
       const lblGap = currentLangMode === 'nl' ? 'Voorgestelde toepassing en open vragen' : 'Suggested application and remaining questions';
       const lblLinks = currentLangMode === 'nl' ? 'Directe Bewijsstukken & Interactieve Modules:' : 'Direct Supporting Modules, PDFs & Datasets:';
@@ -1263,12 +1263,12 @@ def build_powerup_drenthe_page() -> Path:
           <span class="badge badge-red">12 &amp; 13 Nov 2026 &bull; 30 Hours Online</span>
           <span class="badge badge-emerald">Teams retain solution IP</span>
           <span class="badge badge-blue">€3,250 published cash prizes</span>
-          <span class="badge badge-amber">Detailed submission rules unverified</span>
+          <span class="badge badge-amber">Submission rules not confirmed on 30 Oct 2026</span>
         </div>
-        <div class="section-kicker" data-i18n="puKicker">Independent event preparation &bull; 12–13 November 2026</div>
+        <div class="section-kicker" data-i18n="puKicker">Where the questions came from &bull; PowerUp Drenthe, 12–13 November 2026</div>
         <h1 style="font-size:clamp(1.6rem, 2.5vw, 2.25rem); line-height:1.15; margin:4px 0 10px 0;" data-i18n="puHeroTitle">PowerUp Drenthe: public tracks, evidence and illustrative planning</h1>
         <p class="text-sm text-muted" style="line-height:1.62; margin:0 0 14px 0;" data-i18n="puHeroLead">
-          The public event has five broad tracks and a 30-hour online format. Detailed rules, track owners and eligibility of pre-existing work remain unverified. Repository models and suggested applications are authored demonstrations.
+          The public event has five broad tracks and a 30-hour online format. Detailed rules, track owners and eligibility of pre-existing work were not confirmed in the public sources checked on 30 October 2026. Repository models and suggested applications are authored demonstrations.
         </p>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -1281,7 +1281,7 @@ def build_powerup_drenthe_page() -> Path:
       <aside class="pu-countdown-box" aria-label="Verified Event Dates, Duration, Partners and Prizes">
         <div>
           <div class="flex items-center justify-between gap-1 mb-2">
-            <span class="text-xs font-bold" id="pu-cd-phase">12–13 November 2026 &bull; exact times and submission deadline unconfirmed</span>
+            <span class="text-xs font-bold" id="pu-cd-phase">12–13 November 2026 &bull; exact times and submission deadline not confirmed on 30 October 2026</span>
             <span class="badge badge-blue">Online</span>
           </div>
           <div class="pu-clock-cells">
@@ -1296,13 +1296,13 @@ def build_powerup_drenthe_page() -> Path:
           <div class="font-bold mb-1">Published prizes (€3,250)</div>
           <div class="text-muted" style="line-height:1.5;">
             <strong>€1,000</strong> Overall &bull; <strong>€1,000</strong> Best Student Team &bull; <strong>€500</strong> Best Design &bull; <strong>€500</strong> Most Impact &bull; <strong>€250</strong> Public Vote.<br/>
-            <strong>To confirm:</strong> submission format, deadline, finalist selection and eligibility of pre-existing work. Team IP retention does not settle these questions.
+            <strong>Not confirmed in the public sources checked on 30 October 2026:</strong> submission format, deadline, finalist selection and eligibility of pre-existing work. Team IP retention does not settle these questions.
           </div>
         </div>
       </aside>
     </div>
 
-    <p class="text-xs text-muted mt-3">Preparation questions below are authored guidance. They are not an official jury rubric.</p>
+    <p class="text-xs text-muted mt-3">The questions below were authored while preparing the ideas. They are not an official jury rubric.</p>
     <div class="pu-jury-grid" id="pu-jury-cards" aria-label="Authored Preparation Questions"></div>
   </header>
 
@@ -1436,8 +1436,8 @@ def build_powerup_drenthe_page() -> Path:
   <section id="pu-sec-schedule" class="card mb-4" data-scroll-reveal aria-label="PowerUp Drenthe 30-Hour Timetable">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
       <div>
-        <div class="section-kicker" data-i18n="puSec4Kicker">04 &bull; Verified public phases; exact times unconfirmed</div>
-        <h2 data-i18n="puSec4Title">Program overview and details to confirm</h2>
+        <div class="section-kicker" data-i18n="puSec4Kicker">04 &bull; Public phases; exact times not confirmed on 30 October 2026</div>
+        <h2 data-i18n="puSec4Title">Program overview and unconfirmed details</h2>
       </div>
       <div class="flex flex-wrap gap-1" role="group" aria-label="Filter Timetable Slots">
         <button type="button" id="pu-ttbtn-ALL" class="btn-chip active" data-action="filter-pu-tt" data-tt="ALL" aria-pressed="true">All public phases</button>

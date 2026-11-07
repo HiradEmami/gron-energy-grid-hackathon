@@ -1,4 +1,4 @@
-"""Build the standalone preparation guide from preserved evidence and authored copy."""
+"""Build the standalone idea guide from preserved evidence and authored copy."""
 from __future__ import annotations
 
 import csv
@@ -170,7 +170,7 @@ def shortlist(content, panels):
     cards = idea_cards(content, panels, lambda slug: f'href="#{slug}" data-open-tab="{slug}"')
     return (f'<section class="wrap shortlist" aria-label="The three ideas at a glance"><div class="shortlist-grid">{cards}</div>'
             f'<p class="shortlist-foot">{RANK_NOTE}</p>'
-            f'<div class="shortlist-drafts"><p class="small-label">SEE THEM RUNNING · SOLUTION DRAFTS</p>'
+            f'<div class="shortlist-drafts"><p class="small-label">CONCEPT DEMOS</p>'
             f'<ul class="draft-grid">{draft_cards(content)}</ul></div></section>')
 
 
@@ -295,7 +295,7 @@ def reference_panel(content, panels):
       <div class="panel-actions"><button class="button secondary" type="button" data-print>Print the references</button><a class="button secondary" href="{PREFIX}data/provenance.json">Download source provenance · JSON</a></div>
       <section class="content-section reference-intro"><h3>One shared first choice. A considered shortlist.</h3><p>All three panels rank BuurtSynergie first. DON-Kompas is second for Astra and Fable, third for Argon. MaatregelPaspoort adds a distinct evidence-led route and ranks in Astra’s and Argon’s top three; Fable ranks it seventh and prefers StoomHub. The three deep dives are an editorial selection, not a newly pooled consensus.</p></section>
       {rank_table}
-      <div class="evidence-note"><h3>How to read the confidence vote</h3><p>Votes concern the bounded demonstrations under the expert-team, public-data and 30-hour brief. The individual confidence scale is ordinal 1–5 certainty in a recommendation—including a conditional or opposing recommendation. It is not a percentage chance of winning.</p><p>Astra and Argon aggregate ranks within their own panels; Fable is a solo evaluator. Final ballots reflect cross-review. The panels share project context and are not statistically independent samples. No vote makes an external fact true.</p><p>Possible event-specific data is a bonus. Existing-work eligibility, exact deliverables and the final judging rubric still need confirmation from the organizers. Source existence does not resolve those questions.</p></div>
+      <div class="evidence-note"><h3>How to read the confidence vote</h3><p>Votes concern the bounded demonstrations under the expert-team, public-data and 30-hour brief. The individual confidence scale is ordinal 1–5 certainty in a recommendation—including a conditional or opposing recommendation. It is not a percentage chance of winning.</p><p>Astra and Argon aggregate ranks within their own panels; Fable is a solo evaluator. Final ballots reflect cross-review. The panels share project context and are not statistically independent samples. No vote makes an external fact true.</p><p>Possible event-specific data is a bonus. Not confirmed in the public sources checked on 30 October 2026: existing-work eligibility, exact deliverables and the final judging rubric. Source existence does not resolve those questions.</p></div>
       <section class="content-section"><h3>Source library</h3><label for="reference-search">Find a source, topic or limitation</label><input type="search" id="reference-search" class="refs-search" placeholder="Try “contract”, “planning” or “Fable”…"><p class="hint" id="reference-count" role="status">6 references</p><div class="reference-layout">{cards}</div><p id="reference-empty" class="empty-state" hidden>No references match. Try another word or clear the search.</p></section>
       <section class="content-section reference-intro"><h3>Local data and reproducibility</h3><p>The examples run entirely from the files beside this guide. Station values come from a local extract of the reconciled repository CSV. Company profiles, package scores, crew hours and the cost-allocation example are authored fixtures, not measured customer or operator data. No tariff rate is supplied.</p><div class="source-links"><a href="{PREFIX}data/stations.json">Three-station extract · JSON ↗</a><a href="{PREFIX}data/review-snapshot.json">Panel comparison · JSON ↗</a><a href="{PREFIX}README.md">Build, formulas and checks ↗</a></div><p>The original Argon ballots contain a citation to Article 8.3 as a privacy rule. The <a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-4089.html" target="_blank" rel="noopener noreferrer">published Systeemcode electricity 2026, Article 8.3</a> concerns voltage quality. That citation is preserved as review history, not adopted as technical evidence here.</p></section>
     </article>'''

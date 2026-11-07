@@ -477,7 +477,7 @@ def page_shell(page_id: str, prefix: str, title: str, body_html: str, *, crumb: 
 
 
 def write_static_css(destination: Path) -> Path:
-    """Write the stylesheet for pages that link it as a file (the prep guide and the solution drafts)."""
+    """Write the stylesheet for pages that link it as a file (the idea guide and the solution drafts)."""
     destination = Path(destination)
     destination.write_text("/* Generated from src/site_nav_ui.py. Do not edit by hand. */\n" + SITE_NAV_CSS.lstrip(),
                            encoding="utf-8", newline="\n")

@@ -1408,7 +1408,7 @@ def build_energy_market_page() -> None:
       <a href="grid_congestion_nl.html" class="btn-chip">Congestion &amp; Top 5</a>
       <a href="grid_congestion_3d.html" class="btn-chip">3D Congestion Twin</a>
       <a href="powerup_drenthe.html" class="btn-chip">PowerUp Drenthe &apos;26</a>
-      <a href="hackathon_winning_ideas.html" class="btn-chip">Winning Ideas (10)</a>
+      <a href="hackathon_winning_ideas.html" class="btn-chip">Ideas (10)</a>
     </div>
 
     <div class="omnibox-wrap">

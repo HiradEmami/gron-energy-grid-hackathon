@@ -453,7 +453,7 @@ def build_provenance_manifest() -> Path:
         tracked_specs.append((f"docs/fact-check/hackathon/fable/evaluator-{stage}.json", "documentation", "MIT", "Preserved Claude Fable 5.1 solo evaluator ballot; model opinion, not empirical verification"))
 
     for name in ("build.py", "content.json", "template.html", "styles.css", "models.js", "app.js", "data.js", "mark.svg", "README.md", "data/stations.json", "data/review-snapshot.json", "data/provenance.json", "data/astra-votes.json", "data/argon-votes.json", "data/fable-votes.json"):
-        tracked_specs.append((f"hackathon-idea-prep/{name}", "documentation" if name.endswith(".md") else "source-code", "MIT", "Standalone preparation guide; authored examples and preserved source snapshots"))
+        tracked_specs.append((f"hackathon-idea-prep/{name}", "documentation" if name.endswith(".md") else "source-code", "MIT", "Standalone idea guide; authored examples and preserved source snapshots"))
     tracked_specs.append(("hackathon-idea-prep.html", "compiled-ui", "MIT", "Generated from hackathon-idea-prep/build.py; explicitly requested root entry point"))
 
     artifacts = []

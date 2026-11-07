@@ -54,7 +54,7 @@ Search results indicate that code changes (Staatscourant 2019, 51888) replaced t
 ## 4. Station data already in this repository
 
 - [Station matrix](../../data/enexis_hs_ms_stations_ip2026_matrix.csv): 119 reconciled Enexis IP2026 planning records with approximate map anchors.
-- [Three-station extract](../data/stations.json): the exact rows for HGV, ZLH and MSKZ used by the prep guide.
+- [Three-station extract](../data/stations.json): the exact rows for HGV, ZLH and MSKZ used by the idea guide.
 - [PowerUp Drenthe dataset](../../data/powerup_drenthe_hackathon_tracks.json): 43 Drenthe/Overijssel records as provincial context; its 21-record DON selection is authored.
 
 These are planning quantities, not live loads, switch states or a network model.
